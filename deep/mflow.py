@@ -811,7 +811,9 @@ def selftest_mf1(cache=None, j=50, draws=20, log=print):
         m = sel & np.isfinite(oh["sigma_noise"]) & (rt / oh["sigma_noise"] >= s["z_det"]) & np.all(np.isfinite(rc), 0)
         res[level] = {"n": int(m.sum()), "sigma_b": nz["sigma_b_median"],
                       "ratio": float(np.median(np.std(rc, 0, ddof=1)[m] / oh["sigma_noise"][m])),
-                      "ratio_corr_ignored": float(np.median(np.std(rc, 0, ddof=1)[m] / ow["sigma_noise"][m])),
+                      "ratio_corr_ignored": float(np.nanmedian(np.std(rc, 0, ddof=1)[m] / ow["sigma_noise"][m])),
+                      # nan-aware: with the correlation ignored, Ge differs and leaves some pixels undetermined (the
+                      # record at ffe6eda shows nan at the 128 and stress levels; its 1024 value, 3.14, stands)
                       "bias": float(np.median(np.mean(rc, 0)[m] / rt[m] - 1)),
                       "bias_uncorrected": float(np.median(np.nanmean(ru, 0)[m] / rt[m] - 1))}
         log(f"[stage15 U3/U4] {level}: {res[level]}")
