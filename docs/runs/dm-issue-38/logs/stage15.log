@@ -1,0 +1,64 @@
+2026-11-30T17:43:23-03:00 $ .venv/bin/python -X faulthandler -m deep stage15 --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn --turn1024 runs/r3-turn-1024 --n-cache runs/stage11-cache --turn-n-cache runs/stage14-turn-cache --figures --out docs/runs/dm-issue-38 (at b1ad874; tree 0 changed files)
+[deep] [stage15] straight: gradient SNR along the trace (57 s)
+[deep] [stage15] straight reference 50: 75343 detected of 195554 (16 s)
+[deep] [stage15] straight reference 60: 73095 detected of 195494 (31 s)
+[deep] [stage15] straight reference 70: 72752 detected of 195569 (46 s)
+[deep] [stage15] straight reference 80: 73643 detected of 195527 (60 s)
+[deep] [stage15] straight reference 90: 74092 detected of 195481 (75 s)
+[deep] [stage15] straight reference 100: 73793 detected of 195480 (90 s)
+[deep] [stage15] straight reference 110: 75368 detected of 195457 (104 s)
+[deep] [stage15] straight reference 120: 75719 detected of 195435 (119 s)
+[deep] [stage15] straight reference 130: 76637 detected of 195437 (134 s)
+[deep] [stage15] straight reference 140: 76942 detected of 195371 (148 s)
+[deep] [stage15] straight reference 150: 77613 detected of 195387 (163 s)
+[deep] [stage15] straight reference 160: 76599 detected of 195277 (178 s)
+[deep] [stage15] turn: gradient SNR along the trace (244 s)
+[deep] [stage15] turn reference 50: 74902 detected of 195457 (22 s)
+[deep] [stage15] turn reference 60: 76980 detected of 195291 (44 s)
+[deep] [stage15] turn reference 70: 78112 detected of 195476 (66 s)
+[deep] [stage15] turn reference 80: 78745 detected of 195643 (87 s)
+[deep] [stage15] turn reference 90: 81149 detected of 195865 (109 s)
+[deep] [stage15] turn reference 100: 79857 detected of 196029 (131 s)
+[deep] [stage15] turn reference 110: 81891 detected of 196077 (153 s)
+[deep] [stage15] turn reference 120: 81299 detected of 196346 (175 s)
+[deep] [stage15] turn reference 130: 83247 detected of 196441 (197 s)
+[deep] [stage15] turn reference 140: 81646 detected of 196716 (218 s)
+[deep] [stage15] turn reference 150: 81727 detected of 196961 (240 s)
+[deep] [stage15] turn reference 160: 80386 detected of 197165 (262 s)
+[deep] FAIL D1 (straight): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them: {'overall': 0.7849879546936765, 'detected': 901596, 'sectors': {'0-15': 0.7876496534341525, '15-60': 0.8580551000791586, '60-120': 0.7356767368978236, '120-165': 0.7718691966088009, '165-180': 0.8397529069767442}, 'sectors_unverified': []}
+[deep]   control sigma halved (overall < 80%): fails (0.5467604115368746)
+[deep]   control mirrored poses (not >= 1000 features at >= 90%): fails ({'detected': 220, 'calibrated': 0.4318181818181818})
+[deep] FAIL D1 (turn): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them: {'overall': 0.8504189319968624, 'detected': 959941, 'sectors': {'0-15': 0.8675574112734864, '15-60': 0.887742092572615, '60-120': 0.8535016826282488, '120-165': 0.7979702535623076, '165-180': 0.6480186480186481}, 'sectors_unverified': []}
+[deep]   control sigma halved (overall < 80%): fails (0.5955355589562276)
+[deep]   control mirrored poses (not >= 1000 features at >= 90%): fails ({'detected': 63, 'calibrated': 0.49206349206349204})
+[deep]   control no derotation (not >= 1000 features at >= 90%): fails ({'detected': 235194, 'calibrated': 0.09940729780521612})
+[deep] straight: 901596 detected of 2345469 ray-set pixels (0.384); calibrated 0.7849879546936765, seeds right 0.6174816658458999, median rel err 0.08930617209057667
+[deep] straight: N overlap {'N accepted': 301581, 'N right': 295271, 'N accepted & detected': 223444, 'N right & detected': 219954, 'N accepted & not detected': 78137, 'N right & not detected': 75317, 'detected & N not accepted': 678152, 'seed right & N not accepted': 408104, 'N right share': 0.9790769312390369, 'N right share on detected': 0.9843808739549954, 'N right share off detected': 0.9639095434941193, 'seed right share where N does not accept': 0.6017883896235652}
+[deep] turn: 959941 detected of 2353467 ray-set pixels (0.408); calibrated 0.8504189319968624, seeds right 0.6446760790506917, median rel err 0.07838448712201462
+[deep] turn: N overlap {'N accepted': 255611, 'N right': 252800, 'N accepted & detected': 191282, 'N right & detected': 189675, 'N accepted & not detected': 64329, 'N right & not detected': 63125, 'detected & N not accepted': 768659, 'seed right & N not accepted': 477725, 'N right share': 0.9890028206923802, 'N right share on detected': 0.9915987913133488, 'N right share off detected': 0.9812837134107478, 'seed right share where N does not accept': 0.6215044642682906}
+[deep] wrote docs/runs/dm-issue-38/stage15.json
+Command exited with non-zero status 1
+	Command being timed: ".venv/bin/python -X faulthandler -m deep stage15 --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn --turn1024 runs/r3-turn-1024 --n-cache runs/stage11-cache --turn-n-cache runs/stage14-turn-cache --figures --out docs/runs/dm-issue-38"
+	User time (seconds): 2249.19
+	System time (seconds): 5.94
+	Percent of CPU this job got: 437%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:35.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2772152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 783
+	Minor (reclaiming a frame) page faults: 3880439
+	Voluntary context switches: 35336
+	Involuntary context switches: 206425
+	Swaps: 0
+	File system inputs: 16275448
+	File system outputs: 2920
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-11-30T17:51:58-03:00 exit 1

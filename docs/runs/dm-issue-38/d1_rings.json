@@ -1,0 +1,428 @@
+{
+ "settings": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   1.0,
+   179.0
+  ],
+  "lat_max_deg": 70.0
+ },
+ "paths": {
+  "straight": {
+   "references": [
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160
+   ],
+   "table": {
+    "edge within 2 px (D1's edge class)": {
+     "0-15": {
+      "detected": 0,
+      "calibrated": null
+     },
+     "15-60": {
+      "detected": 47161,
+      "calibrated": 0.6743707724602955
+     },
+     "60-120": {
+      "detected": 119638,
+      "calibrated": 0.5133653187114462
+     },
+     "120-165": {
+      "detected": 99020,
+      "calibrated": 0.6164310240355484
+     },
+     "165-180": {
+      "detected": 166,
+      "calibrated": 0.6867469879518072
+     },
+     "all": {
+      "detected": 265985,
+      "calibrated": 0.5803898716093012
+     }
+    },
+    "edge within 3-4 px": {
+     "0-15": {
+      "detected": 0,
+      "calibrated": null
+     },
+     "15-60": {
+      "detected": 89497,
+      "calibrated": 0.8637943171279484
+     },
+     "60-120": {
+      "detected": 79725,
+      "calibrated": 0.7108184383819379
+     },
+     "120-165": {
+      "detected": 65253,
+      "calibrated": 0.8044687600570088
+     },
+     "165-180": {
+      "detected": 88,
+      "calibrated": 0.45454545454545453
+     },
+     "all": {
+      "detected": 234563,
+      "calibrated": 0.7951424563976416
+     }
+    },
+    "edge within 5-7 px": {
+     "0-15": {
+      "detected": 1501,
+      "calibrated": 0.90473017988008
+     },
+     "15-60": {
+      "detected": 91848,
+      "calibrated": 0.9234822750631478
+     },
+     "60-120": {
+      "detected": 47283,
+      "calibrated": 0.8578135905082165
+     },
+     "120-165": {
+      "detected": 55682,
+      "calibrated": 0.9282532954994432
+     },
+     "165-180": {
+      "detected": 155,
+      "calibrated": 0.6774193548387096
+     },
+     "all": {
+      "detected": 196469,
+      "calibrated": 0.9086929744641649
+     }
+    },
+    "no edge within 7 px": {
+     "0-15": {
+      "detected": 9608,
+      "calibrated": 0.7693588676103247
+     },
+     "15-60": {
+      "detected": 54470,
+      "calibrated": 0.8973379842114926
+     },
+     "60-120": {
+      "detected": 110413,
+      "calibrated": 0.9422078921866085
+     },
+     "120-165": {
+      "detected": 27745,
+      "calibrated": 0.9360965939808975
+     },
+     "165-180": {
+      "detected": 2343,
+      "calibrated": 0.8758002560819462
+     },
+     "all": {
+      "detected": 204579,
+      "calibrated": 0.9205539180463292
+     }
+    },
+    "all": {
+     "0-15": {
+      "detected": 11109,
+      "calibrated": 0.7876496534341525
+     },
+     "15-60": {
+      "detected": 282976,
+      "calibrated": 0.8580551000791586
+     },
+     "60-120": {
+      "detected": 357059,
+      "calibrated": 0.7356767368978236
+     },
+     "120-165": {
+      "detected": 247700,
+      "calibrated": 0.7718691966088009
+     },
+     "165-180": {
+      "detected": 2752,
+      "calibrated": 0.8397529069767442
+     },
+     "all": {
+      "detected": 901596,
+      "calibrated": 0.7849879546936765
+     }
+    },
+    "beyond 2 px of any depth edge": {
+     "0-15": {
+      "detected": 11109,
+      "calibrated": 0.7876496534341525
+     },
+     "15-60": {
+      "detected": 235815,
+      "calibrated": 0.894790407734877
+     },
+     "60-120": {
+      "detected": 237421,
+      "calibrated": 0.8477009194637374
+     },
+     "120-165": {
+      "detected": 148680,
+      "calibrated": 0.8753900995426419
+     },
+     "165-180": {
+      "detected": 2586,
+      "calibrated": 0.8495746326372776
+     },
+     "all": {
+      "detected": 635611,
+      "calibrated": 0.8706063929038358
+     }
+    },
+    "beyond 4 px of any depth edge": {
+     "0-15": {
+      "detected": 11109,
+      "calibrated": 0.7876496534341525
+     },
+     "15-60": {
+      "detected": 146318,
+      "calibrated": 0.9137495045038888
+     },
+     "60-120": {
+      "detected": 157696,
+      "calibrated": 0.9169034090909091
+     },
+     "120-165": {
+      "detected": 83427,
+      "calibrated": 0.9308617114363456
+     },
+     "165-180": {
+      "detected": 2498,
+      "calibrated": 0.8634907926341073
+     },
+     "all": {
+      "detected": 401048,
+      "calibrated": 0.9147433723644053
+     }
+    }
+   }
+  },
+  "turn": {
+   "references": [
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160
+   ],
+   "table": {
+    "edge within 2 px (D1's edge class)": {
+     "0-15": {
+      "detected": 2661,
+      "calibrated": 0.8684704998121007
+     },
+     "15-60": {
+      "detected": 30827,
+      "calibrated": 0.7235864664093165
+     },
+     "60-120": {
+      "detected": 69214,
+      "calibrated": 0.6237032970208339
+     },
+     "120-165": {
+      "detected": 72181,
+      "calibrated": 0.6219503747523587
+     },
+     "165-180": {
+      "detected": 1482,
+      "calibrated": 0.6147098515519568
+     },
+     "all": {
+      "detected": 176365,
+      "calibrated": 0.6440620304482182
+     }
+    },
+    "edge within 3-4 px": {
+     "0-15": {
+      "detected": 2850,
+      "calibrated": 0.88
+     },
+     "15-60": {
+      "detected": 51746,
+      "calibrated": 0.8646465427279403
+     },
+     "60-120": {
+      "detected": 91140,
+      "calibrated": 0.8403664691683125
+     },
+     "120-165": {
+      "detected": 65189,
+      "calibrated": 0.8198775867094141
+     },
+     "165-180": {
+      "detected": 1109,
+      "calibrated": 0.545536519386835
+     },
+     "all": {
+      "detected": 212034,
+      "calibrated": 0.838983370591509
+     }
+    },
+    "edge within 5-7 px": {
+     "0-15": {
+      "detected": 2153,
+      "calibrated": 0.8885276358569438
+     },
+     "15-60": {
+      "detected": 115196,
+      "calibrated": 0.9290600368068336
+     },
+     "60-120": {
+      "detected": 127929,
+      "calibrated": 0.9247160534358903
+     },
+     "120-165": {
+      "detected": 62139,
+      "calibrated": 0.9265356700300938
+     },
+     "165-180": {
+      "detected": 779,
+      "calibrated": 0.7163029525032092
+     },
+     "all": {
+      "detected": 308196,
+      "calibrated": 0.9259270074887409
+     }
+    },
+    "no edge within 7 px": {
+     "0-15": {
+      "detected": 4311,
+      "calibrated": 0.848295059151009
+     },
+     "15-60": {
+      "detected": 97934,
+      "calibrated": 0.9030163171115241
+     },
+     "60-120": {
+      "detected": 135756,
+      "calibrated": 0.9123721971772887
+     },
+     "120-165": {
+      "detected": 24854,
+      "calibrated": 0.9302727931117728
+     },
+     "165-180": {
+      "detected": 491,
+      "calibrated": 0.8716904276985743
+     },
+     "all": {
+      "detected": 263346,
+      "calibrated": 0.9094575197648721
+     }
+    },
+    "all": {
+     "0-15": {
+      "detected": 11975,
+      "calibrated": 0.8675574112734864
+     },
+     "15-60": {
+      "detected": 295703,
+      "calibrated": 0.887742092572615
+     },
+     "60-120": {
+      "detected": 424039,
+      "calibrated": 0.8535016826282488
+     },
+     "120-165": {
+      "detected": 224363,
+      "calibrated": 0.7979702535623076
+     },
+     "165-180": {
+      "detected": 3861,
+      "calibrated": 0.6480186480186481
+     },
+     "all": {
+      "detected": 959941,
+      "calibrated": 0.8504189319968624
+     }
+    },
+    "beyond 2 px of any depth edge": {
+     "0-15": {
+      "detected": 9314,
+      "calibrated": 0.8672965428387374
+     },
+     "15-60": {
+      "detected": 264876,
+      "calibrated": 0.9068469774536009
+     },
+     "60-120": {
+      "detected": 354825,
+      "calibrated": 0.8983273444655816
+     },
+     "120-165": {
+      "detected": 152182,
+      "calibrated": 0.8814577282464418
+     },
+     "165-180": {
+      "detected": 2379,
+      "calibrated": 0.6687683900798654
+     },
+     "all": {
+      "detected": 783576,
+      "calibrated": 0.8968651413519556
+     }
+    },
+    "beyond 4 px of any depth edge": {
+     "0-15": {
+      "detected": 6464,
+      "calibrated": 0.8616955445544554
+     },
+     "15-60": {
+      "detected": 213130,
+      "calibrated": 0.9170928541265894
+     },
+     "60-120": {
+      "detected": 263685,
+      "calibrated": 0.9183609230710886
+     },
+     "120-165": {
+      "detected": 86993,
+      "calibrated": 0.9276033703861231
+     },
+     "165-180": {
+      "detected": 1270,
+      "calibrated": 0.7763779527559055
+     },
+     "all": {
+      "detected": 571542,
+      "calibrated": 0.9183384598157266
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+2026-11-30T18:06:38-03:00 $ .venv/bin/python docs/runs/dm-issue-38/d1_cause.py --out docs/runs/dm-issue-38/d1_cause.txt (at b1ad874; the script uncommitted, parts 1-5)
+== straight, reference 100: 73793 detected (stage15's count at this reference)
+  all detected: n 73793
+    vs centre: signed median +0.0315, |e| median 0.0931, within 10 % 0.523, calibrated 0.774, z median +0.33, z robust sd 1.31
+    vs target: signed median +0.0387, |e| median 0.0947, within 10 % 0.518, calibrated 0.776, z median +0.39, z robust sd 1.31
+  interior: n 51574
+    vs centre: signed median +0.0188, |e| median 0.0785, within 10 % 0.583, calibrated 0.866, z median +0.19, z robust sd 1.06
+    vs target: signed median +0.0179, |e| median 0.0770, within 10 % 0.587, calibrated 0.871, z median +0.19, z robust sd 1.04
+  interior, |lat| < 15 deg (walls, at eye level): n 12754
+    vs centre: signed median +0.0409, |e| median 0.1155, within 10 % 0.452, calibrated 0.870, z median +0.32, z robust sd 1.15
+    vs target: signed median +0.0406, |e| median 0.1147, within 10 % 0.456, calibrated 0.873, z median +0.32, z robust sd 1.14
+  interior, lat <= -15 deg (below: floor, desks): n 25193
+    vs centre: signed median +0.0120, |e| median 0.0660, within 10 % 0.644, calibrated 0.851, z median +0.14, z robust sd 1.04
+    vs target: signed median +0.0113, |e| median 0.0647, within 10 % 0.648, calibrated 0.857, z median +0.13, z robust sd 1.01
+  interior, lat >= 15 deg (above: ceiling): n 13627
+    vs centre: signed median +0.0192, |e| median 0.0793, within 10 % 0.593, calibrated 0.889, z median +0.19, z robust sd 1.00
+    vs target: signed median +0.0185, |e| median 0.0770, within 10 % 0.598, calibrated 0.897, z median +0.18, z robust sd 0.99
+  interior, window rho spread < 2 %: n 12265
+    vs centre: signed median +0.0119, |e| median 0.0654, within 10 % 0.634, calibrated 0.909, z median +0.13, z robust sd 0.99
+    vs target: signed median +0.0119, |e| median 0.0655, within 10 % 0.635, calibrated 0.911, z median +0.13, z robust sd 0.99
+  interior, window rho spread 2-5 %: n 27187
+    vs centre: signed median +0.0203, |e| median 0.0767, within 10 % 0.594, calibrated 0.865, z median +0.22, z robust sd 1.05
+    vs target: signed median +0.0184, |e| median 0.0751, within 10 % 0.597, calibrated 0.869, z median +0.20, z robust sd 1.03
+  interior, window rho spread >= 5 %: n 12122
+    vs centre: signed median +0.0249, |e| median 0.0975, within 10 % 0.509, calibrated 0.825, z median +0.21, z robust sd 1.17
+    vs target: signed median +0.0256, |e| median 0.0945, within 10 % 0.518, calibrated 0.835, z median +0.22, z robust sd 1.13
+  interior, sigma_noise / rho^ < 1 % (signal-limited): n 312
+    vs centre: signed median +0.6506, |e| median 0.6506, within 10 % 0.404, calibrated 0.032, z median +23.51, z robust sd 14.84
+    vs target: signed median +0.6706, |e| median 0.6706, within 10 % 0.436, calibrated 0.141, z median +24.11, z robust sd 12.88
+  at a depth edge: n 22219
+    vs centre: signed median +0.0953, |e| median 0.1587, within 10 % 0.383, calibrated 0.561, z median +1.02, z robust sd 2.47
+    vs target: signed median +0.1211, |e| median 0.1516, within 10 % 0.357, calibrated 0.556, z median +1.37, z robust sd 2.27
+  1024 vs 128 (interior, detected in both): {"n both detected, interior": 17137, "1024 vs 128 within 1.96 (noise parts)": 0.9337106844838653, "z_12 robust sd": 0.9782837458524365, "median |rho1024/rho128 - 1|": 0.11107688485013201, "1024 vs centre calibrated (same pixels)": 0.8157203711268016, "128 vs centre calibrated (same pixels)": 0.8450720662893155, "corr of the two errors vs centre": 0.6053871924472155}
+  by the distance to the nearest depth edge (16654 misses in all):
+    depth edge within 2 px (D1's edge class): n 22219 (0.301 of the detected, 0.585 of the misses): calibrated 0.561, signed median +0.0953, |e| median 0.1587, z median +1.02, z robust sd 2.47, |z| > 3 0.315, |z| > 5 0.195
+    depth edge within 3-4 px: n 19332 (0.262 of the detected, 0.248 of the misses): calibrated 0.786, signed median +0.0322, |e| median 0.1002, z median +0.30, z robust sd 1.27, |z| > 3 0.138, |z| > 5 0.087
+    depth edge within 5-7 px: n 15757 (0.214 of the detected, 0.080 of the misses): calibrated 0.915, signed median +0.0156, |e| median 0.0693, z median +0.16, z robust sd 0.92, |z| > 3 0.043, |z| > 5 0.030
+    no depth edge within 7 px: n 16485 (0.223 of the detected, 0.087 of the misses): calibrated 0.913, signed median +0.0110, |e| median 0.0675, z median +0.13, z robust sd 1.00, |z| > 3 0.015, |z| > 5 0.002
+    no edge within 7 px, rho^/sigma^ 3-5: n 3129 (0.042 of the detected, 0.014 of the misses): calibrated 0.928, signed median +0.0203, |e| median 0.1539, z median +0.08, z robust sd 0.91, |z| > 3 0.014, |z| > 5 0.003
+    no edge within 7 px, rho^/sigma^ 5-10: n 5811 (0.079 of the detected, 0.032 of the misses): calibrated 0.909, signed median +0.0319, |e| median 0.0950, z median +0.23, z robust sd 1.00, |z| > 3 0.013, |z| > 5 0.004
+    no edge within 7 px, rho^/sigma^ 10-30: n 6630 (0.090 of the detected, 0.038 of the misses): calibrated 0.905, signed median +0.0042, |e| median 0.0443, z median +0.07, z robust sd 1.06, |z| > 3 0.016, |z| > 5 0.001
+    no edge within 7 px, rho^/sigma^ >= 30: n 915 (0.012 of the detected, 0.003 of the misses): calibrated 0.937, signed median +0.0011, |e| median 0.0186, z median +0.04, z robust sd 1.00, |z| > 3 0.015, |z| > 5 0.000
+    no edge within 7 px, fine texture Q1: n 4121 (0.056 of the detected, 0.022 of the misses): calibrated 0.912, signed median +0.0143, |e| median 0.0623, z median +0.19, z robust sd 1.07, |z| > 3 0.010, |z| > 5 0.000
+    no edge within 7 px, fine texture Q2: n 4121 (0.056 of the detected, 0.021 of the misses): calibrated 0.915, signed median +0.0076, |e| median 0.0637, z median +0.09, z robust sd 1.03, |z| > 3 0.012, |z| > 5 0.001
+    no edge within 7 px, fine texture Q3: n 4121 (0.056 of the detected, 0.028 of the misses): calibrated 0.887, signed median +0.0163, |e| median 0.0733, z median +0.19, z robust sd 1.08, |z| > 3 0.022, |z| > 5 0.004
+    no edge within 7 px, fine texture Q4: n 4122 (0.056 of the detected, 0.016 of the misses): calibrated 0.936, signed median +0.0057, |e| median 0.0711, z median +0.05, z robust sd 0.85, |z| > 3 0.015, |z| > 5 0.005
+    no edge within 7 px, the model term dominates sigma^: n 80 (0.001 of the detected, 0.000 of the misses): calibrated 0.912, signed median +0.0129, |e| median 0.0232, z median +0.62, z robust sd 1.42, |z| > 3 0.000, |z| > 5 0.000
+    no edge within 7 px, the noise dominates sigma^: n 16405 (0.222 of the detected, 0.086 of the misses): calibrated 0.913, signed median +0.0110, |e| median 0.0679, z median +0.13, z robust sd 1.00, |z| > 3 0.015, |z| > 5 0.002
+  the lamps (1537 pixels at luminance >= 2, plateau 2.561): signal-limited interior features 312, of which within 7 px of a lamp pixel 293
+    within 7 px of a lamp pixel: n 1992 (0.0270 of the detected, 0.0829 of the misses): calibrated 0.307, signed median +0.3536, z median +3.14
+    not: n 71801 (0.9730 of the detected, 0.9171 of the misses): calibrated 0.787, signed median +0.0297, z median +0.31
+== turn, reference 100: 79857 detected (stage15's count at this reference)
+  all detected: n 79857
+    vs centre: signed median +0.0146, |e| median 0.0773, within 10 % 0.582, calibrated 0.857, z median +0.16, z robust sd 1.12
+    vs target: signed median +0.0182, |e| median 0.0778, within 10 % 0.584, calibrated 0.860, z median +0.20, z robust sd 1.12
+  interior: n 66073
+    vs centre: signed median +0.0077, |e| median 0.0697, within 10 % 0.623, calibrated 0.901, z median +0.08, z robust sd 1.03
+    vs target: signed median +0.0074, |e| median 0.0689, within 10 % 0.627, calibrated 0.904, z median +0.08, z robust sd 1.01
+  interior, |lat| < 15 deg (walls, at eye level): n 14342
+    vs centre: signed median +0.0236, |e| median 0.0799, within 10 % 0.561, calibrated 0.876, z median +0.26, z robust sd 1.12
+    vs target: signed median +0.0226, |e| median 0.0787, within 10 % 0.564, calibrated 0.879, z median +0.27, z robust sd 1.09
+  interior, lat <= -15 deg (below: floor, desks): n 35708
+    vs centre: signed median +0.0021, |e| median 0.0664, within 10 % 0.653, calibrated 0.911, z median +0.02, z robust sd 1.00
+    vs target: signed median +0.0019, |e| median 0.0654, within 10 % 0.659, calibrated 0.915, z median +0.02, z robust sd 0.99
+  interior, lat >= 15 deg (above: ceiling): n 16023
+    vs centre: signed median +0.0066, |e| median 0.0711, within 10 % 0.612, calibrated 0.899, z median +0.07, z robust sd 0.99
+    vs target: signed median +0.0063, |e| median 0.0707, within 10 % 0.613, calibrated 0.902, z median +0.07, z robust sd 0.98
+  interior, window rho spread < 2 %: n 14569
+    vs centre: signed median +0.0062, |e| median 0.0649, within 10 % 0.650, calibrated 0.878, z median +0.07, z robust sd 1.09
+    vs target: signed median +0.0065, |e| median 0.0648, within 10 % 0.654, calibrated 0.880, z median +0.08, z robust sd 1.08
+  interior, window rho spread 2-5 %: n 39356
+    vs centre: signed median +0.0071, |e| median 0.0662, within 10 % 0.639, calibrated 0.924, z median +0.08, z robust sd 0.98
+    vs target: signed median +0.0067, |e| median 0.0656, within 10 % 0.643, calibrated 0.926, z median +0.07, z robust sd 0.97
+  interior, window rho spread >= 5 %: n 12148
+    vs centre: signed median +0.0126, |e| median 0.0902, within 10 % 0.539, calibrated 0.852, z median +0.11, z robust sd 1.10
+    vs target: signed median +0.0122, |e| median 0.0876, within 10 % 0.544, calibrated 0.859, z median +0.11, z robust sd 1.08
+  interior, sigma_noise / rho^ < 1 % (signal-limited): n 210
+    vs centre: signed median +0.5421, |e| median 0.5421, within 10 % 0.300, calibrated 0.029, z median +21.61, z robust sd 16.50
+    vs target: signed median +0.5767, |e| median 0.5767, within 10 % 0.367, calibrated 0.114, z median +22.65, z robust sd 13.55
+  at a depth edge: n 13784
+    vs centre: signed median +0.0952, |e| median 0.1512, within 10 % 0.385, calibrated 0.650, z median +0.77, z robust sd 1.89
+    vs target: signed median +0.1087, |e| median 0.1372, within 10 % 0.377, calibrated 0.649, z median +1.08, z robust sd 1.80
+  1024 vs 128 (interior, detected in both): {"n both detected, interior": 20706, "1024 vs 128 within 1.96 (noise parts)": 0.9380372838790688, "z_12 robust sd": 0.9977123509961012, "median |rho1024/rho128 - 1|": 0.09968745040140992, "1024 vs centre calibrated (same pixels)": 0.863372935381049, "128 vs centre calibrated (same pixels)": 0.8835120254998551, "corr of the two errors vs centre": 0.5209154544632857}
+  by the distance to the nearest depth edge (11385 misses in all):
+    depth edge within 2 px (D1's edge class): n 13784 (0.173 of the detected, 0.423 of the misses): calibrated 0.650, signed median +0.0952, |e| median 0.1512, z median +0.77, z robust sd 1.89, |z| > 3 0.248, |z| > 5 0.138
+    depth edge within 3-4 px: n 16977 (0.213 of the detected, 0.264 of the misses): calibrated 0.823, signed median +0.0199, |e| median 0.0930, z median +0.17, z robust sd 1.14, |z| > 3 0.102, |z| > 5 0.064
+    depth edge within 5-7 px: n 26474 (0.332 of the detected, 0.153 of the misses): calibrated 0.934, signed median +0.0068, |e| median 0.0652, z median +0.08, z robust sd 0.97, |z| > 3 0.017, |z| > 5 0.005
+    no depth edge within 7 px: n 22622 (0.283 of the detected, 0.159 of the misses): calibrated 0.920, signed median +0.0022, |e| median 0.0621, z median +0.03, z robust sd 1.03, |z| > 3 0.020, |z| > 5 0.004
+    no edge within 7 px, rho^/sigma^ 3-5: n 3080 (0.039 of the detected, 0.024 of the misses): calibrated 0.912, signed median -0.0052, |e| median 0.1626, z median -0.02, z robust sd 0.98, |z| > 3 0.017, |z| > 5 0.004
+    no edge within 7 px, rho^/sigma^ 5-10: n 8386 (0.105 of the detected, 0.054 of the misses): calibrated 0.926, signed median -0.0127, |e| median 0.0884, z median -0.10, z robust sd 1.00, |z| > 3 0.018, |z| > 5 0.002
+    no edge within 7 px, rho^/sigma^ 10-30: n 9906 (0.124 of the detected, 0.069 of the misses): calibrated 0.921, signed median +0.0060, |e| median 0.0438, z median +0.10, z robust sd 1.03, |z| > 3 0.023, |z| > 5 0.005
+    no edge within 7 px, rho^/sigma^ >= 30: n 1250 (0.016 of the detected, 0.012 of the misses): calibrated 0.889, signed median +0.0118, |e| median 0.0248, z median +0.40, z robust sd 1.11, |z| > 3 0.029, |z| > 5 0.012
+    no edge within 7 px, fine texture Q1: n 5656 (0.071 of the detected, 0.038 of the misses): calibrated 0.923, signed median +0.0063, |e| median 0.0580, z median +0.08, z robust sd 0.99, |z| > 3 0.029, |z| > 5 0.008
+    no edge within 7 px, fine texture Q2: n 5655 (0.071 of the detected, 0.038 of the misses): calibrated 0.923, signed median +0.0022, |e| median 0.0521, z median +0.03, z robust sd 1.00, |z| > 3 0.021, |z| > 5 0.003
+    no edge within 7 px, fine texture Q3: n 5655 (0.071 of the detected, 0.039 of the misses): calibrated 0.922, signed median -0.0006, |e| median 0.0638, z median -0.01, z robust sd 1.01, |z| > 3 0.016, |z| > 5 0.001
+    no edge within 7 px, fine texture Q4: n 5656 (0.071 of the detected, 0.044 of the misses): calibrated 0.912, signed median -0.0004, |e| median 0.0778, z median -0.00, z robust sd 1.12, |z| > 3 0.016, |z| > 5 0.004
+    no edge within 7 px, the model term dominates sigma^: n 7 (0.000 of the detected, 0.000 of the misses): calibrated 1.000, signed median -0.0101, |e| median 0.0124, z median -0.48, z robust sd 0.38, |z| > 3 0.000, |z| > 5 0.000
+    no edge within 7 px, the noise dominates sigma^: n 22615 (0.283 of the detected, 0.159 of the misses): calibrated 0.920, signed median +0.0022, |e| median 0.0622, z median +0.03, z robust sd 1.03, |z| > 3 0.020, |z| > 5 0.004
+  the lamps (1315 pixels at luminance >= 2, plateau 2.68): signal-limited interior features 210, of which within 7 px of a lamp pixel 204
+    within 7 px of a lamp pixel: n 1795 (0.0225 of the detected, 0.1075 of the misses): calibrated 0.318, signed median +0.3711, z median +2.74
+    not: n 78062 (0.9775 of the detected, 0.8925 of the misses): calibrated 0.870, signed median +0.0132, z median +0.14
+2026-11-30T18:08:06-03:00 exit 0
