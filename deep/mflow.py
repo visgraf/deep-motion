@@ -80,6 +80,16 @@ SETTINGS = {
 }
 D1_BAR, D1_CONTROL_HALVED, D1_MIN = 0.90, 0.80, 1000
 
+# MF1b (#39; P-D13, Luiz, 2026-11-30, in Chat): MF1 frozen as above, plus S2's ray set narrowed to psi 15-165 deg (the
+# heading cones failed D1 on their own, #38) and an edge zone taken from the flow itself, against foreground fattening
+# (the footprint of blur, derivative and window, ~+/-6 px, straddles occluding contours: #38's diagnosis). A jump is a
+# pair of detected features within a (2 edge_jump_half + 1)^2 window whose bounds rho^ -/+ edge_bound_z sigma^ differ
+# by more than edge_ratio (stage 9's 1.10); features within edge_zone_px of a jump (twice the footprint) are rejected.
+# A smoothly slanted surface changes rho by a few % over 9 px and is not a jump; the 25-px zone is not the test.
+SETTINGS_B = dict(SETTINGS, psi_deg=[15.0, 165.0], edge_zone=True, edge_jump_half=4, edge_ratio=1.10,
+                  edge_bound_z=2.0, edge_zone_px=12)
+E1_FACTOR = 2.0
+
 
 # ===================================================================================================== MF0
 def to_z(p):
@@ -237,6 +247,30 @@ def _shift(x, dr, dc):
 
 def _box(x, h):
     return sum(_shift(x, dr, dc) for dr in range(-h, h + 1) for dc in range(-h, h + 1))
+
+
+def _maxf(x, h):
+    """Separable square maximum filter of half-width h (rows clamp, columns wrap); nan-free input."""
+    r = x
+    for dr in range(1, h + 1):
+        r = np.maximum(r, np.maximum(_shift(x, dr, 0), _shift(x, -dr, 0)))
+    c = r
+    for dc in range(1, h + 1):
+        c = np.maximum(c, np.maximum(_shift(r, 0, dc), _shift(r, 0, -dc)))
+    return c
+
+
+def edge_zone(rho, sigma, det0, s):
+    """MF1b's edge zone (SETTINGS_B): (jump pixels, zone), from the detected features' estimates alone."""
+    k = s["edge_bound_z"]
+    L = np.where(det0, rho - k * sigma, -np.inf)
+    U = np.where(det0, rho + k * sigma, np.inf)
+    h = s["edge_jump_half"]
+    maxL, minU = _maxf(L, h), -_maxf(-U, h)
+    with np.errstate(invalid="ignore"):
+        jump = np.isfinite(maxL) & np.isfinite(minU) & (minU > 0) & (maxL > s["edge_ratio"] * minU)
+    zone = _maxf(jump.astype(np.float64), s["edge_zone_px"]) > 0
+    return jump, zone
 
 
 def _grad5(img):
@@ -505,6 +539,9 @@ def detect(looks, j, noise=None, s=SETTINGS, mirror=False, derot=True, corr_over
         det = fin & ray & (z >= s["z_det"]) & (qstat <= s["q_max"]) & cap
         out.update({"sigma": sigma, "sigma_noise": sigma_noise, "q": qstat, "z": z, "capture": cap, "ray_set": ray,
                     "detected": det})
+        if s.get("edge_zone"):
+            jump, zone = edge_zone(rho, sigma, det, s)
+            out.update({"detected_before_zone": det, "jump": jump, "zone": zone, "detected": det & ~zone})
     return out
 
 
@@ -548,7 +585,7 @@ def _summ(m, det, calib, right, relerr):
 def evaluate_path(name, looks_hi, looks_lo, truth, refs, n_rows=None, snr=None, turn=False, s=SETTINGS, log=print):
     """MF1 on one path: the detector at each reference with the measured noise, its controls, and the tallies."""
     t0 = time.perf_counter()
-    acc = {k: [] for k in ("psi", "rng", "edge", "snr", "det", "calib", "calib_half", "right", "relerr")}
+    acc = {k: [] for k in ("psi", "rng", "edge", "snr", "det", "calib", "calib_half", "right", "relerr", "det0")}
     ctl = {"mirrored poses": [0, 0], "no derotation": [0, 0]}
     nover = {"N accepted": 0, "N right": 0, "N accepted & detected": 0, "N right & detected": 0,
              "N accepted & not detected": 0, "N right & not detected": 0, "detected & N not accepted": 0,
@@ -576,8 +613,9 @@ def evaluate_path(name, looks_hi, looks_lo, truth, refs, n_rows=None, snr=None, 
         right = np.zeros_like(det)
         if len(px):
             right[det] = mt.surface_right(r_est[det], mt.neighbourhood_ranges([(0.0, c, None, None, idx)], 0, P, px))
+        det0 = o.get("detected_before_zone", o["detected"]) & hit
         for k, v in (("psi", o["psi"]), ("rng", rng), ("edge", edge), ("det", det), ("calib", calib),
-                     ("calib_half", calib_h), ("right", right), ("relerr", relerr)):
+                     ("calib_half", calib_h), ("right", right), ("relerr", relerr), ("det0", det0)):
             acc[k].append(v[ray])
         acc["snr"].append(snr[j][ray] if snr is not None else np.full(int(ray.sum()), np.nan))
         variants = [("mirrored poses", dict(mirror=True))] + ([("no derotation", dict(derot=False))] if turn else [])
@@ -644,8 +682,38 @@ def evaluate_path(name, looks_hi, looks_lo, truth, refs, n_rows=None, snr=None, 
                               **({"no derotation": f"not >= {D1_MIN} features at >= {D1_BAR:.0%}"} if turn else {})},
                  "controls_fail": cfail, "controls_value": {"sigma halved": res["calibrated_sigma_halved"],
                                                             **res["controls"]}}
+    if s.get("edge_zone"):
+        res["E1"] = _e1(name, A, seed=len(refs))
     res["seconds"] = round(time.perf_counter() - t0, 1)
     return res
+
+
+def _e1(name, A, seed=0):
+    """E1 (#39): the features the edge zone removes miss D1's interval at >= E1_FACTOR times the rate of those it keeps.
+    Control: the same number removed at random within each sector of psi (the ratio must stay under the factor)."""
+    det0, det, cal = A["det0"], A["det"], A["calib"]
+    removed = det0 & ~det
+    miss = lambda m: float((~cal[m]).mean()) if m.any() else None
+    m_rem, m_kept = miss(removed), miss(det)
+    rng = np.random.default_rng(39 + seed)
+    rand_rem = np.zeros_like(det0)
+    sec = sd.sector_of(A["psi"])
+    for k in sd.SECTORS:
+        idx = np.flatnonzero(det0 & (sec == k))
+        nrem = int((removed & (sec == k)).sum())
+        if nrem and len(idx):
+            rand_rem[rng.choice(idx, size=min(nrem, len(idx)), replace=False)] = True
+    r_rem, r_kept = miss(rand_rem), miss(det0 & ~rand_rem)
+    ratio = (m_rem / m_kept) if (m_rem is not None and m_kept) else None
+    rratio = (r_rem / r_kept) if (r_rem is not None and r_kept) else None
+    return {"check": f"E1 ({name}): the features the edge zone removes miss D1's interval at >= {E1_FACTOR:g} x the rate "
+                     "of the features it keeps",
+            "ok": bool(ratio is not None and ratio >= E1_FACTOR),
+            "value": {"removed": int(removed.sum()), "kept": int(det.sum()), "before": int(det0.sum()),
+                      "miss_rate_removed": m_rem, "miss_rate_kept": m_kept, "ratio": ratio},
+            "control": f"as many removed at random within each sector (ratio < {E1_FACTOR:g})",
+            "control_fails": bool(rratio is None or rratio < E1_FACTOR),
+            "control_value": {"miss_rate_removed": r_rem, "miss_rate_kept": r_kept, "ratio": rratio}}
 
 
 # ===================================================================================================== the dry run
@@ -832,8 +900,36 @@ def selftest_mf1(cache=None, j=50, draws=20, log=print):
     return out
 
 
+def selftest_mf1b():
+    """U5 (#39): on synthetic estimate maps, the edge zone flags a 20 % step within its zone and not a smooth ramp of
+    8 % over the jump window (a slanted floor at grazing incidence is about this, Chat's estimate); control: the same
+    ramp with edge_ratio 1.0 is flagged."""
+    s = SETTINGS_B
+    H, W = 120, 240
+    cols = np.arange(W)[None, :] * np.ones((H, 1))
+    sig = np.full((H, W), 0.005)
+    det = np.ones((H, W), bool)
+    step = np.where(cols < W // 2, 0.5, 0.6)
+    _, z_step = edge_zone(step, sig, det, s)
+    reach = s["edge_jump_half"] + s["edge_zone_px"]      # a jump is found within +/-4 px of the step, then grown 12 px
+    near = np.abs(cols - W // 2) <= s["edge_zone_px"]
+    far = np.abs(cols - W // 2) > reach
+    ends = (cols > reach) & (cols < W - 1 - reach)         # the columns wrap: the image's ends hold a second step
+    step_ok = bool(z_step[near].all() and not z_step[far & ends].any())
+    span = 2 * s["edge_jump_half"]
+    ramp = 0.5 * (1.08 ** (1.0 / span)) ** cols
+    _, z_ramp = edge_zone(ramp, sig, det, s)
+    _, z_ctl = edge_zone(ramp, sig, det, dict(s, edge_ratio=1.0))
+    inner = (cols > 30) & (cols < W - 30)
+    return [("U5 the edge zone flags a 20 % step within 12 px and nothing beyond its reach (16 px), and no "
+             "8 %-per-window ramp",
+             step_ok and not z_ramp[inner].any(), {"step_zone_ok": step_ok, "ramp_flagged": float(z_ramp[inner].mean())},
+             "the ramp with edge_ratio 1.0 (flagged)", bool(z_ctl[inner].mean() > 0.5), float(z_ctl[inner].mean()))]
+
+
 def selftest(cache=None, log=print):
-    return [("MF0", r) for r in selftest_mf0()] + [("MF1", r) for r in selftest_mf1(cache=cache, log=log)]
+    return ([("MF0", r) for r in selftest_mf0()] + [("MF1", r) for r in selftest_mf1(cache=cache, log=log)]
+            + [("MF1b", r) for r in selftest_mf1b()])
 
 
 # ===================================================================================================== the figure
@@ -872,6 +968,10 @@ def figure_reference(looks_hi, looks_lo, truth, j, title, out_png, s=SETTINGS):
     lon = (cols + 0.5) / W * 360 - 180
     lat = 90 - (rows + 0.5) / H * 180
     good = ok[rows, cols]
+    if "zone" in o:
+        rz, cz = np.nonzero(o["detected_before_zone"] & o["zone"] & np.isfinite(rng))
+        ax[1].scatter((cz + 0.5) / W * 360 - 180, 90 - (rz + 0.5) / H * 180, s=0.15, c="#a0aec0", linewidths=0,
+                      label="removed by the edge zone")
     ax[1].scatter(lon[good], lat[good], s=0.15, c="#2b6cb0", linewidths=0, label="truth within ±1.96σ̂")
     ax[1].scatter(lon[~good], lat[~good], s=0.4, c="#dd6b20", linewidths=0, label="outside")
     n = int(det.sum())

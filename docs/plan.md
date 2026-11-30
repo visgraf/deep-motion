@@ -264,6 +264,12 @@ Later decisions, numbered P-D1, P-D2, …:
 
   Code's run (about 15–30 min of CPU, estimated) is approved. If D1 fails in the cones near the heading, the remedy (a
   model term in pixels, or S2's ray set from ψ ≥ 15°) is chosen after the Classroom numbers.
+- **P-D13** (Luiz, 2026-11-30, in Chat, after stage 15's Classroom run; #38, #39). He accepted Chat's three recommendations:
+  - **the heading cones:** S2's ray set narrowed to ψ 15–165° (declared on #39);
+  - **foreground fattening:** an edge zone taken from the flow's own estimates now (MF1b), and shiftable windows later
+    (MF3) to win the edges back;
+  - **validation:** MF1b is judged on a fresh Classroom path, declared before its data. R3, already seen, serves
+    development.
 
 ## The plan
 
@@ -1276,3 +1282,42 @@ is 97.76 % right on 272,609 cells, against 97.60 % on the 328,313 cells from win
 - **By sector:** about 99 % right in 15–60°, 96.2–96.7 % at the sides (60–165°), where #26 located N's weakness.
 
 **The files:** the RGB match video, the error video and three PLY files stay on the workstation (`runs/demo5-classroom/`).
+
+### Stage 15 (MF1): Möbius Flow's detector and initializer on R3 (#38)
+
+**The method** (`deep/mflow.py`): the change between the looks at ±1 and ±2 cm after exact derotation, two Gauss–Newton
+steps at the exact projection for the current ρ̂, and σ̂ from the measured noise plus a 1.5 % model term. The amendments
+were made after the dry run and before any Classroom data (P-D12).
+
+**Chat sandbox** (records in `docs/runs/dm-issue-38/`):
+- MF0's identities F1–F5 and the unit tests U1–U3 pass, each with a control that fails.
+- U4 fails at a 16× stress noise level (+2.5 %) and passes at the run's levels.
+- The dry run on the synthetic rooms gave 27–31 % of the ray set as features, the seeds' median error at 1.4–1.5 %,
+  and 93–95 % calibrated; it missed D1 in the cones near the heading and behind.
+
+**The Classroom** (measured, Code, workstation, at `b1ad874`; record `stage15.json` at `e2c9420`; 8.5 min):
+
+| | straight | turn |
+|---|---|---|
+| features (share of the ray set) | 901,596 (38.4 %) | 959,941 (40.8 %) |
+| D1: calibrated (bar 90 %) | **78.5 %, fails** | **85.0 %, fails** |
+| beyond 4 px of any depth edge (diagnostic, truth) | 91.5 % | 91.8 % |
+| seeds' median \|error\|, within ±10 % | 8.9 %, 61.7 % | 7.8 %, 64.5 % |
+| N's accepted anchors MF1 detects (N right on them / on the rest) | 74.1 % (98.4 / 96.4 %) | 74.8 % (99.2 / 98.1 %) |
+| MF1's features beyond N's (seeds right) | 678,152 (60.2 %) | 768,659 (62.2 %) |
+
+Every control fails as it must.
+
+**Reading (Chat, on #38):**
+- **Where a window sees one parallax, MF1 is honest.** Beyond 4 px of a depth edge and outside the cones, 91.4–93.1 %
+  of the features are calibrated by sector, and z has a robust sd of 0.92–1.03. The 1024- and 128-spp renders agree
+  within their noise on 93–94 %.
+- **The seeds' error is mostly noise, by design.** Detection admits σ̂ up to ρ̂/3; away from edges the error falls with
+  ρ̂/σ̂ as predicted, from 15 % to 2 %.
+- **The failure is foreground fattening.** The footprint of about ±6 px straddles occluding contours, and the far side
+  reads the near ρ (+9.5 % at edges). In the Classroom, 40–56 % of the features lie within 4 px of a depth edge; the
+  synthetic rooms had almost none, so the dry run could not show it.
+- **The lamps** (+35 %) are probably the extreme case; the mechanism is not verified.
+- **The heading cones** fail on their own (77.6–86.3 % away from edges).
+- **Next:** MF1b (#39, P-D13).
+

@@ -910,28 +910,58 @@ def stage15(a) -> int:
         std = sd.stamp("ablation", vals, dep, controls=["mirrored poses", "sigma halved", "no derotation (turn)"])
         src = {"r128": a.r128, "r1024": a.r1024, "turn128": a.turn128, "turn1024": a.turn1024,
                "n_cache": a.n_cache, "turn_n_cache": a.turn_n_cache}
-    out = {"command": "stage15", "settings": mf.SETTINGS, "standard": std, "sources": src, "paths": {}, "checks": []}
+    s = mf.SETTINGS_B if a.variant == "b" else mf.SETTINGS
+    roles = {}
+    if not a.dry_run and a.fresh128 and a.fresh1024:
+        from . import oracle as orc
+        _, L = orc.load(a.fresh128)
+        refs = asx.references(len(L))
+        l128, truth, fan, _ = e2e.render_path(a.fresh128, refs=refs)
+        l1024, _, _, _ = e2e.render_path(a.fresh1024, refs=refs)
+        paths["fresh"] = (l1024, l128, truth, refs, None, fan)
+        src.update({"fresh128": a.fresh128, "fresh1024": a.fresh1024})
+    for name in paths:
+        roles[name] = ("dry run (synthetic room, not gated)" if a.dry_run else
+                       "validation: declared on #39 before its data" if name == "fresh" else
+                       "development: R3 was seen at #38 (the rules were chosen after it)" if a.variant == "b" else "as declared")
+    if a.variant == "b":
+        why_ray = "the heading cones failed D1 on their own at #38; P-D13 narrows the ray set to psi 15-165 deg"
+        std["values"]["psi_deg"] = s["psi_deg"]
+        if not a.dry_run:
+            std["departures"]["psi_deg"] = why_ray
+        std["check_record"] = sd.check_record(std)
+    out = {"command": "stage15", "variant": a.variant, "settings": s, "standard": std, "sources": src, "roles": roles,
+           "paths": {}, "checks": []}
     for name, (hi, lo, truth, refs, n_rows, fan) in paths.items():
         snr = None
         if not a.no_snr:
             pth = {"128": (lo, truth, fan, refs, None), "1024": (hi, truth, fan, refs, None)}
             snr = {j: v["snr"] for j, v in st.attributes(pth, refs).items()}
             log(f"[stage15] {name}: gradient SNR along the trace ({_t.perf_counter() - t0:.0f} s)")
-        res = mf.evaluate_path(name, hi, lo, truth, refs, n_rows=n_rows, snr=snr, turn=(name == "turn"), log=log)
+        res = mf.evaluate_path(name, hi, lo, truth, refs, n_rows=n_rows, snr=snr, turn=(name in ("turn", "fresh")),
+                               log=log, s=s)
+        res["role"] = roles[name]
         out["paths"][name] = res
         if a.out and a.figures:
             jf = refs[len(refs) // 2]
+            tag = "stage15" + ("b" if a.variant == "b" else "") + ("_dry" if a.dry_run else "")
             f = mf.figure_reference(hi, lo, truth, jf, f"{'Dry run, ' if a.dry_run else ''}{name} path, reference {jf}",
-                                    Path(a.out) / f"stage15{'_dry' if a.dry_run else ''}_{name}.png")
+                                    Path(a.out) / f"{tag}_{name}.png", s=s)
             res["figure"] = {"reference": jf, "file": Path(f).name}
-        out["checks"].append(res["D1"])
+        out["checks"].append(dict(res["D1"], role=roles[name]))
+        if "E1" in res:
+            out["checks"].append(dict(res["E1"], role=roles[name]))
     out.update({"seconds_total": round(_t.perf_counter() - t0, 1), "computed_by": git,
                 "machine": "Chat sandbox" if a.chat else "as run"})
     for c in out["checks"]:
-        print(f"{PREFIX} {'PASS' if c['ok'] else 'FAIL'} {c['check']}: {c['value']}")
-        for k, v in c["controls_fail"].items():
-            print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} "
-                  f"({c['controls_value'].get(k)})")
+        print(f"{PREFIX} {'PASS' if c['ok'] else 'FAIL'} {c['check']} [{c.get('role')}]: {c['value']}")
+        if isinstance(c["controls_fail"], dict):
+            for k, v in c["controls_fail"].items():
+                print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} "
+                      f"({c['controls_value'].get(k)})")
+        else:
+            print(f"{PREFIX}   control {c['control']}: {'fails' if c['controls_fail'] else 'DOES NOT FAIL'} "
+                  f"({c['control_value']})")
     for name, r in out["paths"].items():
         ov = r["overall"]
         print(f"{PREFIX} {name}: {ov['detected']} detected of {ov['ray_set_pixels']} ray-set pixels "
@@ -941,10 +971,11 @@ def stage15(a) -> int:
             print(f"{PREFIX} {name}: N overlap {r['n_overlap']}")
     if a.out:
         Path(a.out).mkdir(parents=True, exist_ok=True)
-        f = Path(a.out) / ("stage15_dry.json" if a.dry_run else "stage15.json")
+        f = Path(a.out) / ("stage15" + ("b" if a.variant == "b" else "") + ("_dry" if a.dry_run else "") + ".json")
         f.write_text(json.dumps(out, indent=1, default=float))
         log(f"wrote {f}")
-    ok = all(c["ok"] and all(c["controls_fail"].values()) for c in out["checks"]) and not std["check_record"]
+    cf = lambda c: all(c["controls_fail"].values()) if isinstance(c["controls_fail"], dict) else bool(c["controls_fail"])
+    ok = all(c["ok"] and cf(c) for c in out["checks"]) and not std["check_record"]
     return 0 if ok else 1
 
 
@@ -998,11 +1029,11 @@ def main(argv=None) -> int:
     p.add_argument("--width", type=int, default=720)
     p.add_argument("--spp", type=int, default=16)
     p.add_argument("--seed-base", type=int, default=10000)
-    p.add_argument("--path", default="composed", choices=["composed", "straight", "turn90", "straight_long"])
+    p.add_argument("--path", default="composed", choices=["composed", "straight", "turn90", "straight_long", "turn90_right"])
     p.add_argument("--device", default="CPU")
     p = sub.add_parser("stage5b2", help="stage 5b.2: the fusion and checks F1-F3 on the composed path's runs")
     p.add_argument("runs", nargs="+")
-    p.add_argument("--path", default=None, choices=["composed", "straight", "turn90", "straight_long"],
+    p.add_argument("--path", default=None, choices=["composed", "straight", "turn90", "straight_long", "turn90_right"],
                    help="default: from run.json (composed for runs before it was recorded)")
     p.add_argument("--cell", type=float, default=0.02)
     p.add_argument("--hit-stride", type=int, default=1, help="bin a random 1/n of each look's hits (memory at 3600 wide)")
@@ -1175,6 +1206,9 @@ def main(argv=None) -> int:
     p.add_argument("--cache", default=None, help="the dry run's renders and N rows (runs/, not committed)")
     p.add_argument("--no-snr", action="store_true", help="skip the gradient SNR classes")
     p.add_argument("--figures", action="store_true", help="one figure per path at its middle reference (display)")
+    p.add_argument("--variant", default="a", choices=["a", "b"], help="a: MF1 as at #38; b: MF1b (#39, P-D13)")
+    p.add_argument("--fresh128", default=None, help="MF1b's validation path (turn90_right, 128 spp)")
+    p.add_argument("--fresh1024", default=None, help="MF1b's validation path (1024 spp)")
     p.add_argument("--dry-run", action="store_true", help="the synthetic room (Chat sandbox, not gated)")
     p.add_argument("--chat", action="store_true", help="say Chat sandbox in the record")
     p.add_argument("--out", default=None)

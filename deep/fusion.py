@@ -28,7 +28,10 @@ PATHS = {"composed": PIECES, "straight": (("line", 0.90, 0.0),),   # straight: t
          "turn90": (("line", 0.30, 0.0), ("arc", 1.0 * np.pi / 2, 1.0), ("line", 0.30, 0.0)),
          # a straight path as long as turn90 (2.17 m), to separate turning from length; in the calibration room it fits
          # only from further back (--start 0,-2,90)
-         "straight_long": (("line", 0.60 + 1.0 * np.pi / 2, 0.0),)}
+         "straight_long": (("line", 0.60 + 1.0 * np.pi / 2, 0.0),),
+         # #39 (P-D13): MF1b's validation path, turn90 turning right instead of left; its start is chosen by Code in a
+         # part of the Classroom away from R3's references, before any of its data
+         "turn90_right": (("line", 0.30, 0.0), ("arc", 1.0 * np.pi / 2, -1.0), ("line", 0.30, 0.0))}
 START = {"p0": (0.0, 0.0), "heading_deg": 90.0, "h": 1.6}          # the calibration room's EYE, heading +Y
 
 
