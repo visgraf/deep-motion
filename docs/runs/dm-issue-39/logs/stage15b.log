@@ -1,0 +1,87 @@
+2026-11-30T19:23:55-03:00 $ .venv/bin/python -X faulthandler -m deep stage15 --variant b --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn --turn1024 runs/r3-turn-1024 --n-cache runs/stage11-cache --turn-n-cache runs/stage14-turn-cache --fresh128 runs/r4-fresh --fresh1024 runs/r4-fresh-1024 --figures --out docs/runs/dm-issue-39 (at bda9080; tree 0 changed files)
+[deep] [stage15] straight: gradient SNR along the trace (81 s)
+[deep] [stage15] straight reference 50: 11209 detected of 189906 (16 s)
+[deep] [stage15] straight reference 60: 11553 detected of 189846 (31 s)
+[deep] [stage15] straight reference 70: 11072 detected of 189921 (46 s)
+[deep] [stage15] straight reference 80: 9485 detected of 189879 (60 s)
+[deep] [stage15] straight reference 90: 11524 detected of 189833 (75 s)
+[deep] [stage15] straight reference 100: 12408 detected of 189832 (89 s)
+[deep] [stage15] straight reference 110: 13620 detected of 189809 (104 s)
+[deep] [stage15] straight reference 120: 14604 detected of 189787 (119 s)
+[deep] [stage15] straight reference 130: 15053 detected of 189789 (133 s)
+[deep] [stage15] straight reference 140: 13212 detected of 189723 (148 s)
+[deep] [stage15] straight reference 150: 14648 detected of 189739 (163 s)
+[deep] [stage15] straight reference 160: 16541 detected of 189629 (177 s)
+[deep] [stage15] turn: gradient SNR along the trace (267 s)
+[deep] [stage15] turn reference 50: 13568 detected of 189809 (22 s)
+[deep] [stage15] turn reference 60: 13433 detected of 189719 (43 s)
+[deep] [stage15] turn reference 70: 22287 detected of 189999 (65 s)
+[deep] [stage15] turn reference 80: 16763 detected of 190325 (87 s)
+[deep] [stage15] turn reference 90: 18054 detected of 190845 (109 s)
+[deep] [stage15] turn reference 100: 16556 detected of 191351 (131 s)
+[deep] [stage15] turn reference 110: 16830 detected of 191475 (152 s)
+[deep] [stage15] turn reference 120: 14056 detected of 191845 (174 s)
+[deep] [stage15] turn reference 130: 12256 detected of 191916 (196 s)
+[deep] [stage15] turn reference 140: 13971 detected of 192263 (218 s)
+[deep] [stage15] turn reference 150: 13799 detected of 192611 (240 s)
+[deep] [stage15] turn reference 160: 12387 detected of 192809 (262 s)
+[deep] [stage15] fresh: gradient SNR along the trace (538 s)
+[deep] [stage15] fresh reference 50: 23611 detected of 193654 (22 s)
+[deep] [stage15] fresh reference 60: 22787 detected of 193649 (43 s)
+[deep] [stage15] fresh reference 70: 22387 detected of 193690 (65 s)
+[deep] [stage15] fresh reference 80: 26645 detected of 193684 (87 s)
+[deep] [stage15] fresh reference 90: 28312 detected of 193663 (109 s)
+[deep] [stage15] fresh reference 100: 27578 detected of 193540 (130 s)
+[deep] [stage15] fresh reference 110: 24295 detected of 193514 (152 s)
+[deep] [stage15] fresh reference 120: 25787 detected of 193709 (174 s)
+[deep] [stage15] fresh reference 130: 22128 detected of 193928 (196 s)
+[deep] [stage15] fresh reference 140: 22744 detected of 194083 (218 s)
+[deep] [stage15] fresh reference 150: 19191 detected of 194137 (240 s)
+[deep] [stage15] fresh reference 160: 19175 detected of 194463 (262 s)
+[deep] PASS D1 (straight): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [development: R3 was seen at #38 (the rules were chosen after it)]: {'overall': 0.9503837241575173, 'detected': 154929, 'sectors': {'15-60': 0.9649159184689075, '60-120': 0.936240291689822, '120-165': 0.9607896735003797}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 80%): fails (0.7126942018602069)
+[deep]   control mirrored poses (not >= 1000 features at >= 90%): fails ({'detected': 89, 'calibrated': 0.6179775280898876})
+[deep] PASS E1 (straight): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps [development: R3 was seen at #38 (the rules were chosen after it)]: {'removed': 732806, 'kept': 154929, 'before': 887735, 'miss_rate_removed': 0.2502258442207078, 'miss_rate_kept': 0.04961627584248268, 'ratio': 5.0432209989944115}
+[deep]   control as many removed at random within each sector (ratio < 2): fails ({'miss_rate_removed': 0.21463525134892456, 'miss_rate_kept': 0.21795790329763956, 'ratio': 0.9847555335298961})
+[deep] PASS D1 (turn): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [development: R3 was seen at #38 (the rules were chosen after it)]: {'overall': 0.9499184605348989, 'detected': 183960, 'sectors': {'15-60': 0.9607290803645402, '60-120': 0.943998957560692, '120-165': 0.9518293701620538}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 80%): fails (0.70220700152207)
+[deep]   control mirrored poses (not >= 1000 features at >= 90%): fails ({'detected': 39, 'calibrated': 0.46153846153846156})
+[deep]   control no derotation (not >= 1000 features at >= 90%): fails ({'detected': 35483, 'calibrated': 0.04616295127244032})
+[deep] PASS E1 (turn): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps [development: R3 was seen at #38 (the rules were chosen after it)]: {'removed': 760145, 'kept': 183960, 'before': 944105, 'miss_rate_removed': 0.17290253833150254, 'miss_rate_kept': 0.05008153946510111, 'ratio': 3.4524205960559216}
+[deep]   control as many removed at random within each sector (ratio < 2): fails ({'miss_rate_removed': 0.1493636082589506, 'miss_rate_kept': 0.1473472494020439, 'ratio': 1.0136844010667954})
+[deep] PASS D1 (fresh): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [validation: declared on #39 before its data]: {'overall': 0.9424571388420461, 'detected': 284640, 'sectors': {'15-60': 0.954590171265036, '60-120': 0.9307096314066198, '120-165': 0.9572707431225854}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 80%): fails (0.691072934232715)
+[deep]   control mirrored poses (not >= 1000 features at >= 90%): fails ({'detected': 50, 'calibrated': 0.16})
+[deep]   control no derotation (not >= 1000 features at >= 90%): fails ({'detected': 60632, 'calibrated': 0.044613405462462064})
+[deep] PASS E1 (fresh): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps [validation: declared on #39 before its data]: {'removed': 833961, 'kept': 284640, 'before': 1118601, 'miss_rate_removed': 0.16264309721917453, 'miss_rate_kept': 0.05754286115795391, 'ratio': 2.8264687216842197}
+[deep]   control as many removed at random within each sector (ratio < 2): fails ({'miss_rate_removed': 0.1351166301541679, 'miss_rate_kept': 0.13819210230466555, 'ratio': 0.9777449499703151})
+[deep] straight: 154929 detected of 2277693 ray-set pixels (0.068); calibrated 0.9503837241575173, seeds right 0.7458965074324367, median rel err 0.05563919190785638
+[deep] straight: N overlap {'N accepted': 301581, 'N right': 295271, 'N accepted & detected': 54510, 'N right & detected': 54403, 'N accepted & not detected': 247071, 'N right & not detected': 240868, 'detected & N not accepted': 100419, 'seed right & N not accepted': 71115, 'N right share': 0.9790769312390369, 'N right share on detected': 0.9980370574206567, 'N right share off detected': 0.9748938564218382, 'seed right share where N does not accept': 0.7081827144265528}
+[deep] turn: 183960 detected of 2294967 ray-set pixels (0.080); calibrated 0.9499184605348989, seeds right 0.7273429006305718, median rel err 0.0582512054569671
+[deep] turn: N overlap {'N accepted': 255611, 'N right': 252800, 'N accepted & detected': 51115, 'N right & detected': 51006, 'N accepted & not detected': 204496, 'N right & not detected': 201794, 'detected & N not accepted': 132845, 'seed right & N not accepted': 92329, 'N right share': 0.9890028206923802, 'N right share on detected': 0.9978675535557077, 'N right share off detected': 0.9867870276191222, 'seed right share where N does not accept': 0.6950129850577741}
+[deep] fresh: 284640 detected of 2325714 ray-set pixels (0.122); calibrated 0.9424571388420461, seeds right 0.8410272625070264, median rel err 0.03619496817769596
+[deep] wrote docs/runs/dm-issue-39/stage15b.json
+	Command being timed: ".venv/bin/python -X faulthandler -m deep stage15 --variant b --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn --turn1024 runs/r3-turn-1024 --n-cache runs/stage11-cache --turn-n-cache runs/stage14-turn-cache --fresh128 runs/r4-fresh --fresh1024 runs/r4-fresh-1024 --figures --out docs/runs/dm-issue-39"
+	User time (seconds): 3303.69
+	System time (seconds): 7.21
+	Percent of CPU this job got: 409%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:29.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3498768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5336479
+	Voluntary context switches: 17185
+	Involuntary context switches: 260881
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-11-30T19:37:24-03:00 exit 0
