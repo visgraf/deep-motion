@@ -8,6 +8,8 @@
    2
   ],
   "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
   "z_det": 3.0,
   "q_max": 1.5,
   "capture_m": 0.04,
@@ -99,72 +101,74 @@
   },
   {
    "module": "MF1",
-   "name": "U2 no noise, straight path (interior, psi 30-150 deg, <= 0.5 px at 2 cm, upper half by gradient): median bias against the centre's rho within +/-0.5 %, median |error| against the estimator's target (the g^2-weighted window mean of rho) <= 1 %",
+   "name": "U2 no noise, straight path (interior, psi 30-150 deg, <= 1.5 px at 2 cm, upper half by gradient): median bias against the centre's rho within +/-0.5 %, median |error| against the estimator's target (the g^2-weighted window mean of rho) <= 1 %",
    "ok": true,
    "value": {
-    "bias_vs_centre": -0.0005008236933600752,
-    "median_abs_vs_target": 0.008734409411146005,
-    "median_abs_vs_centre": 0.012299073662019155,
-    "n": 9544
+    "bias_vs_centre": 0.001586428084043412,
+    "median_abs_vs_target": 0.005104524493467599,
+    "median_abs_vs_centre": 0.00878329388971777,
+    "n": 63526,
+    "far_stratum_le_0.5px_bias": 0.015997502714561795,
+    "far_n": 11780
    },
    "control": "the mirrored poses (median |error| >= 1)",
    "control_fails": true,
-   "control_value": 1.9994991763066399
+   "control_value": 2.0015864280840434
   },
   {
    "module": "MF1",
-   "name": "U3 sigma^ against 20 noise draws: median std / sigma^ within [0.9, 1.1] at the 1024 and 128 levels (U2's pixels where the truth is >= 3 sigma^; the 16 x stress level reported)",
+   "name": "U3 sigma^'s noise part against 20 noise draws: median std / sigma^ within [0.9, 1.1] at the 1024 and 128 levels (U2's pixels where the truth is >= 3 sigma^, at each level; the 16 x stress level reported)",
    "ok": true,
    "value": {
     "1024": {
-     "ratio": 1.0406964494336282,
-     "n": 19087,
-     "sigma_b": 0.0009189439764466173
+     "ratio": 1.0044649730376518,
+     "n": 63526,
+     "sigma_b": 0.0009190422997171185
     },
     "128": {
-     "ratio": 1.0470580149566837,
-     "n": 19085,
-     "sigma_b": 0.0026016363460771848
+     "ratio": 1.0208978880668436,
+     "n": 63488,
+     "sigma_b": 0.002601805782387907
     },
     "stress": {
-     "ratio": 1.1030395393909376,
-     "n": 8065,
-     "sigma_b": 0.015518838961497965
+     "ratio": 1.108255930370082,
+     "n": 45989,
+     "sigma_b": 0.01552478251706537
     }
    },
    "control": "the noise's correlation ignored (outside [0.9, 1.1])",
    "control_fails": true,
    "control_value": {
-    "1024": 2.38294866581638,
-    "128": 2.4206132072290814,
-    "stress": 2.2854331747684338
+    "1024": 3.1419976013786535,
+    "128": NaN,
+    "stress": NaN
    }
   },
   {
    "module": "MF1",
-   "name": "U4 the corrected estimator's median bias within +/-1 % at the 1024 and 128 levels (U3's pixels; the stress level, the control's regime, reported)",
-   "ok": true,
+   "name": "U4 the estimator's median bias within +/-1 % at the 1024, 128 and stress levels (U3's pixels)",
+   "ok": false,
    "value": {
-    "1024": 4.539362975974903e-05,
-    "128": 0.00040621891297965007,
-    "stress": 0.013390742254750565
+    "1024": 0.0018814799579737196,
+    "128": 0.00288297858174269,
+    "stress": 0.02506659242420528
    },
-   "control": "without the errors-in-variables correction, at the stress level (beyond -1 %)",
-   "control_fails": true,
+   "control": "the first, linear pass without the errors-in-variables correction, at the stress level (beyond -1 %)",
+   "control_fails": false,
    "control_value": {
-    "1024": -0.00014001443107569678,
-    "128": -0.0009801625915812906,
-    "stress": -0.01016620890633857
+    "1024": -0.0072999637367162085,
+    "128": -0.007199395769386274,
+    "stress": -0.0013623070316399755
    }
   }
  ],
  "numpy": "2.2.6",
  "python": "3.13.18",
- "seconds": 72.4,
+ "seconds": 1357.6,
  "machine": "Chat sandbox",
  "computed_by": {
   "deep-motion": {
-   "commit": "8f8eca4acaedf3896fa0112ae5c4da078aea0d62",
+   "commit": "ffe6eda90c93afcc294755c67d668397f357a161",
    "clean": true
   }
  }
