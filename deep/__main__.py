@@ -919,6 +919,11 @@ def stage15(a) -> int:
             log(f"[stage15] {name}: gradient SNR along the trace ({_t.perf_counter() - t0:.0f} s)")
         res = mf.evaluate_path(name, hi, lo, truth, refs, n_rows=n_rows, snr=snr, turn=(name == "turn"), log=log)
         out["paths"][name] = res
+        if a.out and a.figures:
+            jf = refs[len(refs) // 2]
+            f = mf.figure_reference(hi, lo, truth, jf, f"{'Dry run, ' if a.dry_run else ''}{name} path, reference {jf}",
+                                    Path(a.out) / f"stage15{'_dry' if a.dry_run else ''}_{name}.png")
+            res["figure"] = {"reference": jf, "file": Path(f).name}
         out["checks"].append(res["D1"])
     out.update({"seconds_total": round(_t.perf_counter() - t0, 1), "computed_by": git,
                 "machine": "Chat sandbox" if a.chat else "as run"})
@@ -1169,6 +1174,7 @@ def main(argv=None) -> int:
     p.add_argument("--turn-n-cache", default=None, help="stage 14's turn cache (its N1024 rows)")
     p.add_argument("--cache", default=None, help="the dry run's renders and N rows (runs/, not committed)")
     p.add_argument("--no-snr", action="store_true", help="skip the gradient SNR classes")
+    p.add_argument("--figures", action="store_true", help="one figure per path at its middle reference (display)")
     p.add_argument("--dry-run", action="store_true", help="the synthetic room (Chat sandbox, not gated)")
     p.add_argument("--chat", action="store_true", help="say Chat sandbox in the record")
     p.add_argument("--out", default=None)

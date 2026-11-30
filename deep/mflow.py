@@ -60,6 +60,13 @@ SETTINGS = {
     "win_half": 2,             # 5 x 5 least-squares window (A1's)
     "pairs_cm": [1, 2],        # the looks at +/-1 and +/-2 cm (antisymmetric pairs)
     "lin_px": 1.5,             # rung 2 only where rung 1 predicts at most this displacement at 2 cm
+    "iters": 2,                # Gauss-Newton: the neighbours re-sampled at each pixel's predicted position for the
+                               # current rho^ (exact projection), the residual re-estimated (amended on #38 after the
+                               # dry run: the linear estimate read rho 2-4.5 % low as the displacement grew)
+    "model_rel": 0.015,        # sigma^'s model term, a share of rho^: the error the sensor's noise does not explain
+                               # (the window's averaging of rho, the texture's deformation). Amended on #38 after the
+                               # dry run: the noise-free seeds' median |error| was 0.9 % (band-limited room) and 1.15 %
+                               # (the fixtures' room), i.e. sigma ~1.3-1.7 % (Chat sandbox); D1 tests it on the Classroom
     "z_det": 3.0,              # detection: rho^ / sigma^ >= 3
     "q_max": 1.5,              # consistency: residual rms / noise rms
     "capture_m": 0.04,         # capture: the next rung of a doubling tracker (4 cm)
@@ -411,13 +418,48 @@ def detect(looks, j, noise=None, s=SETTINGS, mirror=False, derot=True, corr_over
     with np.errstate(invalid="ignore", divide="ignore"):
         Gc = np.where(Gc > 0.25 * G, Gc, np.nan)          # undetermined where noise is over 3/4 of G (expected)
         rho = -S / Gc
+        drho = rho
         rss = np.maximum(E + 2 * rho * S + rho * rho * G, 0.0)
+    if s.get("iters", 0):
+        # Gauss-Newton (Lucas-Kanade with the flow's direction known): every pixel x0 + a of x0's window is sampled in
+        # looks j +/- p at the exact projection of the point at x0's current inverse range along x0 + a's ray (the
+        # rotation included, so no separate derotation); the change that remains is (rho - rho^) g.
+        dirs = vloc @ R_r.T
+        raw = {}
+        for p in s["pairs_cm"]:
+            for sg in (1, -1):
+                k = j + sg * p
+                _, c_k, R_k, I_k, _ = looks[k]
+                c_g = looks[j - sg * p][1] if mirror else c_k
+                raw[sg * p] = (blur(I_k).astype(np.float64), np.asarray(c_g, float) - np.asarray(c_r, float),
+                               np.asarray(R_k if derot else R_r, float))
+        offs = [(dr, dc) for dr in range(-h, h + 1) for dc in range(-h, h + 1)]
+        rho_c = np.nan_to_num(rho)
+        for _ in range(s["iters"]):
+            Sw, Ew = np.zeros((H, W)), np.zeros((H, W))
+            for p in s["pairs_cm"]:
+                g, m = rung[p][1], masks[p]
+                for a in offs:
+                    da = _shift(dirs, *a)
+                    smp = []
+                    for sg in (1, -1):
+                        img, b, Rk = raw[sg * p]
+                        row, col = pixel_of((da - rho_c[..., None] * b) @ Rk, W)
+                        smp.append(bilinear(img, row, col))
+                    Dw = smp[0] - smp[1]
+                    Sw += np.where(m, _shift(g, *a) * Dw, 0.0)
+                    Ew += np.where(m, Dw * Dw, 0.0)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                drho = -Sw / Gc
+                rho = rho_c + drho
+                rss = np.maximum(Ew + 2 * drho * Sw + drho * drho * G, 0.0)
+            rho_c = np.nan_to_num(rho)
     fwd = -R_r[:, 2]
     d = vloc @ R_r.T
     psi = np.degrees(np.arccos(np.clip(d @ fwd, -1, 1)))
     Jh = jacobian(R_r, vloc, fwd * s["capture_m"])
     out = {"rho": rho, "psi": psi, "lat": np.degrees(lat), "rung2": masks.get(s["pairs_cm"][-1]),
-           "cap_px_per_rho": np.hypot(*Jh)}
+           "cap_px_per_rho": np.hypot(*Jh), "last_step": drho}
     if noise is not None and want_sigma:
         V = np.zeros((H, W))
         for p in s["pairs_cm"]:
@@ -426,7 +468,8 @@ def detect(looks, j, noise=None, s=SETTINGS, mirror=False, derot=True, corr_over
                    + u[1] ** 2 * _quad(g, K["cc"], h))
             V = V + np.where(masks[p], 2 * _quad(g, corr, h) + rho * rho * ext, 0.0)
         with np.errstate(invalid="ignore", divide="ignore"):
-            sigma = np.sqrt(var * V) / Gc
+            sigma_noise = np.sqrt(var * V) / Gc
+            sigma = np.sqrt(sigma_noise ** 2 + (s.get("model_rel", 0.0) * rho) ** 2)
             qstat = np.sqrt(rss / (n * 2 * var + rho * rho * Ge))
             z = rho / sigma
         lo, hi = s["psi_deg"]
@@ -434,7 +477,8 @@ def detect(looks, j, noise=None, s=SETTINGS, mirror=False, derot=True, corr_over
         cap = s["cov_z"] * sigma * out["cap_px_per_rho"] <= s["capture_px"]
         fin = np.isfinite(rho) & np.isfinite(sigma) & np.isfinite(qstat)
         det = fin & ray & (z >= s["z_det"]) & (qstat <= s["q_max"]) & cap
-        out.update({"sigma": sigma, "q": qstat, "z": z, "capture": cap, "ray_set": ray, "detected": det})
+        out.update({"sigma": sigma, "sigma_noise": sigma_noise, "q": qstat, "z": z, "capture": cap, "ray_set": ray,
+                    "detected": det})
     return out
 
 
@@ -729,15 +773,15 @@ def selftest_mf1(cache=None, j=50, draws=20, log=print):
         rc = np.stack([detect(Noisy(seed0 + i, sig), j, nz, s, want_sigma=False)["rho"] for i in range(draws)])
         ru = np.stack([detect(Noisy(seed0 + i, sig), j, None, s)["rho"] for i in range(draws)])
         rt = 1.0 / rng
-        m = base & np.isfinite(oh["sigma"]) & (rt / oh["sigma"] >= s["z_det"]) & np.all(np.isfinite(rc), 0)
+        m = base & np.isfinite(oh["sigma_noise"]) & (rt / oh["sigma_noise"] >= s["z_det"]) & np.all(np.isfinite(rc), 0)
         res[level] = {"n": int(m.sum()), "sigma_b": nz["sigma_b_median"],
-                      "ratio": float(np.median(np.std(rc, 0, ddof=1)[m] / oh["sigma"][m])),
-                      "ratio_corr_ignored": float(np.median(np.std(rc, 0, ddof=1)[m] / ow["sigma"][m])),
+                      "ratio": float(np.median(np.std(rc, 0, ddof=1)[m] / oh["sigma_noise"][m])),
+                      "ratio_corr_ignored": float(np.median(np.std(rc, 0, ddof=1)[m] / ow["sigma_noise"][m])),
                       "bias": float(np.median(np.mean(rc, 0)[m] / rt[m] - 1)),
                       "bias_uncorrected": float(np.median(np.nanmean(ru, 0)[m] / rt[m] - 1))}
         log(f"[stage15 U3/U4] {level}: {res[level]}")
     run_levels = ("1024", "128")                     # the levels a run sees; the stress level is reported (U4's control)
-    out.append((f"U3 sigma^ against {draws} noise draws: median std / sigma^ within [0.9, 1.1] at the 1024 and 128 "
+    out.append((f"U3 sigma^'s noise part against {draws} noise draws: median std / sigma^ within [0.9, 1.1] at the 1024 and 128 "
                 "levels (U2's pixels where the truth is >= 3 sigma^; the 16 x stress level reported)",
                 all(0.9 <= res[k]["ratio"] <= 1.1 for k in run_levels),
                 {k: {"ratio": v["ratio"], "n": v["n"], "sigma_b": v["sigma_b"]} for k, v in res.items()},
@@ -754,3 +798,55 @@ def selftest_mf1(cache=None, j=50, draws=20, log=print):
 
 def selftest(cache=None, log=print):
     return [("MF0", r) for r in selftest_mf0()] + [("MF1", r) for r in selftest_mf1(cache=cache, log=log)]
+
+
+# ===================================================================================================== the figure
+def figure_reference(looks_hi, looks_lo, truth, j, title, out_png, s=SETTINGS):
+    """One reference: the derotated change over +/-1 cm (what MF1 reads), and the detected features on the reference,
+    blue where the truth lies in rho^ +/- 1.96 sigma^ and orange where it does not (D1). Display only."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    c = np.asarray(looks_hi[j][1], float)
+    nz = noise_model(np.asarray(looks_hi[j][3], float), np.asarray(looks_lo[j][3], float), s)
+    o = detect(looks_hi, j, nz, s)
+    rng, _ = _truth_arrays(truth, j, c)
+    W = rng.shape[1]
+    vloc, _ = local_dirs(W)
+    R_r = looks_hi[j][2]
+    blur = lambda im: mt._gauss(np.asarray(im, np.float64), s["blur_px"]).astype(np.float64)
+    ch = derotate(blur(looks_hi[j + 1][3]), looks_hi[j + 1][2], R_r, vloc) - \
+        derotate(blur(looks_hi[j - 1][3]), looks_hi[j - 1][2], R_r, vloc)
+    det = o["detected"] & np.isfinite(rng)
+    with np.errstate(invalid="ignore"):
+        ok = np.abs(o["rho"] - 1.0 / rng) <= s["cov_z"] * o["sigma"]
+    H = rng.shape[0]
+    band = slice(int(H * (90 - s["lat_max_deg"]) / 180), int(H * (90 + s["lat_max_deg"]) / 180))
+    ext = (-180, 180, -s["lat_max_deg"], s["lat_max_deg"])
+    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7,
+                         "ytick.labelsize": 7, "axes.titlelocation": "left"})
+    fig, ax = plt.subplots(2, 1, figsize=(7.2, 4.4), constrained_layout=True)
+    v = float(np.nanpercentile(np.abs(ch[band]), 99))
+    im = ax[0].imshow(ch[band], extent=ext, aspect="auto", cmap="RdBu_r", vmin=-v, vmax=v, interpolation="nearest")
+    ax[0].set_title(f"{title}: the change between the looks 1 cm behind and 1 cm ahead, derotated")
+    cb = fig.colorbar(im, ax=ax[0], fraction=0.025, pad=0.01)
+    cb.set_label("intensity change", fontsize=7)
+    ax[1].imshow(blur(looks_hi[j][3])[band], extent=ext, aspect="auto", cmap="gray", interpolation="nearest")
+    rows, cols = np.nonzero(det)
+    lon = (cols + 0.5) / W * 360 - 180
+    lat = 90 - (rows + 0.5) / H * 180
+    good = ok[rows, cols]
+    ax[1].scatter(lon[good], lat[good], s=0.15, c="#2b6cb0", linewidths=0, label="truth within ±1.96σ̂")
+    ax[1].scatter(lon[~good], lat[~good], s=0.4, c="#dd6b20", linewidths=0, label="outside")
+    n = int(det.sum())
+    ax[1].set_title(f"{n:,} features detected, {good.mean() if n else float('nan'):.1%} with the truth within ±1.96σ̂")
+    ax[1].legend(loc="lower left", fontsize=7, markerscale=12, frameon=False, labelcolor="white")
+    for a in ax:
+        a.set_xticks([-180, -90, 0, 90, 180])
+        a.set_yticks([-60, 0, 60])
+        a.set_ylabel("elevation (°)")
+    ax[0].set_xticklabels([])
+    ax[1].set_xticklabels(["behind", "left", "ahead", "right", "behind"])
+    fig.savefig(out_png, dpi=200)
+    plt.close(fig)
+    return out_png
