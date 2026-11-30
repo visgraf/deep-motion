@@ -1,0 +1,187 @@
+{
+ "command": "mflow-selftest",
+ "settings": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   1.0,
+   179.0
+  ],
+  "lat_max_deg": 70.0
+ },
+ "checks": [
+  {
+   "module": "MF0",
+   "name": "F1 any rigid motion: dz/dt = -1/2 [rho P_v - i P_a] (finite differences, rel 1e-4)",
+   "ok": true,
+   "value": 2.4954213219294802e-05,
+   "control": "one range for every point (median rel >= 1e-3)",
+   "control_fails": true,
+   "control_value": 0.0115760382968239
+  },
+  {
+   "module": "MF0",
+   "name": "F2 planar path: dz/ds = rho z - (kappa/2)(1 + z^2) against the arc poses (rel 1e-4); F1's form agrees (1e-12)",
+   "ok": true,
+   "value": {
+    "rel": 6.259020452206171e-06,
+    "f1_form": 8.881784197001252e-16
+   },
+   "control": "the turn's sign flipped (median rel >= 0.05)",
+   "control_fails": true,
+   "control_value": 0.2717410380744898
+  },
+  {
+   "module": "MF0",
+   "name": "F3 an arc's zero flow: the eye-level circle through eye and turn centre and the turn axis (<= 1e-4 rad/m)",
+   "ok": true,
+   "value": {
+    "circle": 1.8063916225290393e-05,
+    "axis": 2.2892679071228797e-10
+   },
+   "control": "the mirrored circle (min >= 0.1 rad/m)",
+   "control_fails": true,
+   "control_value": 2.0000000379614824
+  },
+  {
+   "module": "MF0",
+   "name": "F4 d/dzbar of the flow = -1/2 (d rho/dzbar) P_v for three rotations (grid, rel 2e-3)",
+   "ok": true,
+   "value": 0.00039891611924326996,
+   "control": "d/dz is not rotation-free (median change >= 1)",
+   "control_fails": true,
+   "control_value": 11.8185251421756
+  },
+  {
+   "module": "MF0",
+   "name": "F5 an edge parallel to the path: blind along a 1.5 m line (<= 1e-12); on a 1.5 m arc of R = 1 m seen above and below eye level (>= 0.3), blind at eye level",
+   "ok": true,
+   "value": {
+    "line": [
+     3.085320192955832e-17,
+     4.032177801249819e-17,
+     0.0
+    ],
+    "arc": [
+     0.729987656687643,
+     0.5685340762351385,
+     0.0
+    ]
+   },
+   "control": "the arc read as the line (the arc's above/below >= 0.3 must fail on the line)",
+   "control_fails": true,
+   "control_value": [
+    3.085320192955832e-17,
+    4.032177801249819e-17
+   ]
+  },
+  {
+   "module": "MF1",
+   "name": "U1 the Jacobian equals the exact projection's displacement (rel 1e-3, |lat| < 70 deg)",
+   "ok": true,
+   "value": 5.4773957349411504e-06,
+   "control": "the baseline reversed (median rel >= 1)",
+   "control_fails": true,
+   "control_value": 1.999286019134016
+  },
+  {
+   "module": "MF1",
+   "name": "U2 no noise, straight path (interior, psi 30-150 deg, <= 1.5 px at 2 cm, upper half by gradient): median bias against the centre's rho within +/-0.5 %, median |error| against the estimator's target (the g^2-weighted window mean of rho) <= 1 %",
+   "ok": true,
+   "value": {
+    "bias_vs_centre": 0.001586428084043412,
+    "median_abs_vs_target": 0.005104524493467599,
+    "median_abs_vs_centre": 0.00878329388971777,
+    "n": 63526,
+    "far_stratum_le_0.5px_bias": 0.015997502714561795,
+    "far_n": 11780
+   },
+   "control": "the mirrored poses (median |error| >= 1)",
+   "control_fails": true,
+   "control_value": 2.0015864280840434
+  },
+  {
+   "module": "MF1",
+   "name": "U3 sigma^'s noise part against 20 noise draws: median std / sigma^ within [0.9, 1.1] at the 1024 and 128 levels (U2's pixels where the truth is >= 3 sigma^, at each level; the 16 x stress level reported)",
+   "ok": true,
+   "value": {
+    "1024": {
+     "ratio": 1.0044649730376518,
+     "n": 63526,
+     "sigma_b": 0.0009190422997171185
+    },
+    "128": {
+     "ratio": 1.0208978880668436,
+     "n": 63488,
+     "sigma_b": 0.002601805782387907
+    },
+    "stress": {
+     "ratio": 1.108255930370082,
+     "n": 45989,
+     "sigma_b": 0.01552478251706537
+    }
+   },
+   "control": "the noise's correlation ignored (outside [0.9, 1.1])",
+   "control_fails": true,
+   "control_value": {
+    "1024": 3.1419976013786535,
+    "128": 3.17362141293203,
+    "stress": 3.122454526788921
+   }
+  },
+  {
+   "module": "MF1",
+   "name": "U4 the estimator's median bias within +/-1 % at the 1024, 128 and stress levels (U3's pixels)",
+   "ok": false,
+   "value": {
+    "1024": 0.0018814799579737196,
+    "128": 0.00288297858174269,
+    "stress": 0.02506659242420528
+   },
+   "control": "the first, linear pass without the errors-in-variables correction, at the stress level (beyond -1 %)",
+   "control_fails": false,
+   "control_value": {
+    "1024": -0.0072999637367162085,
+    "128": -0.007199395769386274,
+    "stress": -0.0013623070316399755
+   }
+  },
+  {
+   "module": "MF1b",
+   "name": "U5 the edge zone flags a 20 % step within 12 px and nothing beyond its reach (16 px), and no 8 %-per-window ramp",
+   "ok": true,
+   "value": {
+    "step_zone_ok": true,
+    "ramp_flagged": 0.0
+   },
+   "control": "the ramp with edge_ratio 1.0 (flagged)",
+   "control_fails": true,
+   "control_value": 1.0
+  }
+ ],
+ "numpy": "2.2.6",
+ "python": "3.13.18",
+ "seconds": 1089.6,
+ "machine": "Chat sandbox",
+ "computed_by": {
+  "deep-motion": {
+   "commit": "1777c777afbf58cc07e9bb896e2d1aa572e64c25",
+   "clean": true
+  }
+ }
+}
