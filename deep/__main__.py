@@ -955,12 +955,12 @@ def stage15(a) -> int:
                 "machine": "Chat sandbox" if a.chat else "as run"})
     for c in out["checks"]:
         print(f"{PREFIX} {'PASS' if c['ok'] else 'FAIL'} {c['check']} [{c.get('role')}]: {c['value']}")
-        if isinstance(c["controls_fail"], dict):
+        if isinstance(c.get("controls_fail"), dict):
             for k, v in c["controls_fail"].items():
                 print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} "
                       f"({c['controls_value'].get(k)})")
         else:
-            print(f"{PREFIX}   control {c['control']}: {'fails' if c['controls_fail'] else 'DOES NOT FAIL'} "
+            print(f"{PREFIX}   control {c['control']}: {'fails' if c['control_fails'] else 'DOES NOT FAIL'} "
                   f"({c['control_value']})")
     for name, r in out["paths"].items():
         ov = r["overall"]
@@ -974,7 +974,7 @@ def stage15(a) -> int:
         f = Path(a.out) / ("stage15" + ("b" if a.variant == "b" else "") + ("_dry" if a.dry_run else "") + ".json")
         f.write_text(json.dumps(out, indent=1, default=float))
         log(f"wrote {f}")
-    cf = lambda c: all(c["controls_fail"].values()) if isinstance(c["controls_fail"], dict) else bool(c["controls_fail"])
+    cf = lambda c: all(c["controls_fail"].values()) if isinstance(c.get("controls_fail"), dict) else bool(c["control_fails"])
     ok = all(c["ok"] and cf(c) for c in out["checks"]) and not std["check_record"]
     return 0 if ok else 1
 
