@@ -1,0 +1,33 @@
+2026-11-30T19:08:37-03:00 $ blender -b scenes/classroom/classroom_eye.blend --python-exit-code 1 -P docs/runs/dm-issue-39/fresh_start.py -- verify docs/runs/dm-issue-39/fresh_start.json (at 5b3d73b; the script uncommitted)
+00:00.211  blend            | Read blend: "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye.blend"
+00:00.226  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/lamps/lamps.blend', '//assets/lamps/lamps.blend', parent '<direct>'
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+00:00.228  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/chairs/chairs.blend', '//assets/chairs/chairs.blend', parent '<direct>'
+00:00.229  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/coatStand/coatStand.blend', '//assets/coatStand/coatStand.blend', parent '<direct>'
+00:00.231  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/desks/desks.blend', '//assets/desks/desks.blend', parent '<direct>'
+00:00.234  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/dustBin/dustBin.blend', '//assets/dustBin/dustBin.blend', parent '<direct>'
+00:00.236  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/radiator/radiator.blend', '//assets/radiator/radiator.blend', parent '<direct>'
+00:00.238  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/suitcase/suitcase.blend', '//assets/suitcase/suitcase.blend', parent '<direct>'
+00:00.240  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wallClock/wallClock.blend', '//assets/wallClock/wallClock.blend', parent '<direct>'
+00:00.242  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wastes/wastes.blend', '//assets/wastes/wastes.blend', parent '<direct>'
+00:00.243  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/books/books.blend', '//assets/books/books.blend', parent '<direct>'
+00:00.245  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/officeSupplies/officeSupplies.blend', '//assets/officeSupplies/officeSupplies.blend', parent '<direct>'
+[fresh_start] exact: start [-2.1, -0.6, 90.0] at 0.3 m: min clearance 0.300 m at s = 1.27 m (sol), looks inside 0
+[fresh_start] exact: start [-2.1, -0.6, 90.0] at 0.8 m: min clearance 0.330 m at s = 0.00 m (woodBase), looks inside 0
+[fresh_start] exact: start [-2.1, -0.6, 90.0] at 1.2 m: min clearance 0.321 m at s = 0.00 m (plank), looks inside 0
+[fresh_start] exact: start [-2.1, -0.6, 90.0] at 1.6 m: min clearance 0.341 m at s = 0.00 m (corkboard), looks inside 0
+[fresh_start] exact: start [-2.1, -0.5, 90.0] at 0.3 m: min clearance 0.300 m at s = 1.44 m (sol), looks inside 0
+[fresh_start] exact: start [-2.1, -0.5, 90.0] at 0.8 m: min clearance 0.330 m at s = 0.00 m (woodBase), looks inside 0
+[fresh_start] exact: start [-2.1, -0.5, 90.0] at 1.2 m: min clearance 0.321 m at s = 0.00 m (plank), looks inside 0
+[fresh_start] exact: start [-2.1, -0.5, 90.0] at 1.6 m: min clearance 0.341 m at s = 0.00 m (corkboard), looks inside 0
+[fresh_start] exact: start [-2.0, -0.6, 90.0] at 0.3 m: min clearance 0.300 m at s = 1.27 m (sol), looks inside 0
+[fresh_start] exact: start [-2.0, -0.6, 90.0] at 0.8 m: min clearance 0.355 m at s = 1.66 m (Plane.004), looks inside 0
+[fresh_start] exact: start [-2.0, -0.6, 90.0] at 1.2 m: min clearance 0.420 m at s = 0.07 m (plank), looks inside 0
+[fresh_start] exact: start [-2.0, -0.6, 90.0] at 1.6 m: min clearance 0.441 m at s = 0.00 m (corkboard), looks inside 0
+[fresh_start] exact: start [-2.1, -0.4, 90.0] at 0.3 m: min clearance 0.300 m at s = 1.73 m (sol), looks inside 0
+[fresh_start] exact: start [-2.1, -0.4, 90.0] at 0.8 m: min clearance 0.330 m at s = 0.00 m (woodBase), looks inside 0
+[fresh_start] exact: start [-2.1, -0.4, 90.0] at 1.2 m: min clearance 0.321 m at s = 0.00 m (plank), looks inside 0
+[fresh_start] exact: start [-2.1, -0.4, 90.0] at 1.6 m: min clearance 0.340 m at s = 0.31 m (drawing.013), looks inside 0
+
+Blender quit
+2026-11-30T19:08:38-03:00 exit 0

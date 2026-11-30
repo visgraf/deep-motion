@@ -1,0 +1,22 @@
+2026-11-30T19:08:21-03:00 $ blender -b scenes/classroom/classroom_eye.blend --python-exit-code 1 -P docs/runs/dm-issue-39/fresh_start.py -- grid runs/r4-start/field.npz (at 5b3d73b; the script uncommitted; the column's four heights)
+00:00.212  blend            | Read blend: "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye.blend"
+00:00.227  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/lamps/lamps.blend', '//assets/lamps/lamps.blend', parent '<direct>'
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+00:00.229  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/chairs/chairs.blend', '//assets/chairs/chairs.blend', parent '<direct>'
+00:00.230  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/coatStand/coatStand.blend', '//assets/coatStand/coatStand.blend', parent '<direct>'
+00:00.232  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/desks/desks.blend', '//assets/desks/desks.blend', parent '<direct>'
+00:00.234  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/dustBin/dustBin.blend', '//assets/dustBin/dustBin.blend', parent '<direct>'
+00:00.236  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/radiator/radiator.blend', '//assets/radiator/radiator.blend', parent '<direct>'
+00:00.238  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/suitcase/suitcase.blend', '//assets/suitcase/suitcase.blend', parent '<direct>'
+00:00.240  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wallClock/wallClock.blend', '//assets/wallClock/wallClock.blend', parent '<direct>'
+00:00.242  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wastes/wastes.blend', '//assets/wastes/wastes.blend', parent '<direct>'
+00:00.244  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/books/books.blend', '//assets/books/books.blend', parent '<direct>'
+00:00.246  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/officeSupplies/officeSupplies.blend', '//assets/officeSupplies/officeSupplies.blend', parent '<direct>'
+[fresh_start] grid 311 x 387 at 0.3 m: clearance median 0.207 m, inside 599 nodes
+[fresh_start] grid 311 x 387 at 0.8 m: clearance median 0.192 m, inside 3655 nodes
+[fresh_start] grid 311 x 387 at 1.2 m: clearance median 0.404 m, inside 175 nodes
+[fresh_start] grid 311 x 387 at 1.6 m: clearance median 0.695 m, inside 191 nodes
+[fresh_start] 308289 polygons
+
+Blender quit
+2026-11-30T19:08:26-03:00 exit 0
