@@ -255,6 +255,15 @@ Later decisions, numbered P-D1, P-D2, …:
     estimating. The instantaneous change, once the rotation is removed exactly (a Möbius map), is the parallax alone.
   - **First step: MF1,** the detector and initializer (#38), on R3's straight path and turn.
   - **The next note:** the link between the turn's instantaneous horopter and binocular vision goes into it.
+- **P-D12** (Luiz, 2026-11-30, on #38). MF1's amendments, made after the dry run and before any Classroom data, are
+  accepted:
+  - two Gauss–Newton steps at the exact projection for the current ρ̂;
+  - Keys' bicubic sampling;
+  - a model term of 1.5 % of ρ̂ in σ̂;
+  - the unit tests on a room band-limited in the image.
+
+  Code's run (about 15–30 min of CPU, estimated) is approved. If D1 fails in the cones near the heading, the remedy (a
+  model term in pixels, or S2's ray set from ψ ≥ 15°) is chosen after the Classroom numbers.
 
 ## The plan
 
