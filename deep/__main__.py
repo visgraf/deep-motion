@@ -6,6 +6,8 @@
     stage4-render --run DIR              stage 4's three looks on an arc in the calibration room (CPU)
     stage5a-render --kind K --run DIR    stage 5a (#5): a short Panorama run, line / arc / pivot (CPU)
     stage5a --line D --arc D --pivot D   stage 5a: the oracle evaluation and checks O5.1-O5.3
+    mflow-selftest [--out DIR]           #38: Moebius Flow, MF0's identities and MF1's unit tests (numpy)
+    stage15 [--dry-run] [--out DIR]      #38: MF1, the detector and initializer (D1), straight path and turn
 """
 from __future__ import annotations
 
@@ -830,6 +832,117 @@ def stage5a_table(a) -> int:
     return 0
 
 
+def mflow_selftest(a) -> int:
+    """#38: Moebius Flow's identities (MF0, F1-F5) and the detector's unit tests (MF1, U1-U4), each with a control."""
+    import time as _t
+    from . import mflow as mf
+    git = {"deep-motion": _git(REPO)}                           # read before the run
+    t0 = _t.perf_counter()
+    res = mf.selftest(cache=a.cache, log=lambda m: print(f"{PREFIX} {m}", flush=True))
+    for who, (name, ok, val, cname, cfail, cval) in res:
+        print(f"{PREFIX} {who} {'PASS' if ok else 'FAIL'} {name}: {val}; control {cname}: "
+              f"{'fails' if cfail else 'DOES NOT FAIL'} ({cval})")
+    ok_all = all(r[1] and r[4] for _, r in res)
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        rec = {"command": "mflow-selftest", "settings": mf.SETTINGS,
+               "checks": [{"module": w, "name": r[0], "ok": bool(r[1]), "value": r[2], "control": r[3],
+                           "control_fails": bool(r[4]), "control_value": r[5]} for w, r in res],
+               "numpy": np.__version__, "python": sys.version.split()[0], "seconds": round(_t.perf_counter() - t0, 1),
+               "machine": "Chat sandbox" if a.chat else "as run", "computed_by": git}
+        (Path(a.out) / "mflow_selftest.json").write_text(json.dumps(rec, indent=1, default=float))
+    return 0 if ok_all else 1
+
+
+def _n_rows(cache_dir, refs):
+    """N1024's per-reference rows (stage 11's cache on the straight path, stage 14's on the turn), or None."""
+    if not cache_dir:
+        return None
+    from . import straight as st
+    out = {}
+    for j in refs:
+        f = Path(cache_dir) / "N1024" / f"r{j:04d}.npz"
+        if f.exists():
+            out[j] = st._cache(f, None)
+    return out or None
+
+
+def stage15(a) -> int:
+    """#38: MF1, Moebius Flow's detector and initializer on the straight path and the turn (D1; yields reported)."""
+    _torch_threads()
+    import time as _t
+    from . import assess as asx, e2e, mflow as mf, sensor as sn, standard as sd, straight as st
+    git = {"deep-motion": _git(REPO)}                           # read before the run (S2, procedure 2)
+    t0 = _t.perf_counter()
+    log = lambda m: print(f"{PREFIX} {m}", flush=True)
+    paths = {}
+    if a.dry_run:
+        cache = Path(a.cache or "runs/stage15-dry")
+        for name, kind in (("straight", "line"), ("turn", "arc")):
+            hi = mf.RoomLooks(kind, cache=cache / "room", level="1024")
+            lo = mf.RoomLooks(kind, cache=cache / "room", level="128", shared=hi)
+            refs = asx.references(len(hi))
+            truth = {j: hi.truth(j) for j in refs}
+            fan = sn.SlitFan(width=hi.W)
+            n_rows = {j: st._cache(cache / f"n_{kind}" / f"r{j:04d}.npz",
+                                   lambda j=j: st.n_reference(hi, truth, j, fan)) for j in refs}
+            paths[name] = (hi, lo, truth, refs, n_rows, fan)
+        std = sd.stamp("dry", {"scene": "synthetic room of M4's fixture planes, ray-cast", "gated": False},
+                       controls=["mirrored poses", "sigma halved", "no derotation (turn)"])
+        src = {"dry_run": "deep/mflow.py RoomLooks: #26's synthetic room of M4's fixture planes along a line and an arc "
+                          "(R = 1.0 m), ray-cast (ss 2), noise of deep/straight.py DRY_NOISE; Chat sandbox, not gated"}
+    else:
+        for name, r128, r1024, ncache in (("straight", a.r128, a.r1024, a.n_cache),
+                                          ("turn", a.turn128, a.turn1024, a.turn_n_cache)):
+            from . import oracle as orc
+            _, L = orc.load(r128)
+            refs = asx.references(len(L))
+            l128, truth, fan, _ = e2e.render_path(r128, refs=refs)
+            l1024, _, _, _ = e2e.render_path(r1024, refs=refs)
+            paths[name] = (l1024, l128, truth, refs, _n_rows(ncache, refs), fan)
+        vals = dict(sd.PROFILES["ablation"]["values"])
+        na = "not applicable: no fusion, a per-pixel detector judged by D1 as declared on #38"
+        vals.update({"frames": 5, "frame_spacing_m": 0.01, "cell_m": na, "confirm_span_m": na, "confirm_rule": na,
+                     "gate_right": na, "gate_min_cells": na})
+        why = "MF1 reads the instantaneous change from the reference and the looks at +/-1 and +/-2 cm (P-D11, #38)"
+        dep = {"frames": why, "frame_spacing_m": why, **{k: "no fusion and no model: D1 is the check (#38)" for k in
+               ("cell_m", "confirm_span_m", "confirm_rule", "gate_right", "gate_min_cells")}}
+        std = sd.stamp("ablation", vals, dep, controls=["mirrored poses", "sigma halved", "no derotation (turn)"])
+        src = {"r128": a.r128, "r1024": a.r1024, "turn128": a.turn128, "turn1024": a.turn1024,
+               "n_cache": a.n_cache, "turn_n_cache": a.turn_n_cache}
+    out = {"command": "stage15", "settings": mf.SETTINGS, "standard": std, "sources": src, "paths": {}, "checks": []}
+    for name, (hi, lo, truth, refs, n_rows, fan) in paths.items():
+        snr = None
+        if not a.no_snr:
+            pth = {"128": (lo, truth, fan, refs, None), "1024": (hi, truth, fan, refs, None)}
+            snr = {j: v["snr"] for j, v in st.attributes(pth, refs).items()}
+            log(f"[stage15] {name}: gradient SNR along the trace ({_t.perf_counter() - t0:.0f} s)")
+        res = mf.evaluate_path(name, hi, lo, truth, refs, n_rows=n_rows, snr=snr, turn=(name == "turn"), log=log)
+        out["paths"][name] = res
+        out["checks"].append(res["D1"])
+    out.update({"seconds_total": round(_t.perf_counter() - t0, 1), "computed_by": git,
+                "machine": "Chat sandbox" if a.chat else "as run"})
+    for c in out["checks"]:
+        print(f"{PREFIX} {'PASS' if c['ok'] else 'FAIL'} {c['check']}: {c['value']}")
+        for k, v in c["controls_fail"].items():
+            print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} "
+                  f"({c['controls_value'].get(k)})")
+    for name, r in out["paths"].items():
+        ov = r["overall"]
+        print(f"{PREFIX} {name}: {ov['detected']} detected of {ov['ray_set_pixels']} ray-set pixels "
+              f"({ov['detected_share']:.3f}); calibrated {ov['calibrated']}, seeds right {ov['seed_right_10pc']}, "
+              f"median rel err {ov['seed_median_rel_err']}")
+        if "n_overlap" in r:
+            print(f"{PREFIX} {name}: N overlap {r['n_overlap']}")
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        f = Path(a.out) / ("stage15_dry.json" if a.dry_run else "stage15.json")
+        f.write_text(json.dumps(out, indent=1, default=float))
+        log(f"wrote {f}")
+    ok = all(c["ok"] and all(c["controls_fail"].values()) for c in out["checks"]) and not std["check_record"]
+    return 0 if ok else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m deep")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1043,8 +1156,24 @@ def main(argv=None) -> int:
     p.add_argument("--max-cells", type=int, default=60000)
     p.add_argument("--limit", type=int, default=None, help="the first n looks only, no orbit, no V1 (a preview)")
     p.add_argument("--best", action="store_true", help="x264 preset slow")
+    p = sub.add_parser("mflow-selftest", help="#38: Moebius Flow, MF0 (F1-F5) and MF1's unit tests (U1-U4), with controls")
+    p.add_argument("--cache", default="runs/stage15-dry", help="the synthetic room's renders (runs/, not committed)")
+    p.add_argument("--chat", action="store_true", help="say Chat sandbox in the record")
+    p.add_argument("--out", default=None)
+    p = sub.add_parser("stage15", help="#38: MF1, the detector and initializer on the straight path and the turn (D1)")
+    p.add_argument("--r128", default=None, help="R3's straight_long (128 spp): the truth and the second render")
+    p.add_argument("--r1024", default=None, help="R3's straight_long (1024 spp)")
+    p.add_argument("--turn128", default=None, help="R3's turn90 (128 spp)")
+    p.add_argument("--turn1024", default=None, help="R3's turn90 (1024 spp)")
+    p.add_argument("--n-cache", default=None, help="stage 11's cache (its N1024 rows)")
+    p.add_argument("--turn-n-cache", default=None, help="stage 14's turn cache (its N1024 rows)")
+    p.add_argument("--cache", default=None, help="the dry run's renders and N rows (runs/, not committed)")
+    p.add_argument("--no-snr", action="store_true", help="skip the gradient SNR classes")
+    p.add_argument("--dry-run", action="store_true", help="the synthetic room (Chat sandbox, not gated)")
+    p.add_argument("--chat", action="store_true", help="say Chat sandbox in the record")
+    p.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    return {"stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
+    return {"mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
             "stage5a": stage5a}[a.cmd](a)
 
 

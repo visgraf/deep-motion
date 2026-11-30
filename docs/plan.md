@@ -108,6 +108,34 @@ expansion at z = 0 and its opposite at ∞, and write ℓ = ln |z| = ln tan(ψ/2
   elliptic maps about the same fixed points into translations, which is the usual reading of Schwartz's retino-cortical
   log-polar map.
 
+**Möbius Flow** (P-D11, 2026-11-30; checks F1–F5 in [`deep/mflow.py`](../deep/mflow.py)). The traces work with the
+group: finite motions, which are Möbius maps only for rotations, so translations needed primitives. The flow works with
+its Lie algebra, where the structure is exact for every rigid motion and every smooth path. In the stereographic
+coordinate z, with frame (e1, e2, f) and the focus of expansion at 0 (e1 = left, e2 = up gives z = −z of
+`deep/moebius.py`):
+
+- *Any motion.* A head with angular velocity a and velocity v sees a point at inverse range ρ move by
+  ż = −½ [ρ P_v(z) − i P_a(z)], with P_w(z) = w_c − 2w₃z − w̄_c z² and w_c = w₁ + i w₂. Both terms are holomorphic
+  quadratics, generators in sl(2, ℂ): P_v the boost along v (hyperbolic), i P_a the rotation (elliptic). Each depth sees
+  its own infinitesimal Möbius map, and depth is one real coordinate on a known line of generators (F1).
+- *A planar path, head on the tangent,* per unit arc length: dz/ds = ρz − (κ(s)/2)(1 + z²), a real Riccati equation
+  with generator ½[[ρ, −κ], [κ, −ρ]] in sl(2, ℝ). The path enters only through its curvature (F2). Line, arc and pivot
+  are κ = 0, constant and ∞; primitives come back only as the osculating ones.
+- *The turn's instantaneous horopter.* The generator is hyperbolic for r < R and elliptic for r > R. Its fixed points
+  are the eye-level circle through the eye and the turn centre (r = R sin ψ) and the vertical turn axis (F3): the shape
+  of the binocular theoretical horopter, with the turn centre as fixation point.
+- *Detection.* The rotation carries no depth and is removed exactly; what changes is ΔI ≈ −ρ Δs ⟨∇I, Λ⟩, Λ = −½P_v.
+  Its square over the noise is the Fisher information for ρ from one step.
+- *Depth edges.* Möbius fields are the holomorphic ones, so ∂/∂z̄ removes every rotation:
+  ∂_z̄ ż = −½ (∂_z̄ρ) P_v (F4; Koenderink and van Doorn's deformation component).
+- *The aperture problem.* On a line, an edge parallel to the path stays in its epipolar plane; on a curve it does not.
+  In the plane of motion it stays blind on any planar path (F5).
+- *What it does not buy.* With known poses exact reprojection always works; the structure gives the exact split into
+  depth-free and depth-carrying motion, rotation-free quantities, closed forms in κ(s) and design rules. A1 showed that
+  one step is too imprecise as an estimate (12–16 % median at 2 cm on R1): precision comes from the length of a track.
+- *The stages.* MF1, the detector and initializer (#38); MF2, a causal inverse-depth tracker (oracle first, then
+  against N); MF3, depth edges ranged from each side, with occlusion predicted; MF4, a demo on the L-tour.
+
 **General paths.** A general path is approximated by a sequence of (κ, length) pieces, joined by clothoids later if
 curvature continuity matters. With known poses, a hypothesis's trace is exact on any path. The symmetry buys
 uniformity and legibility, not correctness. The integration window lives inside one piece, which reconciles the action
@@ -220,6 +248,13 @@ Later decisions, numbered P-D1, P-D2, …:
     extended to arcs first (#34), then the demo (D5).
 - **P-D10** (Luiz, 2026-11-21, in Chat; #34). Go on to D5 with G0 recorded as failed on its ζ bound alone; its cause is
   found, and its bound is not moved.
+- **P-D11** (Luiz, 2026-11-30, in Chat; #38). **From Möbius Traces to Möbius Flow.**
+  - **The idea** (Luiz): first detect the instantaneous changes that the head's motion makes in the images of a static
+    scene; they should give good trackable features for a sparse reconstruction.
+  - **The reading he accepted:** the flow detects features and initializes their depth; tracks along the path do the
+    estimating. The instantaneous change, once the rotation is removed exactly (a Möbius map), is the parallax alone.
+  - **First step: MF1,** the detector and initializer (#38), on R3's straight path and turn.
+  - **The next note:** the link between the turn's instantaneous horopter and binocular vision goes into it.
 
 ## The plan
 
