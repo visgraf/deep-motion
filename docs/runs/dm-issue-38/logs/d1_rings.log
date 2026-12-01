@@ -1,0 +1,54 @@
+2026-11-30T17:59:08-03:00 $ .venv/bin/python docs/runs/dm-issue-38/d1_rings.py --out docs/runs/dm-issue-38/d1_rings.txt (at b1ad874; the script uncommitted)
+[d1_rings] straight reference 50: 75343 detected
+[d1_rings] straight reference 60: 73095 detected
+[d1_rings] straight reference 70: 72752 detected
+[d1_rings] straight reference 80: 73643 detected
+[d1_rings] straight reference 90: 74092 detected
+[d1_rings] straight reference 100: 73793 detected
+[d1_rings] straight reference 110: 75368 detected
+[d1_rings] straight reference 120: 75719 detected
+[d1_rings] straight reference 130: 76637 detected
+[d1_rings] straight reference 140: 76942 detected
+[d1_rings] straight reference 150: 77613 detected
+[d1_rings] straight reference 160: 76599 detected
+== straight: calibrated share (detected) by the nearest depth edge (rows) and sector of psi (columns)
+| | 0-15 | 15-60 | 60-120 | 120-165 | 165-180 | all |
+|---|---|---|---|---|---|---|
+| edge within 2 px (D1's edge class) | - (0) | 0.674 (47,161) | 0.513 (119,638) | 0.616 (99,020) | 0.687 (166) | 0.580 (265,985) |
+| edge within 3-4 px | - (0) | 0.864 (89,497) | 0.711 (79,725) | 0.804 (65,253) | 0.455 (88) | 0.795 (234,563) |
+| edge within 5-7 px | 0.905 (1,501) | 0.923 (91,848) | 0.858 (47,283) | 0.928 (55,682) | 0.677 (155) | 0.909 (196,469) |
+| no edge within 7 px | 0.769 (9,608) | 0.897 (54,470) | 0.942 (110,413) | 0.936 (27,745) | 0.876 (2,343) | 0.921 (204,579) |
+| all | 0.788 (11,109) | 0.858 (282,976) | 0.736 (357,059) | 0.772 (247,700) | 0.840 (2,752) | 0.785 (901,596) |
+| beyond 2 px of any depth edge | 0.788 (11,109) | 0.895 (235,815) | 0.848 (237,421) | 0.875 (148,680) | 0.850 (2,586) | 0.871 (635,611) |
+| beyond 4 px of any depth edge | 0.788 (11,109) | 0.914 (146,318) | 0.917 (157,696) | 0.931 (83,427) | 0.863 (2,498) | 0.915 (401,048) |
+  edge within 2 px (D1's edge class): 0.295 of the detected, 0.576 of the misses
+  edge within 3-4 px: 0.260 of the detected, 0.248 of the misses
+  edge within 5-7 px: 0.218 of the detected, 0.093 of the misses
+  no edge within 7 px: 0.227 of the detected, 0.084 of the misses
+[d1_rings] turn reference 50: 74902 detected
+[d1_rings] turn reference 60: 76980 detected
+[d1_rings] turn reference 70: 78112 detected
+[d1_rings] turn reference 80: 78745 detected
+[d1_rings] turn reference 90: 81149 detected
+[d1_rings] turn reference 100: 79857 detected
+[d1_rings] turn reference 110: 81891 detected
+[d1_rings] turn reference 120: 81299 detected
+[d1_rings] turn reference 130: 83247 detected
+[d1_rings] turn reference 140: 81646 detected
+[d1_rings] turn reference 150: 81727 detected
+[d1_rings] turn reference 160: 80386 detected
+== turn: calibrated share (detected) by the nearest depth edge (rows) and sector of psi (columns)
+| | 0-15 | 15-60 | 60-120 | 120-165 | 165-180 | all |
+|---|---|---|---|---|---|---|
+| edge within 2 px (D1's edge class) | 0.868 (2,661) | 0.724 (30,827) | 0.624 (69,214) | 0.622 (72,181) | 0.615 (1,482) | 0.644 (176,365) |
+| edge within 3-4 px | 0.880 (2,850) | 0.865 (51,746) | 0.840 (91,140) | 0.820 (65,189) | 0.546 (1,109) | 0.839 (212,034) |
+| edge within 5-7 px | 0.889 (2,153) | 0.929 (115,196) | 0.925 (127,929) | 0.927 (62,139) | 0.716 (779) | 0.926 (308,196) |
+| no edge within 7 px | 0.848 (4,311) | 0.903 (97,934) | 0.912 (135,756) | 0.930 (24,854) | 0.872 (491) | 0.909 (263,346) |
+| all | 0.868 (11,975) | 0.888 (295,703) | 0.854 (424,039) | 0.798 (224,363) | 0.648 (3,861) | 0.850 (959,941) |
+| beyond 2 px of any depth edge | 0.867 (9,314) | 0.907 (264,876) | 0.898 (354,825) | 0.881 (152,182) | 0.669 (2,379) | 0.897 (783,576) |
+| beyond 4 px of any depth edge | 0.862 (6,464) | 0.917 (213,130) | 0.918 (263,685) | 0.928 (86,993) | 0.776 (1,270) | 0.918 (571,542) |
+  edge within 2 px (D1's edge class): 0.184 of the detected, 0.437 of the misses
+  edge within 3-4 px: 0.221 of the detected, 0.238 of the misses
+  edge within 5-7 px: 0.321 of the detected, 0.159 of the misses
+  no edge within 7 px: 0.274 of the detected, 0.166 of the misses
+2026-11-30T18:03:23-03:00 exit 0

@@ -1,0 +1,557 @@
+{
+ "command": "stage15",
+ "settings": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   1.0,
+   179.0
+  ],
+  "lat_max_deg": 70.0
+ },
+ "standard": {
+  "standard": "S2",
+  "profile": "dry",
+  "values": {
+   "scene": "synthetic room of M4's fixture planes, ray-cast",
+   "gated": false
+  },
+  "departures": {},
+  "standard_controls": [
+   "mirrored poses",
+   "sigma halved",
+   "no derotation (turn)"
+  ],
+  "check_record": []
+ },
+ "sources": {
+  "dry_run": "deep/mflow.py RoomLooks: #26's synthetic room of M4's fixture planes along a line and an arc (R = 1.0 m), ray-cast (ss 2), noise of deep/straight.py DRY_NOISE; Chat sandbox, not gated"
+ },
+ "paths": {
+  "straight": {
+   "references": [
+    50,
+    60
+   ],
+   "noise": [
+    {
+     "j": 50,
+     "sigma_b_median": 0.000919563861149089,
+     "gain_lo_over_hi": 0.9999323482124765,
+     "corr_1px": 0.8943659944462201
+    },
+    {
+     "j": 60,
+     "sigma_b_median": 0.0009164891469458239,
+     "gain_lo_over_hi": 0.9998109541987946,
+     "corr_1px": 0.8945984368345308
+    }
+   ],
+   "overall": {
+    "ray_set_pixels": 403152,
+    "detected": 66143,
+    "detected_share": 0.16406467039726952,
+    "calibrated": 0.6471584294634353,
+    "seed_right_10pc": 0.9065963140468379,
+    "seed_median_rel_err": 0.03520650319677765
+   },
+   "by_class": {
+    "sector": {
+     "0-15": {
+      "ray_set_pixels": 5648,
+      "detected": 2945,
+      "detected_share": 0.5214235127478754,
+      "calibrated": 0.8308998302207131,
+      "seed_right_10pc": 0.5853989813242785,
+      "seed_median_rel_err": 0.08121377373655991
+     },
+     "15-60": {
+      "ray_set_pixels": 90120,
+      "detected": 10878,
+      "detected_share": 0.12070572569906791,
+      "calibrated": 0.7149292149292149,
+      "seed_right_10pc": 0.9115646258503401,
+      "seed_median_rel_err": 0.029840645585157588
+     },
+     "60-120": {
+      "ray_set_pixels": 211616,
+      "detected": 34430,
+      "detected_share": 0.1627003629215182,
+      "calibrated": 0.5521638106302643,
+      "seed_right_10pc": 0.9543421434795236,
+      "seed_median_rel_err": 0.034111395594954796
+     },
+     "120-165": {
+      "ray_set_pixels": 90120,
+      "detected": 13218,
+      "detected_share": 0.1466711051930759,
+      "calibrated": 0.7026781661370858,
+      "seed_right_10pc": 0.9288848539869874,
+      "seed_median_rel_err": 0.03242511039075402
+     },
+     "165-180": {
+      "ray_set_pixels": 5648,
+      "detected": 4672,
+      "detected_share": 0.8271954674220963,
+      "calibrated": 0.9165239726027398,
+      "seed_right_10pc": 0.6825770547945206,
+      "seed_median_rel_err": 0.06284521978620833
+     }
+    },
+    "range": {
+     "< 1 m": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "1-2 m": {
+      "ray_set_pixels": 125438,
+      "detected": 25754,
+      "detected_share": 0.2053125847032,
+      "calibrated": 0.5747456705754446,
+      "seed_right_10pc": 0.9462607750252388,
+      "seed_median_rel_err": 0.034629639742572715
+     },
+     "2-3 m": {
+      "ray_set_pixels": 179822,
+      "detected": 18541,
+      "detected_share": 0.10310751743390686,
+      "calibrated": 0.5371339194218219,
+      "seed_right_10pc": 0.9755137263362278,
+      "seed_median_rel_err": 0.030495510990654617
+     },
+     ">= 3 m": {
+      "ray_set_pixels": 97892,
+      "detected": 21848,
+      "detected_share": 0.22318473419687002,
+      "calibrated": 0.8258879531307214,
+      "seed_right_10pc": 0.8013548150860491,
+      "seed_median_rel_err": 0.04239410820214451
+     }
+    },
+    "edge": {
+     "at a depth edge": {
+      "ray_set_pixels": 1936,
+      "detected": 17,
+      "detected_share": 0.00878099173553719,
+      "calibrated": 0.4117647058823529,
+      "seed_right_10pc": 0.29411764705882354,
+      "seed_median_rel_err": 0.2053551393780666
+     },
+     "interior": {
+      "ray_set_pixels": 401216,
+      "detected": 66126,
+      "detected_share": 0.16481396554474398,
+      "calibrated": 0.6472189456492151,
+      "seed_right_10pc": 0.9067537730998397,
+      "seed_median_rel_err": 0.03519656568166363
+     }
+    },
+    "snr": {
+     "< 1": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "1-3": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "3-10": {
+      "ray_set_pixels": 2670,
+      "detected": 699,
+      "detected_share": 0.26179775280898876,
+      "calibrated": 0.6838340486409156,
+      "seed_right_10pc": 0.8426323319027181,
+      "seed_median_rel_err": 0.0447988347689956
+     },
+     ">= 10": {
+      "ray_set_pixels": 400482,
+      "detected": 65444,
+      "detected_share": 0.16341308722988798,
+      "calibrated": 0.6467667013018764,
+      "seed_right_10pc": 0.9072795061426563,
+      "seed_median_rel_err": 0.035117983036447975
+     }
+    }
+   },
+   "calibrated_sigma_halved": 0.37558018233221957,
+   "controls": {
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    }
+   },
+   "n_overlap": {
+    "N accepted": 235335,
+    "N right": 235113,
+    "N accepted & detected": 42560,
+    "N right & detected": 42484,
+    "N accepted & not detected": 192775,
+    "N right & not detected": 192629,
+    "detected & N not accepted": 23583,
+    "seed right & N not accepted": 22277,
+    "N right share": 0.9990566639046465,
+    "N right share on detected": 0.9982142857142857,
+    "N right share off detected": 0.9992426403838672,
+    "seed right share where N does not accept": 0.9446211253869312
+   },
+   "D1": {
+    "check": "D1 (straight): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+    "ok": false,
+    "value": {
+     "overall": 0.6471584294634353,
+     "detected": 66143,
+     "sectors": {
+      "0-15": 0.8308998302207131,
+      "15-60": 0.7149292149292149,
+      "60-120": 0.5521638106302643,
+      "120-165": 0.7026781661370858,
+      "165-180": 0.9165239726027398
+     },
+     "sectors_unverified": []
+    },
+    "controls": {
+     "sigma halved": "overall < 80%",
+     "mirrored poses": "not >= 1000 features at >= 90%"
+    },
+    "controls_fail": {
+     "sigma halved": true,
+     "mirrored poses": true
+    },
+    "controls_value": {
+     "sigma halved": 0.37558018233221957,
+     "mirrored poses": {
+      "detected": 0,
+      "calibrated": null
+     }
+    }
+   },
+   "seconds": 53.1
+  },
+  "turn": {
+   "references": [
+    50,
+    60
+   ],
+   "noise": [
+    {
+     "j": 50,
+     "sigma_b_median": 0.0009195953226599445,
+     "gain_lo_over_hi": 0.9999135731219596,
+     "corr_1px": 0.8943679334131175
+    },
+    {
+     "j": 60,
+     "sigma_b_median": 0.0009165404879440725,
+     "gain_lo_over_hi": 0.999793516436421,
+     "corr_1px": 0.8945752410644344
+    }
+   ],
+   "overall": {
+    "ray_set_pixels": 403152,
+    "detected": 53713,
+    "detected_share": 0.13323262690002777,
+    "calibrated": 0.5589894438962635,
+    "seed_right_10pc": 0.8760449053301808,
+    "seed_median_rel_err": 0.04518358056882499
+   },
+   "by_class": {
+    "sector": {
+     "0-15": {
+      "ray_set_pixels": 5648,
+      "detected": 554,
+      "detected_share": 0.09808781869688385,
+      "calibrated": 0.8447653429602888,
+      "seed_right_10pc": 0.7184115523465704,
+      "seed_median_rel_err": 0.05924517734113566
+     },
+     "15-60": {
+      "ray_set_pixels": 90120,
+      "detected": 9703,
+      "detected_share": 0.10766755437194851,
+      "calibrated": 0.604039987632691,
+      "seed_right_10pc": 0.8974543955477687,
+      "seed_median_rel_err": 0.04068869314292001
+     },
+     "60-120": {
+      "ray_set_pixels": 211616,
+      "detected": 25133,
+      "detected_share": 0.11876701194616664,
+      "calibrated": 0.45000596824891576,
+      "seed_right_10pc": 0.877412167270123,
+      "seed_median_rel_err": 0.049665014220992454
+     },
+     "120-165": {
+      "ray_set_pixels": 90120,
+      "detected": 16900,
+      "detected_share": 0.1875277407900577,
+      "calibrated": 0.6681656804733728,
+      "seed_right_10pc": 0.8973372781065089,
+      "seed_median_rel_err": 0.03893470666493948
+     },
+     "165-180": {
+      "ray_set_pixels": 5648,
+      "detected": 1423,
+      "detected_share": 0.25194759206798867,
+      "calibrated": 0.7687983134223472,
+      "seed_right_10pc": 0.5144061841180604,
+      "seed_median_rel_err": 0.10027502468329297
+     }
+    },
+    "range": {
+     "< 1 m": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "1-2 m": {
+      "ray_set_pixels": 138285,
+      "detected": 19657,
+      "detected_share": 0.1421484615106483,
+      "calibrated": 0.46400773261433587,
+      "seed_right_10pc": 0.8555730782927201,
+      "seed_median_rel_err": 0.05075338247123029
+     },
+     "2-3 m": {
+      "ray_set_pixels": 163508,
+      "detected": 12326,
+      "detected_share": 0.07538469065733787,
+      "calibrated": 0.5201200713938017,
+      "seed_right_10pc": 0.90775596300503,
+      "seed_median_rel_err": 0.04028560520627533
+     },
+     ">= 3 m": {
+      "ray_set_pixels": 101359,
+      "detected": 21730,
+      "detected_share": 0.2143864876330666,
+      "calibrated": 0.6669581224114128,
+      "seed_right_10pc": 0.876576161988035,
+      "seed_median_rel_err": 0.04339546160776353
+     }
+    },
+    "edge": {
+     "at a depth edge": {
+      "ray_set_pixels": 2065,
+      "detected": 8,
+      "detected_share": 0.00387409200968523,
+      "calibrated": 0.75,
+      "seed_right_10pc": 0.875,
+      "seed_median_rel_err": 0.08216971381706084
+     },
+     "interior": {
+      "ray_set_pixels": 401087,
+      "detected": 53705,
+      "detected_share": 0.13389863047169318,
+      "calibrated": 0.5589609905967787,
+      "seed_right_10pc": 0.8760450609812866,
+      "seed_median_rel_err": 0.045181331456986884
+     }
+    },
+    "snr": {
+     "< 1": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "1-3": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "3-10": {
+      "ray_set_pixels": 3970,
+      "detected": 557,
+      "detected_share": 0.14030226700251888,
+      "calibrated": 0.6229802513464991,
+      "seed_right_10pc": 0.7755834829443446,
+      "seed_median_rel_err": 0.05526459806362438
+     },
+     ">= 10": {
+      "ray_set_pixels": 399182,
+      "detected": 53156,
+      "detected_share": 0.1331623169381385,
+      "calibrated": 0.5583189103770035,
+      "seed_right_10pc": 0.8770975995183987,
+      "seed_median_rel_err": 0.04508943852640751
+     }
+    }
+   },
+   "calibrated_sigma_halved": 0.30409770446633033,
+   "controls": {
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    },
+    "no derotation": {
+     "detected": 647,
+     "calibrated": 0.0
+    }
+   },
+   "n_overlap": {
+    "N accepted": 212315,
+    "N right": 212315,
+    "N accepted & detected": 31494,
+    "N right & detected": 31494,
+    "N accepted & not detected": 180821,
+    "N right & not detected": 180821,
+    "detected & N not accepted": 22219,
+    "seed right & N not accepted": 19087,
+    "N right share": 1.0,
+    "N right share on detected": 1.0,
+    "N right share off detected": 1.0,
+    "seed right share where N does not accept": 0.8590395607363067
+   },
+   "D1": {
+    "check": "D1 (turn): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+    "ok": false,
+    "value": {
+     "overall": 0.5589894438962635,
+     "detected": 53713,
+     "sectors": {
+      "15-60": 0.604039987632691,
+      "60-120": 0.45000596824891576,
+      "120-165": 0.6681656804733728,
+      "165-180": 0.7687983134223472
+     },
+     "sectors_unverified": [
+      "0-15"
+     ]
+    },
+    "controls": {
+     "sigma halved": "overall < 80%",
+     "mirrored poses": "not >= 1000 features at >= 90%",
+     "no derotation": "not >= 1000 features at >= 90%"
+    },
+    "controls_fail": {
+     "sigma halved": true,
+     "mirrored poses": true,
+     "no derotation": true
+    },
+    "controls_value": {
+     "sigma halved": 0.30409770446633033,
+     "mirrored poses": {
+      "detected": 0,
+      "calibrated": null
+     },
+     "no derotation": {
+      "detected": 647,
+      "calibrated": 0.0
+     }
+    }
+   },
+   "seconds": 99.3
+  }
+ },
+ "checks": [
+  {
+   "check": "D1 (straight): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": false,
+   "value": {
+    "overall": 0.6471584294634353,
+    "detected": 66143,
+    "sectors": {
+     "0-15": 0.8308998302207131,
+     "15-60": 0.7149292149292149,
+     "60-120": 0.5521638106302643,
+     "120-165": 0.7026781661370858,
+     "165-180": 0.9165239726027398
+    },
+    "sectors_unverified": []
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": true,
+    "mirrored poses": true
+   },
+   "controls_value": {
+    "sigma halved": 0.37558018233221957,
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    }
+   }
+  },
+  {
+   "check": "D1 (turn): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": false,
+   "value": {
+    "overall": 0.5589894438962635,
+    "detected": 53713,
+    "sectors": {
+     "15-60": 0.604039987632691,
+     "60-120": 0.45000596824891576,
+     "120-165": 0.6681656804733728,
+     "165-180": 0.7687983134223472
+    },
+    "sectors_unverified": [
+     "0-15"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 features at >= 90%",
+    "no derotation": "not >= 1000 features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": true,
+    "mirrored poses": true,
+    "no derotation": true
+   },
+   "controls_value": {
+    "sigma halved": 0.30409770446633033,
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    },
+    "no derotation": {
+     "detected": 647,
+     "calibrated": 0.0
+    }
+   }
+  }
+ ],
+ "seconds_total": 1244.2,
+ "computed_by": {
+  "deep-motion": {
+   "commit": "8f8eca4acaedf3896fa0112ae5c4da078aea0d62",
+   "clean": true
+  }
+ },
+ "machine": "Chat sandbox"
+}

@@ -1,0 +1,597 @@
+{
+ "command": "stage15",
+ "variant": "b",
+ "settings": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   15.0,
+   165.0
+  ],
+  "lat_max_deg": 70.0,
+  "edge_zone": true,
+  "edge_jump_half": 4,
+  "edge_ratio": 1.1,
+  "edge_bound_z": 2.0,
+  "edge_zone_px": 12
+ },
+ "standard": {
+  "standard": "S2",
+  "profile": "dry",
+  "values": {
+   "scene": "synthetic room of M4's fixture planes, ray-cast",
+   "gated": false,
+   "psi_deg": [
+    15.0,
+    165.0
+   ]
+  },
+  "departures": {},
+  "standard_controls": [
+   "mirrored poses",
+   "sigma halved",
+   "no derotation (turn)"
+  ],
+  "check_record": []
+ },
+ "sources": {
+  "dry_run": "deep/mflow.py RoomLooks: #26's synthetic room of M4's fixture planes along a line and an arc (R = 1.0 m), ray-cast (ss 2), noise of deep/straight.py DRY_NOISE; Chat sandbox, not gated"
+ },
+ "roles": {
+  "straight": "dry run (synthetic room, not gated)",
+  "turn": "dry run (synthetic room, not gated)"
+ },
+ "paths": {
+  "straight": {
+   "references": [
+    50,
+    60
+   ],
+   "noise": [
+    {
+     "j": 50,
+     "sigma_b_median": 0.000919563861149089,
+     "gain_lo_over_hi": 0.9999323482124765,
+     "corr_1px": 0.8943659944462201
+    },
+    {
+     "j": 60,
+     "sigma_b_median": 0.0009164891469458239,
+     "gain_lo_over_hi": 0.9998109541987946,
+     "corr_1px": 0.8945984368345308
+    }
+   ],
+   "overall": {
+    "ray_set_pixels": 391856,
+    "detected": 84171,
+    "detected_share": 0.21480084520844392,
+    "calibrated": 0.9524182913354956,
+    "seed_right_10pc": 0.9949626355870786,
+    "seed_median_rel_err": 0.01307848189108074
+   },
+   "by_class": {
+    "sector": {
+     "0-15": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "15-60": {
+      "ray_set_pixels": 90120,
+      "detected": 11176,
+      "detected_share": 0.12401242787394585,
+      "calibrated": 0.9313707945597709,
+      "seed_right_10pc": 0.982193987115247,
+      "seed_median_rel_err": 0.014898800421036418
+     },
+     "60-120": {
+      "ray_set_pixels": 211616,
+      "detected": 62428,
+      "detected_share": 0.29500604869197034,
+      "calibrated": 0.9604344204523612,
+      "seed_right_10pc": 0.9991830588838342,
+      "seed_median_rel_err": 0.012536313184428272
+     },
+     "120-165": {
+      "ray_set_pixels": 90120,
+      "detected": 10567,
+      "detected_share": 0.11725477141588993,
+      "calibrated": 0.9273209047033216,
+      "seed_right_10pc": 0.9835336424718463,
+      "seed_median_rel_err": 0.015255187132967585
+     },
+     "165-180": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     }
+    },
+    "range": {
+     "< 1 m": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "1-2 m": {
+      "ray_set_pixels": 124425,
+      "detected": 55530,
+      "detected_share": 0.44629294755877036,
+      "calibrated": 0.9652260039618225,
+      "seed_right_10pc": 0.9992436520799568,
+      "seed_median_rel_err": 0.012394781088444273
+     },
+     "2-3 m": {
+      "ray_set_pixels": 179822,
+      "detected": 22134,
+      "detected_share": 0.12308838740532305,
+      "calibrated": 0.9423963133640553,
+      "seed_right_10pc": 0.9988253365862474,
+      "seed_median_rel_err": 0.013086945090171942
+     },
+     ">= 3 m": {
+      "ray_set_pixels": 87609,
+      "detected": 6507,
+      "detected_share": 0.07427319111050235,
+      "calibrated": 0.8772091593668357,
+      "seed_right_10pc": 0.9452896880282773,
+      "seed_median_rel_err": 0.02365184156267408
+     }
+    },
+    "edge": {
+     "at a depth edge": {
+      "ray_set_pixels": 1512,
+      "detected": 0,
+      "detected_share": 0.0,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "interior": {
+      "ray_set_pixels": 390344,
+      "detected": 84171,
+      "detected_share": 0.21563287766687844,
+      "calibrated": 0.9524182913354956,
+      "seed_right_10pc": 0.9949626355870786,
+      "seed_median_rel_err": 0.01307848189108074
+     }
+    }
+   },
+   "calibrated_sigma_halved": 0.7100664124223307,
+   "controls": {
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    }
+   },
+   "n_overlap": {
+    "N accepted": 235335,
+    "N right": 235113,
+    "N accepted & detected": 47246,
+    "N right & detected": 47246,
+    "N accepted & not detected": 188089,
+    "N right & not detected": 187867,
+    "detected & N not accepted": 36925,
+    "seed right & N not accepted": 36872,
+    "N right share": 0.9990566639046465,
+    "N right share on detected": 1.0,
+    "N right share off detected": 0.9988197076915716,
+    "seed right share where N does not accept": 0.9985646580907245
+   },
+   "D1": {
+    "check": "D1 (straight): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+    "ok": true,
+    "value": {
+     "overall": 0.9524182913354956,
+     "detected": 84171,
+     "sectors": {
+      "15-60": 0.9313707945597709,
+      "60-120": 0.9604344204523612,
+      "120-165": 0.9273209047033216
+     },
+     "sectors_unverified": [
+      "0-15",
+      "165-180"
+     ]
+    },
+    "controls": {
+     "sigma halved": "overall < 80%",
+     "mirrored poses": "not >= 1000 features at >= 90%"
+    },
+    "controls_fail": {
+     "sigma halved": true,
+     "mirrored poses": true
+    },
+    "controls_value": {
+     "sigma halved": 0.7100664124223307,
+     "mirrored poses": {
+      "detected": 0,
+      "calibrated": null
+     }
+    }
+   },
+   "E1": {
+    "check": "E1 (straight): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps",
+    "ok": true,
+    "value": {
+     "removed": 17135,
+     "kept": 84171,
+     "before": 101306,
+     "miss_rate_removed": 0.15161949226728919,
+     "miss_rate_kept": 0.0475817086645044,
+     "ratio": 3.186507935987515
+    },
+    "control": "as many removed at random within each sector (ratio < 2)",
+    "control_fails": true,
+    "control_value": {
+     "miss_rate_removed": 0.07855266997373796,
+     "miss_rate_kept": 0.062456190374356964,
+     "ratio": 1.2577243264902982
+    }
+   },
+   "seconds": 64.7,
+   "role": "dry run (synthetic room, not gated)",
+   "figure": {
+    "reference": 60,
+    "file": "stage15b_dry_straight.png"
+   }
+  },
+  "turn": {
+   "references": [
+    50,
+    60
+   ],
+   "noise": [
+    {
+     "j": 50,
+     "sigma_b_median": 0.0009195953226599445,
+     "gain_lo_over_hi": 0.9999135731219596,
+     "corr_1px": 0.8943679334131175
+    },
+    {
+     "j": 60,
+     "sigma_b_median": 0.0009165404879440725,
+     "gain_lo_over_hi": 0.999793516436421,
+     "corr_1px": 0.8945752410644344
+    }
+   ],
+   "overall": {
+    "ray_set_pixels": 391856,
+    "detected": 103991,
+    "detected_share": 0.2653806500347066,
+    "calibrated": 0.9584867921262417,
+    "seed_right_10pc": 0.9954803781096441,
+    "seed_median_rel_err": 0.012848598755110352
+   },
+   "by_class": {
+    "sector": {
+     "0-15": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "15-60": {
+      "ray_set_pixels": 90120,
+      "detected": 14242,
+      "detected_share": 0.15803373280071017,
+      "calibrated": 0.9523241117820531,
+      "seed_right_10pc": 0.9917848616767307,
+      "seed_median_rel_err": 0.012855148688601492
+     },
+     "60-120": {
+      "ray_set_pixels": 211616,
+      "detected": 75524,
+      "detected_share": 0.3568917284137305,
+      "calibrated": 0.963905513479159,
+      "seed_right_10pc": 0.9989672157195064,
+      "seed_median_rel_err": 0.012201164752043414
+     },
+     "120-165": {
+      "ray_set_pixels": 90120,
+      "detected": 14225,
+      "detected_share": 0.1578450954283178,
+      "calibrated": 0.9358875219683656,
+      "seed_right_10pc": 0.9806678383128296,
+      "seed_median_rel_err": 0.017279132208071202
+     },
+     "165-180": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     }
+    },
+    "range": {
+     "< 1 m": {
+      "ray_set_pixels": 0,
+      "detected": 0,
+      "detected_share": null,
+      "calibrated": null,
+      "seed_right_10pc": null,
+      "seed_median_rel_err": null
+     },
+     "1-2 m": {
+      "ray_set_pixels": 137684,
+      "detected": 62765,
+      "detected_share": 0.4558627000958717,
+      "calibrated": 0.9649804827531268,
+      "seed_right_10pc": 0.9993308372500598,
+      "seed_median_rel_err": 0.012092771549382486
+     },
+     "2-3 m": {
+      "ray_set_pixels": 161860,
+      "detected": 25116,
+      "detected_share": 0.15517113554924009,
+      "calibrated": 0.9511068641503424,
+      "seed_right_10pc": 0.9981684981684982,
+      "seed_median_rel_err": 0.012620574234273207
+     },
+     ">= 3 m": {
+      "ray_set_pixels": 92312,
+      "detected": 16110,
+      "detected_share": 0.17451685588005894,
+      "calibrated": 0.9446927374301676,
+      "seed_right_10pc": 0.9762880198634388,
+      "seed_median_rel_err": 0.017350254462381642
+     }
+    },
+    "edge": {
+     "at a depth edge": {
+      "ray_set_pixels": 1659,
+      "detected": 1,
+      "detected_share": 0.0006027727546714888,
+      "calibrated": 0.0,
+      "seed_right_10pc": 1.0,
+      "seed_median_rel_err": 0.11848604110414462
+     },
+     "interior": {
+      "ray_set_pixels": 390197,
+      "detected": 103990,
+      "detected_share": 0.2665064057386397,
+      "calibrated": 0.9584960092316569,
+      "seed_right_10pc": 0.9954803346475622,
+      "seed_median_rel_err": 0.012848403954744292
+     }
+    }
+   },
+   "calibrated_sigma_halved": 0.7317267840486196,
+   "controls": {
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    },
+    "no derotation": {
+     "detected": 10900,
+     "calibrated": 0.0
+    }
+   },
+   "n_overlap": {
+    "N accepted": 212315,
+    "N right": 212315,
+    "N accepted & detected": 62171,
+    "N right & detected": 62171,
+    "N accepted & not detected": 150144,
+    "N right & not detected": 150144,
+    "detected & N not accepted": 41820,
+    "seed right & N not accepted": 41646,
+    "N right share": 1.0,
+    "N right share on detected": 1.0,
+    "N right share off detected": 1.0,
+    "seed right share where N does not accept": 0.9958393113342898
+   },
+   "D1": {
+    "check": "D1 (turn): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+    "ok": true,
+    "value": {
+     "overall": 0.9584867921262417,
+     "detected": 103991,
+     "sectors": {
+      "15-60": 0.9523241117820531,
+      "60-120": 0.963905513479159,
+      "120-165": 0.9358875219683656
+     },
+     "sectors_unverified": [
+      "0-15",
+      "165-180"
+     ]
+    },
+    "controls": {
+     "sigma halved": "overall < 80%",
+     "mirrored poses": "not >= 1000 features at >= 90%",
+     "no derotation": "not >= 1000 features at >= 90%"
+    },
+    "controls_fail": {
+     "sigma halved": true,
+     "mirrored poses": true,
+     "no derotation": true
+    },
+    "controls_value": {
+     "sigma halved": 0.7317267840486196,
+     "mirrored poses": {
+      "detected": 0,
+      "calibrated": null
+     },
+     "no derotation": {
+      "detected": 10900,
+      "calibrated": 0.0
+     }
+    }
+   },
+   "E1": {
+    "check": "E1 (turn): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps",
+    "ok": true,
+    "value": {
+     "removed": 17467,
+     "kept": 103991,
+     "before": 121458,
+     "miss_rate_removed": 0.11621915612297475,
+     "miss_rate_kept": 0.041513207873758305,
+     "ratio": 2.7995705963364066
+    },
+    "control": "as many removed at random within each sector (ratio < 2)",
+    "control_fails": true,
+    "control_value": {
+     "miss_rate_removed": 0.06251789087994504,
+     "miss_rate_kept": 0.05053321922089411,
+     "ratio": 1.2371642227395556
+    }
+   },
+   "seconds": 96.6,
+   "role": "dry run (synthetic room, not gated)",
+   "figure": {
+    "reference": 60,
+    "file": "stage15b_dry_turn.png"
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "D1 (straight): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": true,
+   "value": {
+    "overall": 0.9524182913354956,
+    "detected": 84171,
+    "sectors": {
+     "15-60": 0.9313707945597709,
+     "60-120": 0.9604344204523612,
+     "120-165": 0.9273209047033216
+    },
+    "sectors_unverified": [
+     "0-15",
+     "165-180"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": true,
+    "mirrored poses": true
+   },
+   "controls_value": {
+    "sigma halved": 0.7100664124223307,
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "E1 (straight): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps",
+   "ok": true,
+   "value": {
+    "removed": 17135,
+    "kept": 84171,
+    "before": 101306,
+    "miss_rate_removed": 0.15161949226728919,
+    "miss_rate_kept": 0.0475817086645044,
+    "ratio": 3.186507935987515
+   },
+   "control": "as many removed at random within each sector (ratio < 2)",
+   "control_fails": true,
+   "control_value": {
+    "miss_rate_removed": 0.07855266997373796,
+    "miss_rate_kept": 0.062456190374356964,
+    "ratio": 1.2577243264902982
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "D1 (turn): >= 90% of the detected features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": true,
+   "value": {
+    "overall": 0.9584867921262417,
+    "detected": 103991,
+    "sectors": {
+     "15-60": 0.9523241117820531,
+     "60-120": 0.963905513479159,
+     "120-165": 0.9358875219683656
+    },
+    "sectors_unverified": [
+     "0-15",
+     "165-180"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 features at >= 90%",
+    "no derotation": "not >= 1000 features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": true,
+    "mirrored poses": true,
+    "no derotation": true
+   },
+   "controls_value": {
+    "sigma halved": 0.7317267840486196,
+    "mirrored poses": {
+     "detected": 0,
+     "calibrated": null
+    },
+    "no derotation": {
+     "detected": 10900,
+     "calibrated": 0.0
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "E1 (turn): the features the edge zone removes miss D1's interval at >= 2 x the rate of the features it keeps",
+   "ok": true,
+   "value": {
+    "removed": 17467,
+    "kept": 103991,
+    "before": 121458,
+    "miss_rate_removed": 0.11621915612297475,
+    "miss_rate_kept": 0.041513207873758305,
+    "ratio": 2.7995705963364066
+   },
+   "control": "as many removed at random within each sector (ratio < 2)",
+   "control_fails": true,
+   "control_value": {
+    "miss_rate_removed": 0.06251789087994504,
+    "miss_rate_kept": 0.05053321922089411,
+    "ratio": 1.2371642227395556
+   },
+   "role": "dry run (synthetic room, not gated)"
+  }
+ ],
+ "seconds_total": 210.0,
+ "computed_by": {
+  "deep-motion": {
+   "commit": "edce5b98b68385eecad1e1f630135a36a023301f",
+   "clean": true
+  }
+ },
+ "machine": "Chat sandbox"
+}

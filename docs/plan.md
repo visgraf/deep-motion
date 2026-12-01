@@ -108,6 +108,34 @@ expansion at z = 0 and its opposite at ∞, and write ℓ = ln |z| = ln tan(ψ/2
   elliptic maps about the same fixed points into translations, which is the usual reading of Schwartz's retino-cortical
   log-polar map.
 
+**Möbius Flow** (P-D11, 2026-11-30; checks F1–F5 in [`deep/mflow.py`](../deep/mflow.py)). The traces work with the
+group: finite motions, which are Möbius maps only for rotations, so translations needed primitives. The flow works with
+its Lie algebra, where the structure is exact for every rigid motion and every smooth path. In the stereographic
+coordinate z, with frame (e1, e2, f) and the focus of expansion at 0 (e1 = left, e2 = up gives z = −z of
+`deep/moebius.py`):
+
+- *Any motion.* A head with angular velocity a and velocity v sees a point at inverse range ρ move by
+  ż = −½ [ρ P_v(z) − i P_a(z)], with P_w(z) = w_c − 2w₃z − w̄_c z² and w_c = w₁ + i w₂. Both terms are holomorphic
+  quadratics, generators in sl(2, ℂ): P_v the boost along v (hyperbolic), i P_a the rotation (elliptic). Each depth sees
+  its own infinitesimal Möbius map, and depth is one real coordinate on a known line of generators (F1).
+- *A planar path, head on the tangent,* per unit arc length: dz/ds = ρz − (κ(s)/2)(1 + z²), a real Riccati equation
+  with generator ½[[ρ, −κ], [κ, −ρ]] in sl(2, ℝ). The path enters only through its curvature (F2). Line, arc and pivot
+  are κ = 0, constant and ∞; primitives come back only as the osculating ones.
+- *The turn's instantaneous horopter.* The generator is hyperbolic for r < R and elliptic for r > R. Its fixed points
+  are the eye-level circle through the eye and the turn centre (r = R sin ψ) and the vertical turn axis (F3): the shape
+  of the binocular theoretical horopter, with the turn centre as fixation point.
+- *Detection.* The rotation carries no depth and is removed exactly; what changes is ΔI ≈ −ρ Δs ⟨∇I, Λ⟩, Λ = −½P_v.
+  Its square over the noise is the Fisher information for ρ from one step.
+- *Depth edges.* Möbius fields are the holomorphic ones, so ∂/∂z̄ removes every rotation:
+  ∂_z̄ ż = −½ (∂_z̄ρ) P_v (F4; Koenderink and van Doorn's deformation component).
+- *The aperture problem.* On a line, an edge parallel to the path stays in its epipolar plane; on a curve it does not.
+  In the plane of motion it stays blind on any planar path (F5).
+- *What it does not buy.* With known poses exact reprojection always works; the structure gives the exact split into
+  depth-free and depth-carrying motion, rotation-free quantities, closed forms in κ(s) and design rules. A1 showed that
+  one step is too imprecise as an estimate (12–16 % median at 2 cm on R1): precision comes from the length of a track.
+- *The stages.* MF1, the detector and initializer (#38); MF2, a causal inverse-depth tracker (oracle first, then
+  against N); MF3, depth edges ranged from each side, with occlusion predicted; MF4, a demo on the L-tour.
+
 **General paths.** A general path is approximated by a sequence of (κ, length) pieces, joined by clothoids later if
 curvature continuity matters. With known poses, a hypothesis's trace is exact on any path. The symmetry buys
 uniformity and legibility, not correctness. The integration window lives inside one piece, which reconciles the action
@@ -220,6 +248,39 @@ Later decisions, numbered P-D1, P-D2, …:
     extended to arcs first (#34), then the demo (D5).
 - **P-D10** (Luiz, 2026-11-21, in Chat; #34). Go on to D5 with G0 recorded as failed on its ζ bound alone; its cause is
   found, and its bound is not moved.
+- **P-D11** (Luiz, 2026-11-30, in Chat; #38). **From Möbius Traces to Möbius Flow.**
+  - **The idea** (Luiz): first detect the instantaneous changes that the head's motion makes in the images of a static
+    scene; they should give good trackable features for a sparse reconstruction.
+  - **The reading he accepted:** the flow detects features and initializes their depth; tracks along the path do the
+    estimating. The instantaneous change, once the rotation is removed exactly (a Möbius map), is the parallax alone.
+  - **First step: MF1,** the detector and initializer (#38), on R3's straight path and turn.
+  - **The next note:** the link between the turn's instantaneous horopter and binocular vision goes into it.
+- **P-D12** (Luiz, 2026-11-30, on #38). MF1's amendments, made after the dry run and before any Classroom data, are
+  accepted:
+  - two Gauss–Newton steps at the exact projection for the current ρ̂;
+  - Keys' bicubic sampling;
+  - a model term of 1.5 % of ρ̂ in σ̂;
+  - the unit tests on a room band-limited in the image.
+
+  Code's run (about 15–30 min of CPU, estimated) is approved. If D1 fails in the cones near the heading, the remedy (a
+  model term in pixels, or S2's ray set from ψ ≥ 15°) is chosen after the Classroom numbers.
+- **P-D13** (Luiz, 2026-11-30, in Chat, after stage 15's Classroom run; #38, #39). He accepted Chat's three recommendations:
+  - **the heading cones:** S2's ray set narrowed to ψ 15–165° (declared on #39);
+  - **foreground fattening:** an edge zone taken from the flow's own estimates now (MF1b), and shiftable windows later
+    (MF3) to win the edges back;
+  - **validation:** MF1b is judged on a fresh Classroom path, declared before its data. R3, already seen, serves
+    development.
+- **P-D14** (Luiz, 2026-11-30 and 2026-12-01, in Chat; #39). **MF1 closes; MF2 is next.**
+  - **Accepted:** stages 15 and 15b. `experiment/p16-mflow` merges into `main` by PR.
+  - **Next:** MF2, the tracker, before MF3, which wins back the edges.
+  - **MF2's form, as proposed on #39:**
+    - each kept seed (ρ̂, σ̂) is followed causally along the path at doubling baselines;
+    - each step is a 1-D search within the prediction's ±2.5σ, sampled at the exact projection;
+    - depth is updated by an inverse-depth filter;
+    - a track ends where its photometric consistency breaks;
+    - the oracle first, then the real images on S2's footing (R3 for development, the fresh path for validation).
+  - **Amended on 2026-12-01:** the second rendered scene (other ranges, materials and clutter) waits until the method is
+    tuned and its performance clearly assessed. Until then, generality beyond the Classroom is not claimed.
 
 ## The plan
 
@@ -1232,3 +1293,78 @@ is 97.76 % right on 272,609 cells, against 97.60 % on the 328,313 cells from win
 - **By sector:** about 99 % right in 15–60°, 96.2–96.7 % at the sides (60–165°), where #26 located N's weakness.
 
 **The files:** the RGB match video, the error video and three PLY files stay on the workstation (`runs/demo5-classroom/`).
+
+### Stage 15 (MF1): Möbius Flow's detector and initializer on R3 (#38)
+
+**The method** (`deep/mflow.py`): the change between the looks at ±1 and ±2 cm after exact derotation, two Gauss–Newton
+steps at the exact projection for the current ρ̂, and σ̂ from the measured noise plus a 1.5 % model term. The amendments
+were made after the dry run and before any Classroom data (P-D12).
+
+**Chat sandbox** (records in `docs/runs/dm-issue-38/`):
+- MF0's identities F1–F5 and the unit tests U1–U3 pass, each with a control that fails.
+- U4 fails at a 16× stress noise level (+2.5 %) and passes at the run's levels.
+- The dry run on the synthetic rooms gave 27–31 % of the ray set as features, the seeds' median error at 1.4–1.5 %,
+  and 93–95 % calibrated; it missed D1 in the cones near the heading and behind.
+
+**The Classroom** (measured, Code, workstation, at `b1ad874`; record `stage15.json` at `e2c9420`; 8.5 min):
+
+| | straight | turn |
+|---|---|---|
+| features (share of the ray set) | 901,596 (38.4 %) | 959,941 (40.8 %) |
+| D1: calibrated (bar 90 %) | **78.5 %, fails** | **85.0 %, fails** |
+| beyond 4 px of any depth edge (diagnostic, truth) | 91.5 % | 91.8 % |
+| seeds' median \|error\|, within ±10 % | 8.9 %, 61.7 % | 7.8 %, 64.5 % |
+| N's accepted anchors MF1 detects (N right on them / on the rest) | 74.1 % (98.4 / 96.4 %) | 74.8 % (99.2 / 98.1 %) |
+| MF1's features beyond N's (seeds right) | 678,152 (60.2 %) | 768,659 (62.2 %) |
+
+Every control fails as it must.
+
+**Reading (Chat, on #38):**
+- **Where a window sees one parallax, MF1 is honest.** Beyond 4 px of a depth edge and outside the cones, 91.4–93.1 %
+  of the features are calibrated by sector, and z has a robust sd of 0.92–1.03. The 1024- and 128-spp renders agree
+  within their noise on 93–94 %.
+- **The seeds' error is mostly noise, by design.** Detection admits σ̂ up to ρ̂/3; away from edges the error falls with
+  ρ̂/σ̂ as predicted, from 15 % to 2 %.
+- **The failure is foreground fattening.** The footprint of about ±6 px straddles occluding contours, and the far side
+  reads the near ρ (+9.5 % at edges). In the Classroom, 40–56 % of the features lie within 4 px of a depth edge; the
+  synthetic rooms had almost none, so the dry run could not show it.
+- **The lamps** (+35 %) are probably the extreme case; the mechanism is not verified.
+- **The heading cones** fail on their own (77.6–86.3 % away from edges).
+- **Next:** MF1b (#39, P-D13).
+
+### Stage 15b (MF1b): the edge zone and ψ 15–165°, validated on a fresh path (#39)
+
+**The rules** (P-D13; declared on #39 before the fresh path had data; `mflow.SETTINGS_B`):
+- MF1 as at #38, with S2's ray set narrowed to ψ 15–165°.
+- **An edge zone from the flow's own estimates:** a jump is two detected features within 9×9 px whose bounds
+  ρ̂ ∓ 2σ̂ differ by more than 1.10; features within 12 px of a jump are rejected.
+- **The fresh path,** `turn90_right` from (−2.1, −0.6), was chosen by Code before any of its data and rendered at 1024
+  and 128 spp: the left aisle, turning into the front-left, 0.34 m from the wall. R3 was development.
+
+**Chat sandbox:** U5 passes; the dry run gave D1 95.2 % and 95.8 %, and E1 3.2 and 2.8.
+
+**The Classroom** (measured, Code, workstation, at `bda9080`; record `stage15b.json` at `61a4a0b`):
+
+| | **fresh (validation)** | R3 straight (development) | R3 turn (development) |
+|---|---|---|---|
+| D1b: calibrated (bar 90 %); 15–60 / 60–120 / 120–165° | **94.2 %**; 95.5 / 93.1 / 95.7 % | 95.0 %; 96.5 / 93.6 / 96.1 % | 95.0 %; 96.1 / 94.4 / 95.2 % |
+| E1: miss rate removed / kept (control) | **16.3 / 5.8 % = 2.83** (0.98) | 5.04 (0.98) | 3.45 (1.01) |
+| features kept (share of the ray set) | 284,640 (12.2 %) | 154,929 (6.8 %) | 183,960 (8.0 %) |
+| removed by the zone (misses among them, of all misses) | 74.6 % (89.2 %) | 82.5 % (96.0 %) | 80.5 % (93.4 %) |
+| seeds' median \|error\|, within ±10 % | 3.6 %, 84.1 % | 5.6 %, 74.6 % | 5.8 %, 72.7 % |
+
+Every control fails as it must.
+
+**Reported, not gated:**
+- Under 90 % on the fresh path: ≥ 3 m (88.3 %) and gradient SNR ≥ 10 (89.8 %).
+- The zone removes 95–99.6 % of the lamps' features; those kept are under 0.4 % of all kept.
+- On R3, N's accepted anchors that MF1b keeps are 99.8 % right; MF1b's features beyond N's have seeds right ~70 %
+  of the time.
+
+**Reading (Chat, on #39):**
+- **MF1's question is answered.** The instantaneous change, after exact derotation, gives features whose initial depths
+  are honest, on data the rules never saw and on a line, a left turn and a right turn.
+- **The price is coverage.** The zone keeps 13,000–24,000 seeds per reference: ample for a sparse reconstruction, but it
+  throws away three good seeds in four, and nearly every edge. Winning them back is MF3's.
+- **The seeds are starting points, not estimates.** Precision is the tracker's (MF2).
+

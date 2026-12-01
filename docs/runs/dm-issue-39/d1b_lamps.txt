@@ -1,0 +1,51 @@
+[d1b_lamps] straight reference 50: 11209 kept, 0 near a lamp
+[d1b_lamps] straight reference 60: 11553 kept, 22 near a lamp
+[d1b_lamps] straight reference 70: 11072 kept, 0 near a lamp
+[d1b_lamps] straight reference 80: 9485 kept, 13 near a lamp
+[d1b_lamps] straight reference 90: 11524 kept, 8 near a lamp
+[d1b_lamps] straight reference 100: 12408 kept, 24 near a lamp
+[d1b_lamps] straight reference 110: 13620 kept, 15 near a lamp
+[d1b_lamps] straight reference 120: 14604 kept, 1 near a lamp
+[d1b_lamps] straight reference 130: 15053 kept, 0 near a lamp
+[d1b_lamps] straight reference 140: 13212 kept, 0 near a lamp
+[d1b_lamps] straight reference 150: 14648 kept, 0 near a lamp
+[d1b_lamps] straight reference 160: 16541 kept, 0 near a lamp
+== straight: lamp plateau (median over the references) 2.561
+  before, near a lamp: 23,679 features, calibrated 0.333
+  before, not: 864,056 features, calibrated 0.797
+  kept, near a lamp: 83 features, calibrated 0.096
+  kept, not: 154,846 features, calibrated 0.951
+[d1b_lamps] turn reference 50: 13568 kept, 28 near a lamp
+[d1b_lamps] turn reference 60: 13433 kept, 1 near a lamp
+[d1b_lamps] turn reference 70: 22287 kept, 0 near a lamp
+[d1b_lamps] turn reference 80: 16763 kept, 7 near a lamp
+[d1b_lamps] turn reference 90: 18054 kept, 67 near a lamp
+[d1b_lamps] turn reference 100: 16556 kept, 0 near a lamp
+[d1b_lamps] turn reference 110: 16830 kept, 119 near a lamp
+[d1b_lamps] turn reference 120: 14056 kept, 0 near a lamp
+[d1b_lamps] turn reference 130: 12256 kept, 114 near a lamp
+[d1b_lamps] turn reference 140: 13971 kept, 0 near a lamp
+[d1b_lamps] turn reference 150: 13799 kept, 51 near a lamp
+[d1b_lamps] turn reference 160: 12387 kept, 0 near a lamp
+== turn: lamp plateau (median over the references) 2.68
+  before, near a lamp: 22,670 features, calibrated 0.366
+  before, not: 921,435 features, calibrated 0.863
+  kept, near a lamp: 387 features, calibrated 0.320
+  kept, not: 183,573 features, calibrated 0.951
+[d1b_lamps] fresh reference 50: 23611 kept, 0 near a lamp
+[d1b_lamps] fresh reference 60: 22787 kept, 102 near a lamp
+[d1b_lamps] fresh reference 70: 22387 kept, 88 near a lamp
+[d1b_lamps] fresh reference 80: 26645 kept, 21 near a lamp
+[d1b_lamps] fresh reference 90: 28312 kept, 45 near a lamp
+[d1b_lamps] fresh reference 100: 27578 kept, 32 near a lamp
+[d1b_lamps] fresh reference 110: 24295 kept, 26 near a lamp
+[d1b_lamps] fresh reference 120: 25787 kept, 97 near a lamp
+[d1b_lamps] fresh reference 130: 22128 kept, 95 near a lamp
+[d1b_lamps] fresh reference 140: 22744 kept, 94 near a lamp
+[d1b_lamps] fresh reference 150: 19191 kept, 149 near a lamp
+[d1b_lamps] fresh reference 160: 19175 kept, 238 near a lamp
+== fresh: lamp plateau (median over the references) 2.684
+  before, near a lamp: 20,185 features, calibrated 0.324
+  before, not: 1,098,416 features, calibrated 0.874
+  kept, near a lamp: 987 features, calibrated 0.252
+  kept, not: 283,653 features, calibrated 0.945
