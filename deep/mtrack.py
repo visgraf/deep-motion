@@ -362,6 +362,12 @@ def _calib(A, keep, s, terms=MODEL_TERMS):
     for k, (lo, hi) in sd.SECTORS.items():
         m = keep & (A["psi"] >= lo) & (A["psi"] < hi)
         out["sectors"][k] = {"tracked": int(m.sum()), "calibrated": float(cal[m].mean()) if m.any() else None}
+    out["by_rungs"] = {}
+    for k, nrg in RUNG_BINS.items():
+        m = keep & (A["rungs"] == nrg)
+        out["by_rungs"][k] = {"tracked": int(m.sum()), "calibrated": float(cal[m].mean()) if m.any() else None,
+                              "by_model_term": {f"{t:g}": float((e <= 1.96 * np.sqrt(A["sigma_noise"] ** 2 + (t * A["rho"]) ** 2))[m].mean())
+                                                if m.any() else None for t in terms}}
     for t in terms:
         sg = np.sqrt(A["sigma_noise"] ** 2 + (t * A["rho"]) ** 2)
         out["by_model_term"][f"{t:g}"] = {"calibrated": float((e <= 1.96 * sg)[keep].mean()) if n else None,
@@ -418,67 +424,91 @@ def _check_calib(name, tier, cal, ctl):
                                                           for k, v in ctl.items()}}}
 
 
-def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=None, max_seeds=None, log=print):
+_CTX = {}                                   # the path a forked worker reads (set before the pool forks)
+
+
+def _one_reference(j, log=None):
+    """One reference's seeds, tracks and rows: (tier arrays, rows, per_ref entry, cost)."""
+    hi, lo, truth, s, turn, max_seeds, name = (_CTX[k] for k in ("hi", "lo", "truth", "s", "turn", "max_seeds", "name"))
+    keys = ("j", "psi", "rng", "rt", "rho0", "sig0", "rho", "sigma", "sigma_noise", "rungs", "last_m", "stop")
+    tj = time.perf_counter()
+    _, c, R, I, _ = hi[j]
+    c, R = np.asarray(c, float), np.asarray(R, float)
+    nz = mf.noise_model(np.asarray(I, float), np.asarray(lo[j][3], float), mf.SETTINGS_B)
+    o = mf.detect(hi, j, nz, mf.SETTINGS_B)
+    rng = _truth_range(truth, j, c)
+    keep = o["detected"] & (o["rho"] > 0)
+    r_, c_ = np.nonzero(keep)
+    if max_seeds and len(r_) > max_seeds:
+        sel = np.sort(np.random.default_rng(j).choice(len(r_), max_seeds, replace=False))
+        r_, c_ = r_[sel], c_[sel]
+    seeds = {"rows": r_, "cols": c_, "rho0": o["rho"][r_, c_], "sig0": o["sigma"][r_, c_],
+             "sig0_noise": o["sigma_noise"][r_, c_]}
+    rt = 1.0 / rng[r_, c_]
+    hit = np.isfinite(rt)
+    psi = o["psi"][r_, c_]
+    imgs = {}
+    allm = np.ones(len(r_), bool)
+    runs = {"T1": (allm, dict(mode="real")), "T0": (hit, dict(mode="oracle")),
+            "T1 mirrored poses": (allm, dict(mode="real", mirror=True)),
+            "T0 mirrored poses": (hit, dict(mode="oracle", mirror=True))}
+    if turn:
+        runs["T1 no derotation"] = (allm, dict(mode="real", derot=False))
+    res, arrs = {}, {}
+    for tier, (m, kw) in runs.items():
+        sd_ = _sub(seeds, m)
+        tr = track_reference(hi, j, nz, sd_, s=s, truth_rho=rt[m] if kw["mode"] == "oracle" else None, imgs=imgs, **kw)
+        res[tier] = (m, tr)
+        arrs[tier] = {"j": np.full(int(m.sum()), j), "psi": psi[m], "rng": rng[r_, c_][m], "rt": rt[m],
+                      "rho0": sd_["rho0"], "sig0": sd_["sig0"], **{k: tr[k] for k in keys[6:]}}
+    W = I.shape[1]
+    rows = {"seeds": _rows(c, R, r_, c_, seeds["rho0"], psi, W, allm)}
+    for tier in ("T1", "T1 mirrored poses"):
+        m, tr = res[tier]
+        rows[tier] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W, (tr["rungs"] >= 1) & (tr["rho"] > 0))
+    rows["T1 moved 20 %"] = {"X": c + MOVED * (rows["T1"]["X"] - c), "psi": rows["T1"]["psi"]}
+    m, tr = res["T1"]
+    rows["track-confirmed"] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W,
+                                    (tr["last_m"] >= s["track_confirm_m"] - 1e-9) & (tr["rho"] > 0))
+    cost = {"j": j, "seeds": int(len(r_)), "seconds": round(time.perf_counter() - tj, 1)}
+    t1 = res["T1"][1]
+    msg = (f"[stage16] {name} reference {j}: {len(r_)} seeds, T1 tracked {int((t1['rungs'] >= 1).sum())}, "
+           f"reached 32 cm {int((t1['rungs'] >= 4).sum())} ({cost['seconds']:.0f} s)")
+    return arrs, rows, per_ref_entry(c, R, truth[j][1]), cost, msg
+
+
+def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=None, max_seeds=None, workers=1,
+                  log=print):
     """MF2 on one path: at each reference MF1b's seeds, T0 (the oracle) and T1 (the tracker) with their controls;
-    then T0a, T1a and T1b (S2's error gate on the confirmed model), and what is reported beside them (#41)."""
+    then T0a, T1a and T1b (S2's error gate on the confirmed model), and what is reported beside them (#41).
+    workers > 1: the references in forked processes (the same numbers; the order of the references is kept)."""
     t0 = time.perf_counter()
     keys = ("j", "psi", "rng", "rt", "rho0", "sig0", "rho", "sigma", "sigma_noise", "rungs", "last_m", "stop")
     tiers = ["T0", "T1", "T0 mirrored poses", "T1 mirrored poses"] + (["T1 no derotation"] if turn else [])
     acc = {t: {k: [] for k in keys} for t in tiers}
     rows = {t: {} for t in ("seeds", "T1", "T1 mirrored poses", "T1 moved 20 %", "track-confirmed")}
     per_ref, cost = {}, []
-    for j in refs:
-        tj = time.perf_counter()
-        _, c, R, I, _ = hi[j]
-        c, R = np.asarray(c, float), np.asarray(R, float)
-        nz = mf.noise_model(np.asarray(I, float), np.asarray(lo[j][3], float), mf.SETTINGS_B)
-        o = mf.detect(hi, j, nz, mf.SETTINGS_B)
-        rng = _truth_range(truth, j, c)
-        keep = o["detected"] & (o["rho"] > 0)
-        r_, c_ = np.nonzero(keep)
-        if max_seeds and len(r_) > max_seeds:
-            sel = np.sort(np.random.default_rng(j).choice(len(r_), max_seeds, replace=False))
-            r_, c_ = r_[sel], c_[sel]
-        seeds = {"rows": r_, "cols": c_, "rho0": o["rho"][r_, c_], "sig0": o["sigma"][r_, c_],
-                 "sig0_noise": o["sigma_noise"][r_, c_]}
-        rt = 1.0 / rng[r_, c_]
-        hit = np.isfinite(rt)
-        psi = o["psi"][r_, c_]
-        imgs = {}
-        runs = {"T1": (np.ones(len(r_), bool), dict(mode="real")),
-                "T0": (hit, dict(mode="oracle")),
-                "T1 mirrored poses": (np.ones(len(r_), bool), dict(mode="real", mirror=True)),
-                "T0 mirrored poses": (hit, dict(mode="oracle", mirror=True))}
-        if turn:
-            runs["T1 no derotation"] = (np.ones(len(r_), bool), dict(mode="real", derot=False))
-        res = {}
-        for tier, (m, kw) in runs.items():
-            sd_ = _sub(seeds, m)
-            tr = track_reference(hi, j, nz, sd_, s=s, truth_rho=rt[m] if kw["mode"] == "oracle" else None, imgs=imgs, **kw)
-            res[tier] = (m, tr)
-            a = acc[tier]
-            a["j"].append(np.full(int(m.sum()), j)); a["psi"].append(psi[m]); a["rng"].append(rng[r_, c_][m])
-            a["rt"].append(rt[m]); a["rho0"].append(sd_["rho0"]); a["sig0"].append(sd_["sig0"])
-            for k in ("rho", "sigma", "sigma_noise", "rungs", "last_m", "stop"):
-                a[k].append(tr[k])
-        W = I.shape[1]
-        rows["seeds"][j] = _rows(c, R, r_, c_, seeds["rho0"], psi, W, np.ones(len(r_), bool))
-        for tier in ("T1", "T1 mirrored poses"):
-            m, tr = res[tier]
-            ok = (tr["rungs"] >= 1) & (tr["rho"] > 0)
-            rows[tier][j] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W, ok)
-        X1 = rows["T1"][j]["X"]
-        rows["T1 moved 20 %"][j] = {"X": c + MOVED * (X1 - c), "psi": rows["T1"][j]["psi"]}
-        m, tr = res["T1"]
-        okc = (tr["last_m"] >= s["track_confirm_m"] - 1e-9) & (tr["rho"] > 0)
-        rows["track-confirmed"][j] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W, okc)
-        per_ref[j] = per_ref_entry(c, R, truth[j][1])
-        cost.append({"j": j, "seeds": int(len(r_)), "seconds": round(time.perf_counter() - tj, 1)})
-        t1 = res["T1"][1]
-        log(f"[stage16] {name} reference {j}: {len(r_)} seeds, T1 tracked {int((t1['rungs'] >= 1).sum())}, "
-            f"reached 32 cm {int((t1['rungs'] >= 4).sum())} ({time.perf_counter() - tj:.0f} s)")
+    _CTX.clear()
+    _CTX.update(hi=hi, lo=lo, truth=truth, s=s, turn=turn, max_seeds=max_seeds, name=name)
+    if workers and workers > 1:
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as ex:
+            results = list(ex.map(_one_reference, refs))
+    else:
+        results = map(_one_reference, refs)
+    for j, (arrs, rw, pr, cs, msg) in zip(refs, results):
+        for tier, a in arrs.items():
+            for k in keys:
+                acc[tier][k].append(a[k])
+        for k, v in rw.items():
+            rows[k][j] = v
+        per_ref[j] = pr
+        cost.append(cs)
+        log(msg)
     A = {t: {k: np.concatenate(v) if v else np.zeros(0) for k, v in a.items()} for t, a in acc.items()}
-    out = {"references": list(refs), "max_seeds": max_seeds, "cost": cost, "report": {}, "calibration": {}, "checks": []}
+    out = {"references": list(refs), "max_seeds": max_seeds, "workers": workers, "cost": cost, "report": {},
+           "calibration": {}, "checks": []}
     for tier in tiers:
         a = A[tier]
         has = np.isfinite(a["rt"])

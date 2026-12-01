@@ -1089,7 +1089,7 @@ def stage16(a) -> int:
            "sources": src, "roles": roles, "paths": {}, "checks": []}
     for name, (hi, lo, truth, refs, fan, n_rows) in paths.items():
         res = mk.evaluate_path(name, hi, lo, truth, refs, fan, s=s, turn=(name in ("turn", "fresh")), n_rows=n_rows,
-                               max_seeds=a.max_seeds, log=log)
+                               max_seeds=a.max_seeds, workers=a.workers, log=log)
         res["role"] = roles[name]
         out["paths"][name] = res
         out["checks"] += [dict(c, role=roles[name]) for c in res["checks"]]
@@ -1365,6 +1365,7 @@ def main(argv=None) -> int:
     p.add_argument("--window", default="single", choices=["single", "plane"],
                    help="single: one depth for the window (#41 as declared); plane: rho linear across it")
     p.add_argument("--max-seeds", type=int, default=None, help="at most this many seeds per reference (a random subset)")
+    p.add_argument("--workers", type=int, default=1, help="references processed in this many forked processes")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--room", default="fixture", choices=["fixture", "band-limited"], help="dry run: the room's textures")
     p.add_argument("--K", type=int, default=160, help="dry run: looks per path")
