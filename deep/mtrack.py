@@ -92,12 +92,13 @@ TRACK = {
     "q_max": 1.5,                       # consistency: rms residual / rms of a difference of two 1024 renders' noise
     "win_half": 2,                      # 5 x 5 window (MF1's)
     "blur_px": 1.5,                     # MF1's
-    "model_rel": 0.015,                 # MF1's model term, on the final sigma^
+    "model_rel": 0.015,                 # the model term on sigma^ after each rung: MF1's 1.5 % until T0 on R3 sets
+                                        # it (P-D16: stage16 --model-from T0's record)
     "lat_max_deg": 70.0,                # the window's centre must stay inside S2's latitude in each look
     "track_confirm_m": 0.32,            # the track-confirmed model: a track whose last accepted rung is >= 32 cm
     "chunk": 2000,                      # seeds per vectorised chunk
-    "plane": False,                     # the window's inverse depth linear across it (rho + gu dc + gv dr), estimated
-                                        # by the same Gauss-Newton steps; False: one depth for the whole window (#41)
+    "plane": True,                      # the window's inverse depth linear across it (rho + gu dc + gv dr), estimated
+                                        # by the same Gauss-Newton steps (P-D16); False: one depth for the window
     "plane_prior_rel": 0.03,            # the gradient's prior: 0 +/- 3 % of rho per pixel (a plane at ~74 deg incidence)
 }
 STOP = {0: "ran out of path", 1: "minimum at the interval's end", 2: "consistency q", 3: "latitude",
@@ -328,7 +329,8 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
 # ===================================================================================================== evaluation
 T_BAR, T_CONTROL_HALVED, T_MIN = mf.D1_BAR, mf.D1_CONTROL_HALVED, mf.D1_MIN     # T0a and T1a: D1's bars (#41)
 MOVED = 1.20                                                                     # T1b's control: points 20 % farther
-MODEL_TERMS = (0.005, 0.0075, 0.010, 0.0125, 0.015)                             # reported: calibration vs the term
+MODEL_TERMS = (0.005, 0.0075, 0.010, 0.0125, 0.015, 0.0175, 0.020)            # P-D16's grid for the model term
+MODEL_TARGET = 0.95                                                              # T0 on R3 must reach it
 RUNG_BINS = {"seed only (0 rungs)": 0, "4 cm": 1, "8 cm": 2, "16 cm": 3, "32 cm": 4, "64 cm": 5}
 
 
@@ -429,7 +431,8 @@ _CTX = {}                                   # the path a forked worker reads (se
 
 def _one_reference(j, log=None):
     """One reference's seeds, tracks and rows: (tier arrays, rows, per_ref entry, cost)."""
-    hi, lo, truth, s, turn, max_seeds, name = (_CTX[k] for k in ("hi", "lo", "truth", "s", "turn", "max_seeds", "name"))
+    hi, lo, truth, s, turn, max_seeds, name, tiers = (_CTX[k] for k in ("hi", "lo", "truth", "s", "turn", "max_seeds",
+                                                                         "name", "tiers"))
     keys = ("j", "psi", "rng", "rt", "rho0", "sig0", "rho", "sigma", "sigma_noise", "rungs", "last_m", "stop")
     tj = time.perf_counter()
     _, c, R, I, _ = hi[j]
@@ -454,6 +457,8 @@ def _one_reference(j, log=None):
             "T0 mirrored poses": (hit, dict(mode="oracle", mirror=True))}
     if turn:
         runs["T1 no derotation"] = (allm, dict(mode="real", derot=False))
+    if tiers == "T0":
+        runs = {k: v for k, v in runs.items() if k.startswith("T0")}
     res, arrs = {}, {}
     for tier, (m, kw) in runs.items():
         sd_ = _sub(seeds, m)
@@ -463,6 +468,12 @@ def _one_reference(j, log=None):
                       "rho0": sd_["rho0"], "sig0": sd_["sig0"], **{k: tr[k] for k in keys[6:]}}
     W = I.shape[1]
     rows = {"seeds": _rows(c, R, r_, c_, seeds["rho0"], psi, W, allm)}
+    cost = {"j": j, "seeds": int(len(r_)), "seconds": round(time.perf_counter() - tj, 1)}
+    if tiers == "T0":
+        t0r = res["T0"][1]
+        return arrs, {}, per_ref_entry(c, R, truth[j][1]), cost, (
+            f"[stage16] {name} reference {j}: {len(r_)} seeds, T0 tracked {int((t0r['rungs'] >= 1).sum())}, reached 32 cm "
+            f"{int((t0r['rungs'] >= 4).sum())} ({cost['seconds']:.0f} s)")
     for tier in ("T1", "T1 mirrored poses"):
         m, tr = res[tier]
         rows[tier] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W, (tr["rungs"] >= 1) & (tr["rho"] > 0))
@@ -478,18 +489,21 @@ def _one_reference(j, log=None):
 
 
 def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=None, max_seeds=None, workers=1,
-                  log=print):
+                  tiers="all", log=print):
     """MF2 on one path: at each reference MF1b's seeds, T0 (the oracle) and T1 (the tracker) with their controls;
     then T0a, T1a and T1b (S2's error gate on the confirmed model), and what is reported beside them (#41).
-    workers > 1: the references in forked processes (the same numbers; the order of the references is kept)."""
+    workers > 1: the references in forked processes (the same numbers; the order of the references is kept).
+    tiers "T0": the oracle and its control only, no checks: the run on R3 that sets the model term (P-D16)."""
     t0 = time.perf_counter()
     keys = ("j", "psi", "rng", "rt", "rho0", "sig0", "rho", "sigma", "sigma_noise", "rungs", "last_m", "stop")
-    tiers = ["T0", "T1", "T0 mirrored poses", "T1 mirrored poses"] + (["T1 no derotation"] if turn else [])
-    acc = {t: {k: [] for k in keys} for t in tiers}
+    tiers_ = ["T0", "T1", "T0 mirrored poses", "T1 mirrored poses"] + (["T1 no derotation"] if turn else [])
+    if tiers == "T0":
+        tiers_ = [t for t in tiers_ if t.startswith("T0")]
+    acc = {t: {k: [] for k in keys} for t in tiers_}
     rows = {t: {} for t in ("seeds", "T1", "T1 mirrored poses", "T1 moved 20 %", "track-confirmed")}
     per_ref, cost = {}, []
     _CTX.clear()
-    _CTX.update(hi=hi, lo=lo, truth=truth, s=s, turn=turn, max_seeds=max_seeds, name=name)
+    _CTX.update(hi=hi, lo=lo, truth=truth, s=s, turn=turn, max_seeds=max_seeds, name=name, tiers=tiers)
     if workers and workers > 1:
         import multiprocessing as mp
         from concurrent.futures import ProcessPoolExecutor
@@ -507,15 +521,18 @@ def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=No
         cost.append(cs)
         log(msg)
     A = {t: {k: np.concatenate(v) if v else np.zeros(0) for k, v in a.items()} for t, a in acc.items()}
-    out = {"references": list(refs), "max_seeds": max_seeds, "workers": workers, "cost": cost, "report": {},
-           "calibration": {}, "checks": []}
-    for tier in tiers:
+    out = {"references": list(refs), "max_seeds": max_seeds, "workers": workers, "tiers": tiers, "cost": cost,
+           "report": {}, "calibration": {}, "checks": []}
+    for tier in tiers_:
         a = A[tier]
         has = np.isfinite(a["rt"])
         out["report"][tier] = _report(a, has)
         out["calibration"][tier] = _calib(a, has & (a["rungs"] >= 1) & np.isfinite(a["rho"]), s)
+    if tiers == "T0":                                   # P-D16: the run that sets the model term judges nothing
+        out["seconds"] = round(time.perf_counter() - t0, 1)
+        return out
     for tier in ("T0", "T1"):
-        ctl = {k.split(" ", 1)[1]: out["calibration"][k] for k in tiers if k.startswith(tier + " ")}
+        ctl = {k.split(" ", 1)[1]: out["calibration"][k] for k in tiers_ if k.startswith(tier + " ")}
         out["checks"].append(_check_calib(name, tier + "a", out["calibration"][tier], ctl))
     # T1b: S2's error gate on the confirmed model (stage 9's fusion and metric), and the models reported beside it
     pos = cf.positions(hi, refs)
@@ -640,3 +657,19 @@ def selftest_mf2(cache=None, j=50, n_feat=400, draws=30, s=TRACK, log=print):
                 {"tracked": cm["tracked"], "within": cm["within"]}))
     log(f"[mtrack-selftest] V2: {res['oracle']}")
     return out
+
+
+def select_model_term(paths_out, names):
+    """P-D16: the smallest term in MODEL_TERMS at which T0's tracked features on the named paths (pooled) reach
+    MODEL_TARGET calibration. Returns the record; "selected" is None when no term in the grid reaches it."""
+    pooled = {}
+    n = sum(paths_out[p]["calibration"]["T0"]["tracked"] for p in names)
+    for t in MODEL_TERMS:
+        k = f"{t:g}"
+        pooled[k] = (sum(paths_out[p]["calibration"]["T0"]["tracked"] *
+                         (paths_out[p]["calibration"]["T0"]["by_model_term"][k]["calibrated"] or 0.0) for p in names) / n
+                     if n else None)
+    sel = next((t for t in MODEL_TERMS if pooled[f"{t:g}"] is not None and pooled[f"{t:g}"] >= MODEL_TARGET), None)
+    return {"rule": f"the smallest of {[f'{t:.2%}' for t in MODEL_TERMS]} at which T0's tracked features on "
+                    f"{names} (pooled) reach {MODEL_TARGET:.0%} calibration (P-D16)",
+            "paths": list(names), "tracked": int(n), "calibrated_by_term": pooled, "selected": sel}

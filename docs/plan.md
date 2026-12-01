@@ -294,6 +294,22 @@ Later decisions, numbered P-D1, P-D2, …:
       and at the true depth (the sampling's ceiling).
     - If the ceiling reaches 2,000 cells on each path (twice S2's minimum), T1b gates the confirmed model.
     - Otherwise T1b gates the track-confirmed model, as a declared departure from S2.
+  - **The size check's outcome** (Code, 2026-12-01, `5e1c2aa`): the ceiling reaches 12,383–14,693 cells at 0.5 m,
+    so T1b gates the confirmed model.
+- **P-D16** (Luiz, 2026-12-01, in Chat; #41). **MF2's amendments before any Classroom data**, from Chat's dry runs:
+  - **A planar window:**
+    - The window's inverse depth is linear across it: ρ + g_u·Δcol + g_v·Δrow.
+    - The two gradients are estimated with ρ by the same Gauss–Newton steps, with a prior of 0 ± 3 % of ρ per pixel.
+    - They carry over from rung to rung.
+    - Why: one depth per window ended most tracks by 16 cm on q.
+  - **The model term measured, then frozen:**
+    - T0 on R3 sets it: the smallest of 0.5, 0.75, …, 2.0 % at which T0's tracked features on R3 (both paths pooled)
+      reach 95 % calibration.
+    - It is frozen for T1 and for T0 on the fresh path. T0a and T1a are judged on the fresh path and reported on R3.
+    - Why: with MF1's 1.5 %, σ̂ was about twice the tracker's error, and the σ̂-halved control could not fail.
+  - **T1b's model holds the tracked features** (at least one rung accepted). Seeds the tracker never matched are
+    reported as MF1b's own model.
+  - **Cost:** the Classroom run is a 20–30 min batch on the workstation (estimated), accepted.
 
 ## The plan
 
