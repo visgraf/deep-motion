@@ -310,6 +310,24 @@ Later decisions, numbered P-D1, P-D2, …:
   - **T1b's model holds the tracked features** (at least one rung accepted). Seeds the tracker never matched are
     reported as MF1b's own model.
   - **Cost:** the Classroom run is a 20–30 min batch on the workstation (estimated), accepted.
+  - **What happened:** run 1 (Code, `cf553e3`) found no model term. At 2 %, 90.4 % of T0's tracked features on R3
+    were calibrated, and the error grew with the change of scale between the reference and the rung.
+- **P-D17** (Luiz, 2026-12-01, on #41: option (c)). **MF2's measurement model fixed before T0 runs again** (code at
+  `f8b3475`; evidence from Chat's sandbox in `docs/runs/dm-issue-41/scale_blur_sandbox.*`):
+  - **The rung's blur is matched to the window's scale:**
+    - Each rung samples a blur stack of its look (0.75–3 px, six levels per octave, interpolated in σ²) at 1.5 px × s.
+    - s is the window's scale there: √|det| of the affine fit of its projected samples, from the centre's depth alone.
+    - The rung's noise is scaled to match, by (1.5/B)², in q, the plane's prior and the GLS.
+    - Why: with 1.5 px in each look's own pixels, the template and the rung carried different blurs, and the match
+      shifted by a fraction of a pixel that grew with the change of scale.
+  - **The seed enters the GLS with MF1b's whole σ̂** (noise and model term, as D1b validated), not its noise part
+    alone, which overstated the seed's precision.
+  - **A new unit test, V3:** σ̂ against Monte Carlo with the matched blur, on windows whose scale departs by more than
+    20 %. Control: the rung's noise taken as the template's.
+  - **The flow is unchanged:**
+    - Run 1 (T0 on R3) reruns under P-D16's rule: grid 0.5–2 %, target 95 %.
+    - If a term is selected, run 2 follows.
+    - If not, Code stops for Luiz and reruns its two diagnostics on the new T0.
 
 ## The plan
 
