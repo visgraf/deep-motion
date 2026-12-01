@@ -180,6 +180,19 @@ def main():
         r["name"] = names.get(int(i))
         rec["surfaces"][int(i)] = r
         show(f"{int(i)} {r['name']}", r)
+    # 6. terms beyond P-D16's grid (for the decision only; the grid is P-D16's and unchanged): calibration and the
+    # sigma-halved control (stage16's _calib: |e| <= 1.96 sigma and <= 0.98 sigma) per path, pooled
+    say("== 6. terms beyond the grid (for the decision only): calibrated / sigma halved, straight, turn, pooled")
+    rec["beyond_grid"] = {}
+    for t in (0.02, 0.025, 0.03, 0.035, 0.04):
+        sg = np.sqrt(P["sigma_noise"] ** 2 + (t * P["rho"]) ** 2)
+        d = np.abs(P["rho"] - P["rt"])
+        v = {}
+        for name, m in (("straight", P["path"] == "straight"), ("turn", P["path"] == "turn"),
+                        ("pooled", np.ones(n, bool))):
+            v[name] = {"calibrated": float((d[m] <= 1.96 * sg[m]).mean()), "halved": float((d[m] <= 0.98 * sg[m]).mean())}
+        rec["beyond_grid"][f"{t:g}"] = v
+        say(f"  {t:.1%}: " + "; ".join(f"{k} {x['calibrated']:.3f} / {x['halved']:.3f}" for k, x in v.items()))
     if a.out:
         Path(a.out).write_text("\n".join(lines) + "\n")
         Path(a.out).with_suffix(".json").write_text(json.dumps(rec, indent=1, default=float))
