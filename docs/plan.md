@@ -270,6 +270,17 @@ Later decisions, numbered P-D1, P-D2, …:
     (MF3) to win the edges back;
   - **validation:** MF1b is judged on a fresh Classroom path, declared before its data. R3, already seen, serves
     development.
+- **P-D14** (Luiz, 2026-11-30 and 2026-12-01, in Chat; #39). **MF1 closes; MF2 is next.**
+  - **Accepted:** stages 15 and 15b. `experiment/p16-mflow` merges into `main` by PR.
+  - **Next:** MF2, the tracker, before MF3, which wins back the edges.
+  - **MF2's form, as proposed on #39:**
+    - each kept seed (ρ̂, σ̂) is followed causally along the path at doubling baselines;
+    - each step is a 1-D search within the prediction's ±2.5σ, sampled at the exact projection;
+    - depth is updated by an inverse-depth filter;
+    - a track ends where its photometric consistency breaks;
+    - the oracle first, then the real images on S2's footing (R3 for development, the fresh path for validation).
+  - **Amended on 2026-12-01:** the second rendered scene (other ranges, materials and clutter) waits until the method is
+    tuned and its performance clearly assessed. Until then, generality beyond the Classroom is not claimed.
 
 ## The plan
 
