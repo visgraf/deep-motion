@@ -1,5 +1,15 @@
 {
  "record": "docs/runs/dm-issue-41/stage16_T0.json",
+ "renders": {
+  "straight": [
+   "runs/r3-straight",
+   "runs/r3-straight-1024"
+  ],
+  "turn": [
+   "runs/r3-turn",
+   "runs/r3-turn-1024"
+  ]
+ },
  "settings": {
   "rungs_cm": [
    4,
@@ -425,5 +435,5 @@
    "median_signed": -0.0009101430653354337
   }
  },
- "seconds": 159.1
+ "seconds": 166.1
 }

@@ -1,0 +1,43 @@
+== the control: the straight path's T0 identical in both runs: True
+== calibration by term, as rendered -> the turn's floor diffuse (no selection is drawn from the second)
+  straight: 1.50% 0.936 -> 0.936 (halved 0.765 -> 0.765); 2.00% 0.955 -> 0.955 (halved 0.822 -> 0.822)
+  turn: 1.50% 0.877 -> 0.943 (halved 0.655 -> 0.796); 2.00% 0.912 -> 0.959 (halved 0.720 -> 0.846)
+  pooled: 0.50% 0.786 -> 0.849; 0.75% 0.827 -> 0.885; 1.00% 0.860 -> 0.910; 1.25% 0.885 -> 0.928; 1.50% 0.904 -> 0.940; 1.75% 0.919 -> 0.949; 2.00% 0.931 -> 0.957
+  straight: tracked 149,602 -> 149,602; median error seed -> final 0.0555 -> 0.0096, against 0.0555 -> 0.0096; reach of 64 cm 0.585 -> 0.585; stopped by q 32,740 -> 32,740
+  turn: tracked 178,529 -> 194,308; median error seed -> final 0.0583 -> 0.0134, against 0.0549 -> 0.0082; reach of 64 cm 0.556 -> 0.656; stopped by q 61,047 -> 43,442
+  pooled, the term for 95 %: 0.0256 -> 0.0177 (t0_cause)
+== the surfaces, calibrated at 2 % (all tracked; full tracks): as rendered -> floor diffuse
+  sol straight: 0.964 -> 0.964 (66,158 -> 66,158); full tracks 0.979 -> 0.979
+  sol turn: 0.895 -> 0.987 (88,051 -> 102,641); full tracks 0.932 -> 0.996
+  beams straight: 0.943 -> 0.943 (44,509 -> 44,509); full tracks 0.956 -> 0.956
+  beams turn: 0.922 -> 0.920 (30,954 -> 31,547); full tracks 0.950 -> 0.949
+  wall.008 straight: 0.964 -> 0.964 (1,223 -> 1,223); full tracks 0.988 -> 0.988
+  wall.008 turn: 0.955 -> 0.953 (8,977 -> 9,159); full tracks 0.969 -> 0.970
+  ceilingAirVent.003 straight: 0.977 -> 0.977 (5,624 -> 5,624); full tracks 0.993 -> 0.993
+  ceilingAirVent.003 turn: 0.968 -> 0.968 (5,208 -> 4,808); full tracks 0.969 -> 0.967
+  woodBase straight: 0.989 -> 0.989 (1,317 -> 1,317); full tracks 0.993 -> 0.993
+  woodBase turn: 0.930 -> 0.916 (6,686 -> 7,177); full tracks 0.969 -> 0.966
+  blackBoard straight: 0.952 -> 0.952 (83 -> 83); full tracks 0.960 -> 0.960
+  blackBoard turn: 0.808 -> 0.811 (3,606 -> 4,187); full tracks 0.843 -> 0.868
+== the turn: the floor and the rest per reference, calibrated at 2 %: as rendered -> floor diffuse
+  turn 50: floor 0.944 -> 0.989 (median |z_noise| 1.15 -> 0.86); the rest 0.908 -> 0.909
+  turn 60: floor 0.927 -> 0.986 (median |z_noise| 1.33 -> 0.81); the rest 0.934 -> 0.917
+  turn 70: floor 0.941 -> 0.983 (median |z_noise| 1.10 -> 0.82); the rest 0.960 -> 0.958
+  turn 80: floor 0.940 -> 0.991 (median |z_noise| 1.13 -> 0.83); the rest 0.940 -> 0.942
+  turn 90: floor 0.922 -> 0.991 (median |z_noise| 1.47 -> 0.98); the rest 0.900 -> 0.903
+  turn 100: floor 0.887 -> 0.991 (median |z_noise| 1.57 -> 0.84); the rest 0.931 -> 0.932
+  turn 110: floor 0.901 -> 0.991 (median |z_noise| 1.48 -> 0.82); the rest 0.927 -> 0.910
+  turn 120: floor 0.860 -> 0.987 (median |z_noise| 1.70 -> 0.85); the rest 0.922 -> 0.916
+  turn 130: floor 0.847 -> 0.988 (median |z_noise| 1.87 -> 0.77); the rest 0.910 -> 0.924
+  turn 140: floor 0.815 -> 0.977 (median |z_noise| 1.78 -> 0.81); the rest 0.914 -> 0.909
+  turn 150: floor 0.854 -> 0.987 (median |z_noise| 1.66 -> 0.86); the rest 0.930 -> 0.933
+  turn 160: floor 0.871 -> 0.981 (median |z_noise| 1.35 -> 0.74); the rest 0.952 -> 0.958
+== the turn's floor by the ray's world azimuth (0 = +X, the window wall): as rendered -> floor diffuse
+  turn -180--135: 0.954 -> 0.969 (5,292 -> 5,953)
+  turn -135--90: 0.966 -> 0.990 (5,957 -> 6,684)
+  turn -90--45: 0.922 -> 0.997 (18,049 -> 20,667)
+  turn -45-0: 0.861 -> 0.992 (13,237 -> 19,094)
+  turn 0-45: 0.851 -> 0.966 (6,744 -> 9,110)
+  turn 45-90: 0.861 -> 0.992 (16,745 -> 18,813)
+  turn 90-135: 0.873 -> 0.987 (10,897 -> 11,502)
+  turn 135-180: 0.923 -> 0.978 (11,130 -> 10,818)

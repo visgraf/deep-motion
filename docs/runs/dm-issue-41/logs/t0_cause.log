@@ -1,4 +1,4 @@
-2026-12-01T18:39:33-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/t0_cause.py --out docs/runs/dm-issue-41/t0_cause.txt (at 75a65ed; tree 2 changed files: docs/runs/dm-issue-41/logs/stage16_T0.log docs/runs/dm-issue-41/stage16_T0.json )
+2026-12-01T19:17:53-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/t0_cause.py --out docs/runs/dm-issue-41/t0_cause.txt (at 82ef388; tree 1 changed files: docs/runs/dm-issue-41/t0_cause.py )
 /home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
   r0 = np.floor(row).astype(np.int64)
 /home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
@@ -47,7 +47,7 @@
   r0 = np.floor(row).astype(np.int64)
 /home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
   c0 = np.floor(col).astype(np.int64)
-== straight: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [149602, 149602], 'calibrated_1.5%': [0.9357963128835176, 0.9357963128835176]} (79 s)
+== straight: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [149602, 149602], 'calibrated_1.5%': [0.9357963128835176, 0.9357963128835176]} (84 s)
 /home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
   r0 = np.floor(row).astype(np.int64)
 /home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
@@ -96,7 +96,7 @@
   r0 = np.floor(row).astype(np.int64)
 /home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
   c0 = np.floor(col).astype(np.int64)
-== turn: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [178529, 178529], 'calibrated_1.5%': [0.8774820897445234, 0.8774820897445234]} (159 s)
+== turn: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [178529, 178529], 'calibrated_1.5%': [0.8774820897445234, 0.8774820897445234]} (166 s)
 
 == pooled (both paths): 328131 tracked features
   calibrated at 1.5 % / 2 %: 0.9041 / 0.9313; the term for 95 %: 0.0256; for 90 %: 0.0144
@@ -150,4 +150,4 @@
   32 cm: 0.0129; 0.0468 (signed median -0.0006)
   64 cm: 0.0093; 0.0335 (signed median -0.0009)
   the change from 8 to 64 cm, relative to rho: median |.| 0.0310
-2026-12-01T18:42:14-03:00 exit 0
+2026-12-01T19:20:41-03:00 exit 0

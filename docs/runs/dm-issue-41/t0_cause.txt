@@ -1,5 +1,5 @@
-== straight: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [149602, 149602], 'calibrated_1.5%': [0.9357963128835176, 0.9357963128835176]} (79 s)
-== turn: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [178529, 178529], 'calibrated_1.5%': [0.8774820897445234, 0.8774820897445234]} (159 s)
+== straight: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [149602, 149602], 'calibrated_1.5%': [0.9357963128835176, 0.9357963128835176]} (84 s)
+== turn: reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [178529, 178529], 'calibrated_1.5%': [0.8774820897445234, 0.8774820897445234]} (166 s)
 
 == pooled (both paths): 328131 tracked features
   calibrated at 1.5 % / 2 %: 0.9041 / 0.9313; the term for 95 %: 0.0256; for 90 %: 0.0144

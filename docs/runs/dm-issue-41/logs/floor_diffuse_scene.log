@@ -1,0 +1,52 @@
+2026-12-01T19:16:50-03:00 $ blender -b scenes/classroom/classroom_eye.blend --python-exit-code 1 -P docs/runs/dm-issue-41/floor_diffuse_scene.py -- --out scenes/classroom/classroom_eye_floor_diffuse.blend (at 82ef388; Blender 5.2.1 LTS)
+00:00.209  blend            | Read blend: "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye.blend"
+00:00.224  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/lamps/lamps.blend', '//assets/lamps/lamps.blend', parent '<direct>'
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+00:00.226  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/chairs/chairs.blend', '//assets/chairs/chairs.blend', parent '<direct>'
+00:00.227  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/coatStand/coatStand.blend', '//assets/coatStand/coatStand.blend', parent '<direct>'
+00:00.229  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/desks/desks.blend', '//assets/desks/desks.blend', parent '<direct>'
+00:00.231  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/dustBin/dustBin.blend', '//assets/dustBin/dustBin.blend', parent '<direct>'
+00:00.233  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/radiator/radiator.blend', '//assets/radiator/radiator.blend', parent '<direct>'
+00:00.235  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/suitcase/suitcase.blend', '//assets/suitcase/suitcase.blend', parent '<direct>'
+00:00.237  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wallClock/wallClock.blend', '//assets/wallClock/wallClock.blend', parent '<direct>'
+00:00.239  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wastes/wastes.blend', '//assets/wastes/wastes.blend', parent '<direct>'
+00:00.240  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/books/books.blend', '//assets/books/books.blend', parent '<direct>'
+00:00.242  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/officeSupplies/officeSupplies.blend', '//assets/officeSupplies/officeSupplies.blend', parent '<direct>'
+00:00.325  blend            | Read blend: "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye.blend"
+/home/lvelho/rd/deep-motion/docs/runs/dm-issue-41/floor_diffuse_scene.py:50: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  fp[f"mat|{mat.name}|use_nodes"] = mat.use_nodes
+/home/lvelho/rd/deep-motion/docs/runs/dm-issue-41/floor_diffuse_scene.py:51: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat.use_nodes:
+/home/lvelho/rd/deep-motion/docs/runs/dm-issue-41/floor_diffuse_scene.py:60: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  if w.use_nodes:
+00:00.394  blend            | Read blend: "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye_floor_diffuse.blend"
+Info: Saved copy as "classroom_eye_floor_diffuse.blend"
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/lamps/lamps.blend', '//assets/lamps/lamps.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/chairs/chairs.blend', '//assets/chairs/chairs.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/coatStand/coatStand.blend', '//assets/coatStand/coatStand.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/desks/desks.blend', '//assets/desks/desks.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/dustBin/dustBin.blend', '//assets/dustBin/dustBin.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/radiator/radiator.blend', '//assets/radiator/radiator.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/suitcase/suitcase.blend', '//assets/suitcase/suitcase.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wallClock/wallClock.blend', '//assets/wallClock/wallClock.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wastes/wastes.blend', '//assets/wastes/wastes.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/books/books.blend', '//assets/books/books.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/officeSupplies/officeSupplies.blend', '//assets/officeSupplies/officeSupplies.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/lamps/lamps.blend', '//assets/lamps/lamps.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/chairs/chairs.blend', '//assets/chairs/chairs.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/coatStand/coatStand.blend', '//assets/coatStand/coatStand.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/desks/desks.blend', '//assets/desks/desks.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/dustBin/dustBin.blend', '//assets/dustBin/dustBin.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/radiator/radiator.blend', '//assets/radiator/radiator.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/suitcase/suitcase.blend', '//assets/suitcase/suitcase.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wallClock/wallClock.blend', '//assets/wallClock/wallClock.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wastes/wastes.blend', '//assets/wastes/wastes.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/books/books.blend', '//assets/books/books.blend', parent '<direct>'
+Info: Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/officeSupplies/officeSupplies.blend', '//assets/officeSupplies/officeSupplies.blend', parent '<direct>'
+SCENE {"source": "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye.blend", "copy": "scenes/classroom/classroom_eye_floor_diffuse.blend", "material": "woodFloor", "users": ["sol"], "mix_node": "Mix Shader", "mix_shaders": [["BSDF_DIFFUSE"], ["BSDF_GLOSSY"]], "factor_before": 0.02, "factor_after": 0.0, "fingerprint_keys": 3955, "fingerprint_sha1": {"source": "53f5b9f92e40e2428f8d42c64311fa8eeab90257", "copy": "7566c8c782576dd68044901c49ffa6c3b6ee519f"}, "differences": {"mat|woodFloor|Mix Shader|in0:Factor": [0.02, 0.0]}, "check_one_difference": true}
+
+Blender quit
+2026-12-01T19:16:51-03:00 exit 0
+md5 59cb9df7eac6356579da8b94a2583f30  scenes/classroom/classroom_eye.blend
+md5 e359b7770f05c6187842f5bb6eb7dac3  scenes/classroom/classroom_eye_floor_diffuse.blend
+the original unchanged against its md5 taken before the copy: scenes/classroom/classroom_eye.blend: OK

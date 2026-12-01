@@ -34,10 +34,14 @@ MISS_TERM = 0.02
 
 
 def main():
+    global ARRAYS, R1024
     ap = argparse.ArgumentParser()
+    ap.add_argument("--arrays", default=ARRAYS, help="t0_cause.py's per-feature arrays")
+    ap.add_argument("--turn1024", default=R1024["turn"], help="the turn's 1024-spp run (its records)")
     ap.add_argument("--catalogue", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    ARRAYS, R1024 = a.arrays, dict(R1024, turn=a.turn1024)
     P = dict(np.load(ARRAYS, allow_pickle=True))
     n = len(P["rho"])
     rel = P["rho"] / P["rt"] - 1

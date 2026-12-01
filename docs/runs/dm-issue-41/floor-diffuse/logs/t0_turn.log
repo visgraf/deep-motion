@@ -1,0 +1,151 @@
+2026-12-01T19:38:24-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/t0_turn.py --arrays runs/s16-logs/t0_cause_arrays_floordiffuse.npz --turn1024 runs/r3-turn-floordiffuse-1024 --out docs/runs/dm-issue-41/floor-diffuse/t0_turn.txt (at 82ef388; tree 6 changed files)
+== 1. straight: the depth-only scale's error |ln(s_true / s_used)| at the last rung: median 0.0476, 90th 0.1114; the true map's anisotropy ln(sv1 / sv2): median 0.1755, 90th 0.5594
+  scale error 0-0.02: 37,539; calibrated at 2 % 0.967; median |e| 0.0109; median |z_noise| 0.77; 8.3% of the misses
+  scale error 0.02-0.05: 42,118; calibrated at 2 % 0.960; median |e| 0.0097; median |z_noise| 0.94; 11.5% of the misses
+  scale error 0.05-0.1: 43,708; calibrated at 2 % 0.966; median |e| 0.0084; median |z_noise| 1.04; 9.9% of the misses
+  scale error 0.1-0.2: 19,828; calibrated at 2 % 0.948; median |e| 0.0086; median |z_noise| 1.30; 7.0% of the misses
+  scale error 0.2-9: 6,409; calibrated at 2 % 0.793; median |e| 0.0167; median |z_noise| 2.43; 9.0% of the misses
+  anisotropy 0-0.05: 23,402; calibrated at 2 % 0.971; median |e| 0.0097; median |z_noise| 0.79; 4.6% of the misses
+  anisotropy 0.05-0.1: 22,582; calibrated at 2 % 0.966; median |e| 0.0107; median |z_noise| 0.84; 5.2% of the misses
+  anisotropy 0.1-0.2: 35,944; calibrated at 2 % 0.963; median |e| 0.0111; median |z_noise| 0.92; 9.0% of the misses
+  anisotropy 0.2-0.4: 39,444; calibrated at 2 % 0.956; median |e| 0.0092; median |z_noise| 1.08; 11.7% of the misses
+  anisotropy 0.4-9: 28,227; calibrated at 2 % 0.921; median |e| 0.0073; median |z_noise| 1.36; 15.1% of the misses
+  scale error < 0.02 and anisotropy < 0.05: 16,267; calibrated at 2 % 0.969; median |e| 0.0102; median |z_noise| 0.75; 3.4% of the misses
+== 1. turn: the depth-only scale's error |ln(s_true / s_used)| at the last rung: median 0.0468, 90th 0.0966; the true map's anisotropy ln(sv1 / sv2): median 0.2562, 90th 0.6814
+  scale error 0-0.02: 51,262; calibrated at 2 % 0.941; median |e| 0.0121; median |z_noise| 1.03; 20.5% of the misses
+  scale error 0.02-0.05: 51,614; calibrated at 2 % 0.965; median |e| 0.0085; median |z_noise| 0.95; 12.2% of the misses
+  scale error 0.05-0.1: 74,271; calibrated at 2 % 0.977; median |e| 0.0059; median |z_noise| 0.86; 11.4% of the misses
+  scale error 0.1-0.2: 14,533; calibrated at 2 % 0.937; median |e| 0.0095; median |z_noise| 1.01; 6.2% of the misses
+  scale error 0.2-9: 2,628; calibrated at 2 % 0.775; median |e| 0.0182; median |z_noise| 3.17; 4.0% of the misses
+  anisotropy 0-0.05: 18,479; calibrated at 2 % 0.905; median |e| 0.0173; median |z_noise| 0.97; 11.8% of the misses
+  anisotropy 0.05-0.1: 20,595; calibrated at 2 % 0.954; median |e| 0.0101; median |z_noise| 0.90; 6.4% of the misses
+  anisotropy 0.1-0.2: 39,332; calibrated at 2 % 0.957; median |e| 0.0102; median |z_noise| 0.93; 11.4% of the misses
+  anisotropy 0.2-0.4: 57,989; calibrated at 2 % 0.969; median |e| 0.0071; median |z_noise| 0.82; 11.9% of the misses
+  anisotropy 0.4-9: 57,912; calibrated at 2 % 0.967; median |e| 0.0066; median |z_noise| 1.13; 12.7% of the misses
+  scale error < 0.02 and anisotropy < 0.05: 14,652; calibrated at 2 % 0.893; median |e| 0.0211; median |z_noise| 1.00; 10.6% of the misses
+== 2. straight (tracks to 64 cm, |e| < 20 %): an offset in the 64 cm look of +0.026 px in rows, -0.013 px in columns; variance explained 0.0035
+  reference 50: -0.016 rows, -0.031 columns; explained 0.002
+  reference 60: +0.051 rows, -0.043 columns; explained 0.021
+  reference 70: +0.033 rows, -0.004 columns; explained 0.006
+  reference 80: +0.039 rows, -0.041 columns; explained 0.010
+  reference 90: +0.021 rows, -0.017 columns; explained 0.005
+  reference 100: +0.018 rows, +0.006 columns; explained 0.001
+  reference 110: +0.025 rows, -0.032 columns; explained 0.005
+  reference 120: +0.030 rows, -0.026 columns; explained 0.004
+  reference 130: -0.017 rows, +0.031 columns; explained 0.003
+  reference 140: +0.076 rows, -0.001 columns; explained 0.022
+  reference 150: +0.015 rows, +0.023 columns; explained 0.002
+== 2. turn (tracks to 64 cm, |e| < 20 %): an offset in the 64 cm look of -0.007 px in rows, +0.002 px in columns; variance explained 0.0005
+  reference 50: +0.001 rows, +0.001 columns; explained 0.000
+  reference 60: -0.004 rows, +0.017 columns; explained 0.000
+  reference 70: -0.030 rows, -0.023 columns; explained 0.010
+  reference 80: -0.028 rows, +0.005 columns; explained 0.007
+  reference 90: -0.036 rows, +0.019 columns; explained 0.009
+  reference 100: +0.004 rows, +0.003 columns; explained 0.000
+  reference 110: +0.001 rows, -0.018 columns; explained 0.002
+  reference 120: -0.015 rows, -0.060 columns; explained 0.021
+  reference 130: -0.048 rows, +0.044 columns; explained 0.015
+  reference 140: +0.078 rows, +0.042 columns; explained 0.015
+  reference 150: -0.046 rows, +0.044 columns; explained 0.009
+== 3. straight: by the last accepted rung (stops: q / latitude / end of path / not finite)
+  4 cm (stops 2,661 / 2,220 / 0 / 49): 4,930; calibrated at 2 % 0.864; median |e| 0.0339; median |z_noise| 0.75; 4.5% of the misses
+  8 cm (stops 3,586 / 3,925 / 0 / 146): 7,657; calibrated at 2 % 0.924; median |e| 0.0189; median |z_noise| 0.73; 3.9% of the misses
+  16 cm (stops 8,739 / 5,407 / 0 / 82): 14,228; calibrated at 2 % 0.934; median |e| 0.0126; median |z_noise| 0.84; 6.3% of the misses
+  32 cm (stops 14,707 / 4,592 / 12,541 / 256): 32,096; calibrated at 2 % 0.944; median |e| 0.0103; median |z_noise| 0.97; 12.2% of the misses
+  64 cm (stops 0 / 0 / 0 / 0): 90,691; calibrated at 2 % 0.970; median |e| 0.0081; median |z_noise| 1.06; 18.7% of the misses
+== 3. turn: by the last accepted rung (stops: q / latitude / end of path / not finite)
+  4 cm (stops 3,208 / 1,223 / 0 / 169): 4,600; calibrated at 2 % 0.841; median |e| 0.0428; median |z_noise| 0.97; 4.9% of the misses
+  8 cm (stops 5,441 / 2,157 / 0 / 97): 7,695; calibrated at 2 % 0.882; median |e| 0.0231; median |z_noise| 0.92; 6.1% of the misses
+  16 cm (stops 11,794 / 3,755 / 0 / 176): 15,725; calibrated at 2 % 0.902; median |e| 0.0143; median |z_noise| 1.01; 10.4% of the misses
+  32 cm (stops 19,049 / 4,211 / 11,639 / 319): 35,218; calibrated at 2 % 0.937; median |e| 0.0094; median |z_noise| 0.98; 15.0% of the misses
+  64 cm (stops 0 / 0 / 0 / 0): 131,070; calibrated at 2 % 0.980; median |e| 0.0069; median |z_noise| 0.93; 17.9% of the misses
+== 4. the surfaces, per path (all tracked; full tracks)
+  sol, straight: 66,158; calibrated at 2 % 0.964; median |e| 0.0094; median |z_noise| 0.93; 15.9% of the misses
+  sol, straight, full tracks: 33,211; calibrated at 2 % 0.979; median |e| 0.0071; median |z_noise| 1.09; 4.7% of the misses
+  sol, turn: 102,641; calibrated at 2 % 0.987; median |e| 0.0061; median |z_noise| 0.83; 8.8% of the misses
+  sol, turn, full tracks: 70,599; calibrated at 2 % 0.996; median |e| 0.0050; median |z_noise| 0.86; 1.7% of the misses
+  beams, straight: 44,509; calibrated at 2 % 0.943; median |e| 0.0100; median |z_noise| 1.11; 17.0% of the misses
+  beams, straight, full tracks: 32,096; calibrated at 2 % 0.956; median |e| 0.0093; median |z_noise| 1.14; 9.6% of the misses
+  beams, turn: 31,547; calibrated at 2 % 0.920; median |e| 0.0136; median |z_noise| 1.05; 17.1% of the misses
+  beams, turn, full tracks: 22,744; calibrated at 2 % 0.949; median |e| 0.0125; median |z_noise| 0.98; 7.9% of the misses
+  wall.008, straight: 1,223; calibrated at 2 % 0.964; median |e| 0.0082; median |z_noise| 0.79; 0.3% of the misses
+  wall.008, straight, full tracks: 1,104; calibrated at 2 % 0.988; median |e| 0.0074; median |z_noise| 0.74; 0.1% of the misses
+  wall.008, turn: 9,159; calibrated at 2 % 0.953; median |e| 0.0096; median |z_noise| 1.08; 2.9% of the misses
+  wall.008, turn, full tracks: 6,328; calibrated at 2 % 0.970; median |e| 0.0083; median |z_noise| 1.03; 1.3% of the misses
+  ceilingAirVent.003, straight: 5,624; calibrated at 2 % 0.977; median |e| 0.0086; median |z_noise| 0.94; 0.9% of the misses
+  ceilingAirVent.003, straight, full tracks: 539; calibrated at 2 % 0.993; median |e| 0.0059; median |z_noise| 1.77; 0.0% of the misses
+  ceilingAirVent.003, turn: 4,808; calibrated at 2 % 0.968; median |e| 0.0104; median |z_noise| 1.76; 1.0% of the misses
+  ceilingAirVent.003, turn, full tracks: 2,245; calibrated at 2 % 0.967; median |e| 0.0102; median |z_noise| 2.57; 0.5% of the misses
+  woodBase, straight: 1,317; calibrated at 2 % 0.989; median |e| 0.0096; median |z_noise| 0.72; 0.1% of the misses
+  woodBase, straight, full tracks: 1,052; calibrated at 2 % 0.993; median |e| 0.0087; median |z_noise| 0.74; 0.0% of the misses
+  woodBase, turn: 7,177; calibrated at 2 % 0.916; median |e| 0.0099; median |z_noise| 0.95; 4.1% of the misses
+  woodBase, turn, full tracks: 5,343; calibrated at 2 % 0.966; median |e| 0.0079; median |z_noise| 0.85; 1.2% of the misses
+  blackBoard, turn: 4,187; calibrated at 2 % 0.811; median |e| 0.0251; median |z_noise| 1.65; 5.3% of the misses
+  blackBoard, turn, full tracks: 1,189; calibrated at 2 % 0.868; median |e| 0.0142; median |z_noise| 2.62; 1.1% of the misses
+== 4. straight: the floor and the rest, per reference
+  reference 50: floor 0.976 (5,228; median |z_noise| 0.83); the rest 0.945 (5,592)
+  reference 60: floor 0.988 (4,960; median |z_noise| 0.82); the rest 0.945 (6,083)
+  reference 70: floor 0.982 (4,860; median |z_noise| 0.88); the rest 0.934 (5,902)
+  reference 80: floor 0.979 (2,991; median |z_noise| 1.01); the rest 0.926 (6,101)
+  reference 90: floor 0.979 (4,113; median |z_noise| 0.98); the rest 0.935 (7,167)
+  reference 100: floor 0.969 (4,341; median |z_noise| 0.98); the rest 0.946 (7,607)
+  reference 110: floor 0.985 (4,626; median |z_noise| 0.93); the rest 0.951 (8,477)
+  reference 120: floor 0.958 (6,110; median |z_noise| 0.95); the rest 0.952 (8,113)
+  reference 130: floor 0.948 (7,061; median |z_noise| 1.08); the rest 0.958 (7,432)
+  reference 140: floor 0.971 (6,168; median |z_noise| 0.95); the rest 0.949 (6,606)
+  reference 150: floor 0.924 (7,496; median |z_noise| 1.00); the rest 0.968 (6,725)
+  reference 160: floor 0.956 (8,204; median |z_noise| 0.87); the rest 0.950 (7,639)
+== 4. turn: the floor and the rest, per reference
+  reference 50: floor 0.989 (7,847; median |z_noise| 0.86); the rest 0.909 (7,183)
+  reference 60: floor 0.986 (6,121; median |z_noise| 0.81); the rest 0.917 (8,191)
+  reference 70: floor 0.983 (8,424; median |z_noise| 0.82); the rest 0.958 (12,118)
+  reference 80: floor 0.991 (9,617; median |z_noise| 0.83); the rest 0.942 (8,584)
+  reference 90: floor 0.991 (8,568; median |z_noise| 0.98); the rest 0.903 (9,834)
+  reference 100: floor 0.991 (10,972; median |z_noise| 0.84); the rest 0.932 (7,494)
+  reference 110: floor 0.991 (11,632; median |z_noise| 0.82); the rest 0.910 (7,822)
+  reference 120: floor 0.987 (8,967; median |z_noise| 0.85); the rest 0.916 (7,038)
+  reference 130: floor 0.988 (8,812; median |z_noise| 0.77); the rest 0.924 (5,203)
+  reference 140: floor 0.977 (5,594; median |z_noise| 0.81); the rest 0.909 (7,175)
+  reference 150: floor 0.987 (8,088; median |z_noise| 0.86); the rest 0.933 (5,604)
+  reference 160: floor 0.981 (7,999; median |z_noise| 0.74); the rest 0.958 (5,421)
+== 5. straight: the floor by the ray's world azimuth (0 = +X, the window wall; 90 = +Y)
+  -180..-135: 430; calibrated at 2 % 0.944; median |e| 0.0058; median |z_noise| 1.27; 0.2% of the misses
+  -135..-90: 15,239; calibrated at 2 % 0.986; median |e| 0.0070; median |z_noise| 0.93; 1.5% of the misses
+  -90..-45: 14,636; calibrated at 2 % 0.981; median |e| 0.0078; median |z_noise| 0.94; 1.9% of the misses
+  0..45: 709; calibrated at 2 % 0.745; median |e| 0.0245; median |z_noise| 2.32; 1.2% of the misses
+  45..90: 19,749; calibrated at 2 % 0.952; median |e| 0.0117; median |z_noise| 1.02; 6.4% of the misses
+  90..135: 13,746; calibrated at 2 % 0.966; median |e| 0.0117; median |z_noise| 0.76; 3.1% of the misses
+  135..180: 1,517; calibrated at 2 % 0.856; median |e| 0.0129; median |z_noise| 1.57; 1.5% of the misses
+== 5. turn: the floor by the ray's world azimuth (0 = +X, the window wall; 90 = +Y)
+  -180..-135: 5,953; calibrated at 2 % 0.969; median |e| 0.0091; median |z_noise| 1.06; 1.3% of the misses
+  -135..-90: 6,684; calibrated at 2 % 0.990; median |e| 0.0060; median |z_noise| 0.80; 0.4% of the misses
+  -90..-45: 20,667; calibrated at 2 % 0.997; median |e| 0.0050; median |z_noise| 0.70; 0.4% of the misses
+  -45..0: 19,094; calibrated at 2 % 0.992; median |e| 0.0043; median |z_noise| 0.73; 1.1% of the misses
+  0..45: 9,110; calibrated at 2 % 0.966; median |e| 0.0065; median |z_noise| 1.01; 2.1% of the misses
+  45..90: 18,813; calibrated at 2 % 0.992; median |e| 0.0067; median |z_noise| 1.17; 1.0% of the misses
+  90..135: 11,502; calibrated at 2 % 0.987; median |e| 0.0071; median |z_noise| 0.81; 1.0% of the misses
+  135..180: 10,818; calibrated at 2 % 0.978; median |e| 0.0100; median |z_noise| 0.70; 1.6% of the misses
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-41/t0_turn.py --arrays runs/s16-logs/t0_cause_arrays_floordiffuse.npz --turn1024 runs/r3-turn-floordiffuse-1024 --out docs/runs/dm-issue-41/floor-diffuse/t0_turn.txt"
+	User time (seconds): 6.65
+	System time (seconds): 0.22
+	Percent of CPU this job got: 160%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 775444
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 144681
+	Voluntary context switches: 96
+	Involuntary context switches: 405
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-01T19:38:29-03:00 exit 0
