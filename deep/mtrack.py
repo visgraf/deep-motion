@@ -109,6 +109,11 @@ TRACK = {
     "scale_from": "depth",              # the window's scale from its centre's depth alone (the plane's noisy gradients
                                         # would correlate the rungs beyond the GLS's model), or "plane"
 }
+# Under test (#41), outside TRACK until accepted, read with these defaults:
+#   "photometric": the match's brightness model per window and rung: "none" (default), "offset", or "gain_offset":
+#                  rung = (1 + a) template + b, a and b fitted with rho by the same Gauss-Newton steps;
+#   "photo_gain_prior": a's prior, 0 +/- 20 %;  "photo_offset_prior": b's, 0 +/- the template's own std.
+PHOTO_DEFAULTS = {"photometric": "none", "photo_gain_prior": 0.2, "photo_offset_prior": 1.0}
 SCALE_LEVELS = 1.5 * 2.0 ** (np.arange(-6, 7) / 6.0)   # the blur stack's levels (px): 0.75-3.0, six per octave
 STOP = {0: "ran out of path", 1: "minimum at the interval's end", 2: "consistency q", 3: "latitude",
         4: "not finite", 5: "every rung accepted", 6: "mirror: no look behind"}
@@ -220,7 +225,10 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
     out = {"rho": np.full(n, np.nan), "sigma": np.full(n, np.nan), "sigma_noise": np.full(n, np.nan),
            "rungs": np.zeros(n, int), "last_m": np.zeros(n), "stop": np.full(n, 5), "hist": np.full((n, nr), np.nan),
            "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan),
-           "q": np.full((n, nr), np.nan), "q_stop": np.full(n, np.nan), "grad": np.full((n, 2), np.nan)}
+           "q": np.full((n, nr), np.nan), "q_stop": np.full(n, np.nan), "grad": np.full((n, 2), np.nan),
+           "gain": np.full((n, nr), np.nan), "offset": np.full((n, nr), np.nan)}
+    s = {**PHOTO_DEFAULTS, **s}
+    m_ph = {"none": 0, "offset": 1, "gain_offset": 2}[s["photometric"]]
     for c0 in range(0, n, s["chunk"]):
         sl = slice(c0, min(n, c0 + s["chunk"]))
         r_, c_ = rows[sl], cols[sl]
@@ -293,45 +301,78 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                 cand = rho[a_idx][:, None] + half[:, None] * tgrid[None, :]        # (ma, G)
                 slope = (gu[a_idx][:, None] * offs[None, :, 1] + gv[a_idx][:, None] * offs[None, :, 0])  # (ma, 25)
                 vals, _, _ = smp(Da[:, None, :, :], cand[:, :, None] + slope[:, None, :])
-                cost = np.nansum((vals - T[a_idx][:, None, :]) ** 2, axis=2)
+                if m_ph:
+                    Tc = (T[a_idx] - T[a_idx].mean(1, keepdims=True))[:, None, :]
+                    dv = vals - vals.mean(2, keepdims=True)
+                    if s["photometric"] == "gain_offset":
+                        lam_a = ((1 + nk) * var[a_idx] / s["photo_gain_prior"] ** 2)[:, None]
+                        STT = np.sum(Tc * Tc, 2)
+                        a_ = (np.sum(dv * Tc, 2) - STT) / (STT + lam_a)
+                        cost = np.nansum((dv - (1 + a_[..., None]) * Tc) ** 2, axis=2) + lam_a * a_ ** 2
+                    else:
+                        cost = np.nansum((dv - Tc) ** 2, axis=2)
+                else:
+                    cost = np.nansum((vals - T[a_idx][:, None, :]) ** 2, axis=2)
                 cost[~np.all(np.isfinite(vals), axis=2)] = np.inf
                 im = np.argmin(cost, axis=1)
                 bnd = (im == 0) | (im == s["grid_n"] - 1)
                 rg = cand[np.arange(len(a_idx)), im]
             hstep = 0.1 / J                                      # a tenth of a pixel, in rho
             ga, gb = gu[a_idx].copy(), gv[a_idx].copy()
+            Ta = T[a_idx]
+            pa, pb = np.zeros(len(a_idx)), np.zeros(len(a_idx))          # gain and offset, fresh at each rung
+            sdT = np.maximum(Ta.std(1), 1e-9)
             for _ in range(s["gn_steps"]):
                 rp = rg[:, None] + ga[:, None] * offs[None, :, 1] + gb[:, None] * offs[None, :, 0]   # (ma, 25)
                 v, _, _ = smp(Da, rp)
                 vp, _, _ = smp(Da, rp + hstep[:, None])
                 vm, _, _ = smp(Da, rp - hstep[:, None])
                 g = (vp - vm) / (2 * hstep[:, None])
-                r = v - T[a_idx]
-                if s.get("plane"):
-                    A = np.stack([g, g * offs[None, :, 1], g * offs[None, :, 0]], -1)              # (ma, 25, 3)
-                    lam = (1 + nk) * var[a_idx] / (s["plane_prior_rel"] * np.maximum(np.abs(rg), 1e-6)) ** 2
+                r = v - (1 + pa[:, None]) * Ta - pb[:, None]
+                if s.get("plane") or m_ph:
+                    cols, priors = [g], []
+                    if s.get("plane"):
+                        lam = (1 + nk) * var[a_idx] / (s["plane_prior_rel"] * np.maximum(np.abs(rg), 1e-6)) ** 2
+                        cols += [g * offs[None, :, 1], g * offs[None, :, 0]]
+                        priors += [(lam, ga), (lam, gb)]
+                    if s.get("photometric") == "gain_offset":
+                        cols.append(-Ta)
+                        priors.append(((1 + nk) * var[a_idx] / s["photo_gain_prior"] ** 2, pa))
+                    if m_ph:
+                        cols.append(-np.ones_like(Ta))
+                        priors.append(((1 + nk) * var[a_idx] / (s["photo_offset_prior"] * sdT) ** 2, pb))
+                    A = np.stack(cols, -1)                                                     # (ma, 25, 1 + ...)
                     N = np.einsum("nai,naj->nij", A, A)
-                    N[:, 1, 1] += lam
-                    N[:, 2, 2] += lam
                     rhs = -np.einsum("nai,na->ni", A, r)
-                    rhs[:, 1] -= lam * ga
-                    rhs[:, 2] -= lam * gb
+                    for ip, (lm, cur) in enumerate(priors, start=1):
+                        N[:, ip, ip] += lm
+                        rhs[:, ip] -= lm * cur
                     with np.errstate(invalid="ignore"):
                         try:
                             dlt = np.linalg.solve(N, rhs[..., None])[..., 0]
                         except np.linalg.LinAlgError:
                             dlt = np.full_like(rhs, np.nan)
-                    rg, ga, gb = rg + dlt[:, 0], ga + dlt[:, 1], gb + dlt[:, 2]
+                    rg = rg + dlt[:, 0]
+                    k_ = 1
+                    if s.get("plane"):
+                        ga, gb = ga + dlt[:, 1], gb + dlt[:, 2]
+                        k_ = 3
+                    if s.get("photometric") == "gain_offset":
+                        pa = pa + dlt[:, k_]
+                        k_ += 1
+                    if m_ph:
+                        pb = pb + dlt[:, k_]
                 else:
                     G = np.sum(g * g, 1)
                     with np.errstate(invalid="ignore", divide="ignore"):
                         rg = rg - np.sum(g * r, 1) / G
             rp = rg[:, None] + ga[:, None] * offs[None, :, 1] + gb[:, None] * offs[None, :, 0]
             v, rowc, colc = smp(Da, rp)
-            r = v - T[a_idx]
+            r = v - (1 + pa[:, None]) * Ta - pb[:, None]
             with np.errstate(invalid="ignore", divide="ignore"):
-                q = np.sqrt(np.sum(r * r, 1) / (r.shape[1] * (1 + nk) * var[a_idx]))
-                if s.get("plane"):
+                # q's expectation is kept: the brightness model's parameters are taken out of the residuals' count
+                q = np.sqrt(np.sum(r * r, 1) / ((r.shape[1] - m_ph) * (1 + nk) * var[a_idx]))
+                if s.get("plane") or m_ph:
                     # rho's weights on the data: the first row of (A^T A + prior)^-1 A^T
                     try:
                         Ninv = np.linalg.inv(N)
@@ -350,6 +391,8 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             gu[acc], gv[acc] = ga[ok], gb[ok]
             out["q"][sl][acc, ir] = q[ok]                         # recorded only: each accepted rung's q
             out["q_stop"][sl][a_idx[~ok]] = q[~ok]               # and the q of the rung that stopped the track
+            out["gain"][sl][acc, ir] = pa[ok]                    # recorded only: the brightness model's gain
+            out["offset"][sl][acc, ir] = pb[ok] / sdT[ok]        # and offset, in units of the template's std
             if len(acc) == 0:
                 continue
             # this rung's measurement: the look's noise and the template's, through the weights w
