@@ -1,0 +1,104 @@
+2026-12-01T20:24:53-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/noise_part.py --out docs/runs/dm-issue-41/noise-part/noise_part.txt (at 1ceca2c; tree 0 changed files)
+== 1. B (runs/r3-straight-1024b, 218 looks): the same poses and geometry as A at every look: True []
+== 2. look 50: rms(A - B) / rms(A - 128 spp) 0.442 (independent noise: ~0.47; passes in 0.35-0.6): True
+== 2. look 105: rms(A - B) / rms(A - 128 spp) 0.439 (independent noise: ~0.47; passes in 0.35-0.6): True
+== 2. look 160: rms(A - B) / rms(A - 128 spp) 0.439 (independent noise: ~0.47; passes in 0.35-0.6): True
+  the control (the same seeds, #41's render test): rms difference / noise 1.1e-04
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+== 3. run A reproduces docs/runs/dm-issue-41/stage16_T0.json's straight path: True {'tracked': [149602, 149602], 'calibrated_1.5%': [0.9357963128835176, 0.9357963128835176]}; run B: tracked 149,699, calibrated at 1.5 % 0.9345 (121 s)
+== the matched features (tracked in both, the same rungs accepted): 125,735 of 149,602 tracked in A (84.0%); the seed's weight w0 = sigma^2 / v0: median 0.008, 90th 0.062
+== z = (rho_a - rho_b) / sqrt(sigma_a^2 + sigma_b^2), sigma the noise part; a Gaussian: rms 1, robust sd 1, 68.3 % / 95.0 % | the same with the seed's share taken out | the error's robust sd split into its common part and each run's noise, against the noise part sigma claims
+  all: 125,735; z rms 0.96, robust sd 0.85, within 1 / 1.96 74.3% / 95.3% | the rungs alone: rms 1.15, robust sd 0.96, 68.5% / 92.1% | error (robust sd, of rho): total 0.0134, noise 0.0074, common 0.0109; claimed noise (median) 0.0094
+== by decile of sigma_noise / rho (run A's)
+  0.0003-0.0032: 12,574; z rms 0.96, robust sd 0.90, within 1 / 1.96 72.4% / 95.5% | the rungs alone: rms 1.02, robust sd 0.96, 69.5% / 94.2% | error (robust sd, of rho): total 0.0060, noise 0.0022, common 0.0053; claimed noise (median) 0.0025
+  0.0032-0.0046: 12,573; z rms 0.99, robust sd 0.90, within 1 / 1.96 72.5% / 94.5% | the rungs alone: rms 1.08, robust sd 0.96, 69.0% / 93.2% | error (robust sd, of rho): total 0.0074, noise 0.0035, common 0.0063; claimed noise (median) 0.0039
+  0.0046-0.0060: 12,574; z rms 0.98, robust sd 0.89, within 1 / 1.96 72.5% / 95.2% | the rungs alone: rms 1.10, robust sd 0.98, 68.2% / 93.1% | error (robust sd, of rho): total 0.0090, noise 0.0047, common 0.0077; claimed noise (median) 0.0052
+  0.0060-0.0075: 12,573; z rms 0.95, robust sd 0.83, within 1 / 1.96 75.4% / 95.5% | the rungs alone: rms 1.11, robust sd 0.93, 70.2% / 92.7% | error (robust sd, of rho): total 0.0104, noise 0.0056, common 0.0088; claimed noise (median) 0.0067
+  0.0075-0.0094: 12,573; z rms 0.97, robust sd 0.86, within 1 / 1.96 73.5% / 95.1% | the rungs alone: rms 1.13, robust sd 0.94, 69.4% / 92.5% | error (robust sd, of rho): total 0.0127, noise 0.0073, common 0.0101; claimed noise (median) 0.0084
+  0.0094-0.0119: 12,574; z rms 0.99, robust sd 0.88, within 1 / 1.96 72.8% / 94.9% | the rungs alone: rms 1.16, robust sd 0.99, 67.4% / 91.8% | error (robust sd, of rho): total 0.0148, noise 0.0093, common 0.0114; claimed noise (median) 0.0106
+  0.0119-0.0153: 12,573; z rms 0.98, robust sd 0.85, within 1 / 1.96 73.9% / 94.9% | the rungs alone: rms 1.19, robust sd 0.96, 68.5% / 91.0% | error (robust sd, of rho): total 0.0181, noise 0.0116, common 0.0133; claimed noise (median) 0.0135
+  0.0153-0.0202: 12,574; z rms 0.97, robust sd 0.84, within 1 / 1.96 74.0% / 95.0% | the rungs alone: rms 1.21, robust sd 0.97, 68.0% / 91.2% | error (robust sd, of rho): total 0.0205, noise 0.0148, common 0.0141; claimed noise (median) 0.0174
+  0.0202-0.0289: 12,573; z rms 0.94, robust sd 0.81, within 1 / 1.96 75.3% / 95.6% | the rungs alone: rms 1.23, robust sd 0.96, 68.0% / 91.0% | error (robust sd, of rho): total 0.0252, noise 0.0191, common 0.0169; claimed noise (median) 0.0238
+  0.0289-0.4326: 12,574; z rms 0.83, robust sd 0.72, within 1 / 1.96 80.4% / 96.8% | the rungs alone: rms 1.24, robust sd 0.98, 66.7% / 90.0% | error (robust sd, of rho): total 0.0384, noise 0.0286, common 0.0247; claimed noise (median) 0.0382
+== by last rung
+  4 cm: 2,836; z rms 0.73, robust sd 0.64, within 1 / 1.96 84.6% / 98.5% | the rungs alone: rms 1.93, robust sd 1.50, 49.5% / 74.4% | error (robust sd, of rho): total 0.0389, noise 0.0225, common 0.0320; claimed noise (median) 0.0387
+  8 cm: 5,146; z rms 0.81, robust sd 0.75, within 1 / 1.96 80.2% / 97.8% | the rungs alone: rms 1.59, robust sd 1.22, 57.5% / 84.3% | error (robust sd, of rho): total 0.0239, noise 0.0180, common 0.0159; claimed noise (median) 0.0260
+  16 cm: 9,833; z rms 0.87, robust sd 0.82, within 1 / 1.96 76.7% / 96.9% | the rungs alone: rms 1.28, robust sd 1.12, 63.2% / 89.7% | error (robust sd, of rho): total 0.0173, noise 0.0110, common 0.0132; claimed noise (median) 0.0148
+  32 cm: 24,924; z rms 0.93, robust sd 0.85, within 1 / 1.96 74.3% / 95.8% | the rungs alone: rms 1.16, robust sd 0.98, 68.0% / 91.9% | error (robust sd, of rho): total 0.0147, noise 0.0086, common 0.0118; claimed noise (median) 0.0110
+  64 cm: 82,996; z rms 0.99, robust sd 0.86, within 1 / 1.96 73.3% / 94.7% | the rungs alone: rms 1.06, robust sd 0.92, 70.6% / 93.5% | error (robust sd, of rho): total 0.0119, noise 0.0062, common 0.0099; claimed noise (median) 0.0079
+== by surface
+  the floor (sol): 54,569; z rms 0.86, robust sd 0.77, within 1 / 1.96 78.6% / 97.0% | the rungs alone: rms 1.10, robust sd 0.91, 70.7% / 93.2% | error (robust sd, of rho): total 0.0133, noise 0.0071, common 0.0111; claimed noise (median) 0.0096
+  the beams: 38,090; z rms 1.10, robust sd 1.00, within 1 / 1.96 67.4% / 92.6% | the rungs alone: rms 1.18, robust sd 1.04, 65.7% / 91.1% | error (robust sd, of rho): total 0.0142, noise 0.0081, common 0.0112; claimed noise (median) 0.0088
+  the rest: 33,076; z rms 0.93, robust sd 0.82, within 1 / 1.96 75.0% / 95.6% | the rungs alone: rms 1.19, robust sd 0.97, 68.1% / 91.3% | error (robust sd, of rho): total 0.0129, noise 0.0072, common 0.0100; claimed noise (median) 0.0099
+== the checks: True
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-41/noise_part.py --out docs/runs/dm-issue-41/noise-part/noise_part.txt"
+	User time (seconds): 1886.41
+	System time (seconds): 8.02
+	Percent of CPU this job got: 1549%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:02.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1797296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4026355
+	Voluntary context switches: 1096
+	Involuntary context switches: 143196
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 39096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-01T20:26:55-03:00 exit 0
