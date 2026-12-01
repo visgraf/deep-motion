@@ -219,7 +219,8 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
     nr = len(s["rungs_cm"])
     out = {"rho": np.full(n, np.nan), "sigma": np.full(n, np.nan), "sigma_noise": np.full(n, np.nan),
            "rungs": np.zeros(n, int), "last_m": np.zeros(n), "stop": np.full(n, 5), "hist": np.full((n, nr), np.nan),
-           "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan)}
+           "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan),
+           "q": np.full((n, nr), np.nan), "q_stop": np.full(n, np.nan), "grad": np.full((n, 2), np.nan)}
     for c0 in range(0, n, s["chunk"]):
         sl = slice(c0, min(n, c0 + s["chunk"]))
         r_, c_ = rows[sl], cols[sl]
@@ -347,6 +348,8 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             active[a_idx[~ok]] = False
             acc = a_idx[ok]
             gu[acc], gv[acc] = ga[ok], gb[ok]
+            out["q"][sl][acc, ir] = q[ok]                         # recorded only: each accepted rung's q
+            out["q_stop"][sl][a_idx[~ok]] = q[~ok]               # and the q of the rung that stopped the track
             if len(acc) == 0:
                 continue
             # this rung's measurement: the look's noise and the template's, through the weights w
@@ -394,6 +397,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
         out["last_m"][sl] = last_m
         out["stop"][sl] = stop
         out["coarse_grid"][sl] = coarse
+        out["grad"][sl] = np.stack([gu, gv], 1) / np.maximum(np.abs(rho), 1e-12)[:, None]   # per px, relative to rho
     return out
 
 
