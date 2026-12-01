@@ -1321,3 +1321,39 @@ Every control fails as it must.
 - **The heading cones** fail on their own (77.6–86.3 % away from edges).
 - **Next:** MF1b (#39, P-D13).
 
+### Stage 15b (MF1b): the edge zone and ψ 15–165°, validated on a fresh path (#39)
+
+**The rules** (P-D13; declared on #39 before the fresh path had data; `mflow.SETTINGS_B`):
+- MF1 as at #38, with S2's ray set narrowed to ψ 15–165°.
+- **An edge zone from the flow's own estimates:** a jump is two detected features within 9×9 px whose bounds
+  ρ̂ ∓ 2σ̂ differ by more than 1.10; features within 12 px of a jump are rejected.
+- **The fresh path,** `turn90_right` from (−2.1, −0.6), was chosen by Code before any of its data and rendered at 1024
+  and 128 spp: the left aisle, turning into the front-left, 0.34 m from the wall. R3 was development.
+
+**Chat sandbox:** U5 passes; the dry run gave D1 95.2 % and 95.8 %, and E1 3.2 and 2.8.
+
+**The Classroom** (measured, Code, workstation, at `bda9080`; record `stage15b.json` at `61a4a0b`):
+
+| | **fresh (validation)** | R3 straight (development) | R3 turn (development) |
+|---|---|---|---|
+| D1b: calibrated (bar 90 %); 15–60 / 60–120 / 120–165° | **94.2 %**; 95.5 / 93.1 / 95.7 % | 95.0 %; 96.5 / 93.6 / 96.1 % | 95.0 %; 96.1 / 94.4 / 95.2 % |
+| E1: miss rate removed / kept (control) | **16.3 / 5.8 % = 2.83** (0.98) | 5.04 (0.98) | 3.45 (1.01) |
+| features kept (share of the ray set) | 284,640 (12.2 %) | 154,929 (6.8 %) | 183,960 (8.0 %) |
+| removed by the zone (misses among them, of all misses) | 74.6 % (89.2 %) | 82.5 % (96.0 %) | 80.5 % (93.4 %) |
+| seeds' median \|error\|, within ±10 % | 3.6 %, 84.1 % | 5.6 %, 74.6 % | 5.8 %, 72.7 % |
+
+Every control fails as it must.
+
+**Reported, not gated:**
+- Under 90 % on the fresh path: ≥ 3 m (88.3 %) and gradient SNR ≥ 10 (89.8 %).
+- The zone removes 95–99.6 % of the lamps' features; those kept are under 0.4 % of all kept.
+- On R3, N's accepted anchors that MF1b keeps are 99.8 % right; MF1b's features beyond N's have seeds right ~70 %
+  of the time.
+
+**Reading (Chat, on #39):**
+- **MF1's question is answered.** The instantaneous change, after exact derotation, gives features whose initial depths
+  are honest, on data the rules never saw and on a line, a left turn and a right turn.
+- **The price is coverage.** The zone keeps 13,000–24,000 seeds per reference: ample for a sparse reconstruction, but it
+  throws away three good seeds in four, and nearly every edge. Winning them back is MF3's.
+- **The seeds are starting points, not estimates.** Precision is the tracker's (MF2).
+
