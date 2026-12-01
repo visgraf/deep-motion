@@ -1,0 +1,151 @@
+2026-12-01T19:33:00-03:00 $ .venv/bin/python -X faulthandler -m deep stage16 --tiers T0 --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn-floordiffuse --turn1024 runs/r3-turn-floordiffuse-1024 --workers 12 --out docs/runs/dm-issue-41/floor-diffuse (at 82ef388; tree 6 changed files)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+[deep] [stage16] straight reference 50: 11213 seeds, T0 tracked 10820, reached 32 cm 9151 (46 s)
+[deep] [stage16] straight reference 60: 11578 seeds, T0 tracked 11043, reached 32 cm 9258 (44 s)
+[deep] [stage16] straight reference 70: 11073 seeds, T0 tracked 10762, reached 32 cm 9239 (50 s)
+[deep] [stage16] straight reference 80: 9504 seeds, T0 tracked 9092, reached 32 cm 7933 (52 s)
+[deep] [stage16] straight reference 90: 11559 seeds, T0 tracked 11280, reached 32 cm 9762 (44 s)
+[deep] [stage16] straight reference 100: 12440 seeds, T0 tracked 11948, reached 32 cm 9950 (45 s)
+[deep] [stage16] straight reference 110: 13629 seeds, T0 tracked 13103, reached 32 cm 10584 (51 s)
+[deep] [stage16] straight reference 120: 14644 seeds, T0 tracked 14223, reached 32 cm 11078 (46 s)
+[deep] [stage16] straight reference 130: 15062 seeds, T0 tracked 14493, reached 32 cm 11559 (47 s)
+[deep] [stage16] straight reference 140: 13212 seeds, T0 tracked 12774, reached 32 cm 10613 (48 s)
+[deep] [stage16] straight reference 150: 14694 seeds, T0 tracked 14221, reached 32 cm 11119 (49 s)
+[deep] [stage16] straight reference 160: 16565 seeds, T0 tracked 15843, reached 32 cm 12541 (46 s)
+[deep] straight: done (105 s)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+[deep] [stage16] turn reference 50: 15447 seeds, T0 tracked 15030, reached 32 cm 12856 (48 s)
+[deep] [stage16] turn reference 60: 14770 seeds, T0 tracked 14312, reached 32 cm 12565 (46 s)
+[deep] [stage16] turn reference 70: 21148 seeds, T0 tracked 20542, reached 32 cm 16971 (57 s)
+[deep] [stage16] turn reference 80: 18724 seeds, T0 tracked 18201, reached 32 cm 15743 (51 s)
+[deep] [stage16] turn reference 90: 19067 seeds, T0 tracked 18402, reached 32 cm 14635 (48 s)
+[deep] [stage16] turn reference 100: 19166 seeds, T0 tracked 18466, reached 32 cm 15834 (51 s)
+[deep] [stage16] turn reference 110: 19949 seeds, T0 tracked 19454, reached 32 cm 17286 (55 s)
+[deep] [stage16] turn reference 120: 16414 seeds, T0 tracked 16005, reached 32 cm 13719 (50 s)
+[deep] [stage16] turn reference 130: 14284 seeds, T0 tracked 14015, reached 32 cm 12165 (49 s)
+[deep] [stage16] turn reference 140: 13128 seeds, T0 tracked 12769, reached 32 cm 10920 (48 s)
+[deep] [stage16] turn reference 150: 13943 seeds, T0 tracked 13692, reached 32 cm 11955 (46 s)
+[deep] [stage16] turn reference 160: 13816 seeds, T0 tracked 13420, reached 32 cm 11639 (47 s)
+[deep] turn: done (162 s)
+[deep] model term (P-D16): {'0.005': 0.8486086476112936, '0.0075': 0.8849611817045158, '0.01': 0.9104416853246489, '0.0125': 0.9276613067372278, '0.015': 0.939833095868105, '0.0175': 0.9494547992207264, '0.02': 0.9569247768311477} over 343910 tracked features; selected 0.02
+[deep] straight T0: tracked 149602 of 154929; reach {'4 cm': 0.9656165082069851, '8 cm': 0.9337954805104274, '16 cm': 0.8843728417533193, '32 cm': 0.7925372267296633, '64 cm': 0.5853713636569009}; median rel err seed 0.05547813777712918 -> 0.009581683508445127; calibrated 0.9357963128835176 (halved 0.7653373617999759); by model term {'0.005': {'calibrated': 0.8382040347054184, 'halved': 0.5816232403310116}, '0.0075': {'calibrated': 0.8757035333752222, 'halved': 0.6380997580246254}, '0.01': {'calibrated': 0.902929105225866, 'halved': 0.6866418898143073}, '0.0125': {'calibrated': 0.92199302148367, 'halved': 0.7289608427694817}, '0.015': {'calibrated': 0.9357963128835176, 'halved': 0.7653373617999759}, '0.0175': {'calibrated': 0.9463041937942006, 'halved': 0.7958516597371693}, '0.02': {'calibrated': 0.9547666475047125, 'halved': 0.8217470354674403}}; stops {'ran out of path': 12541, "minimum at the interval's end": 0, 'consistency q': 32740, 'latitude': 18274, 'not finite': 683, 'every rung accepted': 90691, 'mirror: no look behind': 0}
+[deep] turn T0: tracked 194308 of 199808; reach {'4 cm': 0.9724735746316464, '8 cm': 0.9494514734144779, '16 cm': 0.9109395019218449, '32 cm': 0.8322389493914157, '64 cm': 0.6559797405509289}; median rel err seed 0.054926168547891896 -> 0.00818349231566523; calibrated 0.9429411038145624 (halved 0.7961277971056261); by model term {'0.005': {'calibrated': 0.856619387776108, 'halved': 0.605332770652778}, '0.0075': {'calibrated': 0.8920888486320687, 'halved': 0.6655464520246207}, '0.01': {'calibrated': 0.9162257858657389, 'halved': 0.7175566626181115}, '0.0125': {'calibrated': 0.9320254441402309, 'halved': 0.7604627704469193}, '0.015': {'calibrated': 0.9429411038145624, 'halved': 0.7961277971056261}, '0.0175': {'calibrated': 0.9518805195874591, 'halved': 0.8238518228791404}, '0.02': {'calibrated': 0.9585863680342549, 'halved': 0.8459456121209626}}; stops {'ran out of path': 11639, "minimum at the interval's end": 0, 'consistency q': 43442, 'latitude': 12743, 'not finite': 914, 'every rung accepted': 131070, 'mirror: no look behind': 0}
+[deep] wrote docs/runs/dm-issue-41/floor-diffuse/stage16_T0.json
+	Command being timed: ".venv/bin/python -X faulthandler -m deep stage16 --tiers T0 --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn-floordiffuse --turn1024 runs/r3-turn-floordiffuse-1024 --workers 12 --out docs/runs/dm-issue-41/floor-diffuse"
+	User time (seconds): 2821.82
+	System time (seconds): 22.12
+	Percent of CPU this job got: 1744%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:42.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2185984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 13628509
+	Voluntary context switches: 3288
+	Involuntary context switches: 241506
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 96
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-01T19:35:43-03:00 exit 0

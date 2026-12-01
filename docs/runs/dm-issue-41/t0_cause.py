@@ -14,6 +14,9 @@ at the 12 references of R3's two paths. It first reproduces stage16_T0.json (tra
 - the error after each rung, for the tracks that reach 64 cm (rho^ fused over the seed and the rungs so far).
 
     .venv/bin/python docs/runs/dm-issue-41/t0_cause.py --out docs/runs/dm-issue-41/t0_cause.txt
+On another T0 record (#41's render test, the turn with the floor diffuse): --record, --turn128, --turn1024, --arrays.
+The arrays carry, where the tracker records them (from 82ef388), each accepted rung's q, the stopping rung's q and the
+window's final gradients (per pixel, relative to rho).
 """
 import argparse
 import json
@@ -85,7 +88,8 @@ def one_reference(j):
     return {"j": np.full(len(r_), j), "rows": r_, "cols": c_, "psi": o["psi"][r_, c_], "rng": rng[r_, c_], "rt": rt,
             "rho0": seeds["rho0"], "rho": tr["rho"], "sigma": tr["sigma"], "sigma_noise": tr["sigma_noise"],
             "rungs": tr["rungs"], "stop": tr["stop"], "hist": tr["hist"], "lamp": near_lamp, "iid": iid,
-            "nonplanar": npl, **{f"edge{r}": e for r, e in edges.items()}}
+            "nonplanar": npl, **{f"edge{r}": e for r, e in edges.items()},
+            **{k: tr[k] for k in ("q", "q_stop", "grad") if k in tr}}
 
 
 def share(m, x):
@@ -96,16 +100,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--record", default=RECORD, help="the T0 record to reproduce")
+    ap.add_argument("--turn128", default=PATHS["turn"][0])
+    ap.add_argument("--turn1024", default=PATHS["turn"][1])
+    ap.add_argument("--arrays", default="runs/s16-logs/t0_cause_arrays.npz", help="where the per-feature arrays go")
     a = ap.parse_args()
-    rec0 = json.loads(Path(RECORD).read_text())
+    paths = dict(PATHS, turn=(a.turn128, a.turn1024))
+    rec0 = json.loads(Path(a.record).read_text())
+    for name, (r128, r1024) in paths.items():
+        assert rec0["sources"][{"straight": "r128", "turn": "turn128"}[name]] == r128, f"{name}: not the record's renders"
+        assert rec0["sources"][{"straight": "r1024", "turn": "turn1024"}[name]] == r1024, f"{name}: not the record's renders"
     s = dict(mk.TRACK)
     assert json.loads(json.dumps(s)) == rec0["settings"], "TRACK differs from the T0 record's settings"
-    rec = {"record": RECORD, "settings": s, "paths": {}}
+    rec = {"record": a.record, "renders": paths, "settings": s, "paths": {}}
     lines = []
     say = lambda m: (print(m, flush=True), lines.append(m))
     t0 = time.perf_counter()
     pooled = []
-    for name, (r128, r1024) in PATHS.items():
+    for name, (r128, r1024) in paths.items():
         _, L = orc.load(r128)
         refs = asx.references(len(L))
         l128, truth, _, _ = e2e.render_path(r128, refs=refs)
@@ -124,7 +136,7 @@ def main():
         repro = {"tracked": [int(tracked.sum()), r0["tracked"]],
                  "calibrated_1.5%": [float(cal[tracked].mean()), r0["calibrated"]]}
         ok = repro["tracked"][0] == repro["tracked"][1] and abs(repro["calibrated_1.5%"][0] - r0["calibrated"]) < 1e-12
-        say(f"== {name}: reproduces {RECORD}: {ok} {repro} ({time.perf_counter() - t0:.0f} s)")
+        say(f"== {name}: reproduces {a.record}: {ok} {repro} ({time.perf_counter() - t0:.0f} s)")
         rec["paths"][name] = {"reproduces": ok, "reproduction": repro}
         pooled.append({k: v[tracked] for k, v in A.items()})
     P = {k: np.concatenate([p[k] for p in pooled]) for k in pooled[0]}
@@ -220,7 +232,7 @@ def main():
     if a.out:
         Path(a.out).write_text("\n".join(lines) + "\n")
         Path(a.out).with_suffix(".json").write_text(json.dumps(rec, indent=1, default=float))
-        np.savez_compressed(Path("runs/s16-logs/t0_cause_arrays.npz"), **{k: v for k, v in P.items()})
+        np.savez_compressed(Path(a.arrays), **{k: v for k, v in P.items()})
 
 
 if __name__ == "__main__":

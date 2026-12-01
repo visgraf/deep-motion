@@ -1,0 +1,1584 @@
+{
+ "same_path": {
+  "128": {
+   "looks": 218,
+   "differences": [],
+   "ok": true
+  },
+  "1024": {
+   "looks": 218,
+   "differences": [],
+   "ok": true
+  }
+ },
+ "reproducibility": {
+  "50": {
+   "rms_diff": 2.7512388822757603e-06,
+   "rms_noise": 0.024367457252895353,
+   "ratio": 0.00011290627715983197,
+   "bitwise": false,
+   "ok": true
+  },
+  "51": {
+   "rms_diff": 1.270426406517915e-06,
+   "rms_noise": 0.024150309679572678,
+   "ratio": 5.2604973740460713e-05,
+   "bitwise": false,
+   "ok": true
+  },
+  "52": {
+   "rms_diff": 1.3696444030727202e-07,
+   "rms_noise": 0.024243943933148028,
+   "ratio": 5.649429015549099e-06,
+   "bitwise": false,
+   "ok": true
+  }
+ },
+ "change": {
+  "per_look": [
+   {
+    "look": 0,
+    "floor_px": 78569,
+    "floor_rms_over_noise": 0.6117226872754364,
+    "rest_rms_over_noise": 0.06275231774281763,
+    "floor_mean_change": -0.16860372553562064
+   },
+   {
+    "look": 1,
+    "floor_px": 78632,
+    "floor_rms_over_noise": 0.6150334089655851,
+    "rest_rms_over_noise": 0.06260153248048922,
+    "floor_mean_change": -0.16955515387200304
+   },
+   {
+    "look": 2,
+    "floor_px": 78746,
+    "floor_rms_over_noise": 0.6195176254957095,
+    "rest_rms_over_noise": 0.062381307143447876,
+    "floor_mean_change": -0.1699911644739469
+   },
+   {
+    "look": 3,
+    "floor_px": 78873,
+    "floor_rms_over_noise": 0.6255344524633905,
+    "rest_rms_over_noise": 0.06373018756183381,
+    "floor_mean_change": -0.17090750960070344
+   },
+   {
+    "look": 4,
+    "floor_px": 78951,
+    "floor_rms_over_noise": 0.6216986411724246,
+    "rest_rms_over_noise": 0.06179935619549103,
+    "floor_mean_change": -0.17151373146502646
+   },
+   {
+    "look": 5,
+    "floor_px": 79032,
+    "floor_rms_over_noise": 0.6242519336389185,
+    "rest_rms_over_noise": 0.06310283326332292,
+    "floor_mean_change": -0.17156826121861835
+   },
+   {
+    "look": 6,
+    "floor_px": 79153,
+    "floor_rms_over_noise": 0.6294944703171999,
+    "rest_rms_over_noise": 0.06216737535661216,
+    "floor_mean_change": -0.17233571619999632
+   },
+   {
+    "look": 7,
+    "floor_px": 79250,
+    "floor_rms_over_noise": 0.6320577378737103,
+    "rest_rms_over_noise": 0.06318315696774321,
+    "floor_mean_change": -0.17296093712492255
+   },
+   {
+    "look": 8,
+    "floor_px": 79325,
+    "floor_rms_over_noise": 0.6398779701307965,
+    "rest_rms_over_noise": 0.06307978395698648,
+    "floor_mean_change": -0.1739875768639748
+   },
+   {
+    "look": 9,
+    "floor_px": 79436,
+    "floor_rms_over_noise": 0.6428798803394705,
+    "rest_rms_over_noise": 0.06433470210727095,
+    "floor_mean_change": -0.17487588319831038
+   },
+   {
+    "look": 10,
+    "floor_px": 79465,
+    "floor_rms_over_noise": 0.649152136977648,
+    "rest_rms_over_noise": 0.0644702297067277,
+    "floor_mean_change": -0.17535753214811278
+   },
+   {
+    "look": 11,
+    "floor_px": 79619,
+    "floor_rms_over_noise": 0.6540011493048141,
+    "rest_rms_over_noise": 0.06480392156732792,
+    "floor_mean_change": -0.17599516433128592
+   },
+   {
+    "look": 12,
+    "floor_px": 79681,
+    "floor_rms_over_noise": 0.6547378087229192,
+    "rest_rms_over_noise": 0.06269176004435059,
+    "floor_mean_change": -0.17691445295608232
+   },
+   {
+    "look": 13,
+    "floor_px": 79753,
+    "floor_rms_over_noise": 0.6558173258191675,
+    "rest_rms_over_noise": 0.06349521749615147,
+    "floor_mean_change": -0.17721497523593754
+   },
+   {
+    "look": 14,
+    "floor_px": 79855,
+    "floor_rms_over_noise": 0.6606325219723939,
+    "rest_rms_over_noise": 0.06373555580188604,
+    "floor_mean_change": -0.1775765295712699
+   },
+   {
+    "look": 15,
+    "floor_px": 79955,
+    "floor_rms_over_noise": 0.6628288500893106,
+    "rest_rms_over_noise": 0.06477483778192508,
+    "floor_mean_change": -0.1786036017133914
+   },
+   {
+    "look": 16,
+    "floor_px": 80043,
+    "floor_rms_over_noise": 0.6681536797062119,
+    "rest_rms_over_noise": 0.06418823867462481,
+    "floor_mean_change": -0.17954326959959643
+   },
+   {
+    "look": 17,
+    "floor_px": 80093,
+    "floor_rms_over_noise": 0.6686859413347079,
+    "rest_rms_over_noise": 0.06423526863643349,
+    "floor_mean_change": -0.1800991730052529
+   },
+   {
+    "look": 18,
+    "floor_px": 80252,
+    "floor_rms_over_noise": 0.6684941288717717,
+    "rest_rms_over_noise": 0.06437373825893918,
+    "floor_mean_change": -0.18060829778912024
+   },
+   {
+    "look": 19,
+    "floor_px": 80238,
+    "floor_rms_over_noise": 0.6708512448968083,
+    "rest_rms_over_noise": 0.06425438262747095,
+    "floor_mean_change": -0.18105847765081262
+   },
+   {
+    "look": 20,
+    "floor_px": 80314,
+    "floor_rms_over_noise": 0.678616932777689,
+    "rest_rms_over_noise": 0.06475766449158078,
+    "floor_mean_change": -0.18199910232588756
+   },
+   {
+    "look": 21,
+    "floor_px": 80349,
+    "floor_rms_over_noise": 0.6783661903366993,
+    "rest_rms_over_noise": 0.06454134956464236,
+    "floor_mean_change": -0.18279804528139676
+   },
+   {
+    "look": 22,
+    "floor_px": 80477,
+    "floor_rms_over_noise": 0.6865377099783345,
+    "rest_rms_over_noise": 0.06585972294879326,
+    "floor_mean_change": -0.1834300279051575
+   },
+   {
+    "look": 23,
+    "floor_px": 80537,
+    "floor_rms_over_noise": 0.6873833343638044,
+    "rest_rms_over_noise": 0.06397971588421188,
+    "floor_mean_change": -0.1840406162077889
+   },
+   {
+    "look": 24,
+    "floor_px": 80606,
+    "floor_rms_over_noise": 0.6908758239859087,
+    "rest_rms_over_noise": 0.06459944993498627,
+    "floor_mean_change": -0.1852575595268776
+   },
+   {
+    "look": 25,
+    "floor_px": 80667,
+    "floor_rms_over_noise": 0.6967393292583431,
+    "rest_rms_over_noise": 0.06544834583871224,
+    "floor_mean_change": -0.1855560770387058
+   },
+   {
+    "look": 26,
+    "floor_px": 80763,
+    "floor_rms_over_noise": 0.7023766959033358,
+    "rest_rms_over_noise": 0.06521173951466361,
+    "floor_mean_change": -0.18648330746313757
+   },
+   {
+    "look": 27,
+    "floor_px": 80786,
+    "floor_rms_over_noise": 0.702967684738634,
+    "rest_rms_over_noise": 0.0636386256190831,
+    "floor_mean_change": -0.18714052715125784
+   },
+   {
+    "look": 28,
+    "floor_px": 80873,
+    "floor_rms_over_noise": 0.716873307924137,
+    "rest_rms_over_noise": 0.06552953484685897,
+    "floor_mean_change": -0.18760673980025477
+   },
+   {
+    "look": 29,
+    "floor_px": 80920,
+    "floor_rms_over_noise": 0.7096458205265506,
+    "rest_rms_over_noise": 0.0653610224824558,
+    "floor_mean_change": -0.18815291697597725
+   },
+   {
+    "look": 30,
+    "floor_px": 80995,
+    "floor_rms_over_noise": 0.720442571096646,
+    "rest_rms_over_noise": 0.06617976519962013,
+    "floor_mean_change": -0.18914104782742736
+   },
+   {
+    "look": 31,
+    "floor_px": 81004,
+    "floor_rms_over_noise": 0.7226387700426532,
+    "rest_rms_over_noise": 0.064413238417943,
+    "floor_mean_change": -0.1893153120708091
+   },
+   {
+    "look": 32,
+    "floor_px": 81026,
+    "floor_rms_over_noise": 0.7258320719232565,
+    "rest_rms_over_noise": 0.06512461231477146,
+    "floor_mean_change": -0.18995284065852192
+   },
+   {
+    "look": 33,
+    "floor_px": 81145,
+    "floor_rms_over_noise": 0.7337472429940822,
+    "rest_rms_over_noise": 0.06543814987911045,
+    "floor_mean_change": -0.1903671396484582
+   },
+   {
+    "look": 34,
+    "floor_px": 81164,
+    "floor_rms_over_noise": 0.73269501017716,
+    "rest_rms_over_noise": 0.06581548350586348,
+    "floor_mean_change": -0.1912511506475909
+   },
+   {
+    "look": 35,
+    "floor_px": 81238,
+    "floor_rms_over_noise": 0.7392541310179986,
+    "rest_rms_over_noise": 0.06598612873013959,
+    "floor_mean_change": -0.19152201158830673
+   },
+   {
+    "look": 36,
+    "floor_px": 81263,
+    "floor_rms_over_noise": 0.7349368274521401,
+    "rest_rms_over_noise": 0.0651443002618655,
+    "floor_mean_change": -0.1924300923402913
+   },
+   {
+    "look": 37,
+    "floor_px": 81307,
+    "floor_rms_over_noise": 0.744036132386771,
+    "rest_rms_over_noise": 0.06528262249533215,
+    "floor_mean_change": -0.19341077255798667
+   },
+   {
+    "look": 38,
+    "floor_px": 81295,
+    "floor_rms_over_noise": 0.74283665182467,
+    "rest_rms_over_noise": 0.06612534670236754,
+    "floor_mean_change": -0.1946329169701927
+   },
+   {
+    "look": 39,
+    "floor_px": 81357,
+    "floor_rms_over_noise": 0.7489178966624284,
+    "rest_rms_over_noise": 0.06610199484051812,
+    "floor_mean_change": -0.19516090951638454
+   },
+   {
+    "look": 40,
+    "floor_px": 81400,
+    "floor_rms_over_noise": 0.7492315541740658,
+    "rest_rms_over_noise": 0.0658860171321853,
+    "floor_mean_change": -0.19602536267311854
+   },
+   {
+    "look": 41,
+    "floor_px": 81461,
+    "floor_rms_over_noise": 0.75228764205482,
+    "rest_rms_over_noise": 0.06572470552969578,
+    "floor_mean_change": -0.1967158331949581
+   },
+   {
+    "look": 42,
+    "floor_px": 81490,
+    "floor_rms_over_noise": 0.75925650098413,
+    "rest_rms_over_noise": 0.06653113842964707,
+    "floor_mean_change": -0.19762446439983583
+   },
+   {
+    "look": 43,
+    "floor_px": 81507,
+    "floor_rms_over_noise": 0.7591950718060994,
+    "rest_rms_over_noise": 0.0657502237316855,
+    "floor_mean_change": -0.19775759284379646
+   },
+   {
+    "look": 44,
+    "floor_px": 81502,
+    "floor_rms_over_noise": 0.7604521985800078,
+    "rest_rms_over_noise": 0.06623185720338666,
+    "floor_mean_change": -0.1983444808820325
+   },
+   {
+    "look": 45,
+    "floor_px": 81573,
+    "floor_rms_over_noise": 0.76532829699855,
+    "rest_rms_over_noise": 0.06629528905800572,
+    "floor_mean_change": -0.19885127152589843
+   },
+   {
+    "look": 46,
+    "floor_px": 81637,
+    "floor_rms_over_noise": 0.7582342227226119,
+    "rest_rms_over_noise": 0.06590616311309085,
+    "floor_mean_change": -0.1989969726379175
+   },
+   {
+    "look": 47,
+    "floor_px": 81677,
+    "floor_rms_over_noise": 0.7699715947663655,
+    "rest_rms_over_noise": 0.06702991470447474,
+    "floor_mean_change": -0.19948340010967525
+   },
+   {
+    "look": 48,
+    "floor_px": 81719,
+    "floor_rms_over_noise": 0.7665473185485567,
+    "rest_rms_over_noise": 0.06663062361675777,
+    "floor_mean_change": -0.19990197628280004
+   },
+   {
+    "look": 49,
+    "floor_px": 81755,
+    "floor_rms_over_noise": 0.7688807486841528,
+    "rest_rms_over_noise": 0.06693118531278007,
+    "floor_mean_change": -0.20023657002067097
+   },
+   {
+    "look": 50,
+    "floor_px": 81764,
+    "floor_rms_over_noise": 0.767958281307591,
+    "rest_rms_over_noise": 0.06676848592921984,
+    "floor_mean_change": -0.20046740386419826
+   },
+   {
+    "look": 51,
+    "floor_px": 81771,
+    "floor_rms_over_noise": 0.7731854055982544,
+    "rest_rms_over_noise": 0.06719253980580606,
+    "floor_mean_change": -0.20095600504144961
+   },
+   {
+    "look": 52,
+    "floor_px": 81829,
+    "floor_rms_over_noise": 0.7736007063753704,
+    "rest_rms_over_noise": 0.06690631232103653,
+    "floor_mean_change": -0.20174144153783247
+   },
+   {
+    "look": 53,
+    "floor_px": 81836,
+    "floor_rms_over_noise": 0.7710775974285209,
+    "rest_rms_over_noise": 0.06575441851657611,
+    "floor_mean_change": -0.2015728300324694
+   },
+   {
+    "look": 54,
+    "floor_px": 81838,
+    "floor_rms_over_noise": 0.7692445107483045,
+    "rest_rms_over_noise": 0.06488551760647579,
+    "floor_mean_change": -0.20258275574809903
+   },
+   {
+    "look": 55,
+    "floor_px": 81916,
+    "floor_rms_over_noise": 0.7767086994291845,
+    "rest_rms_over_noise": 0.06682560859129755,
+    "floor_mean_change": -0.20283744098463752
+   },
+   {
+    "look": 56,
+    "floor_px": 81931,
+    "floor_rms_over_noise": 0.7720171592913418,
+    "rest_rms_over_noise": 0.06628915454411943,
+    "floor_mean_change": -0.20392086477276505
+   },
+   {
+    "look": 57,
+    "floor_px": 81934,
+    "floor_rms_over_noise": 0.7801759170216148,
+    "rest_rms_over_noise": 0.0678474977459381,
+    "floor_mean_change": -0.20378082729956037
+   },
+   {
+    "look": 58,
+    "floor_px": 81957,
+    "floor_rms_over_noise": 0.7793817370489611,
+    "rest_rms_over_noise": 0.0681405609822331,
+    "floor_mean_change": -0.20404950378231224
+   },
+   {
+    "look": 59,
+    "floor_px": 82006,
+    "floor_rms_over_noise": 0.7788759037434427,
+    "rest_rms_over_noise": 0.067180946920714,
+    "floor_mean_change": -0.20487533674441083
+   },
+   {
+    "look": 60,
+    "floor_px": 82007,
+    "floor_rms_over_noise": 0.7822509289545402,
+    "rest_rms_over_noise": 0.06701581699579177,
+    "floor_mean_change": -0.20531316483731277
+   },
+   {
+    "look": 61,
+    "floor_px": 82016,
+    "floor_rms_over_noise": 0.7850765103029348,
+    "rest_rms_over_noise": 0.0681316021168233,
+    "floor_mean_change": -0.20555965694951495
+   },
+   {
+    "look": 62,
+    "floor_px": 82053,
+    "floor_rms_over_noise": 0.7844161575873974,
+    "rest_rms_over_noise": 0.06777314042617542,
+    "floor_mean_change": -0.205945566195468
+   },
+   {
+    "look": 63,
+    "floor_px": 82069,
+    "floor_rms_over_noise": 0.7876720802553672,
+    "rest_rms_over_noise": 0.06856908891989436,
+    "floor_mean_change": -0.2068413641650153
+   },
+   {
+    "look": 64,
+    "floor_px": 82075,
+    "floor_rms_over_noise": 0.7874794168846879,
+    "rest_rms_over_noise": 0.06852231399675271,
+    "floor_mean_change": -0.20704225182787006
+   },
+   {
+    "look": 65,
+    "floor_px": 82132,
+    "floor_rms_over_noise": 0.784172804595964,
+    "rest_rms_over_noise": 0.06752375443929962,
+    "floor_mean_change": -0.20760468565187684
+   },
+   {
+    "look": 66,
+    "floor_px": 82186,
+    "floor_rms_over_noise": 0.786819115047634,
+    "rest_rms_over_noise": 0.06774255568432958,
+    "floor_mean_change": -0.20809816294616712
+   },
+   {
+    "look": 67,
+    "floor_px": 82165,
+    "floor_rms_over_noise": 0.7859616050970553,
+    "rest_rms_over_noise": 0.06904316406753018,
+    "floor_mean_change": -0.20840894294449086
+   },
+   {
+    "look": 68,
+    "floor_px": 82178,
+    "floor_rms_over_noise": 0.7877296914391535,
+    "rest_rms_over_noise": 0.06882618206989488,
+    "floor_mean_change": -0.20965534700285415
+   },
+   {
+    "look": 69,
+    "floor_px": 82225,
+    "floor_rms_over_noise": 0.7887376964796455,
+    "rest_rms_over_noise": 0.06909103201134915,
+    "floor_mean_change": -0.21015195738239467
+   },
+   {
+    "look": 70,
+    "floor_px": 82203,
+    "floor_rms_over_noise": 0.7880919414751388,
+    "rest_rms_over_noise": 0.0694131876895349,
+    "floor_mean_change": -0.2104276609907062
+   },
+   {
+    "look": 71,
+    "floor_px": 82273,
+    "floor_rms_over_noise": 0.7903458591842748,
+    "rest_rms_over_noise": 0.07007683701638451,
+    "floor_mean_change": -0.2108619950127495
+   },
+   {
+    "look": 72,
+    "floor_px": 82294,
+    "floor_rms_over_noise": 0.7902301964550748,
+    "rest_rms_over_noise": 0.06924102827168217,
+    "floor_mean_change": -0.211376717082569
+   },
+   {
+    "look": 73,
+    "floor_px": 82282,
+    "floor_rms_over_noise": 0.7896769499420437,
+    "rest_rms_over_noise": 0.06957103200086345,
+    "floor_mean_change": -0.21194113688876481
+   },
+   {
+    "look": 74,
+    "floor_px": 82371,
+    "floor_rms_over_noise": 0.7928824338088335,
+    "rest_rms_over_noise": 0.06928482070668854,
+    "floor_mean_change": -0.21228893775145807
+   },
+   {
+    "look": 75,
+    "floor_px": 82343,
+    "floor_rms_over_noise": 0.7933629247750935,
+    "rest_rms_over_noise": 0.07075862385888622,
+    "floor_mean_change": -0.21283259488335338
+   },
+   {
+    "look": 76,
+    "floor_px": 82325,
+    "floor_rms_over_noise": 0.7961239092240553,
+    "rest_rms_over_noise": 0.06922811257373528,
+    "floor_mean_change": -0.2134492165335118
+   },
+   {
+    "look": 77,
+    "floor_px": 82354,
+    "floor_rms_over_noise": 0.7909710352388193,
+    "rest_rms_over_noise": 0.06930993612900592,
+    "floor_mean_change": -0.21360143710738622
+   },
+   {
+    "look": 78,
+    "floor_px": 82441,
+    "floor_rms_over_noise": 0.7948611263971914,
+    "rest_rms_over_noise": 0.06810908699758457,
+    "floor_mean_change": -0.21406759590267577
+   },
+   {
+    "look": 79,
+    "floor_px": 82375,
+    "floor_rms_over_noise": 0.7940529953819239,
+    "rest_rms_over_noise": 0.06941291666738869,
+    "floor_mean_change": -0.21418059775616216
+   },
+   {
+    "look": 80,
+    "floor_px": 82390,
+    "floor_rms_over_noise": 0.7905444622645891,
+    "rest_rms_over_noise": 0.06893755860553029,
+    "floor_mean_change": -0.2140163482754055
+   },
+   {
+    "look": 81,
+    "floor_px": 82387,
+    "floor_rms_over_noise": 0.7954709994322651,
+    "rest_rms_over_noise": 0.07044127795288177,
+    "floor_mean_change": -0.21525227407834002
+   },
+   {
+    "look": 82,
+    "floor_px": 82419,
+    "floor_rms_over_noise": 0.7893594666010532,
+    "rest_rms_over_noise": 0.06981472882971762,
+    "floor_mean_change": -0.21544755414552164
+   },
+   {
+    "look": 83,
+    "floor_px": 82427,
+    "floor_rms_over_noise": 0.7945736004591851,
+    "rest_rms_over_noise": 0.06943117080293716,
+    "floor_mean_change": -0.21598926845804112
+   },
+   {
+    "look": 84,
+    "floor_px": 82454,
+    "floor_rms_over_noise": 0.7884687939009374,
+    "rest_rms_over_noise": 0.0686464914103216,
+    "floor_mean_change": -0.21527658671354866
+   },
+   {
+    "look": 85,
+    "floor_px": 82470,
+    "floor_rms_over_noise": 0.7920730863237042,
+    "rest_rms_over_noise": 0.07006994093555344,
+    "floor_mean_change": -0.21604059872590853
+   },
+   {
+    "look": 86,
+    "floor_px": 82518,
+    "floor_rms_over_noise": 0.7876642918507318,
+    "rest_rms_over_noise": 0.06946814462290941,
+    "floor_mean_change": -0.21587957750355435
+   },
+   {
+    "look": 87,
+    "floor_px": 82490,
+    "floor_rms_over_noise": 0.7927115343599367,
+    "rest_rms_over_noise": 0.07089029427278193,
+    "floor_mean_change": -0.21691212012929084
+   },
+   {
+    "look": 88,
+    "floor_px": 82476,
+    "floor_rms_over_noise": 0.7935142231312615,
+    "rest_rms_over_noise": 0.06968284832023915,
+    "floor_mean_change": -0.217532221134501
+   },
+   {
+    "look": 89,
+    "floor_px": 82475,
+    "floor_rms_over_noise": 0.7875362808577294,
+    "rest_rms_over_noise": 0.06973004740195776,
+    "floor_mean_change": -0.2176823983859757
+   },
+   {
+    "look": 90,
+    "floor_px": 82484,
+    "floor_rms_over_noise": 0.7880475854082136,
+    "rest_rms_over_noise": 0.07080320537038205,
+    "floor_mean_change": -0.21759933975647283
+   },
+   {
+    "look": 91,
+    "floor_px": 82498,
+    "floor_rms_over_noise": 0.7934418046537614,
+    "rest_rms_over_noise": 0.07099887950750858,
+    "floor_mean_change": -0.21827625458834365
+   },
+   {
+    "look": 92,
+    "floor_px": 82491,
+    "floor_rms_over_noise": 0.79227733976048,
+    "rest_rms_over_noise": 0.07249226473397097,
+    "floor_mean_change": -0.219112547891261
+   },
+   {
+    "look": 93,
+    "floor_px": 82554,
+    "floor_rms_over_noise": 0.7900460276273369,
+    "rest_rms_over_noise": 0.07225166883138293,
+    "floor_mean_change": -0.21897091694309034
+   },
+   {
+    "look": 94,
+    "floor_px": 82582,
+    "floor_rms_over_noise": 0.7919461370641646,
+    "rest_rms_over_noise": 0.07267113348084586,
+    "floor_mean_change": -0.21926337225425063
+   },
+   {
+    "look": 95,
+    "floor_px": 82574,
+    "floor_rms_over_noise": 0.7896961583216491,
+    "rest_rms_over_noise": 0.07243738029831319,
+    "floor_mean_change": -0.2194587527487113
+   },
+   {
+    "look": 96,
+    "floor_px": 82562,
+    "floor_rms_over_noise": 0.7881312711699491,
+    "rest_rms_over_noise": 0.07257777739102109,
+    "floor_mean_change": -0.21976201952584506
+   },
+   {
+    "look": 97,
+    "floor_px": 82572,
+    "floor_rms_over_noise": 0.7838935570022664,
+    "rest_rms_over_noise": 0.07263182142374462,
+    "floor_mean_change": -0.21979535662366434
+   },
+   {
+    "look": 98,
+    "floor_px": 82546,
+    "floor_rms_over_noise": 0.7875260020529977,
+    "rest_rms_over_noise": 0.07330742100263635,
+    "floor_mean_change": -0.21997017690617804
+   },
+   {
+    "look": 99,
+    "floor_px": 82572,
+    "floor_rms_over_noise": 0.7851666425990111,
+    "rest_rms_over_noise": 0.07424706367934684,
+    "floor_mean_change": -0.22057471687753505
+   },
+   {
+    "look": 100,
+    "floor_px": 82593,
+    "floor_rms_over_noise": 0.79266656051029,
+    "rest_rms_over_noise": 0.07550151368277351,
+    "floor_mean_change": -0.22098115431618592
+   },
+   {
+    "look": 101,
+    "floor_px": 82578,
+    "floor_rms_over_noise": 0.7913095858222896,
+    "rest_rms_over_noise": 0.07397592075881762,
+    "floor_mean_change": -0.22089951111436246
+   },
+   {
+    "look": 102,
+    "floor_px": 82589,
+    "floor_rms_over_noise": 0.7854521245944313,
+    "rest_rms_over_noise": 0.07235703111059645,
+    "floor_mean_change": -0.22152545101551624
+   },
+   {
+    "look": 103,
+    "floor_px": 82606,
+    "floor_rms_over_noise": 0.7911886325312032,
+    "rest_rms_over_noise": 0.07325544377565414,
+    "floor_mean_change": -0.22198121508470237
+   },
+   {
+    "look": 104,
+    "floor_px": 82645,
+    "floor_rms_over_noise": 0.7947594490878839,
+    "rest_rms_over_noise": 0.07341474330213453,
+    "floor_mean_change": -0.2222407124976361
+   },
+   {
+    "look": 105,
+    "floor_px": 82644,
+    "floor_rms_over_noise": 0.7944233076115442,
+    "rest_rms_over_noise": 0.07375601520802964,
+    "floor_mean_change": -0.22272993130501328
+   },
+   {
+    "look": 106,
+    "floor_px": 82673,
+    "floor_rms_over_noise": 0.7985616217294155,
+    "rest_rms_over_noise": 0.07476632605100472,
+    "floor_mean_change": -0.2225467248833667
+   },
+   {
+    "look": 107,
+    "floor_px": 82667,
+    "floor_rms_over_noise": 0.7920079298376514,
+    "rest_rms_over_noise": 0.07536627085854512,
+    "floor_mean_change": -0.222092181346493
+   },
+   {
+    "look": 108,
+    "floor_px": 82670,
+    "floor_rms_over_noise": 0.7915744766318111,
+    "rest_rms_over_noise": 0.0739071169150196,
+    "floor_mean_change": -0.22290523777257143
+   },
+   {
+    "look": 109,
+    "floor_px": 82684,
+    "floor_rms_over_noise": 0.7898151821190098,
+    "rest_rms_over_noise": 0.07411137900014142,
+    "floor_mean_change": -0.2229408467310099
+   },
+   {
+    "look": 110,
+    "floor_px": 82661,
+    "floor_rms_over_noise": 0.7942525726332915,
+    "rest_rms_over_noise": 0.07440417700450075,
+    "floor_mean_change": -0.22339360271198194
+   },
+   {
+    "look": 111,
+    "floor_px": 82648,
+    "floor_rms_over_noise": 0.7933903663366131,
+    "rest_rms_over_noise": 0.07547541344909534,
+    "floor_mean_change": -0.2240899174034957
+   },
+   {
+    "look": 112,
+    "floor_px": 82708,
+    "floor_rms_over_noise": 0.7959331186256015,
+    "rest_rms_over_noise": 0.07345093479399753,
+    "floor_mean_change": -0.2249346033025067
+   },
+   {
+    "look": 113,
+    "floor_px": 82695,
+    "floor_rms_over_noise": 0.7961143147844428,
+    "rest_rms_over_noise": 0.07424340136793554,
+    "floor_mean_change": -0.2244002047200736
+   },
+   {
+    "look": 114,
+    "floor_px": 82704,
+    "floor_rms_over_noise": 0.8012448912334423,
+    "rest_rms_over_noise": 0.07493909941430067,
+    "floor_mean_change": -0.2250065427601966
+   },
+   {
+    "look": 115,
+    "floor_px": 82690,
+    "floor_rms_over_noise": 0.8012398777032012,
+    "rest_rms_over_noise": 0.0755122961178964,
+    "floor_mean_change": -0.22559553801486254
+   },
+   {
+    "look": 116,
+    "floor_px": 82692,
+    "floor_rms_over_noise": 0.8003154354654054,
+    "rest_rms_over_noise": 0.07351584475785974,
+    "floor_mean_change": -0.22578334690869817
+   },
+   {
+    "look": 117,
+    "floor_px": 82720,
+    "floor_rms_over_noise": 0.7997247544091373,
+    "rest_rms_over_noise": 0.07488385865293697,
+    "floor_mean_change": -0.22566178913521506
+   },
+   {
+    "look": 118,
+    "floor_px": 82707,
+    "floor_rms_over_noise": 0.8001016046008822,
+    "rest_rms_over_noise": 0.07580496268203463,
+    "floor_mean_change": -0.22623308349202775
+   },
+   {
+    "look": 119,
+    "floor_px": 82691,
+    "floor_rms_over_noise": 0.8098736134869209,
+    "rest_rms_over_noise": 0.07521284751157253,
+    "floor_mean_change": -0.22707851979751703
+   },
+   {
+    "look": 120,
+    "floor_px": 82752,
+    "floor_rms_over_noise": 0.8085301801624051,
+    "rest_rms_over_noise": 0.07475564901797066,
+    "floor_mean_change": -0.22706211596165726
+   },
+   {
+    "look": 121,
+    "floor_px": 82745,
+    "floor_rms_over_noise": 0.809199049884037,
+    "rest_rms_over_noise": 0.07484272650981932,
+    "floor_mean_change": -0.2275580465581909
+   },
+   {
+    "look": 122,
+    "floor_px": 82668,
+    "floor_rms_over_noise": 0.8161367779086713,
+    "rest_rms_over_noise": 0.07725277341733318,
+    "floor_mean_change": -0.22787255829817965
+   },
+   {
+    "look": 123,
+    "floor_px": 82691,
+    "floor_rms_over_noise": 0.803735795328725,
+    "rest_rms_over_noise": 0.07451242064939011,
+    "floor_mean_change": -0.22793863480407872
+   },
+   {
+    "look": 124,
+    "floor_px": 82662,
+    "floor_rms_over_noise": 0.8105949804775705,
+    "rest_rms_over_noise": 0.07849310432067294,
+    "floor_mean_change": -0.22851113182126281
+   },
+   {
+    "look": 125,
+    "floor_px": 82717,
+    "floor_rms_over_noise": 0.8162906819463928,
+    "rest_rms_over_noise": 0.07697751716221873,
+    "floor_mean_change": -0.2292310915812329
+   },
+   {
+    "look": 126,
+    "floor_px": 82708,
+    "floor_rms_over_noise": 0.8117883106587096,
+    "rest_rms_over_noise": 0.07842386127773199,
+    "floor_mean_change": -0.22943908896518028
+   },
+   {
+    "look": 127,
+    "floor_px": 82754,
+    "floor_rms_over_noise": 0.8143677484235554,
+    "rest_rms_over_noise": 0.0758222952307951,
+    "floor_mean_change": -0.2293489376593939
+   },
+   {
+    "look": 128,
+    "floor_px": 82745,
+    "floor_rms_over_noise": 0.8114174982932173,
+    "rest_rms_over_noise": 0.07515877485162792,
+    "floor_mean_change": -0.2299606916959005
+   },
+   {
+    "look": 129,
+    "floor_px": 82727,
+    "floor_rms_over_noise": 0.8219172496020957,
+    "rest_rms_over_noise": 0.07592990056055272,
+    "floor_mean_change": -0.2307154974926997
+   },
+   {
+    "look": 130,
+    "floor_px": 82745,
+    "floor_rms_over_noise": 0.8265063154478828,
+    "rest_rms_over_noise": 0.07607830656777773,
+    "floor_mean_change": -0.23151204144302606
+   },
+   {
+    "look": 131,
+    "floor_px": 82716,
+    "floor_rms_over_noise": 0.8237562794053782,
+    "rest_rms_over_noise": 0.07651305716360679,
+    "floor_mean_change": -0.2314108982147336
+   },
+   {
+    "look": 132,
+    "floor_px": 82714,
+    "floor_rms_over_noise": 0.8250601444438352,
+    "rest_rms_over_noise": 0.07696845374433456,
+    "floor_mean_change": -0.2320396020711618
+   },
+   {
+    "look": 133,
+    "floor_px": 82631,
+    "floor_rms_over_noise": 0.8270113418093288,
+    "rest_rms_over_noise": 0.07776562808176199,
+    "floor_mean_change": -0.23239426384515882
+   },
+   {
+    "look": 134,
+    "floor_px": 82665,
+    "floor_rms_over_noise": 0.8244404991845166,
+    "rest_rms_over_noise": 0.0768609020903119,
+    "floor_mean_change": -0.2326726484906395
+   },
+   {
+    "look": 135,
+    "floor_px": 82635,
+    "floor_rms_over_noise": 0.8305522610377777,
+    "rest_rms_over_noise": 0.07823004634810363,
+    "floor_mean_change": -0.23295819457430034
+   },
+   {
+    "look": 136,
+    "floor_px": 82597,
+    "floor_rms_over_noise": 0.8293517898674505,
+    "rest_rms_over_noise": 0.07768245651348767,
+    "floor_mean_change": -0.23313608328286073
+   },
+   {
+    "look": 137,
+    "floor_px": 82634,
+    "floor_rms_over_noise": 0.8358315130743177,
+    "rest_rms_over_noise": 0.077748984133301,
+    "floor_mean_change": -0.2337912026288118
+   },
+   {
+    "look": 138,
+    "floor_px": 82643,
+    "floor_rms_over_noise": 0.8365724017611875,
+    "rest_rms_over_noise": 0.07871224959979926,
+    "floor_mean_change": -0.23414062833905858
+   },
+   {
+    "look": 139,
+    "floor_px": 82570,
+    "floor_rms_over_noise": 0.8443304387281919,
+    "rest_rms_over_noise": 0.07951435907502334,
+    "floor_mean_change": -0.23489541636047306
+   },
+   {
+    "look": 140,
+    "floor_px": 82580,
+    "floor_rms_over_noise": 0.846194483553828,
+    "rest_rms_over_noise": 0.07833618378351351,
+    "floor_mean_change": -0.2355552417026231
+   },
+   {
+    "look": 141,
+    "floor_px": 82624,
+    "floor_rms_over_noise": 0.8402945360696994,
+    "rest_rms_over_noise": 0.07844575032514173,
+    "floor_mean_change": -0.23516570301166917
+   },
+   {
+    "look": 142,
+    "floor_px": 82564,
+    "floor_rms_over_noise": 0.8430410413788637,
+    "rest_rms_over_noise": 0.07931549733277087,
+    "floor_mean_change": -0.23534667876245097
+   },
+   {
+    "look": 143,
+    "floor_px": 82574,
+    "floor_rms_over_noise": 0.8499461498354433,
+    "rest_rms_over_noise": 0.07899822260693665,
+    "floor_mean_change": -0.23597094908710348
+   },
+   {
+    "look": 144,
+    "floor_px": 82550,
+    "floor_rms_over_noise": 0.8539374267249201,
+    "rest_rms_over_noise": 0.0792904206849919,
+    "floor_mean_change": -0.23646719171590858
+   },
+   {
+    "look": 145,
+    "floor_px": 82524,
+    "floor_rms_over_noise": 0.8579897231339294,
+    "rest_rms_over_noise": 0.07859809103991414,
+    "floor_mean_change": -0.23674719368005015
+   },
+   {
+    "look": 146,
+    "floor_px": 82474,
+    "floor_rms_over_noise": 0.8606905297401779,
+    "rest_rms_over_noise": 0.0793443848463848,
+    "floor_mean_change": -0.23742369984247047
+   },
+   {
+    "look": 147,
+    "floor_px": 82447,
+    "floor_rms_over_noise": 0.8615811204725502,
+    "rest_rms_over_noise": 0.07881279217803994,
+    "floor_mean_change": -0.23752350975652037
+   },
+   {
+    "look": 148,
+    "floor_px": 82484,
+    "floor_rms_over_noise": 0.8607013180205797,
+    "rest_rms_over_noise": 0.08041450796215548,
+    "floor_mean_change": -0.2380717453832787
+   },
+   {
+    "look": 149,
+    "floor_px": 82462,
+    "floor_rms_over_noise": 0.8678191417743144,
+    "rest_rms_over_noise": 0.08016012101488904,
+    "floor_mean_change": -0.23859581789719575
+   },
+   {
+    "look": 150,
+    "floor_px": 82445,
+    "floor_rms_over_noise": 0.865860438991992,
+    "rest_rms_over_noise": 0.08149626818538837,
+    "floor_mean_change": -0.23905667464136182
+   },
+   {
+    "look": 151,
+    "floor_px": 82413,
+    "floor_rms_over_noise": 0.8683882127398737,
+    "rest_rms_over_noise": 0.083459627199068,
+    "floor_mean_change": -0.23853766409659338
+   },
+   {
+    "look": 152,
+    "floor_px": 82402,
+    "floor_rms_over_noise": 0.8742657291892958,
+    "rest_rms_over_noise": 0.08011262175470117,
+    "floor_mean_change": -0.23954354409990275
+   },
+   {
+    "look": 153,
+    "floor_px": 82380,
+    "floor_rms_over_noise": 0.8700388336438931,
+    "rest_rms_over_noise": 0.08090380699237923,
+    "floor_mean_change": -0.2397101432557308
+   },
+   {
+    "look": 154,
+    "floor_px": 82391,
+    "floor_rms_over_noise": 0.8813293574700245,
+    "rest_rms_over_noise": 0.08155268880611595,
+    "floor_mean_change": -0.24032784072000235
+   },
+   {
+    "look": 155,
+    "floor_px": 82353,
+    "floor_rms_over_noise": 0.8736880421677343,
+    "rest_rms_over_noise": 0.08150460407896487,
+    "floor_mean_change": -0.24069073272953145
+   },
+   {
+    "look": 156,
+    "floor_px": 82295,
+    "floor_rms_over_noise": 0.8763753572871799,
+    "rest_rms_over_noise": 0.08266162769592703,
+    "floor_mean_change": -0.24051992798223143
+   },
+   {
+    "look": 157,
+    "floor_px": 82304,
+    "floor_rms_over_noise": 0.8827677366204523,
+    "rest_rms_over_noise": 0.0807537069457745,
+    "floor_mean_change": -0.24040859807670267
+   },
+   {
+    "look": 158,
+    "floor_px": 82296,
+    "floor_rms_over_noise": 0.8896026176828248,
+    "rest_rms_over_noise": 0.08265479838206896,
+    "floor_mean_change": -0.2406704497886777
+   },
+   {
+    "look": 159,
+    "floor_px": 82333,
+    "floor_rms_over_noise": 0.8902873052551523,
+    "rest_rms_over_noise": 0.08191675852882206,
+    "floor_mean_change": -0.24108578815858184
+   },
+   {
+    "look": 160,
+    "floor_px": 82248,
+    "floor_rms_over_noise": 0.8907065769028034,
+    "rest_rms_over_noise": 0.08241938496453839,
+    "floor_mean_change": -0.2412940055651568
+   },
+   {
+    "look": 161,
+    "floor_px": 82205,
+    "floor_rms_over_noise": 0.8955515792555129,
+    "rest_rms_over_noise": 0.08235505685262005,
+    "floor_mean_change": -0.2421645945303802
+   },
+   {
+    "look": 162,
+    "floor_px": 82167,
+    "floor_rms_over_noise": 0.8960491599906096,
+    "rest_rms_over_noise": 0.08341043886243776,
+    "floor_mean_change": -0.24221144140176787
+   },
+   {
+    "look": 163,
+    "floor_px": 82102,
+    "floor_rms_over_noise": 0.8968546882987073,
+    "rest_rms_over_noise": 0.08392634736130349,
+    "floor_mean_change": -0.24312035639777096
+   },
+   {
+    "look": 164,
+    "floor_px": 82130,
+    "floor_rms_over_noise": 0.8974773130170712,
+    "rest_rms_over_noise": 0.0816244312533001,
+    "floor_mean_change": -0.24365248816317597
+   },
+   {
+    "look": 165,
+    "floor_px": 82097,
+    "floor_rms_over_noise": 0.903783088821498,
+    "rest_rms_over_noise": 0.08288098613113623,
+    "floor_mean_change": -0.24439268621747856
+   },
+   {
+    "look": 166,
+    "floor_px": 82067,
+    "floor_rms_over_noise": 0.9067893587489001,
+    "rest_rms_over_noise": 0.08446626183431986,
+    "floor_mean_change": -0.24473511010230975
+   },
+   {
+    "look": 167,
+    "floor_px": 81998,
+    "floor_rms_over_noise": 0.9127779716894474,
+    "rest_rms_over_noise": 0.0844514135178589,
+    "floor_mean_change": -0.2456694534884568
+   },
+   {
+    "look": 168,
+    "floor_px": 82045,
+    "floor_rms_over_noise": 0.9063021652683173,
+    "rest_rms_over_noise": 0.0825234867794694,
+    "floor_mean_change": -0.24575344850564262
+   },
+   {
+    "look": 169,
+    "floor_px": 81975,
+    "floor_rms_over_noise": 0.9113092381861415,
+    "rest_rms_over_noise": 0.08332215055791378,
+    "floor_mean_change": -0.24658128000964807
+   },
+   {
+    "look": 170,
+    "floor_px": 82000,
+    "floor_rms_over_noise": 0.9106893187760134,
+    "rest_rms_over_noise": 0.08447107094031965,
+    "floor_mean_change": -0.2476486601161606
+   },
+   {
+    "look": 171,
+    "floor_px": 81942,
+    "floor_rms_over_noise": 0.9171595529352712,
+    "rest_rms_over_noise": 0.08297095987446639,
+    "floor_mean_change": -0.24797994623804276
+   },
+   {
+    "look": 172,
+    "floor_px": 81928,
+    "floor_rms_over_noise": 0.9225126793842613,
+    "rest_rms_over_noise": 0.08352798800197499,
+    "floor_mean_change": -0.24897281353842693
+   },
+   {
+    "look": 173,
+    "floor_px": 81851,
+    "floor_rms_over_noise": 0.9256071056958057,
+    "rest_rms_over_noise": 0.0854737817922353,
+    "floor_mean_change": -0.2501010167907348
+   },
+   {
+    "look": 174,
+    "floor_px": 81902,
+    "floor_rms_over_noise": 0.9321814024776421,
+    "rest_rms_over_noise": 0.0838958320189691,
+    "floor_mean_change": -0.2503742111109072
+   },
+   {
+    "look": 175,
+    "floor_px": 81895,
+    "floor_rms_over_noise": 0.9225591192970616,
+    "rest_rms_over_noise": 0.08683658406671389,
+    "floor_mean_change": -0.2507738310660613
+   },
+   {
+    "look": 176,
+    "floor_px": 81845,
+    "floor_rms_over_noise": 0.9371743882244267,
+    "rest_rms_over_noise": 0.08723550562664298,
+    "floor_mean_change": -0.2519795806823074
+   },
+   {
+    "look": 177,
+    "floor_px": 81832,
+    "floor_rms_over_noise": 0.9296548747003757,
+    "rest_rms_over_noise": 0.08700167768644097,
+    "floor_mean_change": -0.25193610672934397
+   },
+   {
+    "look": 178,
+    "floor_px": 81820,
+    "floor_rms_over_noise": 0.9311090856059784,
+    "rest_rms_over_noise": 0.08576164898434822,
+    "floor_mean_change": -0.25278790969074394
+   },
+   {
+    "look": 179,
+    "floor_px": 81795,
+    "floor_rms_over_noise": 0.933295674512731,
+    "rest_rms_over_noise": 0.08617667383172278,
+    "floor_mean_change": -0.25340615556784196
+   },
+   {
+    "look": 180,
+    "floor_px": 81724,
+    "floor_rms_over_noise": 0.9412594574151255,
+    "rest_rms_over_noise": 0.0868896722600803,
+    "floor_mean_change": -0.2540306561445377
+   },
+   {
+    "look": 181,
+    "floor_px": 81674,
+    "floor_rms_over_noise": 0.9408236608932523,
+    "rest_rms_over_noise": 0.08690539787750452,
+    "floor_mean_change": -0.25410754521734913
+   },
+   {
+    "look": 182,
+    "floor_px": 81615,
+    "floor_rms_over_noise": 0.9480739547916436,
+    "rest_rms_over_noise": 0.08742962480105021,
+    "floor_mean_change": -0.256157243745889
+   },
+   {
+    "look": 183,
+    "floor_px": 81632,
+    "floor_rms_over_noise": 0.9504659181015828,
+    "rest_rms_over_noise": 0.086855883876353,
+    "floor_mean_change": -0.25606429713498235
+   },
+   {
+    "look": 184,
+    "floor_px": 81552,
+    "floor_rms_over_noise": 0.9511746319816042,
+    "rest_rms_over_noise": 0.08726470268226989,
+    "floor_mean_change": -0.25691909324783657
+   },
+   {
+    "look": 185,
+    "floor_px": 81563,
+    "floor_rms_over_noise": 0.9567971365494,
+    "rest_rms_over_noise": 0.08688211250227089,
+    "floor_mean_change": -0.256856130658052
+   },
+   {
+    "look": 186,
+    "floor_px": 81504,
+    "floor_rms_over_noise": 0.9493740209618915,
+    "rest_rms_over_noise": 0.0874932936585037,
+    "floor_mean_change": -0.25700964420677663
+   },
+   {
+    "look": 187,
+    "floor_px": 81475,
+    "floor_rms_over_noise": 0.9542666273156677,
+    "rest_rms_over_noise": 0.08960345911411483,
+    "floor_mean_change": -0.25770886500811185
+   },
+   {
+    "look": 188,
+    "floor_px": 81442,
+    "floor_rms_over_noise": 0.9602775991536868,
+    "rest_rms_over_noise": 0.08702195316358213,
+    "floor_mean_change": -0.25884853074759384
+   },
+   {
+    "look": 189,
+    "floor_px": 81476,
+    "floor_rms_over_noise": 0.9733205256469831,
+    "rest_rms_over_noise": 0.08954873530499975,
+    "floor_mean_change": -0.25924261974395457
+   },
+   {
+    "look": 190,
+    "floor_px": 81413,
+    "floor_rms_over_noise": 0.9693966623120476,
+    "rest_rms_over_noise": 0.08838241086465567,
+    "floor_mean_change": -0.2593682127575707
+   },
+   {
+    "look": 191,
+    "floor_px": 81384,
+    "floor_rms_over_noise": 0.9644770895218715,
+    "rest_rms_over_noise": 0.08818352889213825,
+    "floor_mean_change": -0.26020929044244
+   },
+   {
+    "look": 192,
+    "floor_px": 81321,
+    "floor_rms_over_noise": 0.9755923981017931,
+    "rest_rms_over_noise": 0.0882868403212839,
+    "floor_mean_change": -0.2606151874541478
+   },
+   {
+    "look": 193,
+    "floor_px": 81335,
+    "floor_rms_over_noise": 0.964665708436628,
+    "rest_rms_over_noise": 0.08789515309150758,
+    "floor_mean_change": -0.26111703246460805
+   },
+   {
+    "look": 194,
+    "floor_px": 81264,
+    "floor_rms_over_noise": 0.9692137442109584,
+    "rest_rms_over_noise": 0.08983347240012228,
+    "floor_mean_change": -0.2608409017064329
+   },
+   {
+    "look": 195,
+    "floor_px": 81244,
+    "floor_rms_over_noise": 0.9736042381050434,
+    "rest_rms_over_noise": 0.09005546931075459,
+    "floor_mean_change": -0.26158322876855133
+   },
+   {
+    "look": 196,
+    "floor_px": 81201,
+    "floor_rms_over_noise": 0.9761092580250719,
+    "rest_rms_over_noise": 0.08723211207128768,
+    "floor_mean_change": -0.26234886828192183
+   },
+   {
+    "look": 197,
+    "floor_px": 81159,
+    "floor_rms_over_noise": 0.978475807783031,
+    "rest_rms_over_noise": 0.08909469837175425,
+    "floor_mean_change": -0.2629692449202331
+   },
+   {
+    "look": 198,
+    "floor_px": 81129,
+    "floor_rms_over_noise": 0.9881385207479034,
+    "rest_rms_over_noise": 0.09053833100809097,
+    "floor_mean_change": -0.2629847515956816
+   },
+   {
+    "look": 199,
+    "floor_px": 81059,
+    "floor_rms_over_noise": 0.9797321539791902,
+    "rest_rms_over_noise": 0.08986291725081011,
+    "floor_mean_change": -0.26371411859511373
+   },
+   {
+    "look": 200,
+    "floor_px": 81020,
+    "floor_rms_over_noise": 0.989950467689593,
+    "rest_rms_over_noise": 0.09129367492080762,
+    "floor_mean_change": -0.26385941541460434
+   },
+   {
+    "look": 201,
+    "floor_px": 80976,
+    "floor_rms_over_noise": 0.9948677114845806,
+    "rest_rms_over_noise": 0.09037410271997001,
+    "floor_mean_change": -0.2644391233380017
+   },
+   {
+    "look": 202,
+    "floor_px": 80946,
+    "floor_rms_over_noise": 0.9892877072090968,
+    "rest_rms_over_noise": 0.08975950823322133,
+    "floor_mean_change": -0.26478718164088244
+   },
+   {
+    "look": 203,
+    "floor_px": 80909,
+    "floor_rms_over_noise": 0.9916617220280766,
+    "rest_rms_over_noise": 0.08955968183239699,
+    "floor_mean_change": -0.2655148094068108
+   },
+   {
+    "look": 204,
+    "floor_px": 80873,
+    "floor_rms_over_noise": 0.9992136706494542,
+    "rest_rms_over_noise": 0.0896615454597312,
+    "floor_mean_change": -0.2656494972483602
+   },
+   {
+    "look": 205,
+    "floor_px": 80814,
+    "floor_rms_over_noise": 0.9987363022359269,
+    "rest_rms_over_noise": 0.08915926896000459,
+    "floor_mean_change": -0.2665480426229426
+   },
+   {
+    "look": 206,
+    "floor_px": 80756,
+    "floor_rms_over_noise": 0.9983899109152324,
+    "rest_rms_over_noise": 0.09109579546758251,
+    "floor_mean_change": -0.26664634117749575
+   },
+   {
+    "look": 207,
+    "floor_px": 80704,
+    "floor_rms_over_noise": 0.9936733092561149,
+    "rest_rms_over_noise": 0.09109627315201214,
+    "floor_mean_change": -0.26685870826709224
+   },
+   {
+    "look": 208,
+    "floor_px": 80682,
+    "floor_rms_over_noise": 0.9992806396097952,
+    "rest_rms_over_noise": 0.09169404523450582,
+    "floor_mean_change": -0.2677772518248619
+   },
+   {
+    "look": 209,
+    "floor_px": 80593,
+    "floor_rms_over_noise": 1.0035870149300963,
+    "rest_rms_over_noise": 0.09055300902756648,
+    "floor_mean_change": -0.26823492616860356
+   },
+   {
+    "look": 210,
+    "floor_px": 80515,
+    "floor_rms_over_noise": 1.0152953329785728,
+    "rest_rms_over_noise": 0.08996561659732837,
+    "floor_mean_change": -0.26894669214266675
+   },
+   {
+    "look": 211,
+    "floor_px": 80457,
+    "floor_rms_over_noise": 1.0145566158235733,
+    "rest_rms_over_noise": 0.09175438660627191,
+    "floor_mean_change": -0.26956287576197113
+   },
+   {
+    "look": 212,
+    "floor_px": 80395,
+    "floor_rms_over_noise": 1.0196302585310497,
+    "rest_rms_over_noise": 0.09161315080159961,
+    "floor_mean_change": -0.27024892623392505
+   },
+   {
+    "look": 213,
+    "floor_px": 80399,
+    "floor_rms_over_noise": 1.0089415535123505,
+    "rest_rms_over_noise": 0.09174632513950523,
+    "floor_mean_change": -0.27065975058394065
+   },
+   {
+    "look": 214,
+    "floor_px": 80309,
+    "floor_rms_over_noise": 1.0165289922883343,
+    "rest_rms_over_noise": 0.09196628969043877,
+    "floor_mean_change": -0.2707359928214713
+   },
+   {
+    "look": 215,
+    "floor_px": 80311,
+    "floor_rms_over_noise": 1.0103168596471175,
+    "rest_rms_over_noise": 0.09109901829137705,
+    "floor_mean_change": -0.27102415908742816
+   },
+   {
+    "look": 216,
+    "floor_px": 80246,
+    "floor_rms_over_noise": 1.020395661559157,
+    "rest_rms_over_noise": 0.09166626414504739,
+    "floor_mean_change": -0.27153454916882014
+   },
+   {
+    "look": 217,
+    "floor_px": 80206,
+    "floor_rms_over_noise": 1.0195046985585166,
+    "rest_rms_over_noise": 0.09265009196617122,
+    "floor_mean_change": -0.27215730230260204
+   }
+  ],
+  "floor_rms_over_noise": [
+   0.6117226872754364,
+   0.7951660629147282,
+   1.020395661559157
+  ],
+  "rest_rms_over_noise": [
+   0.06179935619549103,
+   0.0742452325236412,
+   0.09265009196617122
+  ],
+  "floor_mean_change": [
+   -0.27215730230260204,
+   -0.22292304225179066,
+   -0.16860372553562064
+  ],
+  "control_floor_changed": true
+ },
+ "ok": true
+}
