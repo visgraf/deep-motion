@@ -330,18 +330,18 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                 g = (vp - vm) / (2 * hstep[:, None])
                 r = v - (1 + pa[:, None]) * Ta - pb[:, None]
                 if s.get("plane") or m_ph:
-                    cols, priors = [g], []
+                    jcols, priors = [g], []
                     if s.get("plane"):
                         lam = (1 + nk) * var[a_idx] / (s["plane_prior_rel"] * np.maximum(np.abs(rg), 1e-6)) ** 2
-                        cols += [g * offs[None, :, 1], g * offs[None, :, 0]]
+                        jcols += [g * offs[None, :, 1], g * offs[None, :, 0]]
                         priors += [(lam, ga), (lam, gb)]
                     if s.get("photometric") == "gain_offset":
-                        cols.append(-Ta)
+                        jcols.append(-Ta)
                         priors.append(((1 + nk) * var[a_idx] / s["photo_gain_prior"] ** 2, pa))
                     if m_ph:
-                        cols.append(-np.ones_like(Ta))
+                        jcols.append(-np.ones_like(Ta))
                         priors.append(((1 + nk) * var[a_idx] / (s["photo_offset_prior"] * sdT) ** 2, pb))
-                    A = np.stack(cols, -1)                                                     # (ma, 25, 1 + ...)
+                    A = np.stack(jcols, -1)                                                    # (ma, 25, 1 + ...)
                     N = np.einsum("nai,naj->nij", A, A)
                     rhs = -np.einsum("nai,na->ni", A, r)
                     for ip, (lm, cur) in enumerate(priors, start=1):
