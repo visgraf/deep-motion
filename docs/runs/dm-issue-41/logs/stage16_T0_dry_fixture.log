@@ -1,0 +1,22 @@
+[deep] [stage16] straight reference 50: 1500 seeds, T0 tracked 1058, reached 32 cm 16 (19 s)
+[deep] [stage16] straight reference 60: 1500 seeds, T0 tracked 1088, reached 32 cm 14 (19 s)
+[deep] [stage16] straight reference 70: 1500 seeds, T0 tracked 1103, reached 32 cm 11 (18 s)
+[deep] [stage16] straight reference 80: 1500 seeds, T0 tracked 1123, reached 32 cm 16 (19 s)
+[deep] [stage16] straight reference 90: 1500 seeds, T0 tracked 1117, reached 32 cm 5 (19 s)
+[deep] [stage16] straight reference 100: 1500 seeds, T0 tracked 1109, reached 32 cm 11 (19 s)
+[deep] [stage16] straight reference 110: 1500 seeds, T0 tracked 1099, reached 32 cm 16 (18 s)
+[deep] [stage16] straight reference 120: 1500 seeds, T0 tracked 1111, reached 32 cm 21 (19 s)
+[deep] straight: done (131 s)
+[deep] [stage16] turn reference 50: 1500 seeds, T0 tracked 1150, reached 32 cm 108 (19 s)
+[deep] [stage16] turn reference 60: 1500 seeds, T0 tracked 1171, reached 32 cm 111 (19 s)
+[deep] [stage16] turn reference 70: 1500 seeds, T0 tracked 1225, reached 32 cm 103 (19 s)
+[deep] [stage16] turn reference 80: 1500 seeds, T0 tracked 1221, reached 32 cm 72 (19 s)
+[deep] [stage16] turn reference 90: 1500 seeds, T0 tracked 1200, reached 32 cm 59 (18 s)
+[deep] [stage16] turn reference 100: 1500 seeds, T0 tracked 1182, reached 32 cm 75 (18 s)
+[deep] [stage16] turn reference 110: 1500 seeds, T0 tracked 1214, reached 32 cm 61 (18 s)
+[deep] [stage16] turn reference 120: 1500 seeds, T0 tracked 1174, reached 32 cm 43 (18 s)
+[deep] turn: done (205 s)
+[deep] model term (P-D16): {'0.005': 0.8609430362496593, '0.0075': 0.9140910329790134, '0.01': 0.949577541564459, '0.0125': 0.9696375034069229, '0.015': 0.9802125919869175, '0.0175': 0.9866993731261924, '0.02': 0.9912782774597984} over 18345 tracked features; selected 0.0125
+[deep] straight T0: tracked 8808 of 12000; reach {'4 cm': 0.734, '8 cm': 0.3550833333333333, '16 cm': 0.07833333333333334, '32 cm': 0.009166666666666667, '64 cm': 0.0006666666666666666}; median rel err seed 0.012753464467301856 -> 0.007705178502936949; calibrated 0.9800181653042689 (halved 0.8252724795640327); by model term {'0.005': {'calibrated': 0.8553587647593097, 'halved': 0.5455267938237965}, '0.0075': {'calibrated': 0.9108764759309719, 'halved': 0.6265894641235241}, '0.01': {'calibrated': 0.9472070844686649, 'halved': 0.709355131698456}, '0.0125': {'calibrated': 0.9674159854677565, 'halved': 0.7732742960944596}, '0.015': {'calibrated': 0.9800181653042689, 'halved': 0.8252724795640327}, '0.0175': {'calibrated': 0.987511353315168, 'halved': 0.8647820163487738}, '0.02': {'calibrated': 0.9912579473206177, 'halved': 0.8973660308810173}}; stops {'ran out of path': 21, "minimum at the interval's end": 0, 'consistency q': 11846, 'latitude': 125, 'not finite': 0, 'every rung accepted': 8, 'mirror: no look behind': 0}
+[deep] turn T0: tracked 9537 of 12000; reach {'4 cm': 0.79475, '8 cm': 0.49525, '16 cm': 0.19358333333333333, '32 cm': 0.05266666666666667, '64 cm': 0.00875}; median rel err seed 0.0128263334210722 -> 0.006751011053567235; calibrated 0.9803921568627451 (halved 0.835587711020237); by model term {'0.005': {'calibrated': 0.8661004508755373, 'halved': 0.5770158330711964}, '0.0075': {'calibrated': 0.9170598720771731, 'halved': 0.6612142183076439}, '0.01': {'calibrated': 0.9517668029778756, 'halved': 0.7320960469749397}, '0.0125': {'calibrated': 0.9716892104435357, 'halved': 0.790185592953759}, '0.015': {'calibrated': 0.9803921568627451, 'halved': 0.835587711020237}, '0.0175': {'calibrated': 0.985949459997903, 'halved': 0.8709237705777498}, '0.02': {'calibrated': 0.9912970535807906, 'halved': 0.8996539792387543}}; stops {'ran out of path': 43, "minimum at the interval's end": 0, 'consistency q': 11750, 'latitude': 102, 'not finite': 0, 'every rung accepted': 105, 'mirror: no look behind': 0}
+[deep] wrote docs/runs/dm-issue-41/stage16_T0_dry_fixture.json
