@@ -100,7 +100,16 @@ TRACK = {
     "plane": True,                      # the window's inverse depth linear across it (rho + gu dc + gv dr), estimated
                                         # by the same Gauss-Newton steps (P-D16); False: one depth for the window
     "plane_prior_rel": 0.03,            # the gradient's prior: 0 +/- 3 % of rho per pixel (a plane at ~74 deg incidence)
+    "scale_blur": True,                 # the rung's blur matched to the template's in the reference's pixels: 1.5 px
+                                        # times the window's scale in the rung, its noise scaled to match (#41, after
+                                        # T0 on R3 found the error growing with the change of scale; P-D17, proposed)
+    "render_filter_px": 0.3,            # the renders' own pixel filter (std, px), left out of the matched blur
+    "seed_var": "total",                # the seed's variance in the GLS: MF1b's whole sigma^ (its noise and model term, as
+                                        # D1b validated), or "noise": its noise part alone (#41's first version)
+    "scale_from": "depth",              # the window's scale from its centre's depth alone (the plane's noisy gradients
+                                        # would correlate the rungs beyond the GLS's model), or "plane"
 }
+SCALE_LEVELS = 1.5 * 2.0 ** (np.arange(-6, 7) / 6.0)   # the blur stack's levels (px): 0.75-3.0, six per octave
 STOP = {0: "ran out of path", 1: "minimum at the interval's end", 2: "consistency q", 3: "latitude",
         4: "not finite", 5: "every rung accepted", 6: "mirror: no look behind"}
 
@@ -141,6 +150,51 @@ def _sample(img, D, rho, b, Rk):
     return mf.bicubic(img, row, col), row, col
 
 
+def _stack(imgs, kk, I_k):
+    """Look kk blurred at each of SCALE_LEVELS (float32), cached in imgs."""
+    key = ("stack", kk)
+    if key not in imgs:
+        I = np.asarray(I_k, np.float64)
+        imgs[key] = [mt._gauss(I, sg).astype(np.float32) for sg in SCALE_LEVELS]
+    return imgs[key]
+
+
+def _levels(B):
+    """The stack's bracketing level and the weight of the upper one, linear in sigma^2, for blurs B (px)."""
+    L2 = SCALE_LEVELS ** 2
+    B2 = np.clip(np.asarray(B, float) ** 2, L2[0], L2[-1])
+    lo = np.clip(np.searchsorted(L2, B2) - 1, 0, len(L2) - 2)
+    return lo, (B2 - L2[lo]) / (L2[lo + 1] - L2[lo])
+
+
+def _sample_stack(stack, lev, D, rho, b, Rk):
+    """As _sample, from the blur stack: each seed (D's first axis) between its two levels."""
+    W = stack[0].shape[1]
+    v = (D - np.asarray(rho)[..., None] * b) @ Rk
+    row, col = mf.pixel_of(v, W)
+    lo, t = lev
+    out = np.empty(row.shape)
+    for L in np.unique(lo):
+        m = lo == L
+        tt = t[m].reshape((-1,) + (1,) * (row.ndim - 1))
+        out[m] = (1 - tt) * mf.bicubic(stack[L], row[m], col[m]) + tt * mf.bicubic(stack[L + 1], row[m], col[m])
+    return out, row, col
+
+
+def window_scale(row, col, offs, W):
+    """The window's scale in a look (its pixels per reference pixel): sqrt |det| of the affine fit of the window's
+    sample positions (n, 25) against its offsets (25, 2: dr, dc); and the fit's two singular values (anisotropy)."""
+    ctr = row.shape[1] // 2
+    dr = row - row[:, ctr:ctr + 1]
+    dc = (col - col[:, ctr:ctr + 1] + W / 2) % W - W / 2
+    Pm = np.stack([dr, dc], -1)                                       # (n, 25, 2)
+    Pm = Pm - Pm.mean(1, keepdims=True)
+    O = offs - offs.mean(0)
+    A = np.einsum("nai,aj->nij", Pm, O) @ np.linalg.inv(O.T @ O)      # (n, 2, 2): positions = A @ offsets
+    sv = np.linalg.svd(A, compute_uv=False)
+    return np.sqrt(np.abs(np.linalg.det(A))), sv
+
+
 def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, mirror=False, derot=True,
                     fuse_seed=True, imgs=None, log=None, shared_template=True):
     """MF2 at reference j. seeds: dict rows, cols, rho0, sig0_noise (MF1b's noise part), sig0 (with its model term).
@@ -165,7 +219,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
     nr = len(s["rungs_cm"])
     out = {"rho": np.full(n, np.nan), "sigma": np.full(n, np.nan), "sigma_noise": np.full(n, np.nan),
            "rungs": np.zeros(n, int), "last_m": np.zeros(n), "stop": np.full(n, 5), "hist": np.full((n, nr), np.nan),
-           "coarse_grid": np.zeros(n, bool)}
+           "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan)}
     for c0 in range(0, n, s["chunk"]):
         sl = slice(c0, min(n, c0 + s["chunk"]))
         r_, c_ = rows[sl], cols[sl]
@@ -176,7 +230,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
         rho = np.asarray(seeds["rho0"], float)[sl].copy()
         sig_tot = np.asarray(seeds["sig0"], float)[sl].copy()
         z, wts, vs = [np.asarray(seeds["rho0"], float)[sl]], [], []
-        v0 = np.asarray(seeds["sig0_noise"], float)[sl] ** 2
+        v0 = np.asarray(seeds["sig0" if s.get("seed_var") == "total" else "sig0_noise"], float)[sl] ** 2
         active = np.isfinite(rho) & np.isfinite(sig_tot)
         stop = np.full(m, 5)
         nacc = np.zeros(m, int)
@@ -203,6 +257,23 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             b = c_g - c_r
             a_idx = np.flatnonzero(active)
             Da = D[a_idx]
+            if s.get("scale_blur"):
+                rp0 = rho[a_idx][:, None] + (0.0 if s.get("scale_from") == "depth" else
+                                             gu[a_idx][:, None] * offs[None, :, 1] + gv[a_idx][:, None] * offs[None, :, 0])
+                _, rw0, cl0 = _sample(Bk, Da, rp0, b, Rk)
+                sc, _ = window_scale(rw0, cl0, offs, W)
+                f2 = s["render_filter_px"] ** 2
+                Bm = np.sqrt(np.maximum(sc ** 2 * (f2 + s["blur_px"] ** 2) - f2, 1e-6))
+                lev = _levels(Bm)
+                nk = (s["blur_px"] / np.clip(Bm, SCALE_LEVELS[0], SCALE_LEVELS[-1])) ** 2   # the rung's noise, relative
+                if s.get("rung_noise") == "template":                  # V3's control: the rung's noise as the template's
+                    nk = np.ones(len(a_idx))
+                stk = _stack(imgs, kk, I_k)
+                smp = lambda Dx, rx: _sample_stack(stk, lev, Dx, rx, b, Rk)
+                out["scale"][sl][a_idx, ir] = sc
+            else:
+                smp = lambda Dx, rx: _sample(Bk, Dx, rx, b, Rk)
+                nk = np.ones(len(a_idx))
             # the centre's displacement per unit rho (px), for the grid's step and the derivative's step
             ctr = len(_offsets(h)) // 2
             eps = 1e-4
@@ -220,7 +291,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                 coarse[a_idx] |= (2 * half * J / (s["grid_n"] - 1)) > s["grid_px"] + 1e-9
                 cand = rho[a_idx][:, None] + half[:, None] * tgrid[None, :]        # (ma, G)
                 slope = (gu[a_idx][:, None] * offs[None, :, 1] + gv[a_idx][:, None] * offs[None, :, 0])  # (ma, 25)
-                vals, _, _ = _sample(Bk, Da[:, None, :, :], cand[:, :, None] + slope[:, None, :], b, Rk)
+                vals, _, _ = smp(Da[:, None, :, :], cand[:, :, None] + slope[:, None, :])
                 cost = np.nansum((vals - T[a_idx][:, None, :]) ** 2, axis=2)
                 cost[~np.all(np.isfinite(vals), axis=2)] = np.inf
                 im = np.argmin(cost, axis=1)
@@ -230,14 +301,14 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             ga, gb = gu[a_idx].copy(), gv[a_idx].copy()
             for _ in range(s["gn_steps"]):
                 rp = rg[:, None] + ga[:, None] * offs[None, :, 1] + gb[:, None] * offs[None, :, 0]   # (ma, 25)
-                v, _, _ = _sample(Bk, Da, rp, b, Rk)
-                vp, _, _ = _sample(Bk, Da, rp + hstep[:, None], b, Rk)
-                vm, _, _ = _sample(Bk, Da, rp - hstep[:, None], b, Rk)
+                v, _, _ = smp(Da, rp)
+                vp, _, _ = smp(Da, rp + hstep[:, None])
+                vm, _, _ = smp(Da, rp - hstep[:, None])
                 g = (vp - vm) / (2 * hstep[:, None])
                 r = v - T[a_idx]
                 if s.get("plane"):
                     A = np.stack([g, g * offs[None, :, 1], g * offs[None, :, 0]], -1)              # (ma, 25, 3)
-                    lam = 2 * var[a_idx] / (s["plane_prior_rel"] * np.maximum(np.abs(rg), 1e-6)) ** 2
+                    lam = (1 + nk) * var[a_idx] / (s["plane_prior_rel"] * np.maximum(np.abs(rg), 1e-6)) ** 2
                     N = np.einsum("nai,naj->nij", A, A)
                     N[:, 1, 1] += lam
                     N[:, 2, 2] += lam
@@ -255,10 +326,10 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                     with np.errstate(invalid="ignore", divide="ignore"):
                         rg = rg - np.sum(g * r, 1) / G
             rp = rg[:, None] + ga[:, None] * offs[None, :, 1] + gb[:, None] * offs[None, :, 0]
-            v, rowc, colc = _sample(Bk, Da, rp, b, Rk)
+            v, rowc, colc = smp(Da, rp)
             r = v - T[a_idx]
             with np.errstate(invalid="ignore", divide="ignore"):
-                q = np.sqrt(np.sum(r * r, 1) / (r.shape[1] * 2 * var[a_idx]))
+                q = np.sqrt(np.sum(r * r, 1) / (r.shape[1] * (1 + nk) * var[a_idx]))
                 if s.get("plane"):
                     # rho's weights on the data: the first row of (A^T A + prior)^-1 A^T
                     try:
@@ -285,7 +356,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             zk[acc] = rg[ok]
             quad = np.einsum("na,ab,nb->n", wk[acc], Cw, wk[acc])
             vk = np.full(m, np.nan)
-            vk[acc] = 2 * var[acc] * quad
+            vk[acc] = (1 + nk[ok]) * var[acc] * quad
             z.append(zk)
             wts.append(wk)
             vs.append(vk)
@@ -596,6 +667,8 @@ def selftest_mf2(cache=None, j=50, n_feat=400, draws=30, s=TRACK, log=print):
         fused. Control: the covariance without the sharing (must fall outside +/-10 %).
     V2: the measurement model without noise: the oracle on clean images; >= 95 % of the tracked features within
         +/- 1.96 x the model term (1.5 %) of the truth. Control: the mirrored poses (must fall below 95 %).
+    V3 (with scale_blur): as V1 on rungs 16-64 cm, over the windows whose scale at 64 cm departs by more than 20 %,
+        where the rung's noise differs most from the template's. Control: the rung's noise taken as the template's.
     Returns (name, ok, value, control, control fails, control value) per check, as the other selftests."""
     from . import straight as st
     out = []
@@ -656,6 +729,32 @@ def selftest_mf2(cache=None, j=50, n_feat=400, draws=30, s=TRACK, log=print):
                 ok, res["oracle"], "the mirrored poses", not (cm["tracked"] >= 100 and cm["within"] >= V2_BAR),
                 {"tracked": cm["tracked"], "within": cm["within"]}))
     log(f"[mtrack-selftest] V2: {res['oracle']}")
+    # V3
+    if s.get("scale_blur"):
+        s3 = dict(s, rungs_cm=[16, 32, 64])
+        zz = {}
+        for rn in ("scaled", "template"):
+            E, S, full, sc = [], [], np.ones(len(r_), bool), None
+            for d in range(draws // 2 + 5):
+                L = _room_imgs(room, sig, 10 + d)
+                tr = track_reference(L, j, nz, seeds, s=dict(s3, rung_noise=rn), mode="oracle", truth_rho=rt,
+                                     fuse_seed=False)
+                E.append(tr["rho"]); S.append(tr["sigma_noise"])
+                full &= tr["rungs"] == len(s3["rungs_cm"])
+                sc = tr["scale"][:, -1]
+            nd = len(E)
+            far = full & (np.abs(np.log(np.where(np.isfinite(sc), sc, 1.0))) > 0.2)
+            E, S = np.array(E)[:, far], np.array(S)[:, far]
+            dev = (E - E.mean(0)) * np.sqrt(nd / (nd - 1))
+            zz[rn] = (float(np.sqrt(np.mean((dev / S) ** 2))) if far.sum() else float("nan"), int(far.sum()), nd)
+        ok = zz["scaled"][1] >= 50 and abs(zz["scaled"][0] - 1) <= V1_TOL
+        out.append(("V3: with the rung's blur matched to the scale, sigma^ against Monte Carlo on the windows whose scale "
+                    "at 64 cm departs by > 20 % (rungs 16-64 cm; rms of z within 1 +/- 10 %)", ok,
+                    {"rms_z": round(zz["scaled"][0], 3), "windows": zz["scaled"][1], "draws": zz["scaled"][2]},
+                    "the rung's noise taken as the template's", abs(zz["template"][0] - 1) > V1_TOL,
+                    round(zz["template"][0], 3)))
+        log(f"[mtrack-selftest] V3: rms z {zz['scaled'][0]:.3f} over {zz['scaled'][1]} windows (control "
+            f"{zz['template'][0]:.3f})")
     return out
 
 
