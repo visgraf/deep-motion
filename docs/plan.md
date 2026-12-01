@@ -281,6 +281,19 @@ Later decisions, numbered P-D1, P-D2, …:
     - the oracle first, then the real images on S2's footing (R3 for development, the fresh path for validation).
   - **Amended on 2026-12-01:** the second rendered scene (other ranges, materials and clutter) waits until the method is
     tuned and its performance clearly assessed. Until then, generality beyond the Classroom is not claimed.
+- **P-D15** (Luiz, 2026-12-01, in Chat; #41). **MF2's declaration is accepted:**
+  - **Causal rungs**, 4–64 cm ahead.
+  - **T0 (the oracle) first**, as its own run.
+  - **The gated model, balanced:**
+    - T1b gates S2's confirmed model: cells confirmed by references 0.5 m apart, comparable with N, its two witnesses
+      independent.
+    - The track-confirmed model (each feature confirmed by its own track over ≥ 32 cm) is reported in full.
+  - **Before any MF2 data, a size check decides** whether the confirmed model can be large enough
+    (`stage16-precheck`):
+    - It counts the cells MF1b's seeds confirm at 0.5 m on R3 and the fresh path, at the seeds' own depth (a floor)
+      and at the true depth (the sampling's ceiling).
+    - If the ceiling reaches 2,000 cells on each path (twice S2's minimum), T1b gates the confirmed model.
+    - Otherwise T1b gates the track-confirmed model, as a declared departure from S2.
 
 ## The plan
 

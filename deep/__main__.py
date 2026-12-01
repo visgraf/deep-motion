@@ -979,6 +979,50 @@ def stage15(a) -> int:
     return 0 if ok else 1
 
 
+def stage16_precheck(a) -> int:
+    """#41 (P-D15): the cells MF1b's seeds confirm at S2's spans on each path, which decides T1b's gated model."""
+    _torch_threads()
+    import time as _t
+    from . import assess as asx, e2e, mflow as mf, mtrack as mk, oracle as orc, standard as sd
+    git = {"deep-motion": _git(REPO)}
+    t0 = _t.perf_counter()
+    log = lambda m: print(f"{PREFIX} {m}", flush=True)
+    paths = {}
+    if a.dry_run:
+        cache = Path(a.cache or "runs/stage15-dry")
+        for name, kind in (("straight", "line"), ("turn", "arc")):
+            hi = mf.RoomLooks(kind, cache=cache / "room", level="1024")
+            lo = mf.RoomLooks(kind, cache=cache / "room", level="128", shared=hi)
+            refs = asx.references(len(hi))
+            from . import sensor as sn
+            paths[name] = (hi, lo, {j: hi.truth(j) for j in refs}, refs, sn.SlitFan(width=hi.W))
+        src = {"dry_run": "#26's synthetic rooms (deep/mflow.py RoomLooks), Chat sandbox, not gated"}
+    else:
+        for name, r128, r1024 in (("straight", a.r128, a.r1024), ("turn", a.turn128, a.turn1024),
+                                  ("fresh", a.fresh128, a.fresh1024)):
+            _, L = orc.load(r128)
+            refs = asx.references(len(L))
+            l128, truth, fan, _ = e2e.render_path(r128, refs=refs)
+            l1024, _, _, _ = e2e.render_path(r1024, refs=refs)
+            paths[name] = (l1024, l128, truth, refs, fan)
+        src = {"r128": a.r128, "r1024": a.r1024, "turn128": a.turn128, "turn1024": a.turn1024,
+               "fresh128": a.fresh128, "fresh1024": a.fresh1024}
+    out = mk.size_check(paths, log=log)
+    out.update({"command": "stage16-precheck", "settings": mf.SETTINGS_B, "sources": src, "computed_by": git,
+                "seconds_total": round(_t.perf_counter() - t0, 1), "machine": "Chat sandbox" if a.chat else "as run"})
+    for name, v in out["paths"].items():
+        for label, r in v["rows"].items():
+            log(f"{name}, {label}: {r['points']} points, {r['cells']} cells; at 0.5 m {r['spans']['0.5']['cells']} "
+                f"cells, right {r['spans']['0.5']['right']}")
+    log(f"decision (P-D15's rule): {out['decision']}")
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        f = Path(a.out) / ("stage16_precheck_dry.json" if a.dry_run else "stage16_precheck.json")
+        f.write_text(json.dumps(out, indent=1, default=float))
+        log(f"wrote {f}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m deep")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1212,8 +1256,15 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true", help="the synthetic room (Chat sandbox, not gated)")
     p.add_argument("--chat", action="store_true", help="say Chat sandbox in the record")
     p.add_argument("--out", default=None)
+    p = sub.add_parser("stage16-precheck", help="#41 (P-D15): the cells MF1b's seeds confirm, deciding T1b's model")
+    for k in ("r128", "r1024", "turn128", "turn1024", "fresh128", "fresh1024"):
+        p.add_argument(f"--{k}", default=None)
+    p.add_argument("--cache", default=None)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--chat", action="store_true")
+    p.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    return {"mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
+    return {"stage16-precheck": stage16_precheck, "mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
             "stage5a": stage5a}[a.cmd](a)
 
 
