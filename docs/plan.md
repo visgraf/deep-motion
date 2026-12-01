@@ -328,6 +328,25 @@ Later decisions, numbered P-D1, P-D2, …:
     - Run 1 (T0 on R3) reruns under P-D16's rule: grid 0.5–2 %, target 95 %.
     - If a term is selected, run 2 follows.
     - If not, Code stops for Luiz and reruns its two diagnostics on the new T0.
+  - **What happened:** run 1 again found no term (Code, `52186a3`): 93.1 % at 2 %; the scale trend was gone. Code's
+    render test (`39b4c5a`) showed the turn's extra error came from the floor's gloss. With the floor diffuse, the
+    turn's floor went from 89.5 % to 98.7 % calibrated, and pooled T0 reached 95.7 % at 2 %. The σ̂-halved control
+    stays at 78–84 % wherever calibration reaches 95 %.
+- **P-D18** (Luiz, 2026-12-01, in Chat; #41). **A brightness model, and the noise part measured on the Classroom:**
+  1. **The brightness model:** a gain and an offset per window and rung, fitted with ρ. A unit test, V4: a
+     view-dependent sheen; control: no brightness model.
+     - **Status:** on hold (Chat, 2026-12-01).
+     - It passes V4, but with it on, V1 and V3 fail in Chat's sandbox: gain and offset 1.117 / 1.219, offset alone
+       1.102 / 1.114.
+     - The causes found so far:
+       - the gain's column is the noisy template;
+       - the offset keeps low-information windows whose σ̂ is too small;
+       - on smooth texture, the offset doubles σ's noise part.
+     - It stays off, outside TRACK, until those are resolved and V1–V4 pass.
+  2. **The noise part on the Classroom:** R3's straight path rendered again at 1024 spp with other seeds, and T0 on
+     both renders. The model errors are the same in both, so their difference isolates the noise part.
+  3. **No term is set, and the σ̂-halved control is not touched.** The σ̂ model comes back to Luiz with item 2's
+     evidence.
 
 ## The plan
 
