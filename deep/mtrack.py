@@ -113,11 +113,17 @@ TRACK = {
 #   "photometric": the match's brightness model per window and rung: "none" (default), "offset", or "gain_offset":
 #                  rung = (1 + a) template + b, a and b fitted with rho by the same Gauss-Newton steps;
 #   "photo_gain_prior": a's prior, 0 +/- 20 %;  "photo_offset_prior": b's, 0 +/- the template's own std;
-#   "eiv": take the expected noise in g out of A^T A for rho's weights (False by default: off, as in 82ef388).
-PHOTO_DEFAULTS = {"photometric": "none", "photo_gain_prior": 0.2, "photo_offset_prior": 1.0, "eiv": False}
+#   "eiv": take the expected noise in g out of A^T A for rho's weights (False by default: off, as in 82ef388);
+#   "highpass_px": match band-passed images, each minus its own low part (a Gaussian of this std, in the reference's
+#                  pixels, matched to the window's scale in the rung like the blur), so that a smooth view-dependent
+#                  shading (gloss) drops out with no parameter per window; None (default): off;
+#   "offset_test_k": a rung is refused where an offset, fitted beside rho as a test only, exceeds k times its sigma
+#                  (stop "brightness change"); None (default): off.
+PHOTO_DEFAULTS = {"photometric": "none", "photo_gain_prior": 0.2, "photo_offset_prior": 1.0, "eiv": False,
+                  "highpass_px": None, "offset_test_k": None}
 SCALE_LEVELS = 1.5 * 2.0 ** (np.arange(-6, 7) / 6.0)   # the blur stack's levels (px): 0.75-3.0, six per octave
 STOP = {0: "ran out of path", 1: "minimum at the interval's end", 2: "consistency q", 3: "latitude",
-        4: "not finite", 5: "every rung accepted", 6: "mirror: no look behind"}
+        4: "not finite", 5: "every rung accepted", 6: "mirror: no look behind", 7: "brightness change"}
 
 
 def _blur(img, s):
@@ -165,12 +171,33 @@ def _stack(imgs, kk, I_k):
     return imgs[key]
 
 
-def _levels(B):
+def _levels(B, levels=SCALE_LEVELS):
     """The stack's bracketing level and the weight of the upper one, linear in sigma^2, for blurs B (px)."""
-    L2 = SCALE_LEVELS ** 2
+    L2 = np.asarray(levels, float) ** 2
     B2 = np.clip(np.asarray(B, float) ** 2, L2[0], L2[-1])
     lo = np.clip(np.searchsorted(L2, B2) - 1, 0, len(L2) - 2)
     return lo, (B2 - L2[lo]) / (L2[lo + 1] - L2[lo])
+
+
+def _lp_stack(imgs, kk, I_k, levels):
+    """Look kk blurred at each of `levels` (float32), cached in imgs: the band-pass's low part."""
+    key = ("lpstack", kk)
+    if key not in imgs:
+        I = np.asarray(I_k, np.float64)
+        imgs[key] = [mt._gauss(I, sg).astype(np.float32) for sg in levels]
+    return imgs[key]
+
+
+def _hp_noise(s, Be):
+    """The band-pass's effect on the noise of a look blurred to an effective std Be (px) for white noise: the variance
+    factor and the map from the blurred noise's correlation c to the band-passed one's, (c / Be^2 + k) / den."""
+    hp = s.get("highpass_px")
+    if not hp:
+        return 1.0, (lambda c: c)
+    a, b2 = 1.0 / Be ** 2, Be ** 2 + hp ** 2
+    k = 1.0 / b2 - 4.0 / (Be ** 2 + b2)
+    den = a + k
+    return den / a, (lambda c: (c * a + k) / den)
 
 
 def _sample_stack(stack, lev, D, rho, b, Rk):
@@ -209,6 +236,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
     the rung's rotation is not undone (a control). fuse_seed False: GLS over the rungs only (a unit test).
     shared_template False: the rungs' covariance ignores the template's noise they share (V1's control).
     Returns per-seed arrays: rho, sigma, sigma_noise, rungs (accepted), last_m, stop, hist (rho^ after each rung)."""
+    s = {**PHOTO_DEFAULTS, **s}
     _, c_r, R_r, I_r, _ = looks[j]
     c_r, R_r = np.asarray(c_r, float), np.asarray(R_r, float)
     h = s["win_half"]
@@ -216,10 +244,17 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
     if j not in imgs:
         imgs[j] = _blur(I_r, s)
     Bref = imgs[j]
+    if s.get("highpass_px"):                              # the band-pass: the template minus its low part (#41)
+        kh = ("bp", j)
+        if kh not in imgs:
+            imgs[kh] = Bref - mt._gauss(np.asarray(I_r, np.float64), np.sqrt(s["blur_px"] ** 2 + s["highpass_px"] ** 2))
+        Bref = imgs[kh]
     H, W = Bref.shape
     vloc, _ = mf.local_dirs(W)
     dirs = vloc @ R_r.T
     Cw = _corr_matrix(nz["corr"], h)
+    hp_var, hp_corr = _hp_noise(s, np.sqrt(s["blur_px"] ** 2 + s["render_filter_px"] ** 2))
+    Cw = hp_corr(Cw)
     rows, cols = np.asarray(seeds["rows"]), np.asarray(seeds["cols"])
     n = len(rows)
     nr = len(s["rungs_cm"])
@@ -227,8 +262,8 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
            "rungs": np.zeros(n, int), "last_m": np.zeros(n), "stop": np.full(n, 5), "hist": np.full((n, nr), np.nan),
            "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan),
            "q": np.full((n, nr), np.nan), "q_stop": np.full(n, np.nan), "grad": np.full((n, 2), np.nan),
-           "gain": np.full((n, nr), np.nan), "offset": np.full((n, nr), np.nan), "J": np.full((n, nr), np.nan)}
-    s = {**PHOTO_DEFAULTS, **s}
+           "gain": np.full((n, nr), np.nan), "offset": np.full((n, nr), np.nan), "J": np.full((n, nr), np.nan),
+           "bz": np.full((n, nr), np.nan)}
     m_ph = {"none": 0, "offset": 1, "gain_offset": 2}[s["photometric"]]
     for c0 in range(0, n, s["chunk"]):
         sl = slice(c0, min(n, c0 + s["chunk"]))
@@ -236,7 +271,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
         m = len(r_)
         T = _window(Bref, r_, c_, h)                          # (m, 25) the template
         D = _window(dirs, r_, c_, h)                          # (m, 25, 3) the window's rays
-        var = nz["var"][r_, c_]                               # (m,) the blurred noise's variance (one 1024 image)
+        var = nz["var"][r_, c_] * hp_var                      # (m,) the blurred noise's variance (one 1024 image)
         rho = np.asarray(seeds["rho0"], float)[sl].copy()
         sig_tot = np.asarray(seeds["sig0"], float)[sl].copy()
         z, wts, vs = [np.asarray(seeds["rho0"], float)[sl]], [], []
@@ -279,10 +314,27 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                 if s.get("rung_noise") == "template":                  # V3's control: the rung's noise as the template's
                     nk = np.ones(len(a_idx))
                 stk = _stack(imgs, kk, I_k)
-                smp = lambda Dx, rx: _sample_stack(stk, lev, Dx, rx, b, Rk)
+                if s.get("highpass_px"):
+                    lpl = s["highpass_px"] * 2.0 ** (np.arange(-6, 7) / 6.0)
+                    lps = _lp_stack(imgs, kk, I_k, lpl)
+                    levl = _levels(np.sqrt(Bm ** 2 + (s["highpass_px"] * sc) ** 2), lpl)
+
+                    def smp(Dx, rx, stk=stk, lev=lev, lps=lps, levl=levl, b=b, Rk=Rk):
+                        v1, rw, cl = _sample_stack(stk, lev, Dx, rx, b, Rk)
+                        v2, _, _ = _sample_stack(lps, levl, Dx, rx, b, Rk)
+                        return v1 - v2, rw, cl
+                else:
+                    smp = lambda Dx, rx: _sample_stack(stk, lev, Dx, rx, b, Rk)
                 out["scale"][sl][a_idx, ir] = sc
             else:
-                smp = lambda Dx, rx: _sample(Bk, Dx, rx, b, Rk)
+                Bk_ = Bk
+                if s.get("highpass_px"):
+                    kh = ("bp", kk)
+                    if kh not in imgs:
+                        imgs[kh] = Bk - mt._gauss(np.asarray(I_k, np.float64),
+                                                  np.sqrt(s["blur_px"] ** 2 + s["highpass_px"] ** 2))
+                    Bk_ = imgs[kh]
+                smp = lambda Dx, rx, Bk_=Bk_: _sample(Bk_, Dx, rx, b, Rk)
                 nk = np.ones(len(a_idx))
                 Bm = np.full(len(a_idx), float(s["blur_px"]))
             # the centre's displacement per unit rho (px), for the grid's step and the derivative's step
@@ -400,8 +452,31 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                     w = g / Gw[:, None]
             lat = 90.0 - (rowc[:, ctr] + 0.5) / H * 180.0
             fin = np.isfinite(rg) & np.isfinite(q) & np.all(np.isfinite(w), 1)
-            ok = fin & ~bnd & (q <= s["q_max"]) & (np.abs(lat) < s["lat_max_deg"])
-            reason = np.where(~fin, 4, np.where(bnd, 1, np.where(q > s["q_max"], 2, 3)))
+            # the brightness test (#41, under test): an offset fitted beside rho (and the plane) as a test only; the
+            # rung is refused where it is significant. rho is estimated without it, so its precision is untouched,
+            # and on smooth windows, where an offset and a shift are alike, the offset's own sigma is large.
+            bz = np.zeros(len(a_idx))
+            if s.get("offset_test_k"):
+                Ab = np.concatenate([A if (s.get("plane") or m_ph) else g[..., None], -np.ones_like(g)[..., None]], -1)
+                Nb = np.einsum("nai,naj->nij", Ab, Ab)
+                if s.get("plane"):
+                    lamb = (1 + nk) * var[a_idx] / (s["plane_prior_rel"] * np.maximum(np.abs(rg), 1e-6)) ** 2
+                    Nb[:, 1, 1] += lamb
+                    Nb[:, 2, 2] += lamb
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    try:
+                        Nbi = np.linalg.inv(Nb)
+                    except np.linalg.LinAlgError:
+                        Nbi = np.full_like(Nb, np.nan)
+                    ub = np.einsum("nj,naj->na", Nbi[:, -1, :], Ab)            # the offset's weights on the residuals
+                    bhat = -np.einsum("na,na->n", ub, r)
+                    vb = (1 + nk) * var[a_idx] * np.einsum("na,ab,nb->n", ub, Cw, ub)
+                    bz = np.abs(bhat) / np.sqrt(vb)
+                out["bz"][sl][a_idx, ir] = bz
+            bright = bz > s["offset_test_k"] if s.get("offset_test_k") else np.zeros(len(a_idx), bool)
+            ok = fin & ~bnd & (q <= s["q_max"]) & (np.abs(lat) < s["lat_max_deg"]) & ~bright
+            reason = np.where(~fin, 4, np.where(bnd, 1, np.where(q > s["q_max"], 2,
+                              np.where(np.abs(lat) >= s["lat_max_deg"], 3, 7))))
             stop[a_idx[~ok]] = reason[~ok]
             active[a_idx[~ok]] = False
             acc = a_idx[ok]
