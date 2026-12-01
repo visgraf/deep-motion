@@ -1,74 +1,74 @@
 == 1. a bias of the geometry? the signed error by psi (median), against the median |e|
-  straight, psi 15-30: 4,087; signed -0.0012, |e| 0.0220
-  straight, psi 30-45: 15,753; signed +0.0016, |e| 0.0138
-  straight, psi 45-60: 27,692; signed -0.0007, |e| 0.0133
-  straight, psi 60-75: 22,598; signed +0.0007, |e| 0.0141
-  straight, psi 75-90: 11,464; signed +0.0010, |e| 0.0072
-  straight, psi 90-105: 9,828; signed +0.0008, |e| 0.0085
-  straight, psi 105-120: 25,568; signed -0.0008, |e| 0.0132
-  straight, psi 120-135: 17,982; signed -0.0015, |e| 0.0182
-  straight, psi 135-150: 10,081; signed -0.0041, |e| 0.0211
-  straight, psi 150-165: 4,353; signed +0.0046, |e| 0.0399
-  turn, psi 15-30: 7,727; signed +0.0035, |e| 0.0250
-  turn, psi 30-45: 13,616; signed -0.0008, |e| 0.0145
-  turn, psi 45-60: 25,841; signed -0.0015, |e| 0.0147
-  turn, psi 60-75: 30,542; signed -0.0025, |e| 0.0153
-  turn, psi 75-90: 19,478; signed -0.0008, |e| 0.0144
-  turn, psi 90-105: 14,870; signed -0.0016, |e| 0.0176
-  turn, psi 105-120: 31,177; signed -0.0043, |e| 0.0180
-  turn, psi 120-135: 23,973; signed -0.0010, |e| 0.0190
-  turn, psi 135-150: 8,630; signed +0.0001, |e| 0.0260
-  turn, psi 150-165: 2,528; signed +0.0013, |e| 0.0432
-  straight: the signed error regressed on the true rho's gradient (|e| < 20 %): offset -0.058 px in rows, +0.003 px in columns; variance explained 0.0006
-  turn: the signed error regressed on the true rho's gradient (|e| < 20 %): offset -0.252 px in rows, -0.017 px in columns; variance explained 0.0031
+  straight, psi 15-30: 4,094; signed -0.0002, |e| 0.0108
+  straight, psi 30-45: 15,759; signed +0.0015, |e| 0.0098
+  straight, psi 45-60: 27,736; signed -0.0005, |e| 0.0100
+  straight, psi 60-75: 22,607; signed +0.0008, |e| 0.0124
+  straight, psi 75-90: 11,463; signed +0.0009, |e| 0.0067
+  straight, psi 90-105: 9,848; signed +0.0006, |e| 0.0068
+  straight, psi 105-120: 25,678; signed -0.0012, |e| 0.0078
+  straight, psi 120-135: 17,973; signed -0.0013, |e| 0.0091
+  straight, psi 135-150: 10,092; signed -0.0005, |e| 0.0118
+  straight, psi 150-165: 4,352; signed -0.0005, |e| 0.0217
+  turn, psi 15-30: 7,719; signed +0.0016, |e| 0.0175
+  turn, psi 30-45: 13,620; signed -0.0010, |e| 0.0117
+  turn, psi 45-60: 25,796; signed -0.0008, |e| 0.0138
+  turn, psi 60-75: 30,531; signed -0.0020, |e| 0.0148
+  turn, psi 75-90: 19,463; signed -0.0010, |e| 0.0138
+  turn, psi 90-105: 14,885; signed -0.0019, |e| 0.0148
+  turn, psi 105-120: 31,342; signed -0.0024, |e| 0.0116
+  turn, psi 120-135: 24,038; signed -0.0010, |e| 0.0112
+  turn, psi 135-150: 8,637; signed +0.0011, |e| 0.0170
+  turn, psi 150-165: 2,498; signed +0.0035, |e| 0.0229
+  straight: the signed error regressed on the true rho's gradient (|e| < 20 %): offset -0.181 px in rows, -0.012 px in columns; variance explained 0.0081
+  turn: the signed error regressed on the true rho's gradient (|e| < 20 %): offset -0.334 px in rows, +0.035 px in columns; variance explained 0.0080
 == 2. does the error scale with the noise part? by decile of sigma_noise / rho
-  sigma_noise -0.0238-0.0040: 32,779; median sigma_noise 0.0029, median |e| 0.0076 (ratio 2.62; a Gaussian's 0.67); within 1.96 sigma_noise 0.378
-  sigma_noise 0.0040-0.0068: 49,168; median sigma_noise 0.0054, median |e| 0.0103 (ratio 1.90; a Gaussian's 0.67); within 1.96 sigma_noise 0.508
-  sigma_noise 0.0068-0.0123: 81,947; median sigma_noise 0.0093, median |e| 0.0130 (ratio 1.40; a Gaussian's 0.67); within 1.96 sigma_noise 0.629
-  sigma_noise 0.0123-0.0215: 81,947; median sigma_noise 0.0160, median |e| 0.0178 (ratio 1.11; a Gaussian's 0.67); within 1.96 sigma_noise 0.735
-  sigma_noise 0.0215-0.0355: 49,168; median sigma_noise 0.0267, median |e| 0.0250 (ratio 0.94; a Gaussian's 0.67); within 1.96 sigma_noise 0.801
-  sigma_noise 0.0355-18.1791: 32,779; median sigma_noise 0.0483, median |e| 0.0428 (ratio 0.89; a Gaussian's 0.67); within 1.96 sigma_noise 0.847
+  sigma_noise 0.0003-0.0034: 32,814; median sigma_noise 0.0025, median |e| 0.0049 (ratio 1.94; a Gaussian's 0.67); within 1.96 sigma_noise 0.486
+  sigma_noise 0.0034-0.0057: 49,220; median sigma_noise 0.0045, median |e| 0.0068 (ratio 1.51; a Gaussian's 0.67); within 1.96 sigma_noise 0.597
+  sigma_noise 0.0057-0.0104: 82,033; median sigma_noise 0.0078, median |e| 0.0093 (ratio 1.19; a Gaussian's 0.67); within 1.96 sigma_noise 0.689
+  sigma_noise 0.0104-0.0190: 82,033; median sigma_noise 0.0139, median |e| 0.0138 (ratio 0.99; a Gaussian's 0.67); within 1.96 sigma_noise 0.770
+  sigma_noise 0.0190-0.0322: 49,220; median sigma_noise 0.0238, median |e| 0.0202 (ratio 0.85; a Gaussian's 0.67); within 1.96 sigma_noise 0.827
+  sigma_noise 0.0322-14.9936: 32,814; median sigma_noise 0.0451, median |e| 0.0380 (ratio 0.84; a Gaussian's 0.67); within 1.96 sigma_noise 0.860
 == 3. occlusion: the window's true points visible in every look whose rung was accepted
-  the centre occluded in some accepted rung: 7,806 (2.4%); median |e| 0.0257, 95th 0.2750; median |z_noise| 2.57; calibrated at 1.5 % / 2 % 0.660 / 0.707; the term for 95 % 0.1060; 7.3% of the misses
-  window fully visible: 290,177 (88.5%); median |e| 0.0151, 95th 0.0761; median |z_noise| 1.23; calibrated at 1.5 % / 2 % 0.876 / 0.915; the term for 95 % 0.0277; 78.2% of the misses
-  window 80-100 % visible: 28,801 (8.8%); median |e| 0.0179, 95th 0.1331; median |z_noise| 1.60; calibrated at 1.5 % / 2 % 0.820 / 0.861; the term for 95 % 0.0490; 12.8% of the misses
-  window < 80 % visible: 8,810 (2.7%); median |e| 0.0283, 95th 0.2838; median |z_noise| 2.89; calibrated at 1.5 % / 2 % 0.629 / 0.678; the term for 95 % 0.1088; 9.0% of the misses
-  straight, window fully visible: 131,812 (40.2%); median |e| 0.0134, 95th 0.0683; median |z_noise| 1.11; calibrated at 1.5 % / 2 % 0.908 / 0.939; the term for 95 % 0.0225; 25.4% of the misses
-  turn, window fully visible: 158,365 (48.3%); median |e| 0.0167, 95th 0.0822; median |z_noise| 1.35; calibrated at 1.5 % / 2 % 0.849 / 0.895; the term for 95 % 0.0321; 52.7% of the misses
+  the centre occluded in some accepted rung: 8,098 (2.5%); median |e| 0.0244, 95th 0.2648; median |z_noise| 2.86; calibrated at 1.5 % / 2 % 0.656 / 0.707; the term for 95 % 0.1030; 10.5% of the misses
+  window fully visible: 289,743 (88.3%); median |e| 0.0109, 95th 0.0652; median |z_noise| 1.05; calibrated at 1.5 % / 2 % 0.919 / 0.944; the term for 95 % 0.0216; 71.7% of the misses
+  window 80-100 % visible: 29,389 (9.0%); median |e| 0.0148, 95th 0.1257; median |z_noise| 1.64; calibrated at 1.5 % / 2 % 0.844 / 0.882; the term for 95 % 0.0464; 15.3% of the misses
+  window < 80 % visible: 8,999 (2.7%); median |e| 0.0279, 95th 0.2684; median |z_noise| 3.02; calibrated at 1.5 % / 2 % 0.620 / 0.675; the term for 95 % 0.1053; 13.0% of the misses
+  straight, window fully visible: 131,756 (40.2%); median |e| 0.0089, 95th 0.0532; median |z_noise| 0.93; calibrated at 1.5 % / 2 % 0.954 / 0.970; the term for 95 % 0.0142; 17.6% of the misses
+  turn, window fully visible: 157,987 (48.1%); median |e| 0.0130, 95th 0.0739; median |z_noise| 1.17; calibrated at 1.5 % / 2 % 0.890 / 0.923; the term for 95 % 0.0269; 54.1% of the misses
 == 4. every tracked feature, window fully visible (at its last rung); by the change of scale |ln(r_ref / r_last rung)|
-  0-0.02: 45,894 (14.0%); median |e| 0.0164, 95th 0.1188; median |z_noise| 0.93; calibrated at 1.5 % / 2 % 0.893 / 0.917; the term for 95 % 0.0310; 12.2% of the misses
-  0.02-0.05: 59,557 (18.2%); median |e| 0.0150, 95th 0.0749; median |z_noise| 1.00; calibrated at 1.5 % / 2 % 0.905 / 0.936; the term for 95 % 0.0235; 12.2% of the misses
-  0.05-0.1: 77,381 (23.6%); median |e| 0.0146, 95th 0.0692; median |z_noise| 1.27; calibrated at 1.5 % / 2 % 0.868 / 0.910; the term for 95 % 0.0284; 22.1% of the misses
-  0.1-0.2: 88,066 (26.9%); median |e| 0.0158, 95th 0.0702; median |z_noise| 1.67; calibrated at 1.5 % / 2 % 0.847 / 0.900; the term for 95 % 0.0299; 28.0% of the misses
-  0.2-0.4: 19,279 (5.9%); median |e| 0.0125, 95th 0.0597; median |z_noise| 1.15; calibrated at 1.5 % / 2 % 0.908 / 0.940; the term for 95 % 0.0219; 3.7% of the misses
+  0-0.02: 41,182 (12.6%); median |e| 0.0165, 95th 0.1242; median |z_noise| 0.94; calibrated at 1.5 % / 2 % 0.886 / 0.911; the term for 95 % 0.0334; 16.3% of the misses
+  0.02-0.05: 43,822 (13.4%); median |e| 0.0140, 95th 0.0764; median |z_noise| 0.99; calibrated at 1.5 % / 2 % 0.905 / 0.933; the term for 95 % 0.0245; 13.1% of the misses
+  0.05-0.1: 64,708 (19.7%); median |e| 0.0118, 95th 0.0644; median |z_noise| 1.13; calibrated at 1.5 % / 2 % 0.893 / 0.927; the term for 95 % 0.0258; 21.1% of the misses
+  0.1-0.2: 115,794 (35.3%); median |e| 0.0088, 95th 0.0455; median |z_noise| 1.09; calibrated at 1.5 % / 2 % 0.941 / 0.963; the term for 95 % 0.0167; 18.9% of the misses
+  0.2-0.4: 24,237 (7.4%); median |e| 0.0093, 95th 0.0431; median |z_noise| 0.97; calibrated at 1.5 % / 2 % 0.964 / 0.979; the term for 95 % 0.0121; 2.3% of the misses
 == 4. the tracks that reach 64 cm, window fully visible; by the change of scale |ln(r_ref / r_last rung)|
-  0-0.02: 8,454 (2.6%); median |e| 0.0077, 95th 0.0349; median |z_noise| 1.06; calibrated at 1.5 % / 2 % 0.966 / 0.982; the term for 95 % 0.0128; 0.5% of the misses
-  0.02-0.05: 10,652 (3.2%); median |e| 0.0093, 95th 0.0427; median |z_noise| 1.19; calibrated at 1.5 % / 2 % 0.940 / 0.969; the term for 95 % 0.0164; 1.1% of the misses
-  0.05-0.1: 19,972 (6.1%); median |e| 0.0117, 95th 0.0512; median |z_noise| 1.38; calibrated at 1.5 % / 2 % 0.905 / 0.946; the term for 95 % 0.0206; 3.4% of the misses
-  0.1-0.2: 79,235 (24.2%); median |e| 0.0160, 95th 0.0697; median |z_noise| 1.77; calibrated at 1.5 % / 2 % 0.842 / 0.898; the term for 95 % 0.0302; 25.7% of the misses
-  0.2-0.4: 19,279 (5.9%); median |e| 0.0125, 95th 0.0597; median |z_noise| 1.15; calibrated at 1.5 % / 2 % 0.908 / 0.940; the term for 95 % 0.0219; 3.7% of the misses
+  0-0.02: 8,508 (2.6%); median |e| 0.0073, 95th 0.0342; median |z_noise| 0.96; calibrated at 1.5 % / 2 % 0.966 / 0.982; the term for 95 % 0.0128; 0.7% of the misses
+  0.02-0.05: 10,947 (3.3%); median |e| 0.0086, 95th 0.0406; median |z_noise| 1.07; calibrated at 1.5 % / 2 % 0.947 / 0.970; the term for 95 % 0.0154; 1.5% of the misses
+  0.05-0.1: 21,565 (6.6%); median |e| 0.0099, 95th 0.0443; median |z_noise| 1.18; calibrated at 1.5 % / 2 % 0.934 / 0.963; the term for 95 % 0.0174; 3.5% of the misses
+  0.1-0.2: 109,521 (33.4%); median |e| 0.0087, 95th 0.0438; median |z_noise| 1.09; calibrated at 1.5 % / 2 % 0.943 / 0.965; the term for 95 % 0.0162; 17.0% of the misses
+  0.2-0.4: 24,237 (7.4%); median |e| 0.0093, 95th 0.0431; median |z_noise| 0.97; calibrated at 1.5 % / 2 % 0.964 / 0.979; the term for 95 % 0.0121; 2.3% of the misses
 == 4. the tracks that reach 64 cm, window fully visible, psi 60-120; by the change of scale |ln(r_ref / r_last rung)|
-  0-0.02: 8,454 (2.6%); median |e| 0.0077, 95th 0.0349; median |z_noise| 1.06; calibrated at 1.5 % / 2 % 0.966 / 0.982; the term for 95 % 0.0128; 0.5% of the misses
-  0.02-0.05: 9,629 (2.9%); median |e| 0.0093, 95th 0.0413; median |z_noise| 1.23; calibrated at 1.5 % / 2 % 0.943 / 0.972; the term for 95 % 0.0159; 0.9% of the misses
-  0.05-0.1: 13,547 (4.1%); median |e| 0.0118, 95th 0.0503; median |z_noise| 1.44; calibrated at 1.5 % / 2 % 0.900 / 0.945; the term for 95 % 0.0210; 2.4% of the misses
-  0.1-0.2: 24,953 (7.6%); median |e| 0.0139, 95th 0.0707; median |z_noise| 2.16; calibrated at 1.5 % / 2 % 0.840 / 0.893; the term for 95 % 0.0359; 8.5% of the misses
-  0.2-0.4: 1,933 (0.6%); median |e| 0.0116, 95th 0.0547; median |z_noise| 1.33; calibrated at 1.5 % / 2 % 0.881 / 0.930; the term for 95 % 0.0231; 0.4% of the misses
+  0-0.02: 8,508 (2.6%); median |e| 0.0073, 95th 0.0342; median |z_noise| 0.96; calibrated at 1.5 % / 2 % 0.966 / 0.982; the term for 95 % 0.0128; 0.7% of the misses
+  0.02-0.05: 9,930 (3.0%); median |e| 0.0086, 95th 0.0389; median |z_noise| 1.09; calibrated at 1.5 % / 2 % 0.950 / 0.973; the term for 95 % 0.0151; 1.2% of the misses
+  0.05-0.1: 14,739 (4.5%); median |e| 0.0095, 95th 0.0425; median |z_noise| 1.22; calibrated at 1.5 % / 2 % 0.934 / 0.965; the term for 95 % 0.0173; 2.3% of the misses
+  0.1-0.2: 37,082 (11.3%); median |e| 0.0069, 95th 0.0405; median |z_noise| 1.26; calibrated at 1.5 % / 2 % 0.937 / 0.958; the term for 95 % 0.0178; 6.9% of the misses
+  0.2-0.4: 2,881 (0.9%); median |e| 0.0069, 95th 0.0334; median |z_noise| 1.10; calibrated at 1.5 % / 2 % 0.961 / 0.986; the term for 95 % 0.0136; 0.2% of the misses
 == 5. the surfaces with the most misses (instance_id, name)
-  178 sol: 154,026 (47.0%); median |e| 0.0177, 95th 0.0763; median |z_noise| 1.40; calibrated at 1.5 % / 2 % 0.847 / 0.898; the term for 95 % 0.0303; 50.2% of the misses
-  110 beams: 75,373 (23.0%); median |e| 0.0147, 95th 0.0899; median |z_noise| 1.19; calibrated at 1.5 % / 2 % 0.875 / 0.907; the term for 95 % 0.0328; 22.4% of the misses
-  111 blackBoard: 3,687 (1.1%); median |e| 0.0349, 95th 0.1468; median |z_noise| 1.96; calibrated at 1.5 % / 2 % 0.680 / 0.733; the term for 95 % 0.0595; 3.1% of the misses
-  210 wall.008: 10,235 (3.1%); median |e| 0.0111, 95th 0.0678; median |z_noise| 1.16; calibrated at 1.5 % / 2 % 0.898 / 0.928; the term for 95 % 0.0260; 2.4% of the misses
-  174 plank: 2,423 (0.7%); median |e| 0.0274, 95th 0.1383; median |z_noise| 1.48; calibrated at 1.5 % / 2 % 0.704 / 0.751; the term for 95 % 0.0670; 1.9% of the misses
-  224 woodBase: 7,996 (2.4%); median |e| 0.0106, 95th 0.1041; median |z_noise| 1.01; calibrated at 1.5 % / 2 % 0.905 / 0.925; the term for 95 % 0.0329; 1.9% of the misses
-  212 wall.010: 2,405 (0.7%); median |e| 0.0353, 95th 0.4055; median |z_noise| 1.18; calibrated at 1.5 % / 2 % 0.740 / 0.763; the term for 95 % 0.1432; 1.8% of the misses
-  172 pipe: 1,660 (0.5%); median |e| 0.0330, 95th 0.1693; median |z_noise| 2.16; calibrated at 1.5 % / 2 % 0.660 / 0.713; the term for 95 % 0.0660; 1.5% of the misses
-  120 ceilingAirVent.003: 10,643 (3.2%); median |e| 0.0126, 95th 0.0508; median |z_noise| 1.13; calibrated at 1.5 % / 2 % 0.926 / 0.959; the term for 95 % 0.0182; 1.4% of the misses
-  207 wall.005: 478 (0.1%); median |e| 0.2964, 95th 0.5407; median |z_noise| 8.32; calibrated at 1.5 % / 2 % 0.115 / 0.115; the term for 95 % 0.1678; 1.3% of the misses
-  202 wall: 7,635 (2.3%); median |e| 0.0157, 95th 0.0751; median |z_noise| 0.83; calibrated at 1.5 % / 2 % 0.926 / 0.946; the term for 95 % 0.0213; 1.3% of the misses
-  141 corkboard: 9,160 (2.8%); median |e| 0.0093, 95th 0.0593; median |z_noise| 1.09; calibrated at 1.5 % / 2 % 0.946 / 0.967; the term for 95 % 0.0157; 1.0% of the misses
+  178 sol: 154,209 (47.0%); median |e| 0.0122, 95th 0.0690; median |z_noise| 1.17; calibrated at 1.5 % / 2 % 0.890 / 0.925; the term for 95 % 0.0262; 51.7% of the misses
+  110 beams: 75,463 (23.0%); median |e| 0.0115, 95th 0.0773; median |z_noise| 1.08; calibrated at 1.5 % / 2 % 0.912 / 0.934; the term for 95 % 0.0256; 21.9% of the misses
+  111 blackBoard: 3,689 (1.1%); median |e| 0.0268, 95th 0.1461; median |z_noise| 1.59; calibrated at 1.5 % / 2 % 0.779 / 0.811; the term for 95 % 0.0566; 3.1% of the misses
+  224 woodBase: 8,003 (2.4%); median |e| 0.0095, 95th 0.0779; median |z_noise| 0.88; calibrated at 1.5 % / 2 % 0.920 / 0.940; the term for 95 % 0.0245; 2.1% of the misses
+  210 wall.008: 10,200 (3.1%); median |e| 0.0092, 95th 0.0556; median |z_noise| 1.02; calibrated at 1.5 % / 2 % 0.935 / 0.956; the term for 95 % 0.0185; 2.0% of the misses
+  172 pipe: 1,664 (0.5%); median |e| 0.0319, 95th 0.1547; median |z_noise| 2.03; calibrated at 1.5 % / 2 % 0.662 / 0.730; the term for 95 % 0.0605; 2.0% of the misses
+  207 wall.005: 479 (0.1%); median |e| 0.2885, 95th 0.5327; median |z_noise| 7.93; calibrated at 1.5 % / 2 % 0.111 / 0.113; the term for 95 % 0.1686; 1.9% of the misses
+  212 wall.010: 2,407 (0.7%); median |e| 0.0212, 95th 0.4186; median |z_noise| 0.77; calibrated at 1.5 % / 2 % 0.825 / 0.840; the term for 95 % 0.1474; 1.7% of the misses
+  120 ceilingAirVent.003: 10,832 (3.3%); median |e| 0.0096, 95th 0.0414; median |z_noise| 1.26; calibrated at 1.5 % / 2 % 0.949 / 0.973; the term for 95 % 0.0152; 1.3% of the misses
+  202 wall: 7,639 (2.3%); median |e| 0.0129, 95th 0.0666; median |z_noise| 0.72; calibrated at 1.5 % / 2 % 0.959 / 0.968; the term for 95 % 0.0127; 1.1% of the misses
+  12 Cube.008: 1,614 (0.5%); median |e| 0.0195, 95th 0.2010; median |z_noise| 1.74; calibrated at 1.5 % / 2 % 0.823 / 0.857; the term for 95 % 0.0601; 1.0% of the misses
+  174 plank: 2,421 (0.7%); median |e| 0.0133, 95th 0.0787; median |z_noise| 0.79; calibrated at 1.5 % / 2 % 0.901 / 0.924; the term for 95 % 0.0305; 0.8% of the misses
 == 6. terms beyond the grid (for the decision only): calibrated / sigma halved, straight, turn, pooled
-  2.0%: straight 0.927 / 0.727; turn 0.886 / 0.651; pooled 0.904 / 0.685
-  2.5%: straight 0.946 / 0.779; turn 0.916 / 0.709; pooled 0.930 / 0.741
-  3.0%: straight 0.959 / 0.821; turn 0.936 / 0.757; pooled 0.946 / 0.786
-  3.5%: straight 0.967 / 0.854; turn 0.949 / 0.797; pooled 0.958 / 0.823
-  4.0%: straight 0.974 / 0.878; turn 0.960 / 0.829; pooled 0.966 / 0.851
+  2.0%: straight 0.955 / 0.822; turn 0.912 / 0.720; pooled 0.931 / 0.766
+  2.5%: straight 0.966 / 0.860; turn 0.933 / 0.772; pooled 0.948 / 0.812
+  3.0%: straight 0.973 / 0.887; turn 0.948 / 0.811; pooled 0.959 / 0.846
+  3.5%: straight 0.978 / 0.908; turn 0.959 / 0.843; pooled 0.968 / 0.872
+  4.0%: straight 0.981 / 0.924; turn 0.967 / 0.867; pooled 0.974 / 0.893

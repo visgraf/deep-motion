@@ -1,3 +1,4 @@
+2026-12-01T18:47:38-03:00 $ md5sum -c runs/s16-logs/n-caches-before.md5 (taken before the size check; after run 1 under P-D17 at 75a65ed)
 runs/stage11-cache/B1024_on_11_looks/r0050.npz: OK
 runs/stage11-cache/B1024_on_11_looks/r0060.npz: OK
 runs/stage11-cache/B1024_on_11_looks/r0070.npz: OK
@@ -166,3 +167,4 @@ runs/stage14-turn-cache/N1024/r0130.npz: OK
 runs/stage14-turn-cache/N1024/r0140.npz: OK
 runs/stage14-turn-cache/N1024/r0150.npz: OK
 runs/stage14-turn-cache/N1024/r0160.npz: OK
+2026-12-01T18:47:38-03:00 exit 0 ; 168 OK
