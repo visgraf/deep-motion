@@ -109,11 +109,12 @@ TRACK = {
     "scale_from": "depth",              # the window's scale from its centre's depth alone (the plane's noisy gradients
                                         # would correlate the rungs beyond the GLS's model), or "plane"
 }
-# Under test (#41), outside TRACK until accepted, read with these defaults:
+# Under test (P-D18, item 1: on hold while V1 and V3 fail with it), outside TRACK, read with these defaults:
 #   "photometric": the match's brightness model per window and rung: "none" (default), "offset", or "gain_offset":
 #                  rung = (1 + a) template + b, a and b fitted with rho by the same Gauss-Newton steps;
-#   "photo_gain_prior": a's prior, 0 +/- 20 %;  "photo_offset_prior": b's, 0 +/- the template's own std.
-PHOTO_DEFAULTS = {"photometric": "none", "photo_gain_prior": 0.2, "photo_offset_prior": 1.0}
+#   "photo_gain_prior": a's prior, 0 +/- 20 %;  "photo_offset_prior": b's, 0 +/- the template's own std;
+#   "eiv": take the expected noise in g out of A^T A for rho's weights (False by default: off, as in 82ef388).
+PHOTO_DEFAULTS = {"photometric": "none", "photo_gain_prior": 0.2, "photo_offset_prior": 1.0, "eiv": False}
 SCALE_LEVELS = 1.5 * 2.0 ** (np.arange(-6, 7) / 6.0)   # the blur stack's levels (px): 0.75-3.0, six per octave
 STOP = {0: "ran out of path", 1: "minimum at the interval's end", 2: "consistency q", 3: "latitude",
         4: "not finite", 5: "every rung accepted", 6: "mirror: no look behind"}
@@ -226,7 +227,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
            "rungs": np.zeros(n, int), "last_m": np.zeros(n), "stop": np.full(n, 5), "hist": np.full((n, nr), np.nan),
            "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan),
            "q": np.full((n, nr), np.nan), "q_stop": np.full(n, np.nan), "grad": np.full((n, 2), np.nan),
-           "gain": np.full((n, nr), np.nan), "offset": np.full((n, nr), np.nan)}
+           "gain": np.full((n, nr), np.nan), "offset": np.full((n, nr), np.nan), "J": np.full((n, nr), np.nan)}
     s = {**PHOTO_DEFAULTS, **s}
     m_ph = {"none": 0, "offset": 1, "gain_offset": 2}[s["photometric"]]
     for c0 in range(0, n, s["chunk"]):
@@ -283,6 +284,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             else:
                 smp = lambda Dx, rx: _sample(Bk, Dx, rx, b, Rk)
                 nk = np.ones(len(a_idx))
+                Bm = np.full(len(a_idx), float(s["blur_px"]))
             # the centre's displacement per unit rho (px), for the grid's step and the derivative's step
             ctr = len(_offsets(h)) // 2
             eps = 1e-4
@@ -372,15 +374,30 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             with np.errstate(invalid="ignore", divide="ignore"):
                 # q's expectation is kept: the brightness model's parameters are taken out of the residuals' count
                 q = np.sqrt(np.sum(r * r, 1) / ((r.shape[1] - m_ph) * (1 + nk) * var[a_idx]))
+                # errors in variables (P-D18): g comes from the rung's noisy samples, and its noise inflates A^T A.
+                # Its expectation per pixel, for the rung's noise blurred to an effective std Be (rung px), is
+                # nk var J^2 / (2 Be^2); it is taken out of A^T A for rho's weights only (the estimate solves
+                # A^T r = 0 and does not depend on it). At most half of each diagonal term is taken out.
+                if s["eiv"]:
+                    Be2 = Bm ** 2 + s["render_filter_px"] ** 2
+                    vg = nk * var[a_idx] * J ** 2 / (2 * Be2)
+                else:
+                    vg = np.zeros(len(a_idx))
                 if s.get("plane") or m_ph:
-                    # rho's weights on the data: the first row of (A^T A + prior)^-1 A^T
+                    # rho's weights on the data: the first row of (A^T A - noise + prior)^-1 A^T
+                    Nw = N.copy()
+                    fF = [float(r.shape[1])] + ([float(np.sum(offs[:, 1] ** 2)), float(np.sum(offs[:, 0] ** 2))]
+                                                if s.get("plane") else [])
+                    for ii, ff in enumerate(fF):
+                        Nw[:, ii, ii] -= np.minimum(vg * ff, 0.5 * Nw[:, ii, ii])
                     try:
-                        Ninv = np.linalg.inv(N)
+                        Ninv = np.linalg.inv(Nw)
                     except np.linalg.LinAlgError:
-                        Ninv = np.full_like(N, np.nan)
+                        Ninv = np.full_like(Nw, np.nan)
                     w = np.einsum("nj,naj->na", Ninv[:, 0, :], A)
                 else:
-                    w = g / G[:, None]
+                    Gw = G - np.minimum(r.shape[1] * vg, 0.5 * G)
+                    w = g / Gw[:, None]
             lat = 90.0 - (rowc[:, ctr] + 0.5) / H * 180.0
             fin = np.isfinite(rg) & np.isfinite(q) & np.all(np.isfinite(w), 1)
             ok = fin & ~bnd & (q <= s["q_max"]) & (np.abs(lat) < s["lat_max_deg"])
@@ -391,6 +408,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             gu[acc], gv[acc] = ga[ok], gb[ok]
             out["q"][sl][acc, ir] = q[ok]                         # recorded only: each accepted rung's q
             out["q_stop"][sl][a_idx[~ok]] = q[~ok]               # and the q of the rung that stopped the track
+            out["J"][sl][acc, ir] = J[ok]                        # recorded only: the centre's px per unit rho
             out["gain"][sl][acc, ir] = pa[ok]                    # recorded only: the brightness model's gain
             out["offset"][sl][acc, ir] = pb[ok] / sdT[ok]        # and offset, in units of the template's std
             if len(acc) == 0:
@@ -684,10 +702,36 @@ def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=No
 
 # ===================================================================================================== unit tests
 V1_TOL, V2_BAR = 0.10, 0.95
+V4_SHEEN, V4_BAR = 0.15, 0.95                 # V4: the sheen's amplitude (the image: mean ~0.5, std ~0.17), the bar
 
 
-def _room_imgs(room, sig, seed):
-    """room's clean looks plus fresh noise of std sig, drawn once per look per seed (a dict-like of looks)."""
+SHEEN_LIGHT = np.array([2.45, 0.6, 0.6])      # V4's sheen: a bright point just off the room's +X wall
+SHEEN_P = 4.0                                 # its lobe, ~32 deg wide at half height (a rough gloss under a large window)
+
+
+def _sheen(room, k, amp):
+    """A view-dependent sheen on the room's look k: amp max(0, r . l)^SHEEN_P, r the view ray reflected about the
+    surface's normal, l toward SHEEN_LIGHT; at the pixels' centre rays. Also returns each pixel's plane (-1: none).
+    As docs/runs/dm-issue-41/photometric_sandbox.py."""
+    from motion import flow_fixtures as fx
+    c, R = room.pose(k)
+    vloc, _ = mf.local_dirs(room.W)
+    d = (vloc @ R.T).reshape(-1, 3)
+    rng, pid, _ = fx._hit(room.planes, c, d)
+    ok = np.isfinite(rng) & (pid >= 0)
+    nrm = np.array([p["n"] for p in room.planes])[np.maximum(pid, 0)]
+    nrm = np.where((np.sum(nrm * d, 1) > 0)[:, None], -nrm, nrm)
+    X = c + d * np.where(ok, rng, 0.0)[:, None]
+    r = d - 2 * np.sum(d * nrm, 1)[:, None] * nrm
+    l = SHEEN_LIGHT - X
+    l /= np.linalg.norm(l, axis=1, keepdims=True)
+    val = amp * np.clip(np.sum(r * l, 1), 0, None) ** SHEEN_P
+    return np.where(ok, val, 0.0).reshape(room.W // 2, room.W), pid.reshape(room.W // 2, room.W)
+
+
+def _room_imgs(room, sig, seed, sheen=0.0):
+    """room's clean looks (plus a sheen of amplitude `sheen`) plus fresh noise of std sig, drawn once per look per seed
+    (a dict-like of looks)."""
     class _L:
         def __init__(self):
             self.cache = {}
@@ -698,6 +742,8 @@ def _room_imgs(room, sig, seed):
         def __getitem__(self, k):
             if k not in self.cache:
                 img = room.clean(k)
+                if sheen:
+                    img = img + _sheen(room, k, sheen)[0]
                 if sig:
                     img = img + np.random.default_rng(seed * 100003 + k).normal(scale=sig, size=img.shape)
                 self.cache[k] = img
@@ -716,6 +762,9 @@ def selftest_mf2(cache=None, j=50, n_feat=400, draws=30, s=TRACK, log=print):
         +/- 1.96 x the model term (1.5 %) of the truth. Control: the mirrored poses (must fall below 95 %).
     V3 (with scale_blur): as V1 on rungs 16-64 cm, over the windows whose scale at 64 cm departs by more than 20 %,
         where the rung's noise differs most from the template's. Control: the rung's noise taken as the template's.
+    V4 (with a brightness model): the room with a view-dependent sheen (_sheen, amplitude 0.15) added to every look;
+        T0 on 2,000 of MF1b's seeds: >= 95 % of the tracked features within 1.96 x sqrt(sigma_noise^2 + (1 % rho)^2).
+        Control: no brightness model (must fall below 95 %).
     Returns (name, ok, value, control, control fails, control value) per check, as the other selftests."""
     from . import straight as st
     out = []
@@ -802,6 +851,31 @@ def selftest_mf2(cache=None, j=50, n_feat=400, draws=30, s=TRACK, log=print):
                     round(zz["template"][0], 3)))
         log(f"[mtrack-selftest] V3: rms z {zz['scaled'][0]:.3f} over {zz['scaled'][1]} windows (control "
             f"{zz['template'][0]:.3f})")
+    # V4
+    if s.get("photometric", "none") != "none":
+        hs, ls = _room_imgs(room, sig, 1, sheen=V4_SHEEN), _room_imgs(room, sig * np.sqrt(8), 2, sheen=V4_SHEEN)
+        nzs = mf.noise_model(np.asarray(hs[j][3], float), np.asarray(ls[j][3], float), mf.SETTINGS_B)
+        os_ = mf.detect(hs, j, nzs, mf.SETTINGS_B)
+        dets = os_["detected"] & (os_["rho"] > 0) & np.isfinite(rng)
+        rs, cs = np.nonzero(dets)
+        sel = np.sort(np.random.default_rng(0).choice(len(rs), min(2000, len(rs)), replace=False))
+        rs, cs = rs[sel], cs[sel]
+        rts = 1.0 / rng[rs, cs]
+        sds = {"rows": rs, "cols": cs, "rho0": os_["rho"][rs, cs], "sig0": os_["sigma"][rs, cs],
+               "sig0_noise": os_["sigma_noise"][rs, cs]}
+        cal4 = {}
+        for model in (s["photometric"], "none"):
+            tr = track_reference(hs, j, nzs, sds, s=dict(s, photometric=model), mode="oracle", truth_rho=rts)
+            m = (tr["rungs"] >= 1) & np.isfinite(tr["rho"])
+            sg = np.sqrt(tr["sigma_noise"] ** 2 + (0.01 * tr["rho"]) ** 2)
+            cal4[model] = (float(np.mean((np.abs(tr["rho"] - rts) <= 1.96 * sg)[m])) if m.any() else 0.0, int(m.sum()))
+        a4, b4 = cal4[s["photometric"]], cal4["none"]
+        out.append((f"V4: under a view-dependent sheen ({V4_SHEEN:g}), the brightness model keeps T0 calibrated: >= "
+                    f"{V4_BAR:.0%} of tracked features within 1.96 x sqrt(sigma_noise^2 + (1 % rho)^2)",
+                    a4[1] >= 500 and a4[0] >= V4_BAR, {"calibrated": round(a4[0], 3), "tracked": a4[1]},
+                    "no brightness model", not (b4[1] >= 500 and b4[0] >= V4_BAR),
+                    {"calibrated": round(b4[0], 3), "tracked": b4[1]}))
+        log(f"[mtrack-selftest] V4: calibrated {a4[0]:.3f} over {a4[1]} (without the brightness model {b4[0]:.3f})")
     return out
 
 
