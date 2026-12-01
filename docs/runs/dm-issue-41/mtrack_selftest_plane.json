@@ -21,50 +21,66 @@
   "track_confirm_m": 0.32,
   "chunk": 2000,
   "plane": true,
-  "plane_prior_rel": 0.03
+  "plane_prior_rel": 0.03,
+  "scale_blur": true,
+  "render_filter_px": 0.3,
+  "seed_var": "total",
+  "scale_from": "depth"
  },
  "checks": [
   {
    "name": "V1: the GLS's sigma^ with the template's noise shared, against Monte Carlo (rms of z within 1 +/- 10 %)",
    "ok": true,
    "value": {
-    "rms_z": 1.059,
-    "features": 231,
+    "rms_z": 1.049,
+    "features": 251,
     "draws": 30
    },
    "control": "the covariance without the sharing",
    "control_fails": true,
-   "control_value": 1.804
+   "control_value": 1.791
   },
   {
    "name": "V2: the oracle without noise: >= 95% of tracked features within 1.96 x 1.5%",
    "ok": true,
    "value": {
     "tracked": 396,
-    "within": 0.9924242424242424,
-    "median": 0.0036278020334369887,
-    "p68": 0.006276294057556166,
-    "p95": 0.01559995175398754,
+    "within": 1.0,
+    "median": 0.0015839204338155555,
+    "p68": 0.003050981862468705,
+    "p95": 0.008000255227261055,
     "reach": [
      0.99,
-     0.945,
-     0.805,
-     0.6225,
-     0.415
+     0.9825,
+     0.9375,
+     0.82,
+     0.665
     ]
    },
    "control": "the mirrored poses",
    "control_fails": true,
    "control_value": {
-    "tracked": 97,
+    "tracked": 96,
     "within": 0.0
    }
+  },
+  {
+   "name": "V3: with the rung's blur matched to the scale, sigma^ against Monte Carlo on the windows whose scale at 64 cm departs by > 20 % (rungs 16-64 cm; rms of z within 1 +/- 10 %)",
+   "ok": true,
+   "value": {
+    "rms_z": 1.07,
+    "windows": 88,
+    "draws": 20
+   },
+   "control": "the rung's noise taken as the template's",
+   "control_fails": true,
+   "control_value": 1.311
   }
  ],
  "computed_by": {
   "deep-motion": {
-   "commit": "4aa89b2e844c1d440900f998dced90295bda6334",
-   "clean": true
+   "commit": "f8b3475e0a61fa4831806d2734e019cc8336a5de",
+   "clean": false
   }
  },
  "machine": "Chat sandbox"
