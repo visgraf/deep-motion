@@ -1,0 +1,6 @@
+[deep] [mtrack-selftest] V1: rms z 0.909 (without the sharing 1.535) over 71 features x 30 draws
+[deep] [mtrack-selftest] V2: {'tracked': 392, 'within': 1.0, 'median': 0.005867057762494687, 'p68': 0.009119346496856404, 'p95': 0.017608725319325728, 'reach': [0.98, 0.8675, 0.61, 0.275, 0.0725]}
+[deep] PASS V1: the GLS's sigma^ with the template's noise shared, against Monte Carlo (rms of z within 1 +/- 10 %): {'rms_z': 0.909, 'features': 71, 'draws': 30}
+[deep]   control the covariance without the sharing: fails (1.535)
+[deep] PASS V2: the oracle without noise: >= 95% of tracked features within 1.96 x 1.5%: {'tracked': 392, 'within': 1.0, 'median': 0.005867057762494687, 'p68': 0.009119346496856404, 'p95': 0.017608725319325728, 'reach': [0.98, 0.8675, 0.61, 0.275, 0.0725]}
+[deep]   control the mirrored poses: fails ({'tracked': 218, 'within': 0.0})

@@ -1,0 +1,52 @@
+[deep] [stage16] straight reference 50: 1500 seeds, T1 tracked 776, reached 32 cm 0 (20 s)
+[deep] [stage16] straight reference 60: 1500 seeds, T1 tracked 802, reached 32 cm 2 (21 s)
+[deep] [stage16] straight reference 70: 1500 seeds, T1 tracked 793, reached 32 cm 1 (20 s)
+[deep] [stage16] straight reference 80: 1500 seeds, T1 tracked 812, reached 32 cm 1 (20 s)
+[deep] [stage16] straight reference 90: 1500 seeds, T1 tracked 802, reached 32 cm 0 (20 s)
+[deep] [stage16] straight reference 100: 1500 seeds, T1 tracked 807, reached 32 cm 4 (19 s)
+[deep] [stage16] straight reference 110: 1500 seeds, T1 tracked 774, reached 32 cm 1 (20 s)
+[deep] [stage16] straight reference 120: 1500 seeds, T1 tracked 820, reached 32 cm 2 (19 s)
+[deep] straight: done (145 s)
+[deep] [stage16] turn reference 50: 1500 seeds, T1 tracked 878, reached 32 cm 17 (21 s)
+[deep] [stage16] turn reference 60: 1500 seeds, T1 tracked 940, reached 32 cm 27 (21 s)
+[deep] [stage16] turn reference 70: 1500 seeds, T1 tracked 966, reached 32 cm 30 (20 s)
+[deep] [stage16] turn reference 80: 1500 seeds, T1 tracked 969, reached 32 cm 5 (21 s)
+[deep] [stage16] turn reference 90: 1500 seeds, T1 tracked 924, reached 32 cm 4 (21 s)
+[deep] [stage16] turn reference 100: 1500 seeds, T1 tracked 942, reached 32 cm 19 (22 s)
+[deep] [stage16] turn reference 110: 1500 seeds, T1 tracked 941, reached 32 cm 10 (21 s)
+[deep] [stage16] turn reference 120: 1500 seeds, T1 tracked 898, reached 32 cm 4 (21 s)
+[deep] turn: done (234 s)
+[deep] PASS T0a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [dry run (synthetic room, not gated)]: {'overall': 0.9792998477929985, 'tracked': 6570, 'sectors': {'15-60': 0.975800156128025, '60-120': 0.985867335308867}, 'sectors_unverified': ['0-15', '120-165', '165-180']}
+[deep]   control sigma halved (overall < 80%): DOES NOT FAIL (0.8031963470319635)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 1033, 'calibrated': 0.0})
+[deep] PASS T1a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [dry run (synthetic room, not gated)]: {'overall': 0.9797995615408707, 'tracked': 6386, 'sectors': {'15-60': 0.9793729372937293, '60-120': 0.9849467345993516}, 'sectors_unverified': ['0-15', '120-165', '165-180']}
+[deep]   control sigma halved (overall < 80%): DOES NOT FAIL (0.8059818352646414)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 0, 'calibrated': None})
+[deep] FAIL T1b (straight): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000 [dry run (synthetic room, not gated)]: {'cells': 26, 'right': 1.0, 'gate': 'not evaluated', 'parts': {'overall': {'cells': 26, 'right': 1.0, 'result': 'not evaluated'}, '15-60': {'cells': 1, 'right': 1.0, 'result': 'not evaluated'}, '60-120': {'cells': 24, 'right': 1.0, 'result': 'not evaluated'}, '120-165': {'cells': 1, 'right': 1.0, 'result': 'not evaluated'}}}
+[deep]   control mirrored poses (the gate does not pass): fails ({'cells': 0, 'right': None, 'gate': 'not evaluated'})
+[deep]   control moved 20 % (the gate does not pass): fails ({'cells': 14, 'right': 0.0, 'gate': 'not evaluated'})
+[deep] PASS T0a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [dry run (synthetic room, not gated)]: {'overall': 0.9820406038521603, 'tracked': 7684, 'sectors': {'15-60': 0.9777440566514921, '60-120': 0.9884556741450664, '120-165': 0.9632616487455197}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 80%): DOES NOT FAIL (0.8205361790733993)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 1379, 'calibrated': 0.0})
+[deep] PASS T1a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [dry run (synthetic room, not gated)]: {'overall': 0.9820327165459909, 'tracked': 7458, 'sectors': {'15-60': 0.9790356394129979, '60-120': 0.9884623918349235, '120-165': 0.959731543624161}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 80%): DOES NOT FAIL (0.8232770179672835)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 0, 'calibrated': None})
+[deep]   control no derotation (not >= 1000 tracked features at >= 90%): fails ({'tracked': 0, 'calibrated': None})
+[deep] FAIL T1b (turn): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000 [dry run (synthetic room, not gated)]: {'cells': 22, 'right': 1.0, 'gate': 'not evaluated', 'parts': {'overall': {'cells': 22, 'right': 1.0, 'result': 'not evaluated'}, '15-60': {'cells': 4, 'right': 1.0, 'result': 'not evaluated'}, '60-120': {'cells': 18, 'right': 1.0, 'result': 'not evaluated'}, '120-165': {'cells': 0, 'right': None, 'result': 'not evaluated'}}}
+[deep]   control mirrored poses (the gate does not pass): fails ({'cells': 0, 'right': None, 'gate': 'not evaluated'})
+[deep]   control moved 20 % (the gate does not pass): fails ({'cells': 11, 'right': 0.0, 'gate': 'not evaluated'})
+[deep] straight T0: tracked 6570 of 12000; reach {'4 cm': 0.5475, '8 cm': 0.16616666666666666, '16 cm': 0.017166666666666667, '32 cm': 0.001, '64 cm': 0.0}; median rel err seed 0.012959106286357713 -> 0.008650739736112245; calibrated 0.9792998477929985 (halved 0.8031963470319635); by model term {'0.005': {'calibrated': 0.8423135464231355, 'halved': 0.5243531202435312}, '0.0075': {'calibrated': 0.9047184170471841, 'halved': 0.5966514459665144}, '0.01': {'calibrated': 0.9441400304414003, 'halved': 0.6694063926940639}, '0.0125': {'calibrated': 0.9659056316590563, 'halved': 0.7445966514459665}, '0.015': {'calibrated': 0.9792998477929985, 'halved': 0.8031963470319635}}; stops {'ran out of path': 3, "minimum at the interval's end": 0, 'consistency q': 11940, 'latitude': 57, 'not finite': 0, 'every rung accepted': 0, 'mirror: no look behind': 0}
+[deep] straight T1: tracked 6386 of 12000; reach {'4 cm': 0.5321666666666667, '8 cm': 0.1595, '16 cm': 0.01625, '32 cm': 0.0009166666666666666, '64 cm': 0.0}; median rel err seed 0.012654426765917992 -> 0.008585412714827767; calibrated 0.9797995615408707 (halved 0.8059818352646414); by model term {'0.005': {'calibrated': 0.8426244910742249, 'halved': 0.5241152521139993}, '0.0075': {'calibrated': 0.9052615095521453, 'halved': 0.5969307860945819}, '0.01': {'calibrated': 0.9451926088318197, 'halved': 0.6706858753523333}, '0.0125': {'calibrated': 0.9668023802067022, 'halved': 0.7464766677106169}, '0.015': {'calibrated': 0.9797995615408707, 'halved': 0.8059818352646414}}; stops {'ran out of path': 2, "minimum at the interval's end": 443, 'consistency q': 11498, 'latitude': 57, 'not finite': 0, 'every rung accepted': 0, 'mirror: no look behind': 0}
+[deep] straight model seeds: at 0.5 m 33 cells, right 1.0, gate not evaluated; all 11500 cells, right 0.9970434782608696
+[deep] straight model T1: at 0.5 m 26 cells, right 1.0, gate not evaluated; all 6103 cells, right 0.9995084384728822
+[deep] straight model T1 mirrored poses: at 0.5 m 0 cells, right None, gate not evaluated; all 0 cells, right None
+[deep] straight model T1 moved 20 %: at 0.5 m 14 cells, right 0.0, gate not evaluated; all 6207 cells, right 0.001127758981794748
+[deep] straight model track-confirmed: at 0.5 m 0 cells, right None, gate not evaluated; all 11 cells, right 1.0
+[deep] turn T0: tracked 7684 of 12000; reach {'4 cm': 0.6403333333333333, '8 cm': 0.28391666666666665, '16 cm': 0.06791666666666667, '32 cm': 0.010083333333333333, '64 cm': 0.0005833333333333334}; median rel err seed 0.012754742464177182 -> 0.0077363614676263515; calibrated 0.9820406038521603 (halved 0.8205361790733993); by model term {'0.005': {'calibrated': 0.8646538261322227, 'halved': 0.5644195731389902}, '0.0075': {'calibrated': 0.9171004685059865, 'halved': 0.6405517959396148}, '0.01': {'calibrated': 0.9517178552837064, 'halved': 0.704711087975013}, '0.0125': {'calibrated': 0.9708485163977095, 'halved': 0.76730869338886}, '0.015': {'calibrated': 0.9820406038521603, 'halved': 0.8205361790733993}}; stops {'ran out of path': 4, "minimum at the interval's end": 0, 'consistency q': 11933, 'latitude': 56, 'not finite': 0, 'every rung accepted': 7, 'mirror: no look behind': 0}
+[deep] turn T1: tracked 7458 of 12000; reach {'4 cm': 0.6215, '8 cm': 0.2753333333333333, '16 cm': 0.06575, '32 cm': 0.009666666666666667, '64 cm': 0.0005833333333333334}; median rel err seed 0.012411747284756358 -> 0.007602527794638214; calibrated 0.9820327165459909 (halved 0.8232770179672835); by model term {'0.005': {'calibrated': 0.8657817109144543, 'halved': 0.5662375972110485}, '0.0075': {'calibrated': 0.9182086350227943, 'halved': 0.643336015017431}, '0.01': {'calibrated': 0.9525341914722446, 'halved': 0.7071600965406275}, '0.0125': {'calibrated': 0.9717082327701797, 'halved': 0.7697774202198981}, '0.015': {'calibrated': 0.9820327165459909, 'halved': 0.8232770179672835}}; stops {'ran out of path': 4, "minimum at the interval's end": 486, 'consistency q': 11447, 'latitude': 56, 'not finite': 0, 'every rung accepted': 7, 'mirror: no look behind': 0}
+[deep] turn model seeds: at 0.5 m 28 cells, right 1.0, gate not evaluated; all 11637 cells, right 0.9964767551774513
+[deep] turn model T1: at 0.5 m 22 cells, right 1.0, gate not evaluated; all 7185 cells, right 0.9994432846207376
+[deep] turn model T1 mirrored poses: at 0.5 m 0 cells, right None, gate not evaluated; all 0 cells, right None
+[deep] turn model T1 moved 20 %: at 0.5 m 11 cells, right 0.0, gate not evaluated; all 7337 cells, right 0.001771841352051247
+[deep] turn model track-confirmed: at 0.5 m 0 cells, right None, gate not evaluated; all 116 cells, right 1.0
+[deep] wrote docs/runs/dm-issue-41/stage16_single_dry_fixture.json

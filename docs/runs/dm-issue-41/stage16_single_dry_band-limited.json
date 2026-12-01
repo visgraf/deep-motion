@@ -1,0 +1,3564 @@
+{
+ "command": "stage16",
+ "window": "single",
+ "settings": {
+  "rungs_cm": [
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "search_k": 2.5,
+  "grid_px": 0.25,
+  "grid_n": 41,
+  "gn_steps": 2,
+  "q_max": 1.5,
+  "win_half": 2,
+  "blur_px": 1.5,
+  "model_rel": 0.015,
+  "lat_max_deg": 70.0,
+  "track_confirm_m": 0.32,
+  "chunk": 2000,
+  "plane": false,
+  "plane_prior_rel": 0.03
+ },
+ "detector": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   15.0,
+   165.0
+  ],
+  "lat_max_deg": 70.0,
+  "edge_zone": true,
+  "edge_jump_half": 4,
+  "edge_ratio": 1.1,
+  "edge_bound_z": 2.0,
+  "edge_zone_px": 12
+ },
+ "standard": {
+  "standard": "S2",
+  "profile": "dry",
+  "values": {
+   "scene": "synthetic room (band-limited), ray-cast",
+   "gated": false
+  },
+  "departures": {},
+  "standard_controls": [
+   "mirrored poses",
+   "sigma halved",
+   "no derotation (turn)",
+   "moved 20 %"
+  ],
+  "check_record": [
+   "undeclared departure: scene = 'synthetic room (band-limited), ray-cast', the profile's is \"synthetic room of M4's fixture planes, ray-cast\""
+  ]
+ },
+ "sources": {
+  "dry_run": "deep/mflow.py RoomLooks (band-limited textures), K 130, Chat sandbox, not gated"
+ },
+ "roles": {
+  "straight": "dry run (synthetic room, not gated)",
+  "turn": "dry run (synthetic room, not gated)"
+ },
+ "paths": {
+  "straight": {
+   "references": [
+    50
+   ],
+   "max_seeds": 4000,
+   "workers": 2,
+   "cost": [
+    {
+     "j": 50,
+     "seeds": 4000,
+     "seconds": 27.6
+    }
+   ],
+   "report": {
+    "T0": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 332,
+       "median_rel_err": 0.01770329008756516,
+       "median_sigma_rel": 0.021839934651103506
+      },
+      "4 cm": {
+       "features": 538,
+       "median_rel_err": 0.011447922857125037,
+       "median_sigma_rel": 0.017718740458078003
+      },
+      "8 cm": {
+       "features": 1017,
+       "median_rel_err": 0.007818129923475858,
+       "median_sigma_rel": 0.016389631479394966
+      },
+      "16 cm": {
+       "features": 1158,
+       "median_rel_err": 0.007131831429122992,
+       "median_sigma_rel": 0.015576928965704284
+      },
+      "32 cm": {
+       "features": 703,
+       "median_rel_err": 0.005529496520563004,
+       "median_sigma_rel": 0.015183288416369636
+      },
+      "64 cm": {
+       "features": 252,
+       "median_rel_err": 0.0034071804847066733,
+       "median_sigma_rel": 0.01506927695957454
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 0,
+      "consistency q": 3589,
+      "latitude": 159,
+      "not finite": 0,
+      "every rung accepted": 252,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 560,
+       "median_rel_err": 0.009591558262371458
+      },
+      "60-120": {
+       "tracked": 2485,
+       "median_rel_err": 0.0060818145882104435
+      },
+      "120-165": {
+       "tracked": 623,
+       "median_rel_err": 0.011503807898333385
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 1442,
+       "median_rel_err": 0.0077197973716212065
+      },
+      "2-3 m": {
+       "tracked": 1827,
+       "median_rel_err": 0.006026033296333666
+      },
+      ">= 3 m": {
+       "tracked": 399,
+       "median_rel_err": 0.011503807898333385
+      }
+     },
+     "tracked": 3668,
+     "median_rel_err_seed": 0.014802206325030376,
+     "median_rel_err_final": 0.007197742307877453,
+     "median_signed_err_final": 0.0002031408445581917,
+     "median_sigma_rel": 0.015677595955450624,
+     "median_sigma_noise_rel": 0.004559277274846682,
+     "reach": {
+      "4 cm": 0.917,
+      "8 cm": 0.7825,
+      "16 cm": 0.52825,
+      "32 cm": 0.23875,
+      "64 cm": 0.063
+     }
+    },
+    "T1": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 437,
+       "median_rel_err": 0.021304063473375434,
+       "median_sigma_rel": 0.023738302864658646
+      },
+      "4 cm": {
+       "features": 538,
+       "median_rel_err": 0.011658896499107618,
+       "median_sigma_rel": 0.017735420999913126
+      },
+      "8 cm": {
+       "features": 984,
+       "median_rel_err": 0.00774325876530918,
+       "median_sigma_rel": 0.016320809782167343
+      },
+      "16 cm": {
+       "features": 1120,
+       "median_rel_err": 0.007076325405843797,
+       "median_sigma_rel": 0.015565722745655807
+      },
+      "32 cm": {
+       "features": 683,
+       "median_rel_err": 0.005529751150369799,
+       "median_sigma_rel": 0.015177038215419094
+      },
+      "64 cm": {
+       "features": 238,
+       "median_rel_err": 0.0034885987304353883,
+       "median_sigma_rel": 0.015067799289821587
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 135,
+      "consistency q": 3471,
+      "latitude": 156,
+      "not finite": 0,
+      "every rung accepted": 238,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 536,
+       "median_rel_err": 0.009661629861958732
+      },
+      "60-120": {
+       "tracked": 2425,
+       "median_rel_err": 0.0060834448111282136
+      },
+      "120-165": {
+       "tracked": 602,
+       "median_rel_err": 0.011464658545675188
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 1417,
+       "median_rel_err": 0.007674776882092171
+      },
+      "2-3 m": {
+       "tracked": 1764,
+       "median_rel_err": 0.006032907952921829
+      },
+      ">= 3 m": {
+       "tracked": 382,
+       "median_rel_err": 0.01150355725183727
+      }
+     },
+     "tracked": 3563,
+     "median_rel_err_seed": 0.014270759315627601,
+     "median_rel_err_final": 0.007187370890217926,
+     "median_signed_err_final": 0.00015192577328160262,
+     "median_sigma_rel": 0.015668617620017238,
+     "median_sigma_noise_rel": 0.004528308527730264,
+     "reach": {
+      "4 cm": 0.89075,
+      "8 cm": 0.75625,
+      "16 cm": 0.51025,
+      "32 cm": 0.23025,
+      "64 cm": 0.0595
+     }
+    },
+    "T0 mirrored poses": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 1909,
+       "median_rel_err": 0.015497619337690116,
+       "median_sigma_rel": 0.023831116055990864
+      },
+      "4 cm": {
+       "features": 1632,
+       "median_rel_err": 0.9060858862455294,
+       "median_sigma_rel": 0.07643700077707946
+      },
+      "8 cm": {
+       "features": 429,
+       "median_rel_err": 1.5331344060239072,
+       "median_sigma_rel": -0.027041478040209867
+      },
+      "16 cm": {
+       "features": 29,
+       "median_rel_err": 1.8616370951869383,
+       "median_sigma_rel": -0.018667203022523327
+      },
+      "32 cm": {
+       "features": 1,
+       "median_rel_err": 1.956003913555723,
+       "median_sigma_rel": -0.019218394538819537
+      },
+      "64 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 0,
+      "consistency q": 3984,
+      "latitude": 15,
+      "not finite": 0,
+      "every rung accepted": 0,
+      "mirror: no look behind": 1
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 405,
+       "median_rel_err": 0.9169557888620822
+      },
+      "60-120": {
+       "tracked": 1223,
+       "median_rel_err": 0.9503114128226147
+      },
+      "120-165": {
+       "tracked": 463,
+       "median_rel_err": 0.921195800712347
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 607,
+       "median_rel_err": 1.5646508155221546
+      },
+      "2-3 m": {
+       "tracked": 1112,
+       "median_rel_err": 0.9057805292301393
+      },
+      ">= 3 m": {
+       "tracked": 372,
+       "median_rel_err": 1.422962100250011
+      }
+     },
+     "tracked": 2091,
+     "median_rel_err_seed": 0.014356929090586279,
+     "median_rel_err_final": 0.9321396013296664,
+     "median_signed_err_final": -0.9321396013296664,
+     "median_sigma_rel": 0.054671419465503183,
+     "median_sigma_noise_rel": 0.052573416346790705,
+     "reach": {
+      "4 cm": 0.52275,
+      "8 cm": 0.11475,
+      "16 cm": 0.0075,
+      "32 cm": 0.00025,
+      "64 cm": 0.0
+     }
+    },
+    "T1 mirrored poses": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 4000,
+       "median_rel_err": 0.014866296215130526,
+       "median_sigma_rel": 0.024125465662501816
+      },
+      "4 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "8 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "16 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "32 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "64 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 3991,
+      "consistency q": 9,
+      "latitude": 0,
+      "not finite": 0,
+      "every rung accepted": 0,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "60-120": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "120-165": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "2-3 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      ">= 3 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "tracked": 0,
+     "median_rel_err_seed": null,
+     "median_rel_err_final": null,
+     "median_signed_err_final": null,
+     "median_sigma_rel": null,
+     "median_sigma_noise_rel": null,
+     "reach": {
+      "4 cm": 0.0,
+      "8 cm": 0.0,
+      "16 cm": 0.0,
+      "32 cm": 0.0,
+      "64 cm": 0.0
+     }
+    }
+   },
+   "calibration": {
+    "T0": {
+     "tracked": 3668,
+     "calibrated": 0.9880043620501636,
+     "sigma_halved": 0.8386041439476554,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 560,
+       "calibrated": 0.9767857142857143
+      },
+      "60-120": {
+       "tracked": 2485,
+       "calibrated": 0.9927565392354125
+      },
+      "120-165": {
+       "tracked": 623,
+       "calibrated": 0.9791332263242376
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 0.8184296619411123,
+       "halved": 0.5160850599781898
+      },
+      "0.0075": {
+       "calibrated": 0.9146673936750273,
+       "halved": 0.6169574700109052
+      },
+      "0.01": {
+       "calibrated": 0.9582878953107961,
+       "halved": 0.7093784078516903
+      },
+      "0.0125": {
+       "calibrated": 0.9784623773173392,
+       "halved": 0.7802617230098147
+      },
+      "0.015": {
+       "calibrated": 0.9880043620501636,
+       "halved": 0.8386041439476554
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 538,
+       "calibrated": 0.966542750929368,
+       "by_model_term": {
+        "0.005": 0.8066914498141264,
+        "0.0075": 0.8847583643122676,
+        "0.01": 0.9256505576208178,
+        "0.0125": 0.9479553903345725,
+        "0.015": 0.966542750929368
+       }
+      },
+      "8 cm": {
+       "tracked": 1017,
+       "calibrated": 0.983284169124877,
+       "by_model_term": {
+        "0.005": 0.8466076696165191,
+        "0.0075": 0.9134709931170109,
+        "0.01": 0.9469026548672567,
+        "0.0125": 0.9724680432645034,
+        "0.015": 0.983284169124877
+       }
+      },
+      "16 cm": {
+       "tracked": 1158,
+       "calibrated": 0.9948186528497409,
+       "by_model_term": {
+        "0.005": 0.8065630397236615,
+        "0.0075": 0.9110535405872193,
+        "0.01": 0.9628670120898101,
+        "0.0125": 0.9853195164075993,
+        "0.015": 0.9948186528497409
+       }
+      },
+      "32 cm": {
+       "tracked": 703,
+       "calibrated": 0.9957325746799431,
+       "by_model_term": {
+        "0.005": 0.7852062588904695,
+        "0.0075": 0.9231863442389758,
+        "0.01": 0.9815078236130867,
+        "0.0125": 0.9943100995732574,
+        "0.015": 0.9957325746799431
+       }
+      },
+      "64 cm": {
+       "tracked": 252,
+       "calibrated": 1.0,
+       "by_model_term": {
+        "0.005": 0.876984126984127,
+        "0.0075": 0.9761904761904762,
+        "0.01": 0.9880952380952381,
+        "0.0125": 0.9920634920634921,
+        "0.015": 1.0
+       }
+      }
+     }
+    },
+    "T1": {
+     "tracked": 3563,
+     "calibrated": 0.9873701936570306,
+     "sigma_halved": 0.8380578164468144,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 536,
+       "calibrated": 0.9757462686567164
+      },
+      "60-120": {
+       "tracked": 2425,
+       "calibrated": 0.9929896907216494
+      },
+      "120-165": {
+       "tracked": 602,
+       "calibrated": 0.9750830564784053
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 0.8158854897558238,
+       "halved": 0.5147347740667977
+      },
+      "0.0075": {
+       "calibrated": 0.9118720179623913,
+       "halved": 0.6168958742632613
+      },
+      "0.01": {
+       "calibrated": 0.9562166713443727,
+       "halved": 0.7081111422958182
+      },
+      "0.0125": {
+       "calibrated": 0.976985686219478,
+       "halved": 0.7782767330900926
+      },
+      "0.015": {
+       "calibrated": 0.9873701936570306,
+       "halved": 0.8380578164468144
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 538,
+       "calibrated": 0.9628252788104089,
+       "by_model_term": {
+        "0.005": 0.7992565055762082,
+        "0.0075": 0.8773234200743495,
+        "0.01": 0.9182156133828996,
+        "0.0125": 0.9405204460966543,
+        "0.015": 0.9628252788104089
+       }
+      },
+      "8 cm": {
+       "tracked": 984,
+       "calibrated": 0.9827235772357723,
+       "by_model_term": {
+        "0.005": 0.8434959349593496,
+        "0.0075": 0.9105691056910569,
+        "0.01": 0.9441056910569106,
+        "0.0125": 0.9715447154471545,
+        "0.015": 0.9827235772357723
+       }
+      },
+      "16 cm": {
+       "tracked": 1120,
+       "calibrated": 0.9955357142857143,
+       "by_model_term": {
+        "0.005": 0.8071428571428572,
+        "0.0075": 0.9098214285714286,
+        "0.01": 0.9633928571428572,
+        "0.0125": 0.9857142857142858,
+        "0.015": 0.9955357142857143
+       }
+      },
+      "32 cm": {
+       "tracked": 683,
+       "calibrated": 0.9956076134699854,
+       "by_model_term": {
+        "0.005": 0.7833089311859444,
+        "0.0075": 0.9209370424597365,
+        "0.01": 0.9809663250366032,
+        "0.0125": 0.9941434846266471,
+        "0.015": 0.9956076134699854
+       }
+      },
+      "64 cm": {
+       "tracked": 238,
+       "calibrated": 1.0,
+       "by_model_term": {
+        "0.005": 0.8739495798319328,
+        "0.0075": 0.9789915966386554,
+        "0.01": 0.9873949579831933,
+        "0.0125": 0.9915966386554622,
+        "0.015": 1.0
+       }
+      }
+     }
+    },
+    "T0 mirrored poses": {
+     "tracked": 2091,
+     "calibrated": 0.0,
+     "sigma_halved": 0.0,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 405,
+       "calibrated": 0.0
+      },
+      "60-120": {
+       "tracked": 1223,
+       "calibrated": 0.0
+      },
+      "120-165": {
+       "tracked": 463,
+       "calibrated": 0.0
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.0075": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.01": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.0125": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.015": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 1632,
+       "calibrated": 0.0,
+       "by_model_term": {
+        "0.005": 0.0,
+        "0.0075": 0.0,
+        "0.01": 0.0,
+        "0.0125": 0.0,
+        "0.015": 0.0
+       }
+      },
+      "8 cm": {
+       "tracked": 429,
+       "calibrated": 0.0,
+       "by_model_term": {
+        "0.005": 0.0,
+        "0.0075": 0.0,
+        "0.01": 0.0,
+        "0.0125": 0.0,
+        "0.015": 0.0
+       }
+      },
+      "16 cm": {
+       "tracked": 29,
+       "calibrated": 0.0,
+       "by_model_term": {
+        "0.005": 0.0,
+        "0.0075": 0.0,
+        "0.01": 0.0,
+        "0.0125": 0.0,
+        "0.015": 0.0
+       }
+      },
+      "32 cm": {
+       "tracked": 1,
+       "calibrated": 0.0,
+       "by_model_term": {
+        "0.005": 0.0,
+        "0.0075": 0.0,
+        "0.01": 0.0,
+        "0.0125": 0.0,
+        "0.015": 0.0
+       }
+      },
+      "64 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      }
+     }
+    },
+    "T1 mirrored poses": {
+     "tracked": 0,
+     "calibrated": null,
+     "sigma_halved": null,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "60-120": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "120-165": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.0075": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.01": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.0125": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.015": {
+       "calibrated": null,
+       "halved": null
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "8 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "16 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "32 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "64 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      }
+     }
+    }
+   },
+   "checks": [
+    {
+     "check": "T0a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+     "ok": true,
+     "value": {
+      "overall": 0.9880043620501636,
+      "tracked": 3668,
+      "sectors": {
+       "60-120": 0.9927565392354125
+      },
+      "sectors_unverified": [
+       "0-15",
+       "15-60",
+       "120-165",
+       "165-180"
+      ]
+     },
+     "controls": {
+      "sigma halved": "overall < 80%",
+      "mirrored poses": "not >= 1000 tracked features at >= 90%"
+     },
+     "controls_fail": {
+      "sigma halved": false,
+      "mirrored poses": true
+     },
+     "controls_value": {
+      "sigma halved": 0.8386041439476554,
+      "mirrored poses": {
+       "tracked": 2091,
+       "calibrated": 0.0
+      }
+     }
+    },
+    {
+     "check": "T1a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+     "ok": true,
+     "value": {
+      "overall": 0.9873701936570306,
+      "tracked": 3563,
+      "sectors": {
+       "60-120": 0.9929896907216494
+      },
+      "sectors_unverified": [
+       "0-15",
+       "15-60",
+       "120-165",
+       "165-180"
+      ]
+     },
+     "controls": {
+      "sigma halved": "overall < 80%",
+      "mirrored poses": "not >= 1000 tracked features at >= 90%"
+     },
+     "controls_fail": {
+      "sigma halved": false,
+      "mirrored poses": true
+     },
+     "controls_value": {
+      "sigma halved": 0.8380578164468144,
+      "mirrored poses": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     }
+    },
+    {
+     "check": "T1b (straight): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000",
+     "ok": false,
+     "value": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "parts": {
+       "overall": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "15-60": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "120-165": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       }
+      }
+     },
+     "controls": {
+      "mirrored poses": "the gate does not pass",
+      "moved 20 %": "the gate does not pass"
+     },
+     "controls_fail": {
+      "mirrored poses": true,
+      "moved 20 %": true
+     },
+     "controls_value": {
+      "mirrored poses": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "moved 20 %": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      }
+     }
+    }
+   ],
+   "models": {
+    "seeds": {
+     "all": {
+      "cells": 3955,
+      "right": 0.9860935524652339,
+      "confirmed_right": null,
+      "coverage": 0.024050095521120782,
+      "surface_cells": 47110,
+      "points": 4000
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "T1": {
+     "all": {
+      "cells": 3499,
+      "right": 0.9988568162332095,
+      "confirmed_right": null,
+      "coverage": 0.04052218212693696,
+      "surface_cells": 47110,
+      "points": 3563
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "T1 mirrored poses": {
+     "all": {
+      "cells": 0,
+      "right": null,
+      "confirmed_right": null,
+      "coverage": 0.0,
+      "surface_cells": 47110,
+      "points": 0
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "T1 moved 20 %": {
+     "all": {
+      "cells": 3524,
+      "right": 0.0014188422247446084,
+      "confirmed_right": null,
+      "coverage": 0.0,
+      "surface_cells": 47110,
+      "points": 3563
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "track-confirmed": {
+     "all": {
+      "cells": 906,
+      "right": 1.0,
+      "confirmed_right": null,
+      "coverage": 0.012523880280195288,
+      "surface_cells": 47110,
+      "points": 921
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    }
+   },
+   "seconds": 28.6,
+   "role": "dry run (synthetic room, not gated)"
+  },
+  "turn": {
+   "references": [
+    50
+   ],
+   "max_seeds": 4000,
+   "workers": 2,
+   "cost": [
+    {
+     "j": 50,
+     "seeds": 4000,
+     "seconds": 28.6
+    }
+   ],
+   "report": {
+    "T0": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 313,
+       "median_rel_err": 0.013852347682715704,
+       "median_sigma_rel": 0.022145721255323176
+      },
+      "4 cm": {
+       "features": 592,
+       "median_rel_err": 0.010529263646204712,
+       "median_sigma_rel": 0.0175999474338292
+      },
+      "8 cm": {
+       "features": 1116,
+       "median_rel_err": 0.007936352264929059,
+       "median_sigma_rel": 0.01636783607545176
+      },
+      "16 cm": {
+       "features": 1164,
+       "median_rel_err": 0.00659006581202215,
+       "median_sigma_rel": 0.015536879452830124
+      },
+      "32 cm": {
+       "features": 676,
+       "median_rel_err": 0.005720593859721401,
+       "median_sigma_rel": 0.015205001019722698
+      },
+      "64 cm": {
+       "features": 139,
+       "median_rel_err": 0.004845046025647282,
+       "median_sigma_rel": 0.015095140581236236
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 0,
+      "consistency q": 3711,
+      "latitude": 150,
+      "not finite": 0,
+      "every rung accepted": 139,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 754,
+       "median_rel_err": 0.008494004867380778
+      },
+      "60-120": {
+       "tracked": 2282,
+       "median_rel_err": 0.006365393072032599
+      },
+      "120-165": {
+       "tracked": 651,
+       "median_rel_err": 0.009971196034503915
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 1582,
+       "median_rel_err": 0.006992193838999572
+      },
+      "2-3 m": {
+       "tracked": 1588,
+       "median_rel_err": 0.007587203053857849
+      },
+      ">= 3 m": {
+       "tracked": 517,
+       "median_rel_err": 0.007646931389113432
+      }
+     },
+     "tracked": 3687,
+     "median_rel_err_seed": 0.014903317138763139,
+     "median_rel_err_final": 0.007348146784111442,
+     "median_signed_err_final": -0.0009912885264247162,
+     "median_sigma_rel": 0.015779399254633692,
+     "median_sigma_noise_rel": 0.004897901676956606,
+     "reach": {
+      "4 cm": 0.92175,
+      "8 cm": 0.77375,
+      "16 cm": 0.49475,
+      "32 cm": 0.20375,
+      "64 cm": 0.03475
+     }
+    },
+    "T1": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 432,
+       "median_rel_err": 0.018143305125717935,
+       "median_sigma_rel": 0.02434330146083451
+      },
+      "4 cm": {
+       "features": 584,
+       "median_rel_err": 0.010527256644794536,
+       "median_sigma_rel": 0.017581604234941296
+      },
+      "8 cm": {
+       "features": 1088,
+       "median_rel_err": 0.007813171700977894,
+       "median_sigma_rel": 0.016350164085598674
+      },
+      "16 cm": {
+       "features": 1122,
+       "median_rel_err": 0.006460775745975256,
+       "median_sigma_rel": 0.015529544584390313
+      },
+      "32 cm": {
+       "features": 643,
+       "median_rel_err": 0.005630814178344101,
+       "median_sigma_rel": 0.015199976604238854
+      },
+      "64 cm": {
+       "features": 131,
+       "median_rel_err": 0.004550156099819569,
+       "median_sigma_rel": 0.015095269358710897
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 141,
+      "consistency q": 3583,
+      "latitude": 145,
+      "not finite": 0,
+      "every rung accepted": 131,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 714,
+       "median_rel_err": 0.008354825930292242
+      },
+      "60-120": {
+       "tracked": 2231,
+       "median_rel_err": 0.006311849242759959
+      },
+      "120-165": {
+       "tracked": 623,
+       "median_rel_err": 0.010080178082146674
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 1538,
+       "median_rel_err": 0.006908549291837374
+      },
+      "2-3 m": {
+       "tracked": 1534,
+       "median_rel_err": 0.007497941260762031
+      },
+      ">= 3 m": {
+       "tracked": 496,
+       "median_rel_err": 0.007389490705737689
+      }
+     },
+     "tracked": 3568,
+     "median_rel_err_seed": 0.014569574963430698,
+     "median_rel_err_final": 0.007228703124201208,
+     "median_signed_err_final": -0.0009483601826570376,
+     "median_sigma_rel": 0.01577448335649348,
+     "median_sigma_noise_rel": 0.004882040329633689,
+     "reach": {
+      "4 cm": 0.892,
+      "8 cm": 0.746,
+      "16 cm": 0.474,
+      "32 cm": 0.1935,
+      "64 cm": 0.03275
+     }
+    },
+    "T0 mirrored poses": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 2191,
+       "median_rel_err": 0.014946705081652967,
+       "median_sigma_rel": 0.024271794482116502
+      },
+      "4 cm": {
+       "features": 1606,
+       "median_rel_err": 0.9010363978239395,
+       "median_sigma_rel": 0.09253749739502933
+      },
+      "8 cm": {
+       "features": 203,
+       "median_rel_err": 1.5256207777917323,
+       "median_sigma_rel": -0.0257737507905984
+      },
+      "16 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "32 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "64 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 0,
+      "consistency q": 3988,
+      "latitude": 12,
+      "not finite": 0,
+      "every rung accepted": 0,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 479,
+       "median_rel_err": 0.9118387569267704
+      },
+      "60-120": {
+       "tracked": 844,
+       "median_rel_err": 0.9377636727390155
+      },
+      "120-165": {
+       "tracked": 486,
+       "median_rel_err": 0.8839625089727228
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 494,
+       "median_rel_err": 1.521764768040845
+      },
+      "2-3 m": {
+       "tracked": 874,
+       "median_rel_err": 0.9006047529065897
+      },
+      ">= 3 m": {
+       "tracked": 441,
+       "median_rel_err": 0.8964278727988139
+      }
+     },
+     "tracked": 1809,
+     "median_rel_err_seed": 0.014571214238351393,
+     "median_rel_err_final": 0.9098646221698281,
+     "median_signed_err_final": -0.9098646221698281,
+     "median_sigma_rel": 0.07809676869380491,
+     "median_sigma_noise_rel": 0.07664271185451145,
+     "reach": {
+      "4 cm": 0.45225,
+      "8 cm": 0.05075,
+      "16 cm": 0.0,
+      "32 cm": 0.0,
+      "64 cm": 0.0
+     }
+    },
+    "T1 mirrored poses": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 4000,
+       "median_rel_err": 0.014830518720345687,
+       "median_sigma_rel": 0.02434717958308822
+      },
+      "4 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "8 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "16 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "32 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "64 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 3987,
+      "consistency q": 13,
+      "latitude": 0,
+      "not finite": 0,
+      "every rung accepted": 0,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "60-120": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "120-165": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "2-3 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      ">= 3 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "tracked": 0,
+     "median_rel_err_seed": null,
+     "median_rel_err_final": null,
+     "median_signed_err_final": null,
+     "median_sigma_rel": null,
+     "median_sigma_noise_rel": null,
+     "reach": {
+      "4 cm": 0.0,
+      "8 cm": 0.0,
+      "16 cm": 0.0,
+      "32 cm": 0.0,
+      "64 cm": 0.0
+     }
+    },
+    "T1 no derotation": {
+     "features": 4000,
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "features": 3999,
+       "median_rel_err": 0.014833534468700948,
+       "median_sigma_rel": 0.024341675538232636
+      },
+      "4 cm": {
+       "features": 1,
+       "median_rel_err": 0.02264740656726638,
+       "median_sigma_rel": 0.019135693469744107
+      },
+      "8 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "16 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "32 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      },
+      "64 cm": {
+       "features": 0,
+       "median_rel_err": null,
+       "median_sigma_rel": null
+      }
+     },
+     "stops": {
+      "ran out of path": 0,
+      "minimum at the interval's end": 3918,
+      "consistency q": 82,
+      "latitude": 0,
+      "not finite": 0,
+      "every rung accepted": 0,
+      "mirror: no look behind": 0
+     },
+     "by_sector": {
+      "0-15": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "15-60": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "60-120": {
+       "tracked": 1,
+       "median_rel_err": 0.02264740656726638
+      },
+      "120-165": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "165-180": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "by_range": {
+      "< 1 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      "1-2 m": {
+       "tracked": 1,
+       "median_rel_err": 0.02264740656726638
+      },
+      "2-3 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      },
+      ">= 3 m": {
+       "tracked": 0,
+       "median_rel_err": null
+      }
+     },
+     "tracked": 1,
+     "median_rel_err_seed": 0.011159850502380442,
+     "median_rel_err_final": 0.02264740656726638,
+     "median_signed_err_final": 0.02264740656726638,
+     "median_sigma_rel": 0.019135693469744107,
+     "median_sigma_noise_rel": 0.011881698724004377,
+     "reach": {
+      "4 cm": 0.00025,
+      "8 cm": 0.0,
+      "16 cm": 0.0,
+      "32 cm": 0.0,
+      "64 cm": 0.0
+     }
+    }
+   },
+   "calibration": {
+    "T0": {
+     "tracked": 3687,
+     "calibrated": 0.989151071331706,
+     "sigma_halved": 0.8364524003254679,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 754,
+       "calibrated": 0.9854111405835544
+      },
+      "60-120": {
+       "tracked": 2282,
+       "calibrated": 0.9947414548641542
+      },
+      "120-165": {
+       "tracked": 651,
+       "calibrated": 0.9738863287250384
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 0.8266883645240033,
+       "halved": 0.5115269867100624
+      },
+      "0.0075": {
+       "calibrated": 0.9083265527529156,
+       "halved": 0.6078112286411717
+      },
+      "0.01": {
+       "calibrated": 0.957417954976946,
+       "halved": 0.7081638188228913
+      },
+      "0.0125": {
+       "calibrated": 0.9785733658801193,
+       "halved": 0.7797667480336317
+      },
+      "0.015": {
+       "calibrated": 0.989151071331706,
+       "halved": 0.8364524003254679
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 592,
+       "calibrated": 0.9662162162162162,
+       "by_model_term": {
+        "0.005": 0.8243243243243243,
+        "0.0075": 0.8783783783783784,
+        "0.01": 0.9172297297297297,
+        "0.0125": 0.9425675675675675,
+        "0.015": 0.9662162162162162
+       }
+      },
+      "8 cm": {
+       "tracked": 1116,
+       "calibrated": 0.992831541218638,
+       "by_model_term": {
+        "0.005": 0.8449820788530465,
+        "0.0075": 0.9139784946236559,
+        "0.01": 0.956989247311828,
+        "0.0125": 0.9802867383512545,
+        "0.015": 0.992831541218638
+       }
+      },
+      "16 cm": {
+       "tracked": 1164,
+       "calibrated": 0.9914089347079038,
+       "by_model_term": {
+        "0.005": 0.8195876288659794,
+        "0.0075": 0.9097938144329897,
+        "0.01": 0.9664948453608248,
+        "0.0125": 0.9862542955326461,
+        "0.015": 0.9914089347079038
+       }
+      },
+      "32 cm": {
+       "tracked": 676,
+       "calibrated": 0.9970414201183432,
+       "by_model_term": {
+        "0.005": 0.8032544378698225,
+        "0.0075": 0.9186390532544378,
+        "0.01": 0.9704142011834319,
+        "0.0125": 0.9911242603550295,
+        "0.015": 0.9970414201183432
+       }
+      },
+      "64 cm": {
+       "tracked": 139,
+       "calibrated": 1.0,
+       "by_model_term": {
+        "0.005": 0.8633093525179856,
+        "0.0075": 0.9280575539568345,
+        "0.01": 0.9928057553956835,
+        "0.0125": 0.9928057553956835,
+        "0.015": 1.0
+       }
+      }
+     }
+    },
+    "T1": {
+     "tracked": 3568,
+     "calibrated": 0.9893497757847534,
+     "sigma_halved": 0.8385650224215246,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 714,
+       "calibrated": 0.9845938375350141
+      },
+      "60-120": {
+       "tracked": 2231,
+       "calibrated": 0.9955177050649933
+      },
+      "120-165": {
+       "tracked": 623,
+       "calibrated": 0.9727126805778491
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 0.8276345291479821,
+       "halved": 0.515414798206278
+      },
+      "0.0075": {
+       "calibrated": 0.9089125560538116,
+       "halved": 0.6115470852017937
+      },
+      "0.01": {
+       "calibrated": 0.9573991031390134,
+       "halved": 0.710482062780269
+      },
+      "0.0125": {
+       "calibrated": 0.9784192825112108,
+       "halved": 0.7805493273542601
+      },
+      "0.015": {
+       "calibrated": 0.9893497757847534,
+       "halved": 0.8385650224215246
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 584,
+       "calibrated": 0.9674657534246576,
+       "by_model_term": {
+        "0.005": 0.8236301369863014,
+        "0.0075": 0.8784246575342466,
+        "0.01": 0.9195205479452054,
+        "0.0125": 0.9434931506849316,
+        "0.015": 0.9674657534246576
+       }
+      },
+      "8 cm": {
+       "tracked": 1088,
+       "calibrated": 0.9926470588235294,
+       "by_model_term": {
+        "0.005": 0.8455882352941176,
+        "0.0075": 0.9154411764705882,
+        "0.01": 0.9568014705882353,
+        "0.0125": 0.9797794117647058,
+        "0.015": 0.9926470588235294
+       }
+      },
+      "16 cm": {
+       "tracked": 1122,
+       "calibrated": 0.9919786096256684,
+       "by_model_term": {
+        "0.005": 0.8235294117647058,
+        "0.0075": 0.9135472370766489,
+        "0.01": 0.9679144385026738,
+        "0.0125": 0.9866310160427807,
+        "0.015": 0.9919786096256684
+       }
+      },
+      "32 cm": {
+       "tracked": 643,
+       "calibrated": 0.9968895800933126,
+       "by_model_term": {
+        "0.005": 0.8009331259720062,
+        "0.0075": 0.9144634525660964,
+        "0.01": 0.968895800933126,
+        "0.0125": 0.9906687402799378,
+        "0.015": 0.9968895800933126
+       }
+      },
+      "64 cm": {
+       "tracked": 131,
+       "calibrated": 1.0,
+       "by_model_term": {
+        "0.005": 0.8625954198473282,
+        "0.0075": 0.9236641221374046,
+        "0.01": 0.9847328244274809,
+        "0.0125": 0.9923664122137404,
+        "0.015": 1.0
+       }
+      }
+     }
+    },
+    "T0 mirrored poses": {
+     "tracked": 1809,
+     "calibrated": 0.0,
+     "sigma_halved": 0.0,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 479,
+       "calibrated": 0.0
+      },
+      "60-120": {
+       "tracked": 844,
+       "calibrated": 0.0
+      },
+      "120-165": {
+       "tracked": 486,
+       "calibrated": 0.0
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.0075": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.01": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.0125": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      },
+      "0.015": {
+       "calibrated": 0.0,
+       "halved": 0.0
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 1606,
+       "calibrated": 0.0,
+       "by_model_term": {
+        "0.005": 0.0,
+        "0.0075": 0.0,
+        "0.01": 0.0,
+        "0.0125": 0.0,
+        "0.015": 0.0
+       }
+      },
+      "8 cm": {
+       "tracked": 203,
+       "calibrated": 0.0,
+       "by_model_term": {
+        "0.005": 0.0,
+        "0.0075": 0.0,
+        "0.01": 0.0,
+        "0.0125": 0.0,
+        "0.015": 0.0
+       }
+      },
+      "16 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "32 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "64 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      }
+     }
+    },
+    "T1 mirrored poses": {
+     "tracked": 0,
+     "calibrated": null,
+     "sigma_halved": null,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "60-120": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "120-165": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.0075": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.01": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.0125": {
+       "calibrated": null,
+       "halved": null
+      },
+      "0.015": {
+       "calibrated": null,
+       "halved": null
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "8 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "16 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "32 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "64 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      }
+     }
+    },
+    "T1 no derotation": {
+     "tracked": 1,
+     "calibrated": 1.0,
+     "sigma_halved": 0.0,
+     "sectors": {
+      "0-15": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "15-60": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "60-120": {
+       "tracked": 1,
+       "calibrated": 1.0
+      },
+      "120-165": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "165-180": {
+       "tracked": 0,
+       "calibrated": null
+      }
+     },
+     "by_model_term": {
+      "0.005": {
+       "calibrated": 1.0,
+       "halved": 0.0
+      },
+      "0.0075": {
+       "calibrated": 1.0,
+       "halved": 0.0
+      },
+      "0.01": {
+       "calibrated": 1.0,
+       "halved": 0.0
+      },
+      "0.0125": {
+       "calibrated": 1.0,
+       "halved": 0.0
+      },
+      "0.015": {
+       "calibrated": 1.0,
+       "halved": 0.0
+      }
+     },
+     "by_rungs": {
+      "seed only (0 rungs)": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "4 cm": {
+       "tracked": 1,
+       "calibrated": 1.0,
+       "by_model_term": {
+        "0.005": 1.0,
+        "0.0075": 1.0,
+        "0.01": 1.0,
+        "0.0125": 1.0,
+        "0.015": 1.0
+       }
+      },
+      "8 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "16 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "32 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      },
+      "64 cm": {
+       "tracked": 0,
+       "calibrated": null,
+       "by_model_term": {
+        "0.005": null,
+        "0.0075": null,
+        "0.01": null,
+        "0.0125": null,
+        "0.015": null
+       }
+      }
+     }
+    }
+   },
+   "checks": [
+    {
+     "check": "T0a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+     "ok": true,
+     "value": {
+      "overall": 0.989151071331706,
+      "tracked": 3687,
+      "sectors": {
+       "60-120": 0.9947414548641542
+      },
+      "sectors_unverified": [
+       "0-15",
+       "15-60",
+       "120-165",
+       "165-180"
+      ]
+     },
+     "controls": {
+      "sigma halved": "overall < 80%",
+      "mirrored poses": "not >= 1000 tracked features at >= 90%"
+     },
+     "controls_fail": {
+      "sigma halved": false,
+      "mirrored poses": true
+     },
+     "controls_value": {
+      "sigma halved": 0.8364524003254679,
+      "mirrored poses": {
+       "tracked": 1809,
+       "calibrated": 0.0
+      }
+     }
+    },
+    {
+     "check": "T1a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+     "ok": true,
+     "value": {
+      "overall": 0.9893497757847534,
+      "tracked": 3568,
+      "sectors": {
+       "60-120": 0.9955177050649933
+      },
+      "sectors_unverified": [
+       "0-15",
+       "15-60",
+       "120-165",
+       "165-180"
+      ]
+     },
+     "controls": {
+      "sigma halved": "overall < 80%",
+      "mirrored poses": "not >= 1000 tracked features at >= 90%",
+      "no derotation": "not >= 1000 tracked features at >= 90%"
+     },
+     "controls_fail": {
+      "sigma halved": false,
+      "mirrored poses": true,
+      "no derotation": true
+     },
+     "controls_value": {
+      "sigma halved": 0.8385650224215246,
+      "mirrored poses": {
+       "tracked": 0,
+       "calibrated": null
+      },
+      "no derotation": {
+       "tracked": 1,
+       "calibrated": 1.0
+      }
+     }
+    },
+    {
+     "check": "T1b (turn): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000",
+     "ok": false,
+     "value": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "parts": {
+       "overall": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "15-60": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "120-165": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       }
+      }
+     },
+     "controls": {
+      "mirrored poses": "the gate does not pass",
+      "moved 20 %": "the gate does not pass"
+     },
+     "controls_fail": {
+      "mirrored poses": true,
+      "moved 20 %": true
+     },
+     "controls_value": {
+      "mirrored poses": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "moved 20 %": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      }
+     }
+    }
+   ],
+   "models": {
+    "seeds": {
+     "all": {
+      "cells": 3964,
+      "right": 0.9909182643794148,
+      "confirmed_right": null,
+      "coverage": 0.02368158358643247,
+      "surface_cells": 47083,
+      "points": 4000
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "T1": {
+     "all": {
+      "cells": 3512,
+      "right": 0.9994305239179955,
+      "confirmed_right": null,
+      "coverage": 0.04060913705583756,
+      "surface_cells": 47083,
+      "points": 3568
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "T1 mirrored poses": {
+     "all": {
+      "cells": 0,
+      "right": null,
+      "confirmed_right": null,
+      "coverage": 0.0,
+      "surface_cells": 47083,
+      "points": 0
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "T1 moved 20 %": {
+     "all": {
+      "cells": 3538,
+      "right": 0.0,
+      "confirmed_right": null,
+      "coverage": 0.0,
+      "surface_cells": 47083,
+      "points": 3568
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    },
+    "track-confirmed": {
+     "all": {
+      "cells": 764,
+      "right": 1.0,
+      "confirmed_right": null,
+      "coverage": 0.010577066032325893,
+      "surface_cells": 47083,
+      "points": 774
+     },
+     "spans": {
+      "0": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.2": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "0.5": {
+       "model": {
+        "cells": 0,
+        "right": null,
+        "coverage": 0.0
+       },
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     }
+    }
+   },
+   "seconds": 29.4,
+   "role": "dry run (synthetic room, not gated)"
+  }
+ },
+ "checks": [
+  {
+   "check": "T0a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": true,
+   "value": {
+    "overall": 0.9880043620501636,
+    "tracked": 3668,
+    "sectors": {
+     "60-120": 0.9927565392354125
+    },
+    "sectors_unverified": [
+     "0-15",
+     "15-60",
+     "120-165",
+     "165-180"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 tracked features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": false,
+    "mirrored poses": true
+   },
+   "controls_value": {
+    "sigma halved": 0.8386041439476554,
+    "mirrored poses": {
+     "tracked": 2091,
+     "calibrated": 0.0
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "T1a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": true,
+   "value": {
+    "overall": 0.9873701936570306,
+    "tracked": 3563,
+    "sectors": {
+     "60-120": 0.9929896907216494
+    },
+    "sectors_unverified": [
+     "0-15",
+     "15-60",
+     "120-165",
+     "165-180"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 tracked features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": false,
+    "mirrored poses": true
+   },
+   "controls_value": {
+    "sigma halved": 0.8380578164468144,
+    "mirrored poses": {
+     "tracked": 0,
+     "calibrated": null
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "T1b (straight): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000",
+   "ok": false,
+   "value": {
+    "cells": 0,
+    "right": null,
+    "gate": "not evaluated",
+    "parts": {
+     "overall": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     },
+     "15-60": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     },
+     "60-120": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     },
+     "120-165": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     }
+    }
+   },
+   "controls": {
+    "mirrored poses": "the gate does not pass",
+    "moved 20 %": "the gate does not pass"
+   },
+   "controls_fail": {
+    "mirrored poses": true,
+    "moved 20 %": true
+   },
+   "controls_value": {
+    "mirrored poses": {
+     "cells": 0,
+     "right": null,
+     "gate": "not evaluated"
+    },
+    "moved 20 %": {
+     "cells": 0,
+     "right": null,
+     "gate": "not evaluated"
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "T0a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": true,
+   "value": {
+    "overall": 0.989151071331706,
+    "tracked": 3687,
+    "sectors": {
+     "60-120": 0.9947414548641542
+    },
+    "sectors_unverified": [
+     "0-15",
+     "15-60",
+     "120-165",
+     "165-180"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 tracked features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": false,
+    "mirrored poses": true
+   },
+   "controls_value": {
+    "sigma halved": 0.8364524003254679,
+    "mirrored poses": {
+     "tracked": 1809,
+     "calibrated": 0.0
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "T1a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them",
+   "ok": true,
+   "value": {
+    "overall": 0.9893497757847534,
+    "tracked": 3568,
+    "sectors": {
+     "60-120": 0.9955177050649933
+    },
+    "sectors_unverified": [
+     "0-15",
+     "15-60",
+     "120-165",
+     "165-180"
+    ]
+   },
+   "controls": {
+    "sigma halved": "overall < 80%",
+    "mirrored poses": "not >= 1000 tracked features at >= 90%",
+    "no derotation": "not >= 1000 tracked features at >= 90%"
+   },
+   "controls_fail": {
+    "sigma halved": false,
+    "mirrored poses": true,
+    "no derotation": true
+   },
+   "controls_value": {
+    "sigma halved": 0.8385650224215246,
+    "mirrored poses": {
+     "tracked": 0,
+     "calibrated": null
+    },
+    "no derotation": {
+     "tracked": 1,
+     "calibrated": 1.0
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  },
+  {
+   "check": "T1b (turn): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000",
+   "ok": false,
+   "value": {
+    "cells": 0,
+    "right": null,
+    "gate": "not evaluated",
+    "parts": {
+     "overall": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     },
+     "15-60": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     },
+     "60-120": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     },
+     "120-165": {
+      "cells": 0,
+      "right": null,
+      "result": "not evaluated"
+     }
+    }
+   },
+   "controls": {
+    "mirrored poses": "the gate does not pass",
+    "moved 20 %": "the gate does not pass"
+   },
+   "controls_fail": {
+    "mirrored poses": true,
+    "moved 20 %": true
+   },
+   "controls_value": {
+    "mirrored poses": {
+     "cells": 0,
+     "right": null,
+     "gate": "not evaluated"
+    },
+    "moved 20 %": {
+     "cells": 0,
+     "right": null,
+     "gate": "not evaluated"
+    }
+   },
+   "role": "dry run (synthetic room, not gated)"
+  }
+ ],
+ "seconds_total": 66.2,
+ "computed_by": {
+  "deep-motion": {
+   "commit": "24a397ca1bc45b98f0312739b3b4bee202d82631",
+   "clean": true
+  }
+ },
+ "machine": "Chat sandbox"
+}
