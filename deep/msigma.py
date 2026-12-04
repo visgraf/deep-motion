@@ -62,11 +62,37 @@ def gls(tr, extra=None, scale=None, offdiag=True):
         ok = np.all(np.isfinite(C.reshape(len(m), -1)), 1) & np.all(np.isfinite(z), 1)
         if not ok.any():
             continue
-        Ci1 = np.linalg.solve(C[ok], np.ones((int(ok.sum()), k + 1, 1)))[..., 0]
-        den = Ci1.sum(1)
-        rho[m[ok]] = np.einsum("ni,ni->n", z[ok], Ci1) / den
-        var[m[ok]] = 1.0 / den
+        Ci1 = _solve_ones(C[ok])
+        good = np.all(np.isfinite(Ci1), 1)
+        den = Ci1[good].sum(1)
+        idx = m[ok][good]
+        rho[idx] = np.einsum("ni,ni->n", z[ok][good], Ci1[good]) / den
+        var[idx] = 1.0 / den
     return rho, var
+
+
+def _solve_ones(C):
+    """C^-1 1 for a batch of covariances; a singular one gives NaN (as the tracker skips it) instead of failing all."""
+    one = np.ones(C.shape[:2] + (1,))
+    try:
+        return np.linalg.solve(C, one)[..., 0]
+    except np.linalg.LinAlgError:
+        out = np.full(C.shape[:2], np.nan)
+        for i in range(len(C)):
+            try:
+                out[i] = np.linalg.solve(C[i], one[i])[:, 0]
+            except np.linalg.LinAlgError:
+                pass
+        return out
+
+
+def _chol(C):
+    """Cholesky factors of a batch; a matrix that is not positive definite is clipped to its non-negative part."""
+    try:
+        return np.linalg.cholesky(C)
+    except np.linalg.LinAlgError:
+        w, V = np.linalg.eigh(C)
+        return V * np.sqrt(np.clip(w, 0.0, None))[:, None, :]
 
 
 def q_scale(tr):
@@ -290,7 +316,7 @@ def simulate(tr, cand, params, rng):
         Cr = Ck[m][:, :k, :k].copy()
         d = np.arange(k)
         Cr[:, d, d] = Cr[:, d, d] * sc[m][:, :k] + extra[m][:, :k]
-        L = np.linalg.cholesky(Cr)
+        L = _chol(Cr)
         sim["zk"][m, :k] = truth[m][:, None] + np.einsum("nij,nj->ni", L, rng.normal(size=(len(m), k)))
     _, var = gls(sim, extra=extra if kind == "px" else None, scale=sc if qs else None)
     if kind == "rel":
