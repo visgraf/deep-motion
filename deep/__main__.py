@@ -1063,8 +1063,17 @@ def stage16(a) -> int:
     elif a.model_rel is not None:
         s["model_rel"] = float(a.model_rel)
         term_src = "--model-rel"
+    elif a.sigma_from:                                      # P-D19 (proposed): sigma^'s model by shape, from its record
+        rec = json.loads(Path(a.sigma_from).read_text())
+        cand = a.sigma_candidate or (rec.get("selected") or {}).get("candidate")
+        if not cand or cand not in rec.get("fitted", {}):
+            log(f"{a.sigma_from}: no candidate given or selected (P-D19; for Luiz)")
+            return 1
+        s["sigma_model"] = (cand, rec["fitted"][cand])
+        term_src = (f"P-D19: sigma^'s model {cand} {rec['fitted'][cand]} from {a.sigma_from} (fitted on "
+                    f"{rec.get('mode')}, at {rec['computed_by']['deep-motion']['commit'][:7]})")
     elif a.tiers == "all" and not a.dry_run:
-        log("P-D16: T1 needs the model term T0's run on R3 set (--model-from its record)")
+        log("P-D16: T1 needs the model term T0's run on R3 set (--model-from its record), or P-D19's model (--sigma-from)")
         return 2
     paths = {}
     if a.dry_run:
@@ -1392,6 +1401,9 @@ def main(argv=None) -> int:
                    help="T0: the oracle on R3 alone, which sets the model term (P-D16); all: T0 and T1 and the checks")
     p.add_argument("--model-from", default=None, help="the T0 run's record whose selected model term T1 uses (P-D16)")
     p.add_argument("--model-rel", type=float, default=None, help="the model term, by hand (dry runs, tests)")
+    p.add_argument("--sigma-from", default=None, help="P-D19: sigma_model.py's record whose fitted sigma^ model the "
+                                                      "tracker uses inside (deep/msigma.py), in place of a model term")
+    p.add_argument("--sigma-candidate", default=None, help="P-D19: which candidate of that record (default: its selected)")
     p.add_argument("--max-seeds", type=int, default=None, help="at most this many seeds per reference (a random subset)")
     p.add_argument("--workers", type=int, default=1, help="references processed in this many forked processes")
     p.add_argument("--dry-run", action="store_true")
