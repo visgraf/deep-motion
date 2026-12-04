@@ -20,6 +20,8 @@ Two places, one script:
                     (development) and reports per path and per surface (the floor, the beams, the rest).
 
 Checks, each with a control that must fail (the fit's machinery; the candidates themselves are reported, not gated):
+  W3  (sandbox) the tracker's own sigma_model option (deep/mtrack.py, off by default) set to TRACK's shape and term
+      (M0, 1.5 %) gives TRACK's output exactly, on every key. Control: M0+Q must differ.
   W1  the refit (deep/msigma.py's gls, no model) reproduces the tracker's rho^ and sigma_noise on every tracked feature
       (max relative difference <= 1e-9). Control: the refit without the template's share between rungs (must differ by
       more than 1e-6 on some feature).
@@ -159,7 +161,45 @@ def sandbox_room(f_hi, n_seeds, j=50, cache="runs/stage15-dry/room"):
     tr = mk.track_reference(hi, j, nz, seeds, s=s, mode="oracle", truth_rho=rt)
     trc = mk.track_reference(clean, j, nz, seeds, s=s, mode="oracle", truth_rho=rt)
     return {"tr": tr, "clean": trc, "rt": rt, "seeds": len(r_), "detected": int(det.sum()),
-            "seconds": round(time.perf_counter() - t0, 1)}
+            "seconds": round(time.perf_counter() - t0, 1), "ctx": (hi, nz, seeds, j)}
+
+
+def in_tracker(d, cand, params):
+    """The candidate inside the tracker (deep/mtrack.py's sigma_model, off by default): T0 and T1 on the room's noisy
+    looks, against TRACK's T1. Reports reach, median error and calibration at 1.96 sigma^ and halved."""
+    hi, nz, seeds, j = d["ctx"]
+    rt = d["rt"]
+    out = {}
+    for label, sm, mode in (("T1, TRACK", None, "real"), (f"T0, {cand} inside", (cand, params), "oracle"),
+                            (f"T1, {cand} inside", (cand, params), "real")):
+        s = dict(mk.TRACK)
+        if sm is not None:
+            s["sigma_model"] = sm
+        tr = mk.track_reference(hi, j, nz, seeds, s=s, mode=mode, truth_rho=rt if mode == "oracle" else None)
+        m = (tr["rungs"] >= 1) & np.isfinite(tr["rho"])
+        z = np.abs(tr["rho"] - rt)[m] / tr["sigma"][m]
+        out[label] = {"tracked": int(m.sum()), "reach": [float(np.mean(tr["rungs"] >= k)) for k in range(1, 6)],
+                      "median_abs_rel_err": float(np.median(np.abs(tr["rho"] / rt - 1)[m])),
+                      "calibrated": float(np.mean(z <= ms.Z95)), "halved": float(np.mean(z <= ms.Z_HALF)),
+                      "stops": {mk.STOP[k]: int(np.sum(tr["stop"] == k)) for k in np.unique(tr["stop"])}}
+        say(f"     {label}: tracked {out[label]['tracked']}, reach " + " / ".join(f"{x:.2f}" for x in out[label]["reach"])
+            + f", median |e| {out[label]['median_abs_rel_err']:.4f}, calibrated {out[label]['calibrated']:.3f}, halved "
+            f"{out[label]['halved']:.3f}; stops {out[label]['stops']}")
+    return out
+
+
+def check_w3(d):
+    """W3: the tracker's sigma_model set to TRACK's own shape and term (M0, model_rel) gives the default's output
+    exactly. Control: M0+Q (the same term, the rungs' variances scaled by q^2) must differ."""
+    hi, nz, seeds, j = d["ctx"]
+    base = d["tr"]
+    res = {}
+    for label, sm in (("M0", ("M0", (mk.TRACK["model_rel"],))), ("M0+Q", ("M0+Q", (mk.TRACK["model_rel"],)))):
+        tr = mk.track_reference(hi, j, nz, seeds, s=dict(mk.TRACK, sigma_model=sm), mode="oracle", truth_rho=d["rt"])
+        res[label] = all(np.array_equal(tr[k], base[k], equal_nan=True) for k in base)
+    return {"check": "W3: the tracker with sigma_model (M0, TRACK's model_rel) gives TRACK's output exactly (every key)",
+            "ok": res["M0"], "value": res["M0"], "control": "M0+Q (the rungs' variances scaled by q^2) must differ",
+            "control_fails": not res["M0+Q"], "control_value": res["M0+Q"]}
 
 
 def run_sandbox(a):
@@ -175,13 +215,17 @@ def run_sandbox(a):
         say(f"== room {name} /m (ss 4), straight, reference 50: {d['seeds']} seeds of {d['detected']}, T0 tracked "
             f"{int(keep.sum())}; reach " + " / ".join(f"{np.mean(tr['rungs'] >= k):.2f}" for k in range(1, 6))
             + f"; T0 noisy and clean {d['seconds']} s")
-        checks = [check_w1(tr, keep)] + check_w2(tr, keep)
+        checks = [check_w1(tr, keep)] + check_w2(tr, keep) + [check_w3(d)]
         report_checks(checks)
         rec["checks"] += [dict(c, room=name) for c in checks]
         say(f"-- the candidates, fitted by maximum likelihood on T0's errors (room {name}):")
         res = ms.evaluate(tr, rt, keep, extra_rows=REFS, log=say)
         ms.table(res, log=say)
         fits[name] = {c: tuple(res["rows"][c]["params"][k] for k in ms.PARAMS[ms.CANDIDATES[c][0]]) for c in ms.CANDIDATES}
+        say(f"-- inside the tracker, with this room's fit (the refit keeps each rung's measurement; inside, the next "
+            f"rung's scale and J follow the reweighted rho^, and T1's search interval follows sigma^):")
+        rec["rooms_in_tracker"] = rec.get("rooms_in_tracker", {})
+        rec["rooms_in_tracker"][name] = {c: in_tracker(d, c, fits[name][c]) for c in ("M1+Q", "M2+Q")}
         rho0, var0 = ms.gls(tr)
         noise_rel = np.sqrt(var0) / np.abs(rho0)
         e_clean = d["clean"]["rho"] - rt
@@ -202,6 +246,8 @@ def run_sandbox(a):
             fr = {c: p for c, p in fits[src].items()}
             res = ms.evaluate(tr, rt, keep, frozen=fr, log=say)
             rec["rooms"][dst][f"frozen from {src}"] = res
+    for d in data.values():
+        d.pop("ctx", None)
     return rec
 
 

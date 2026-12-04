@@ -119,8 +119,13 @@ TRACK = {
 #                  shading (gloss) drops out with no parameter per window; None (default): off;
 #   "offset_test_k": a rung is refused where an offset, fitted beside rho as a test only, exceeds k times its sigma
 #                  (stop "brightness change"); None (default): off.
+#   "sigma_model": P-D19 (proposed, #41): sigma^'s model inside the tracker, as deep/msigma.py refits it from the
+#                  record: None (default: TRACK's model_rel, unchanged), or (candidate, params), a candidate of
+#                  msigma.CANDIDATES ("M1+Q": each rung's variance times max(1, q^2) plus (m_px / J)^2 in the GLS, then
+#                  + (a rho)^2; "M2+Q": + c sigma_gls rho + (a rho)^2; ...). It weighs the GLS (M1, Q) and sets sigma^
+#                  after each rung, hence the next rung's search interval.
 PHOTO_DEFAULTS = {"photometric": "none", "photo_gain_prior": 0.2, "photo_offset_prior": 1.0, "eiv": False,
-                  "highpass_px": None, "offset_test_k": None}
+                  "highpass_px": None, "offset_test_k": None, "sigma_model": None}
 SCALE_LEVELS = 1.5 * 2.0 ** (np.arange(-6, 7) / 6.0)   # the blur stack's levels (px): 0.75-3.0, six per octave
 STOP = {0: "ran out of path", 1: "minimum at the interval's end", 2: "consistency q", 3: "latitude",
         4: "not finite", 5: "every rung accepted", 6: "mirror: no look behind", 7: "brightness change"}
@@ -237,6 +242,12 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
     shared_template False: the rungs' covariance ignores the template's noise they share (V1's control).
     Returns per-seed arrays: rho, sigma, sigma_noise, rungs (accepted), last_m, stop, hist (rho^ after each rung)."""
     s = {**PHOTO_DEFAULTS, **s}
+    sm_kind, sm_q, sm_par = None, False, ()
+    if s.get("sigma_model") is not None:                    # P-D19, proposed: (candidate, params) of deep/msigma.py
+        from . import msigma as ms
+        cand, par = s["sigma_model"]
+        sm_kind, sm_q = ms.CANDIDATES[cand]
+        sm_par = tuple(par[k] for k in ms.PARAMS[sm_kind]) if isinstance(par, dict) else tuple(par)
     _, c_r, R_r, I_r, _ = looks[j]
     c_r, R_r = np.asarray(c_r, float), np.asarray(R_r, float)
     h = s["win_half"]
@@ -525,6 +536,12 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                         else:
                             C[p + off, q_ + off] = (var[i] * wts[tp][i] @ Cw @ wts[tq][i]) if shared_template else 0.0
                 out["Ck"][sl][i, :M - off, :M - off] = C[off:, off:]      # recorded only (P-D19)
+                if sm_kind is not None:                                     # P-D19, proposed (off by default)
+                    for p, tp in enumerate(ks):
+                        if sm_q:
+                            C[p + off, p + off] *= max(1.0, out["q"][sl][i, tp] ** 2)
+                        if sm_kind == "px":
+                            C[p + off, p + off] += (sm_par[0] / max(out["J"][sl][i, tp], 1e-9)) ** 2
                 one = np.ones(M)
                 try:
                     Ci1 = np.linalg.solve(C, one)
@@ -533,7 +550,15 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                 den = one @ Ci1
                 rho[i] = (np.asarray(zz) @ Ci1) / den
                 sig_noise[i] = np.sqrt(1.0 / den)
-            sig_tot[acc] = np.sqrt(sig_noise[acc] ** 2 + (s["model_rel"] * rho[acc]) ** 2)
+            if sm_kind is None:
+                sig_tot[acc] = np.sqrt(sig_noise[acc] ** 2 + (s["model_rel"] * rho[acc]) ** 2)
+            elif sm_kind == "rel":
+                sig_tot[acc] = np.sqrt(sig_noise[acc] ** 2 + (sm_par[0] * rho[acc]) ** 2)
+            elif sm_kind == "px":
+                sig_tot[acc] = np.sqrt(sig_noise[acc] ** 2 + (sm_par[1] * rho[acc]) ** 2)
+            else:
+                sig_tot[acc] = np.sqrt(sig_noise[acc] ** 2 + sm_par[0] * sig_noise[acc] * np.abs(rho[acc])
+                                       + (sm_par[1] * rho[acc]) ** 2)
             out["hist"][sl][acc, ir] = rho[acc]
         out["rho"][sl] = rho
         out["sigma_noise"][sl] = sig_noise

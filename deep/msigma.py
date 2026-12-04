@@ -226,6 +226,7 @@ def evaluate(tr, rt, keep, cands=tuple(CANDIDATES), frozen=None, extra_rows=None
             cand = label
             if frozen is not None and cand in frozen:
                 p = frozen[cand]
+                p = p if isinstance(p, dict) else dict(zip(PARAMS[CANDIDATES[cand][0]], p))
                 f = {"params": dict(p), "nll": None, "frozen": True}
             else:
                 f = fit(tr, rt, keep, cand, gls_cache=cache)
