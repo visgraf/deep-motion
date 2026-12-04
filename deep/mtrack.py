@@ -263,7 +263,12 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
            "coarse_grid": np.zeros(n, bool), "scale": np.full((n, nr), np.nan),
            "q": np.full((n, nr), np.nan), "q_stop": np.full(n, np.nan), "grad": np.full((n, 2), np.nan),
            "gain": np.full((n, nr), np.nan), "offset": np.full((n, nr), np.nan), "J": np.full((n, nr), np.nan),
-           "bz": np.full((n, nr), np.nan)}
+           "bz": np.full((n, nr), np.nan),
+           # recorded only (P-D19, #41): what the GLS was given, so that sigma^'s model can be refitted from the
+           # record (deep/msigma.py): the seed's value and variance, each accepted rung's own measurement, and the
+           # accepted rungs' noise covariance (the template's share off the diagonal)
+           "z0": np.full(n, np.nan), "v0": np.full(n, np.nan), "zk": np.full((n, nr), np.nan),
+           "Ck": np.full((n, nr, nr), np.nan)}
     m_ph = {"none": 0, "offset": 1, "gain_offset": 2}[s["photometric"]]
     for c0 in range(0, n, s["chunk"]):
         sl = slice(c0, min(n, c0 + s["chunk"]))
@@ -276,6 +281,8 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
         sig_tot = np.asarray(seeds["sig0"], float)[sl].copy()
         z, wts, vs = [np.asarray(seeds["rho0"], float)[sl]], [], []
         v0 = np.asarray(seeds["sig0" if s.get("seed_var") == "total" else "sig0_noise"], float)[sl] ** 2
+        out["z0"][sl] = z[0]
+        out["v0"][sl] = v0
         active = np.isfinite(rho) & np.isfinite(sig_tot)
         stop = np.full(m, 5)
         nacc = np.zeros(m, int)
@@ -484,6 +491,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
             out["q"][sl][acc, ir] = q[ok]                         # recorded only: each accepted rung's q
             out["q_stop"][sl][a_idx[~ok]] = q[~ok]               # and the q of the rung that stopped the track
             out["J"][sl][acc, ir] = J[ok]                        # recorded only: the centre's px per unit rho
+            out["zk"][sl][acc, ir] = rg[ok]                      # recorded only: the rung's own measurement
             out["gain"][sl][acc, ir] = pa[ok]                    # recorded only: the brightness model's gain
             out["offset"][sl][acc, ir] = pb[ok] / sdT[ok]        # and offset, in units of the template's std
             if len(acc) == 0:
@@ -516,6 +524,7 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
                             C[p + off, p + off] = vs[tp][i]
                         else:
                             C[p + off, q_ + off] = (var[i] * wts[tp][i] @ Cw @ wts[tq][i]) if shared_template else 0.0
+                out["Ck"][sl][i, :M - off, :M - off] = C[off:, off:]      # recorded only (P-D19)
                 one = np.ones(M)
                 try:
                     Ci1 = np.linalg.solve(C, one)
