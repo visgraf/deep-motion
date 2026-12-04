@@ -572,7 +572,13 @@ def track_reference(looks, j, nz, seeds, s=TRACK, mode="real", truth_rho=None, m
 
 
 # ===================================================================================================== evaluation
-T_BAR, T_CONTROL_HALVED, T_MIN = mf.D1_BAR, mf.D1_CONTROL_HALVED, mf.D1_MIN     # T0a and T1a: D1's bars (#41)
+T_BAR, T_MIN = mf.D1_BAR, mf.D1_MIN                                              # T0a and T1a: D1's bars (#41)
+# The sigma^-halved control: halving sigma^ must make the check fail, i.e. bring it below T0a's own bar (P-D19, Luiz,
+# 2026-12-04, #41). It was D1's 80 % (mf.D1_CONTROL_HALVED) until P-D19: that bar assumes near-Gaussian errors, and on
+# R3 T0's errors are heavy-tailed at every scale (sigma_model_r3_tail.txt, sigma_tail_r3.txt), so an honest sigma^
+# (rms z 1.01) leaves ~81 % within 0.98 sigma^. The new bar still fails for a sigma^ inflated by less than ~1.5x on R3's
+# measured distribution (an estimate; MF1's 1.5 % term made sigma^ about 2x the error).
+T_CONTROL_HALVED = T_BAR
 MOVED = 1.20                                                                     # T1b's control: points 20 % farther
 MODEL_TERMS = (0.005, 0.0075, 0.010, 0.0125, 0.015, 0.0175, 0.020)            # P-D16's grid for the model term
 MODEL_TARGET = 0.95                                                              # T0 on R3 must reach it

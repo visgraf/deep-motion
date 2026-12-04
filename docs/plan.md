@@ -378,6 +378,30 @@ Later decisions, numbered P-D1, P-D2, …:
     - **If none works:** the tail is intrinsic to the measurement, and the halved bar comes back to Luiz with a
       replacement declared before the fresh path's data.
   - **Why a flag:** errors first, coverage second (P-D4), and T1b's 99.5 % gate needs the tail handled anyway.
+  - **What the tail diagnostic found** (Code, `f34159f`, `sigma_tail_r3.txt`): no flag works.
+    - **The tail regenerates after every refit:** 1.1–1.8 % of the kept features land beyond 3 σ̂ each time, against a
+      Gaussian's 0.27 %. So the errors are heavy-tailed at every scale.
+    - **Even the truth's removals fall short:** removing every known cause (true depth edges, partly hidden windows,
+      the turn's glossy floor) meets the bars only after removing 48 % of the features.
+    - **The two paths sit on either side of one pooled fit:** the straight path is over-covered (97.2 % calibrated,
+      86.6 % halved) and the turn under-covered (94.1 / 77.3 %). The straight path's halved stays at 80–87 % under
+      every flag.
+  - **Decided (Luiz, 2026-12-04, in Chat: "Yes, I trust you"), declared before the fresh path's data:**
+    - **σ̂'s model:** M2+Q as fitted on R3 (c 0.0598, a 0, `sigma_model_r3.json`), frozen, with no flag. It runs inside
+      the tracker (`stage16 --sigma-from … --sigma-candidate M2+Q`) in place of P-D16's model term.
+    - **The σ̂-halved control of T0a and T1a:** halving σ̂ must make the check fail, that is, bring it below T0a's own
+      90 % bar. This replaces D1's 80 % (`deep/mtrack.py`, `T_CONTROL_HALVED`). MF1's D1 keeps its own 80 %.
+      - **Why:** the 80 % bar assumes near-Gaussian errors. On R3 an honest σ̂ (rms z 1.01) leaves about 81 % within
+        0.98 σ̂, for reasons measured twice.
+      - **What it still catches:** a σ̂ that is too large. Estimated from R3's measured distribution, the control fails
+        for any σ̂ up to about 1.5 times too large (pooled; 1.2 times on the straight path, 1.7 times on the turn).
+        MF1's 1.5 % term made σ̂ about twice the error.
+      - **What it costs:** under Gaussian errors it is less sensitive than 80 % (1.7 times against 1.3 times), and it was
+        chosen after R3's data. So it is judged on the fresh path only.
+    - **Unchanged:** T0a's and T1a's 90 % bars (overall and per sector), every other control, and T1b's gate.
+    - **Errors first:** σ̂ cannot cut the tail, so T1b (S2's confirmed model, 99.5 % of cells right) is where errors are
+      kept out.
+    - **Still open, reported per path:** the straight path's over-coverage against the turn's.
   - **Cost:** the tail diagnostic may run up to 30 min on the workstation (Luiz, 2026-12-04, in Chat).
   - **The chained flow is closed as a finding** (Luiz, 2026-12-04, in Chat; Chat sandbox, `29a74e3`,
     `docs/runs/dm-issue-41/chained-flow/`). MF1 was run at 30 positions along the path, each converted to the
