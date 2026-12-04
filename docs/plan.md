@@ -347,6 +347,37 @@ Later decisions, numbered P-D1, P-D2, …:
      both renders. The model errors are the same in both, so their difference isolates the noise part.
   3. **No term is set, and the σ̂-halved control is not touched.** The σ̂ model comes back to Luiz with item 2's
      evidence.
+- **P-D19** (Luiz, 2026-12-04, in Chat; #41). **σ̂'s model term by its shape, and R3's tail first.**
+  - **The diagnostic** (`deep/msigma.py`, `docs/runs/dm-issue-41/sigma_model.py`; Chat sandbox at `c5c204e`, Code on
+    R3 at `1d0eaf4`): σ̂'s model term refitted by maximum likelihood on T0's errors, with four shapes, each with and
+    without each rung's noise scaled by max(1, q²) (+Q):
+    - M0: t·ρ, TRACK's shape;
+    - M1: a pixel error per rung in the GLS, plus a·ρ;
+    - M2: c·σ_gls·ρ plus (a·ρ)².
+  - **What it found:** only M2's shape is calibrated flat across precision, in both sandbox rooms and on R3.
+    - On R3 pooled, M2+Q has the best likelihood (c 0.0598, a 0) and is 95.5 % calibrated.
+    - But its σ̂-halved control is 81.5 %. R3's errors are heavy-tailed under every candidate: the core is about 0.6 σ̂
+      wide, and 1.7 % of the features lie beyond 3 σ̂, against a Gaussian's 0.27 %.
+    - Chat's declared rule (≥ 93 % calibrated and halved < 80 %) was met on one condition only, so the choice went to
+      Luiz.
+  - **Not taken:**
+    - M2+Q as fitted: it fails a declared control on development data, and on the fresh path (`turn90_right`) the
+      control would pass or fail on the path's share of turning.
+    - M1+Q: the wrong shape across precision.
+    - σ̂ rescaled to the two bars: that fits σ̂ to its own control.
+  - **Decided: R3's tail first,** before anything is frozen and before the fresh path is used
+    (`docs/runs/dm-issue-41/sigma_tail.py`, declared before its data). It finds which features carry |z| > 3, and
+    whether a flag the tracker can compute removes them.
+    - **The flags:** the window's gradient, q_max, the track's length, and the depth jump among the tracked neighbours.
+    - **A flag works** if it removes at most 20 % of the tracked features and M2+Q, refitted on what it keeps, meets:
+      - pooled: ≥ 93 % calibrated and halved ≤ 77 %;
+      - on each path, with the pooled fit frozen: ≥ 93 % and halved < 80 %.
+    - **Its control:** the same share removed at random must not work.
+    - **If one works:** P-D19 is M2+Q plus the selected flag (the eligible one that removes the fewest features),
+      frozen. Run 2 follows with T0a's and T1a's bars unchanged.
+    - **If none works:** the tail is intrinsic to the measurement, and the halved bar comes back to Luiz with a
+      replacement declared before the fresh path's data.
+  - **Why a flag:** errors first, coverage second (P-D4), and T1b's 99.5 % gate needs the tail handled anyway.
 
 ## The plan
 
