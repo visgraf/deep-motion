@@ -78,6 +78,18 @@ def room(f):
                                    for b, (lo, hi) in RANGE_BINS.items() if ((rng[F] >= lo) & (rng[F] < hi)).sum() >= 30}}
         res["seed_median_abs"] = float(np.median(np.abs(A["rho0"][F] / rt[F] - 1)))
         out[spacing] = res
+    # the far surfaces (>= 3 m), which few fixed sets keep (their parallax is small): MF1's systematic bias at N = 1 on
+    # all of them, and on those seen at >= 80 % of the first N positions (1 cm), at N = 1 and at N, with T0's
+    far = (rng >= 3.0) & A["T0_tracked"] & valid[0]
+    out["far"] = {"n": int(far.sum()), "systematic_signed_N1": float(np.median(Ec[0][far] / rt[far] - 1)),
+                  "share_seen_80pc_of_all": float(np.mean(valid[:, far].sum(0) >= int(np.ceil(0.8 * K)))), "by_N": {}}
+    for N in (8, 16):
+        Fn = far & (valid[:N].sum(0) >= int(0.8 * N))
+        c1 = fuse(Ec, Vn, valid, [0])[Fn] / rt[Fn] - 1
+        cN = fuse(Ec, Vn, valid, list(range(N)))[Fn] / rt[Fn] - 1
+        out["far"]["by_N"][N] = {"n": int(Fn.sum()), "systematic_signed_N1": float(np.median(c1)),
+                                 "systematic_signed_N": float(np.median(cN)),
+                                 "T0_signed": float(np.median(A["T0_rho"][Fn] / rt[Fn] - 1))}
     return out
 
 
@@ -95,6 +107,13 @@ def main():
         r = room(f)
         rec["rooms"][name] = r
         for spacing, v in r.items():
+            if spacing == "far":
+                say(f"== {name}, the far surfaces (>= 3 m, T0 tracked): {v['n']}; MF1's systematic bias at N = 1 "
+                    f"{p(v['systematic_signed_N1'])} %; {p(v['share_seen_80pc_of_all'])} % of them seen at >= 80 % of all "
+                    f"positions; " + "; ".join(f"seen at >= 80 % of the first {N} ({x['n']}): {p(x['systematic_signed_N1'])} "
+                                                f"-> {p(x['systematic_signed_N'])} % (T0 {p(x['T0_signed'])} %)"
+                                                for N, x in v["by_N"].items()))
+                continue
             say(f"== {name}, positions {spacing} apart: {v['features']} features (the same in every row); seed "
                 f"{p(v['seed_median_abs'])} %, T0 {p(v['T0']['median_abs'])} % (95th {p(v['T0']['p95_abs'])}), T1 "
                 f"{p(v['T1']['median_abs'])} %")
