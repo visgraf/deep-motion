@@ -26,6 +26,7 @@ V4's view-dependent sheen (amplitude 0.15) on every look, where the tracker's ma
 """
 import argparse
 import json
+import multiprocessing as mp
 import subprocess
 import sys
 import time
@@ -43,6 +44,7 @@ ITERS = 3
 RANGE_BINS = {"< 2 m": (0.0, 2.0), "2-3 m": (2.0, 3.0), ">= 3 m": (3.0, 99.0)}
 SHEEN = 0.15
 lines = []
+CTX = {}
 
 
 def say(m=""):
@@ -57,8 +59,16 @@ def mf1_maps(L, p, lo, s=mf.SETTINGS_B):
             "R": np.asarray(L[p][2], float)}
 
 
+def _maps_at(p):
+    mn = mf1_maps(CTX["hi"], p, CTX["lo"])
+    mc = mf1_maps(CTX["clean"], p, CTX["lo"])
+    mc["sn"] = mn["sn"]                       # the noise part for the weights: the noisy one's
+    return mn, mc
+
+
 def read(mp_, c_r, d_r, rho_r):
     """The fixed point at position p from rho_r: (rho_r', variance of rho_r' from MF1's noise part, valid)."""
+    np.seterr(invalid="ignore", divide="ignore")
     W = mp_["rho"].shape[1]
     rr = rho_r.copy()
     ok = np.isfinite(rr) & (rr > 0)
@@ -93,7 +103,7 @@ def summary(e_rel, m):
             "robust_sd": float(1.4826 * np.median(np.abs(e - np.median(e))))}
 
 
-def run_room(f_hi, sheen, n_seeds, positions, j=50, cache="runs/stage15-dry/room"):
+def run_room(f_hi, sheen, n_seeds, positions, j=50, cache="runs/stage15-dry/room", workers=2):
     room = mf.RoomLooks("line", K=130, cache=cache, noise=False, f_hi=f_hi, ss=4)
     sig = st.DRY_NOISE["1024"]
     hi, lo = mk._room_imgs(room, sig, 1, sheen=sheen), mk._room_imgs(room, sig * np.sqrt(8), 2, sheen=sheen)
@@ -123,12 +133,14 @@ def run_room(f_hi, sheen, n_seeds, positions, j=50, cache="runs/stage15-dry/room
         tr = mk.track_reference(hi, j, nz, seeds, s=dict(mk.TRACK), mode=mode, truth_rho=rt if mode == "oracle" else None)
         m = (tr["rungs"] >= 1) & np.isfinite(tr["rho"])
         trk[label] = (tr["rho"] / rt - 1, m)
-    # MF1 at each position, noisy and clean
+    # MF1 at each position, noisy and clean (forked workers: the looks' noise is seeded per look, so each worker draws
+    # the same images)
     maps = {}
-    for p in positions:
-        maps[("noisy", p)] = mf1_maps(hi, p, lo)
-        maps[("clean", p)] = mf1_maps(clean, p, lo)
-        maps[("clean", p)]["sn"] = maps[("noisy", p)]["sn"]          # the noise part for the weights: the noisy one's
+    CTX.update(hi=hi, lo=lo, clean=clean)
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as ex:
+        for p, (mn, mc) in zip(positions, ex.map(_maps_at, positions)):
+            maps[("noisy", p)], maps[("clean", p)] = mn, mc
     secs = time.perf_counter() - t0
     out = {"seeds": n, "seconds_mf1": round(secs, 1), "positions": list(positions), "fused": {}, "per_position": {}}
     # per position (oracle prediction): MF1's own error at each p, noisy and clean
@@ -215,6 +227,7 @@ def main():
     ap.add_argument("--sheen", nargs="*", type=float, default=[30.0], help="rooms (f_hi) also run with V4's sheen")
     ap.add_argument("--positions", type=int, default=30)
     ap.add_argument("--seeds", type=int, default=4000)
+    ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     t0 = time.perf_counter()
@@ -226,7 +239,7 @@ def main():
            "rooms": {}}
     for f_hi, sh in [(f, 0.0) for f in a.rooms] + [(f, SHEEN) for f in a.sheen]:
         name = f"f_hi {f_hi:g}" + (f", sheen {sh:g}" if sh else "")
-        r = run_room(f_hi, sh, a.seeds, positions)
+        r = run_room(f_hi, sh, a.seeds, positions, workers=a.workers)
         rec["rooms"][name] = r
         show(name, r)
     rec.update({"computed_by": {"deep-motion": {"commit": git, "deep_motion_clean": not dirty}},

@@ -1,0 +1,99 @@
+== room f_hi 3 /m (ss 4), straight, reference 50: 4000 seeds of 109241, T0 tracked 3906; reach 0.98 / 0.96 / 0.91 / 0.80 / 0.63; T0 noisy and clean 9.2 s
+  PASS W1: the refit reproduces the tracker's rho^ and sigma_noise (max rel diff <= 1e-09): 3.8586087443143147e-16
+    control the refit without the template's share between rungs (must differ by > 1e-06): fails (0.22119258821692644)
+  PASS W2 (M1+Q): from errors simulated with {'m_px': 0.1, 'a': 0.005}, the fit recovers sigma^ (rms ln ratio <= 0.1), calibrated 95 +/- 1.5%, halved 67 +/- 3%: {"fitted": {"m_px": 0.09722222222222221, "a": 0.0049824}, "calibrated": 0.9472606246799795, "halved": 0.6725550435227855, "rms_ln_sigma_ratio": 0.010210040126845404}
+    control the parameters doubled: the fitted sigma^ must depart from the undoubled one (rms ln ratio > 0.1): fails ({"fitted": {"m_px": 0.19444444444444442, "a": 0.0099816}, "calibrated": 0.9485407066052227, "halved": 0.6707629288274449, "rms_ln_sigma_ratio": 0.5855317321612037})
+  PASS W2 (M2+Q): from errors simulated with {'c': 0.01, 'a': 0.004}, the fit recovers sigma^ (rms ln ratio <= 0.1), calibrated 95 +/- 1.5%, halved 67 +/- 3%: {"fitted": {"c": 0.010957031249999999, "a": 0.0037426757812499996}, "calibrated": 0.9485407066052227, "halved": 0.6771633384536611, "rms_ln_sigma_ratio": 0.019438704542292896}
+    control the parameters doubled: the fitted sigma^ must depart from the undoubled one (rms ln ratio > 0.1): fails ({"fitted": {"c": 0.022929687499999997, "a": 0.007580566406249999}, "calibrated": 0.9487967229902714, "halved": 0.6769073220686124, "rms_ln_sigma_ratio": 0.49459422361273175})
+  PASS W3: the tracker with sigma_model (M0, TRACK's model_rel) gives TRACK's output exactly (every key): true
+    control M0+Q (the rungs' variances scaled by q^2) must differ: fails (false)
+-- the candidates, fitted by maximum likelihood on T0's errors (room f_hi 3):
+              M0: t 0.0031; -logL -11.4104; calibrated 0.919, halved 0.698, rms z 1.08; spread over deciles 0.133, over rungs 0.103; median sigma/rho 0.0034, median |e|/rho 0.0023
+            M0+Q: t 0.0029; -logL -11.4484; calibrated 0.923, halved 0.690, rms z 1.08; spread over deciles 0.126, over rungs 0.071; median sigma/rho 0.0034, median |e|/rho 0.0023
+              M1: m_px 0.009, a 0.0030; -logL -11.4126; calibrated 0.922, halved 0.701, rms z 1.08; spread over deciles 0.125, over rungs 0.077; median sigma/rho 0.0034, median |e|/rho 0.0023
+            M1+Q: m_px 0.002, a 0.0029; -logL -11.4484; calibrated 0.923, halved 0.690, rms z 1.08; spread over deciles 0.126, over rungs 0.071; median sigma/rho 0.0034, median |e|/rho 0.0023
+              M2: c 0.0075, a 0.0002; -logL -11.5268; calibrated 0.950, halved 0.717, rms z 1.00; spread over deciles 0.028, over rungs 0.021; median sigma/rho 0.0038, median |e|/rho 0.0023
+            M2+Q: c 0.0067, a 0.0002; -logL -11.5585; calibrated 0.949, halved 0.710, rms z 1.00; spread over deciles 0.038, over rungs 0.029; median sigma/rho 0.0038, median |e|/rho 0.0023
+   TRACK (1.5 %): t 0.0150; -logL -9.7729; calibrated 0.999, halved 0.977, rms z 0.35; spread over deciles 0.013, over rungs 0.010; median sigma/rho 0.0151, median |e|/rho 0.0023
+  2 % (the grid's top): t 0.0200; -logL -9.2689; calibrated 1.000, halved 0.988, rms z 0.28; spread over deciles 0.003, over rungs 0.002; median sigma/rho 0.0201, median |e|/rho 0.0023
+              M0 deciles: 0.99/0.90 0.97/0.84 0.95/0.79 0.95/0.71 0.94/0.73 0.93/0.66 0.90/0.66 0.86/0.54 0.85/0.55 0.86/0.59
+                 rungs 1-5: 0.91/0.66(85) 0.84/0.56(192) 0.87/0.60(425) 0.87/0.59(674) 0.95/0.75(2530)
+            M0+Q deciles: 0.99/0.89 0.97/0.83 0.95/0.77 0.95/0.69 0.93/0.71 0.92/0.67 0.90/0.65 0.86/0.55 0.87/0.55 0.89/0.60
+                 rungs 1-5: 0.93/0.66(85) 0.88/0.58(192) 0.89/0.60(425) 0.87/0.59(674) 0.95/0.74(2530)
+              M1 deciles: 0.99/0.90 0.97/0.84 0.95/0.78 0.95/0.71 0.94/0.73 0.93/0.66 0.90/0.65 0.86/0.55 0.86/0.57 0.87/0.60
+                 rungs 1-5: 0.91/0.68(85) 0.88/0.57(192) 0.87/0.62(425) 0.87/0.60(674) 0.95/0.75(2530)
+            M1+Q deciles: 0.99/0.89 0.97/0.83 0.95/0.77 0.95/0.69 0.93/0.71 0.92/0.67 0.90/0.65 0.86/0.55 0.87/0.55 0.89/0.60
+                 rungs 1-5: 0.93/0.66(85) 0.88/0.58(192) 0.89/0.60(425) 0.87/0.59(674) 0.95/0.74(2530)
+              M2 deciles: 0.94/0.72 0.95/0.75 0.93/0.71 0.95/0.69 0.95/0.77 0.96/0.74 0.94/0.73 0.95/0.68 0.96/0.71 0.95/0.68
+                 rungs 1-5: 0.98/0.72(85) 0.95/0.69(192) 0.96/0.72(425) 0.93/0.67(674) 0.95/0.73(2530)
+            M2+Q deciles: 0.93/0.71 0.94/0.73 0.93/0.71 0.95/0.68 0.95/0.76 0.95/0.73 0.95/0.73 0.95/0.67 0.96/0.70 0.96/0.69
+                 rungs 1-5: 0.99/0.73(85) 0.96/0.69(192) 0.96/0.73(425) 0.94/0.68(674) 0.95/0.72(2530)
+   TRACK (1.5 %) deciles: 1.00/1.00 1.00/1.00 1.00/1.00 1.00/0.99 1.00/1.00 1.00/1.00 1.00/0.99 1.00/0.98 1.00/0.97 0.99/0.83
+                 rungs 1-5: 0.99/0.80(85) 0.99/0.84(192) 1.00/0.95(425) 1.00/0.98(674) 1.00/1.00(2530)
+  2 % (the grid's top) deciles: 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/0.99 1.00/1.00 1.00/0.99 1.00/0.90
+                 rungs 1-5: 1.00/0.86(85) 1.00/0.92(192) 1.00/0.97(425) 1.00/0.99(674) 1.00/1.00(2530)
+-- inside the tracker, with this room's fit (the refit keeps each rung's measurement; inside, the next rung's scale and J follow the reweighted rho^, and T1's search interval follows sigma^):
+     T1, TRACK: tracked 3783, reach 0.95 / 0.92 / 0.88 / 0.77 / 0.61, median |e| 0.0023, calibrated 0.997, halved 0.974; stops {"minimum at the interval's end": 146, 'consistency q': 1125, 'latitude': 295, 'every rung accepted': 2434}
+     T0, M1+Q inside: tracked 3906, reach 0.98 / 0.96 / 0.91 / 0.80 / 0.63, median |e| 0.0023, calibrated 0.923, halved 0.690; stops {'consistency q': 1173, 'latitude': 297, 'every rung accepted': 2530}
+     T1, M1+Q inside: tracked 3783, reach 0.95 / 0.91 / 0.87 / 0.76 / 0.60, median |e| 0.0023, calibrated 0.914, halved 0.680; stops {"minimum at the interval's end": 199, 'consistency q': 1105, 'latitude': 294, 'every rung accepted': 2402}
+     T1, TRACK: tracked 3783, reach 0.95 / 0.92 / 0.88 / 0.77 / 0.61, median |e| 0.0023, calibrated 0.997, halved 0.974; stops {"minimum at the interval's end": 146, 'consistency q': 1125, 'latitude': 295, 'every rung accepted': 2434}
+     T0, M2+Q inside: tracked 3906, reach 0.98 / 0.96 / 0.91 / 0.80 / 0.63, median |e| 0.0023, calibrated 0.949, halved 0.710; stops {'consistency q': 1173, 'latitude': 297, 'every rung accepted': 2530}
+     T1, M2+Q inside: tracked 3783, reach 0.95 / 0.92 / 0.87 / 0.77 / 0.61, median |e| 0.0023, calibrated 0.944, halved 0.706; stops {"minimum at the interval's end": 153, 'consistency q': 1121, 'latitude': 295, 'every rung accepted': 2431}
+-- the model error alone (T0 on clean images, the same rungs; 3325 features): by decile of sigma_n/rho, robust sd of e/rho: 0.0005->0.0014, 0.0007->0.0017, 0.0009->0.0021, 0.0011->0.0021, 0.0014->0.0021, 0.0018->0.0029, 0.0023->0.0035, 0.0031->0.0045, 0.0046->0.0041, 0.0086->0.0050; slope of log m on log sigma_n 0.47 (R3's common part: 0.56)
+== room f_hi 30 /m (ss 4), straight, reference 50: 4000 seeds of 97975, T0 tracked 3645; reach 0.91 / 0.75 / 0.50 / 0.26 / 0.10; T0 noisy and clean 7.4 s
+  PASS W1: the refit reproduces the tracker's rho^ and sigma_noise (max rel diff <= 1e-09): 3.9921616868230923e-16
+    control the refit without the template's share between rungs (must differ by > 1e-06): fails (0.24804888659686428)
+  PASS W2 (M1+Q): from errors simulated with {'m_px': 0.1, 'a': 0.005}, the fit recovers sigma^ (rms ln ratio <= 0.1), calibrated 95 +/- 1.5%, halved 67 +/- 3%: {"fitted": {"m_px": 0.09953703703703702, "a": 0.005208000000000001}, "calibrated": 0.9489711934156378, "halved": 0.6727023319615912, "rms_ln_sigma_ratio": 0.012857466597946421}
+    control the parameters doubled: the fitted sigma^ must depart from the undoubled one (rms ln ratio > 0.1): fails ({"fitted": {"m_px": 0.20061728395061723, "a": 0.0102264}, "calibrated": 0.9470507544581619, "halved": 0.6776406035665294, "rms_ln_sigma_ratio": 0.480104313480503})
+  PASS W2 (M2+Q): from errors simulated with {'c': 0.01, 'a': 0.004}, the fit recovers sigma^ (rms ln ratio <= 0.1), calibrated 95 +/- 1.5%, halved 67 +/- 3%: {"fitted": {"c": 0.009335937500000002, "a": 0.00421875}, "calibrated": 0.951440329218107, "halved": 0.6713305898491083, "rms_ln_sigma_ratio": 0.01201548980193075}
+    control the parameters doubled: the fitted sigma^ must depart from the undoubled one (rms ln ratio > 0.1): fails ({"fitted": {"c": 0.0181640625, "a": 0.008305664062499999}, "calibrated": 0.9500685871056241, "halved": 0.6727023319615912, "rms_ln_sigma_ratio": 0.42062073642323217})
+  PASS W3: the tracker with sigma_model (M0, TRACK's model_rel) gives TRACK's output exactly (every key): true
+    control M0+Q (the rungs' variances scaled by q^2) must differ: fails (false)
+-- the candidates, fitted by maximum likelihood on T0's errors (room f_hi 30):
+              M0: t 0.0037; -logL -10.6205; calibrated 0.915, halved 0.679, rms z 1.11; spread over deciles 0.126, over rungs 0.107; median sigma/rho 0.0052, median |e|/rho 0.0033
+            M0+Q: t 0.0030; -logL -10.6972; calibrated 0.914, halved 0.671, rms z 1.11; spread over deciles 0.121, over rungs 0.101; median sigma/rho 0.0050, median |e|/rho 0.0033
+              M1: m_px 0.026, a 0.0027; -logL -10.6520; calibrated 0.919, halved 0.686, rms z 1.08; spread over deciles 0.101, over rungs 0.080; median sigma/rho 0.0056, median |e|/rho 0.0034
+            M1+Q: m_px 0.017, a 0.0026; -logL -10.7063; calibrated 0.916, halved 0.672, rms z 1.09; spread over deciles 0.110, over rungs 0.083; median sigma/rho 0.0053, median |e|/rho 0.0034
+              M2: c 0.0063, a 0.0000; -logL -10.7760; calibrated 0.941, halved 0.711, rms z 1.01; spread over deciles 0.052, over rungs 0.051; median sigma/rho 0.0060, median |e|/rho 0.0033
+            M2+Q: c 0.0046, a 0.0000; -logL -10.8066; calibrated 0.940, halved 0.701, rms z 1.01; spread over deciles 0.050, over rungs 0.052; median sigma/rho 0.0059, median |e|/rho 0.0033
+   TRACK (1.5 %): t 0.0150; -logL -9.5549; calibrated 0.997, halved 0.953, rms z 0.46; spread over deciles 0.019, over rungs 0.015; median sigma/rho 0.0154, median |e|/rho 0.0033
+  2 % (the grid's top): t 0.0200; -logL -9.1052; calibrated 0.999, halved 0.979, rms z 0.36; spread over deciles 0.011, over rungs 0.006; median sigma/rho 0.0203, median |e|/rho 0.0033
+              M0 deciles: 0.99/0.97 0.98/0.84 0.95/0.74 0.93/0.68 0.89/0.60 0.87/0.63 0.87/0.54 0.87/0.56 0.90/0.63 0.90/0.60
+                 rungs 1-5: 0.89/0.57(662) 0.88/0.60(966) 0.91/0.65(981) 0.95/0.79(637) 0.99/0.93(399)
+            M0+Q deciles: 0.99/0.94 0.97/0.78 0.94/0.69 0.91/0.65 0.87/0.58 0.89/0.64 0.87/0.57 0.87/0.59 0.91/0.63 0.92/0.63
+                 rungs 1-5: 0.90/0.60(662) 0.89/0.61(966) 0.90/0.63(981) 0.94/0.75(637) 0.99/0.90(399)
+              M1 deciles: 0.98/0.91 0.96/0.78 0.93/0.68 0.90/0.66 0.89/0.60 0.90/0.67 0.90/0.60 0.88/0.61 0.91/0.69 0.93/0.65
+                 rungs 1-5: 0.92/0.65(662) 0.90/0.65(966) 0.90/0.64(981) 0.94/0.73(637) 0.98/0.88(399)
+            M1+Q deciles: 0.98/0.88 0.96/0.76 0.93/0.68 0.90/0.66 0.87/0.58 0.90/0.65 0.89/0.60 0.88/0.61 0.91/0.67 0.93/0.64
+                 rungs 1-5: 0.92/0.63(662) 0.89/0.63(966) 0.90/0.63(981) 0.93/0.72(637) 0.98/0.86(399)
+              M2 deciles: 0.98/0.82 0.96/0.76 0.93/0.71 0.95/0.71 0.93/0.66 0.92/0.72 0.93/0.65 0.93/0.65 0.94/0.73 0.95/0.70
+                 rungs 1-5: 0.93/0.67(662) 0.94/0.69(966) 0.93/0.69(981) 0.94/0.74(637) 0.98/0.82(399)
+            M2+Q deciles: 0.97/0.80 0.95/0.75 0.94/0.69 0.95/0.68 0.92/0.65 0.93/0.72 0.93/0.65 0.93/0.66 0.93/0.72 0.95/0.70
+                 rungs 1-5: 0.94/0.68(662) 0.93/0.69(966) 0.93/0.67(981) 0.95/0.73(637) 0.98/0.80(399)
+   TRACK (1.5 %) deciles: 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/0.98 1.00/0.97 1.00/0.95 0.99/0.92 0.99/0.90 0.98/0.81
+                 rungs 1-5: 0.98/0.87(662) 1.00/0.94(966) 1.00/0.98(981) 1.00/1.00(637) 1.00/1.00(399)
+  2 % (the grid's top) deciles: 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/0.99 1.00/0.99 1.00/0.99 1.00/0.96 1.00/0.95 0.99/0.90
+                 rungs 1-5: 0.99/0.92(662) 1.00/0.98(966) 1.00/0.99(981) 1.00/1.00(637) 1.00/1.00(399)
+-- inside the tracker, with this room's fit (the refit keeps each rung's measurement; inside, the next rung's scale and J follow the reweighted rho^, and T1's search interval follows sigma^):
+     T1, TRACK: tracked 3596, reach 0.90 / 0.73 / 0.49 / 0.25 / 0.10, median |e| 0.0033, calibrated 0.996, halved 0.952; stops {"minimum at the interval's end": 62, 'consistency q': 3486, 'latitude': 57, 'every rung accepted': 395}
+     T0, M1+Q inside: tracked 3645, reach 0.91 / 0.75 / 0.50 / 0.26 / 0.10, median |e| 0.0034, calibrated 0.916, halved 0.672; stops {'consistency q': 3545, 'latitude': 57, 'every rung accepted': 398}
+     T1, M1+Q inside: tracked 3596, reach 0.90 / 0.73 / 0.49 / 0.25 / 0.10, median |e| 0.0034, calibrated 0.914, halved 0.670; stops {"minimum at the interval's end": 73, 'consistency q': 3477, 'latitude': 57, 'every rung accepted': 393}
+     T1, TRACK: tracked 3596, reach 0.90 / 0.73 / 0.49 / 0.25 / 0.10, median |e| 0.0033, calibrated 0.996, halved 0.952; stops {"minimum at the interval's end": 62, 'consistency q': 3486, 'latitude': 57, 'every rung accepted': 395}
+     T0, M2+Q inside: tracked 3645, reach 0.91 / 0.75 / 0.50 / 0.26 / 0.10, median |e| 0.0033, calibrated 0.940, halved 0.701; stops {'consistency q': 3545, 'latitude': 57, 'every rung accepted': 398}
+     T1, M2+Q inside: tracked 3596, reach 0.90 / 0.73 / 0.49 / 0.25 / 0.10, median |e| 0.0033, calibrated 0.938, halved 0.700; stops {"minimum at the interval's end": 68, 'consistency q': 3481, 'latitude': 57, 'every rung accepted': 394}
+-- the model error alone (T0 on clean images, the same rungs; 2631 features): by decile of sigma_n/rho, robust sd of e/rho: 0.0007->0.0012, 0.0012->0.0019, 0.0018->0.0028, 0.0025->0.0037, 0.0032->0.0046, 0.0040->0.0044, 0.0049->0.0063, 0.0060->0.0068, 0.0075->0.0071, 0.0103->0.0092; slope of log m on log sigma_n 0.74 (R3's common part: 0.56)
+-- the fit of room f_hi 3 applied, frozen, to room f_hi 30:
+              M0: t 0.0031; -logL -10.6056; calibrated 0.896, halved 0.646, rms z 1.19; spread over deciles 0.137, over rungs 0.122; median sigma/rho 0.0048, median |e|/rho 0.0033
+            M0+Q: t 0.0029; -logL -10.6966; calibrated 0.908, halved 0.667, rms z 1.12; spread over deciles 0.124, over rungs 0.103; median sigma/rho 0.0050, median |e|/rho 0.0033
+              M1: m_px 0.009, a 0.0030; -logL -10.6236; calibrated 0.903, halved 0.656, rms z 1.17; spread over deciles 0.126, over rungs 0.111; median sigma/rho 0.0049, median |e|/rho 0.0033
+            M1+Q: m_px 0.002, a 0.0029; -logL -10.6970; calibrated 0.909, halved 0.666, rms z 1.12; spread over deciles 0.121, over rungs 0.105; median sigma/rho 0.0050, median |e|/rho 0.0033
+              M2: c 0.0075, a 0.0002; -logL -10.7692; calibrated 0.952, halved 0.737, rms z 0.96; spread over deciles 0.044, over rungs 0.047; median sigma/rho 0.0064, median |e|/rho 0.0033
+            M2+Q: c 0.0067, a 0.0002; -logL -10.7840; calibrated 0.962, halved 0.753, rms z 0.91; spread over deciles 0.036, over rungs 0.029; median sigma/rho 0.0066, median |e|/rho 0.0033
+-- the fit of room f_hi 30 applied, frozen, to room f_hi 3:
+              M0: t 0.0037; -logL -11.3822; calibrated 0.939, halved 0.746, rms z 0.97; spread over deciles 0.130, over rungs 0.115; median sigma/rho 0.0040, median |e|/rho 0.0023
+            M0+Q: t 0.0030; -logL -11.4471; calibrated 0.927, halved 0.703, rms z 1.05; spread over deciles 0.121, over rungs 0.073; median sigma/rho 0.0035, median |e|/rho 0.0023
+              M1: m_px 0.026, a 0.0027; -logL -11.3845; calibrated 0.921, halved 0.692, rms z 1.09; spread over deciles 0.113, over rungs 0.061; median sigma/rho 0.0033, median |e|/rho 0.0023
+            M1+Q: m_px 0.017, a 0.0026; -logL -11.4310; calibrated 0.919, halved 0.673, rms z 1.11; spread over deciles 0.113, over rungs 0.064; median sigma/rho 0.0032, median |e|/rho 0.0023
+              M2: c 0.0063, a 0.0000; -logL -11.5165; calibrated 0.933, halved 0.686, rms z 1.07; spread over deciles 0.043, over rungs 0.022; median sigma/rho 0.0035, median |e|/rho 0.0023
+            M2+Q: c 0.0046, a 0.0000; -logL -11.5167; calibrated 0.920, halved 0.655, rms z 1.14; spread over deciles 0.051, over rungs 0.047; median sigma/rho 0.0033, median |e|/rho 0.0023
+== 207.1 s; deep-motion c5c204e (deep/, motion/ clean: True)
