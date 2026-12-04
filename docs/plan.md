@@ -378,6 +378,14 @@ Later decisions, numbered P-D1, P-D2, …:
     - **If none works:** the tail is intrinsic to the measurement, and the halved bar comes back to Luiz with a
       replacement declared before the fresh path's data.
   - **Why a flag:** errors first, coverage second (P-D4), and T1b's 99.5 % gate needs the tail handled anyway.
+  - **Cost:** the tail diagnostic may run up to 30 min on the workstation (Luiz, 2026-12-04, in Chat).
+  - **The chained flow is closed as a finding** (Luiz, 2026-12-04, in Chat; Chat sandbox, `29a74e3`,
+    `docs/runs/dm-issue-41/chained-flow/`). MF1 was run at 30 positions along the path, each converted to the
+    reference's ρ and fused.
+    - **The noise averages down:** as 1/√N with disjoint looks.
+    - **MF1's systematic part does not:** it is flat in N (0.45–0.64 % median), and the far-surface bias stays too.
+    - **So the chain ends at MF1's floor,** 1.5–2.7 times T0's error on the same features, the sheen room included.
+    - It is not pursued as an estimator, nor as a second measurement beside the tracker. No Classroom run.
 
 ## The plan
 
