@@ -1,0 +1,207 @@
+2026-12-04T19:47:06-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/sigma_tail.py --r3 --workers 12 --out docs/runs/dm-issue-41/sigma-model/sigma_tail_r3.txt (at 32121c5; tree 0 changed files)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+== R3 straight: T0 and the observables 52 s; reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [149602, 149602], 'calibrated_1.5%': [0.9357963128835176, 0.9357963128835176]}
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:322: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:323: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+== R3 turn: T0 and the observables 53 s; reproduces docs/runs/dm-issue-41/stage16_T0.json: True {'tracked': [178529, 178529], 'calibrated_1.5%': [0.8774820897445234, 0.8774820897445234]}
+-- M2+Q on all 328,131 tracked features: removed 0.0%; c 0.0598, a 0.0000; pooled 0.955/0.815 (|z|>3 1.73%); straight 0.972/0.866; turn 0.941/0.773; spread 0.022/0.060; no
+-- the tail (|z| > 3): 5,666 features, 1.73% of the tracked
+   path: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+              straight: 45.6%, 33.9%, 1.28%
+                  turn: 54.4%, 66.1%, 2.10%
+   surface: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+             the beams: 23.0%, 24.3%, 1.82%
+             the floor: 47.0%, 44.3%, 1.63%
+              the rest: 30.0%, 31.5%, 1.81%
+   true depth edge: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+           within 2 px: 4.7%, 43.9%, 16.23%
+         within 3-4 px: 13.8%, 11.3%, 1.42%
+      none within 4 px: 81.5%, 44.7%, 0.95%
+   window visible (smallest share): bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+                 < 0.8: 2.7%, 27.7%, 17.45%
+                 0.8-1: 9.0%, 18.2%, 3.51%
+            1 (always): 88.3%, 54.1%, 1.06%
+   last rung: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+                  4 cm: 3.1%, 9.4%, 5.20%
+                  8 cm: 5.6%, 9.6%, 2.95%
+                 16 cm: 11.1%, 14.1%, 2.20%
+                 32 cm: 21.4%, 28.7%, 2.32%
+                 64 cm: 58.8%, 38.2%, 1.12%
+   grad: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+               0-0.005: 23.7%, 5.8%, 0.42%
+            0.005-0.01: 30.0%, 13.1%, 0.75%
+             0.01-0.02: 28.2%, 30.6%, 1.88%
+             0.02-0.03: 10.1%, 18.0%, 3.09%
+             0.03-0.05: 6.2%, 20.8%, 5.79%
+              0.05-inf: 1.9%, 11.8%, 10.80%
+   q_max: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+                 0-0.8: 47.4%, 26.1%, 0.95%
+                 0.8-1: 20.0%, 23.6%, 2.04%
+                 1-1.1: 8.5%, 12.3%, 2.48%
+               1.1-1.2: 7.4%, 11.0%, 2.56%
+               1.2-1.3: 6.4%, 9.4%, 2.52%
+               1.3-1.6: 10.3%, 17.6%, 2.95%
+   jump: bin, share of tracked, share of the tail, tail rate (all: 1.73%)
+                0-0.02: 1.8%, 0.5%, 0.53%
+             0.02-0.05: 17.9%, 1.7%, 0.16%
+              0.05-0.1: 41.9%, 15.2%, 0.63%
+               0.1-0.2: 30.5%, 46.9%, 2.65%
+               0.2-inf: 7.9%, 35.7%, 7.81%
+-- the flags (M2+Q refitted on what each keeps; works: removes <= 20%, pooled >= 93% / <= 77%, each path >= 93% / < 80%):
+                          grad > 0.05: tail removed 11.8%; removed 1.9%; c 0.0562, a 0.0000; pooled 0.956/0.814 (|z|>3 1.65%); straight 0.974/0.866; turn 0.941/0.771; spread 0.008/0.057; no
+                          grad > 0.03: tail removed 32.5%; removed 8.1%; c 0.0487, a 0.0029; pooled 0.957/0.812 (|z|>3 1.52%); straight 0.977/0.865; turn 0.941/0.766; spread 0.018/0.058; no
+                          grad > 0.02: tail removed 50.5%; removed 18.2%; c 0.0409, a 0.0050; pooled 0.959/0.810 (|z|>3 1.38%); straight 0.978/0.862; turn 0.942/0.763; spread 0.023/0.056; no
+                         grad > 0.015: tail removed 65.4%; removed 28.4%; c 0.0372, a 0.0047; pooled 0.960/0.807 (|z|>3 1.25%); straight 0.979/0.858; turn 0.944/0.760; spread 0.021/0.061; no
+                          grad > 0.01: tail removed 81.2%; removed 46.3%; c 0.0343, a 0.0032; pooled 0.961/0.802 (|z|>3 1.09%); straight 0.978/0.851; turn 0.944/0.754; spread 0.031/0.060; no
+                          q_max > 1.3: tail removed 17.6%; removed 10.3%; c 0.0564, a 0.0000; pooled 0.956/0.816 (|z|>3 1.68%); straight 0.972/0.865; turn 0.942/0.774; spread 0.018/0.054; no
+                          q_max > 1.2: tail removed 27.0%; removed 16.7%; c 0.0540, a 0.0000; pooled 0.957/0.816 (|z|>3 1.67%); straight 0.973/0.864; turn 0.943/0.774; spread 0.016/0.052; no
+                          q_max > 1.1: tail removed 38.0%; removed 24.1%; c 0.0507, a 0.0000; pooled 0.957/0.815 (|z|>3 1.64%); straight 0.972/0.862; turn 0.943/0.773; spread 0.016/0.048; no
+                            q_max > 1: tail removed 50.2%; removed 32.7%; c 0.0463, a 0.0000; pooled 0.957/0.813 (|z|>3 1.60%); straight 0.972/0.859; turn 0.944/0.770; spread 0.015/0.045; no
+                         last_cm <= 4: tail removed 9.4%; removed 3.1%; c 0.0570, a 0.0000; pooled 0.954/0.812 (|z|>3 1.70%); straight 0.973/0.864; turn 0.939/0.768; spread 0.019/0.034; no
+                         last_cm <= 8: tail removed 19.0%; removed 8.8%; c 0.0538, a 0.0000; pooled 0.953/0.807 (|z|>3 1.72%); straight 0.972/0.859; turn 0.936/0.763; spread 0.022/0.036; no
+                        last_cm <= 16: tail removed 33.1%; removed 19.8%; c 0.0486, a 0.0000; pooled 0.951/0.801 (|z|>3 1.79%); straight 0.972/0.850; turn 0.933/0.758; spread 0.012/0.038; no
+                           jump > 0.2: tail removed 35.7%; removed 7.9%; c 0.0458, a 0.0030; pooled 0.955/0.804 (|z|>3 1.54%); straight 0.973/0.855; turn 0.939/0.760; spread 0.014/0.049; no
+                           jump > 0.1: tail removed 82.6%; removed 38.4%; c 0.0205, a 0.0065; pooled 0.954/0.782 (|z|>3 1.27%); straight 0.973/0.834; turn 0.936/0.735; spread 0.024/0.031; no
+                          jump > 0.05: tail removed 97.8%; removed 80.3%; c 0.0103, a 0.0056; pooled 0.947/0.760 (|z|>3 1.20%); straight 0.966/0.803; turn 0.925/0.711; spread 0.034/0.017; no
+           grad > 0.03 or grad > 0.02: tail removed 50.5%; removed 18.2%; c 0.0409, a 0.0050; pooled 0.959/0.810 (|z|>3 1.38%); straight 0.978/0.862; turn 0.942/0.763; spread 0.023/0.056; no
+           grad > 0.03 or q_max > 1.2: tail removed 50.1%; removed 22.2%; c 0.0442, a 0.0031; pooled 0.959/0.811 (|z|>3 1.44%); straight 0.977/0.861; turn 0.943/0.766; spread 0.017/0.051; no
+          grad > 0.03 or last_cm <= 4: tail removed 39.3%; removed 10.2%; c 0.0450, a 0.0045; pooled 0.957/0.808 (|z|>3 1.47%); straight 0.978/0.862; turn 0.939/0.761; spread 0.018/0.031; no
+          grad > 0.03 or last_cm <= 8: tail removed 45.4%; removed 14.4%; c 0.0405, a 0.0055; pooled 0.955/0.801 (|z|>3 1.49%); straight 0.976/0.854; turn 0.937/0.755; spread 0.020/0.033; no
+            grad > 0.03 or jump > 0.1: tail removed 84.4%; removed 39.8%; c 0.0183, a 0.0071; pooled 0.954/0.780 (|z|>3 1.25%); straight 0.974/0.833; turn 0.935/0.732; spread 0.033/0.022; no
+           grad > 0.02 or q_max > 1.2: tail removed 63.5%; removed 30.0%; c 0.0370, a 0.0050; pooled 0.960/0.808 (|z|>3 1.31%); straight 0.978/0.858; turn 0.944/0.762; spread 0.021/0.048; no
+          grad > 0.02 or last_cm <= 4: tail removed 55.1%; removed 19.5%; c 0.0377, a 0.0060; pooled 0.959/0.806 (|z|>3 1.34%); straight 0.979/0.859; turn 0.941/0.759; spread 0.026/0.028; no
+          grad > 0.02 or last_cm <= 8: tail removed 59.7%; removed 22.7%; c 0.0328, a 0.0070; pooled 0.956/0.797 (|z|>3 1.37%); straight 0.977/0.850; turn 0.938/0.750; spread 0.027/0.029; no
+            grad > 0.02 or jump > 0.1: tail removed 87.2%; removed 43.3%; c 0.0156, a 0.0076; pooled 0.954/0.778 (|z|>3 1.18%); straight 0.974/0.831; turn 0.935/0.729; spread 0.036/0.022; no
+          q_max > 1.2 or last_cm <= 4: tail removed 33.8%; removed 19.3%; c 0.0518, a 0.0000; pooled 0.956/0.813 (|z|>3 1.64%); straight 0.973/0.862; turn 0.941/0.770; spread 0.016/0.037; no
+          q_max > 1.2 or last_cm <= 8: tail removed 40.6%; removed 23.8%; c 0.0485, a 0.0000; pooled 0.955/0.807 (|z|>3 1.67%); straight 0.972/0.855; turn 0.939/0.764; spread 0.019/0.038; no
+            q_max > 1.2 or jump > 0.1: tail removed 87.7%; removed 46.7%; c 0.0179, a 0.0064; pooled 0.953/0.776 (|z|>3 1.19%); straight 0.973/0.828; turn 0.935/0.727; spread 0.029/0.024; no
+         last_cm <= 4 or last_cm <= 8: tail removed 19.0%; removed 8.8%; c 0.0538, a 0.0000; pooled 0.953/0.807 (|z|>3 1.72%); straight 0.972/0.859; turn 0.936/0.763; spread 0.022/0.036; no
+           last_cm <= 4 or jump > 0.1: tail removed 84.9%; removed 39.5%; c 0.0180, a 0.0071; pooled 0.952/0.776 (|z|>3 1.26%); straight 0.973/0.829; turn 0.934/0.729; spread 0.027/0.024; no
+           last_cm <= 8 or jump > 0.1: tail removed 85.5%; removed 41.6%; c 0.0171, a 0.0073; pooled 0.951/0.773 (|z|>3 1.30%); straight 0.973/0.827; turn 0.932/0.726; spread 0.027/0.025; no
+-- the truth's removals (explanatory upper bounds, never selectable):
+          true depth edge within 2 px: tail removed 43.9%; removed 4.7%; c 0.0405, a 0.0032; pooled 0.951/0.786 (|z|>3 1.55%); straight 0.975/0.845; turn 0.930/0.737; spread 0.015/0.036; no
+          true depth edge within 4 px: tail removed 55.3%; removed 18.5%; c 0.0356, a 0.0044; pooled 0.949/0.782 (|z|>3 1.61%); straight 0.980/0.858; turn 0.925/0.724; spread 0.016/0.038; no
+            window not always visible: tail removed 45.9%; removed 11.7%; c 0.0422, a 0.0000; pooled 0.952/0.795 (|z|>3 1.56%); straight 0.978/0.855; turn 0.931/0.745; spread 0.014/0.035; no
+   edge within 4 px or not always visible: tail removed 56.7%; removed 22.4%; c 0.0365, a 0.0034; pooled 0.949/0.787 (|z|>3 1.63%); straight 0.981/0.864; turn 0.924/0.728; spread 0.017/0.038; no
+             the turn's floor (gloss): tail removed 35.0%; removed 26.8%; c 0.0518, a 0.0000; pooled 0.960/0.832 (|z|>3 1.70%); straight 0.968/0.850; turn 0.948/0.801; spread 0.044/0.089; no
+   edge within 4 px or not always visible or the turn's floor: tail removed 90.8%; removed 48.2%; c 0.0150, a 0.0034; pooled 0.949/0.754 (|z|>3 1.22%); straight 0.954/0.772; turn 0.941/0.721; spread 0.018/0.027; no
+== selected: None: no flag works with a control that fails: the tail is not separable by these observables; the halved bar comes back to Luiz (P-D19)
+== M2+Q's fit equals docs/runs/dm-issue-41/sigma-model/sigma_model_r3.json's: True ({'c': 0.059765624999999996, 'a': 0.0} / {'c': 0.059765624999999996, 'a': 0.0})
+== 226.4 s; deep-motion 32121c5 (deep/, motion/ clean: True)
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-41/sigma_tail.py --r3 --workers 12 --out docs/runs/dm-issue-41/sigma-model/sigma_tail_r3.txt"
+	User time (seconds): 2931.84
+	System time (seconds): 15.33
+	Percent of CPU this job got: 1296%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:47.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2370972
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 7982674
+	Voluntary context switches: 4754
+	Involuntary context switches: 234168
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 91872
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-04T19:50:53-03:00 exit 0
