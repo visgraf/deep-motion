@@ -1,0 +1,85 @@
+{
+ "script": "docs/runs/dm-issue-43/mf3d_pairs.py",
+ "mode": "dry",
+ "constants": {
+  "h_win": 4,
+  "shift": 16
+ },
+ "paths": {
+  "dry": {
+   "pixels": {
+    "n": 0
+   },
+   "distinct pairs": {
+    "n": 0
+   },
+   "pixels within 4 px of a true edge": {
+    "n": 0
+   },
+   "pixels more than 4 px from one": {
+    "n": 0
+   },
+   "false edges by sector": {
+    "15-60": {
+     "pixels": 0,
+     "false_share": null
+    },
+    "60-120": {
+     "pixels": 0,
+     "false_share": null
+    },
+    "120-165": {
+     "pixels": 0,
+     "false_share": null
+    }
+   },
+   "false edges by elevation": {
+    "below -20 deg": {
+     "pixels": 0,
+     "false_share": null
+    },
+    "-20 to 20 deg": {
+     "pixels": 0,
+     "false_share": null
+    },
+    "above 20 deg": {
+     "pixels": 0,
+     "false_share": null
+    }
+   },
+   "separation_px": {
+    "median": null,
+    "p90": null
+   },
+   "control_fails": null
+  }
+ },
+ "checks": [
+  {
+   "check": "join (dry)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "pair (dry): at every detected pixel, n holds the window's largest rho^ - 2 sigma^ and f its smallest rho^ + 2 sigma^",
+   "ok": true,
+   "control": "n and f swapped must fail",
+   "control_fails": null
+  },
+  {
+   "check": "far member's control (dry)",
+   "ok": true,
+   "control": "with the far member's truth 16 columns away, the shares of true pairs and of both right fall",
+   "control_fails": null
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "c162abdaf9187db0300cbd7ab4b89a3b176a5c78",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 28.8
+}

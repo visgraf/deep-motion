@@ -1,0 +1,36 @@
+2026-12-05T14:07:43-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-43/mf3d_baseline.py --workers 12 --out docs/runs/dm-issue-43/mf3d_baseline_r3.txt (at 8c5b218; tree 0 changed files; mf3d_baseline.py not yet committed)
+== straight (77 s): PASS repro of mf3d_r3's support counts (MF1's jumps); control (near side within 3 px): differs, as it must
+   support at any pixel of the ray set (2,351,136 pixels): near-side within 2 px 29 %; far-side 5-12 px away 72.8 %; both 22 %
+   support more than 6 px from any sharp edge (1,430,596 pixels): near-side 27 %; far-side 56.7 %; both 17 %
+   chance precision (ray-set pixels within 2 / 4 / 6 px of a sharp edge): 23.8 / 32.5 / 39.2 %
+   tracked features the far test calls far, by distance to a sharp edge: 0-2 px 82 % of 255,591; 3-6 px 74 % of 138,740; 7-12 px 59 % of 131,921; > 12 px 38 % of 237,529
+== turn (78 s): PASS repro of mf3d_r3's support counts (MF1's jumps); control (near side within 3 px): differs, as it must
+   support at any pixel of the ray set (2,351,136 pixels): near-side within 2 px 33 %; far-side 5-12 px away 67.0 %; both 23 %
+   support more than 6 px from any sharp edge (1,788,925 pixels): near-side 34 %; far-side 57.3 %; both 20 %
+   chance precision (ray-set pixels within 2 / 4 / 6 px of a sharp edge): 13.4 / 19.0 / 23.9 %
+   tracked features the far test calls far, by distance to a sharp edge: 0-2 px 83 % of 156,742; 3-6 px 80 % of 108,648; 7-12 px 65 % of 118,121; > 12 px 39 % of 429,770
+== 154.9 s; deep-motion 8c5b218
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-43/mf3d_baseline.py --workers 12 --out docs/runs/dm-issue-43/mf3d_baseline_r3.txt"
+	User time (seconds): 2739.80
+	System time (seconds): 19.51
+	Percent of CPU this job got: 1769%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:35.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2242244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9581862
+	Voluntary context switches: 919
+	Involuntary context switches: 395535
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T14:10:19-03:00 exit 0

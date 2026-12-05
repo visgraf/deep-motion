@@ -1,0 +1,633 @@
+{
+ "script": "docs/runs/dm-issue-43/mf3c_r3.py",
+ "mode": "dry",
+ "constants": {
+  "zones": [
+   2,
+   3,
+   4,
+   6,
+   12
+  ],
+  "p_t": 0.2,
+  "own_support": 0.04,
+  "span": 0.5,
+  "draws": 20
+ },
+ "paths": {
+  "dry": {
+   "sets": {
+    "T1": {
+     "MF1b": {
+      "cells": 2,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        1,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        1,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 1862
+     },
+     "MF1c": {
+      "cells": 3,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        1,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 1946
+     },
+     "zone 2 px": {
+      "cells": 5,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        5,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2231
+     },
+     "no zone": {
+      "cells": 5,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        5,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2312
+     },
+     "C2 (the candidate)": {
+      "cells": 5,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        5,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2208
+     },
+     "C3": {
+      "cells": 5,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        5,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2184
+     },
+     "C4": {
+      "cells": 4,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        4,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        1,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2151
+     },
+     "C6": {
+      "cells": 3,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        1,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2095
+     },
+     "C2 + P": {
+      "cells": 5,
+      "right": 1.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        1.0,
+        5,
+        "not evaluated"
+       ],
+       "15-60": [
+        1.0,
+        2,
+        "not evaluated"
+       ],
+       "60-120": [
+        1.0,
+        3,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "features": 2159
+     },
+     "control: random (from the zone-2 set)": {
+      "draws": 20,
+      "passing": 0,
+      "right_mean": 1.0,
+      "right_max": 1.0,
+      "each": [
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 3,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 5,
+        "right": 1.0,
+        "gate": "not evaluated"
+       }
+      ],
+      "applies": true,
+      "fails": false
+     },
+     "control: moved 20 %": {
+      "cells": 1,
+      "right": 0.0,
+      "gate": "not evaluated",
+      "sectors": {
+       "overall": [
+        0.0,
+        1,
+        "not evaluated"
+       ],
+       "15-60": [
+        null,
+        0,
+        "not evaluated"
+       ],
+       "60-120": [
+        0.0,
+        1,
+        "not evaluated"
+       ],
+       "120-165": [
+        null,
+        0,
+        "not evaluated"
+       ]
+      },
+      "fails": null
+     }
+    },
+    "track-confirmed": {
+     "MF1b": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 200
+     },
+     "MF1c": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 208
+     },
+     "zone 2 px": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 245
+     },
+     "no zone": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 263
+     },
+     "C2 (the candidate)": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 242
+     },
+     "C3": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 238
+     },
+     "C4": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 234
+     },
+     "C6": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 225
+     },
+     "C2 + P": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "features": 236
+     },
+     "control: random (from the zone-2 set)": {
+      "draws": 20,
+      "passing": 0,
+      "right_mean": null,
+      "right_max": null,
+      "each": [
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       },
+       {
+        "cells": 0,
+        "right": null,
+        "gate": "not evaluated"
+       }
+      ],
+      "applies": true,
+      "fails": false
+     },
+     "control: moved 20 %": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "fails": null
+     }
+    }
+   },
+   "features": {
+    "5-12 px, near side": {
+     "tracked": 20,
+     "within_10pc": 1.0,
+     "C2_keeps": 0.85,
+     "within_10pc_kept": null,
+     "MF1c_keeps": 0.6
+    },
+    "> 12 px, near side": {
+     "tracked": 1817,
+     "within_10pc": 0.9977985690698954,
+     "C2_keeps": 0.969179966978536,
+     "within_10pc_kept": 0.9994321408290744,
+     "MF1c_keeps": 0.872317006053935
+    },
+    "> 12 px, far side": {
+     "tracked": 467,
+     "within_10pc": 1.0,
+     "C2_keeps": 0.9036402569593148,
+     "within_10pc_kept": 1.0,
+     "MF1c_keeps": 0.7366167023554604
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "join (dry): MF3a's arrays and the recomputed features agree (reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 3000,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "zones (dry): the recomputed 2, 6 and 12 px zones equal MF3a's rings",
+   "ok": true,
+   "control": "the rings shifted by one feature must not agree",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "b590dde5e1a74c1b1c6e860b1f4936efd500ae93",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 26.4
+}
