@@ -1,0 +1,11 @@
+== straight (77 s): PASS repro of mf3d_r3's support counts (MF1's jumps); control (near side within 3 px): differs, as it must
+   support at any pixel of the ray set (2,351,136 pixels): near-side within 2 px 29 %; far-side 5-12 px away 72.8 %; both 22 %
+   support more than 6 px from any sharp edge (1,430,596 pixels): near-side 27 %; far-side 56.7 %; both 17 %
+   chance precision (ray-set pixels within 2 / 4 / 6 px of a sharp edge): 23.8 / 32.5 / 39.2 %
+   tracked features the far test calls far, by distance to a sharp edge: 0-2 px 82 % of 255,591; 3-6 px 74 % of 138,740; 7-12 px 59 % of 131,921; > 12 px 38 % of 237,529
+== turn (78 s): PASS repro of mf3d_r3's support counts (MF1's jumps); control (near side within 3 px): differs, as it must
+   support at any pixel of the ray set (2,351,136 pixels): near-side within 2 px 33 %; far-side 5-12 px away 67.0 %; both 23 %
+   support more than 6 px from any sharp edge (1,788,925 pixels): near-side 34 %; far-side 57.3 %; both 20 %
+   chance precision (ray-set pixels within 2 / 4 / 6 px of a sharp edge): 13.4 / 19.0 / 23.9 %
+   tracked features the far test calls far, by distance to a sharp edge: 0-2 px 83 % of 156,742; 3-6 px 80 % of 108,648; 7-12 px 65 % of 118,121; > 12 px 39 % of 429,770
+== 154.9 s; deep-motion 8c5b218
