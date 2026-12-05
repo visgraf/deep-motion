@@ -635,6 +635,39 @@ Later decisions, numbered P-D1, P-D2, …:
     edges lie (by sector and elevation).
   - **Control:** the far member's truth taken 16 columns away.
   - **Then:** MF3d's rule and its thresholds come to Luiz, declared before a new fresh path (P-D21).
+  - **The outcome** (Code, `f876752`, `mf3d_pairs_r3.txt`; R3, development): **the window's two extremes do not give
+    a ranged edge.**
+    - Only 39–40 % of the detected pixels' pairs straddle a true edge; with the far member's truth 16 columns away it
+      is 36 %.
+    - The near member is right for 39 %, and both ranges are right on a true pair for 17–24 %.
+    - **Why** (Code's reading): the most confidently near feature in a window is usually a far-side pixel that has
+      taken the near surface's depth. The selection picks fattening.
+- **P-D32** (Luiz, 2026-12-05, in Chat: "Yes, close MF3 and set up MF4. In hindsight, it was a rigorous
+  comprehensively investigation with some valuable lessons learned."; #43). **MF3 is closed; MF4 follows.**
+  - **MF3's result:** MF1c (P-D27), the 6 px zone and own support, validated on `turn90_right` and merged (#44). The
+    model holds twice MF1b's cells at 99.8 % right.
+  - **MF3's finding: the edge band is a limit of windowed matching at this resolution.** Within about 4 px of an
+    occluding edge, every estimate mixes the two surfaces: MF1's 5×5 window, MF2's template and the 1.5 px blur all
+    straddle it. On R3 the errors sit there, read about 6 % too near (`edge_classes_r3.txt`). Everything that worked
+    avoids the band; everything that tried to read inside it failed:
+    - free space in a voxel memory (P-D23);
+    - window weights, splits and centroids (`window_screen_walls.txt`);
+    - pixel-scale support (P-D28);
+    - a 2 px zone (C2, P-D29);
+    - each edge's own jump pair (P-D31).
+  - **What MF3 leaves:**
+    - **Depth edges can be located coarsely:** T1's jumps put 65–80 % of their pixels within 4 px of a true edge, and
+      recall 84–86 % of the contours (`mf3d_r3.txt`). They cannot be ranged from the band's own features.
+    - **Occlusion prediction was not pursued:** the error starts in the reference window, before any rung.
+    - **Still open:** the off-edge misses (P-D24's item; the turn's floor) and C6 (P-D27's coverage variant).
+  - **Lessons:**
+    - **Near edges, the sandbox shows mechanisms but cannot rank rules.** Two candidates that looked good there failed on
+      R3: the step-edge room's jumps, then C2. A screen goes to R3's arrays as soon as it has a candidate.
+    - **A measure is tested on a baseline away from what it measures before it is read.** The far-side test held on
+      slopes too (`mf3d_baseline_r3.txt`).
+    - **A selection rule is checked for what it favours.** The most confident near feature was the fattened one.
+    - **The runs were cheap, and Chat moved faster than its designs deserved.**
+  - **Next:** MF4, the demo on the L-tour with MF1c and MF2.
 
 ## The plan
 
@@ -1789,3 +1822,22 @@ last digit.
 - **What it does not do:** range the edge band itself. The 6 px zone still removes it (MF3c, MF3d).
 - **Its contribution shows in the share right everywhere,** and in the gate where the 6 px zone fails by more than
   thinning can make up.
+
+### MF3: depth edges (#43), closed (P-D32)
+
+**The result:** MF1c, above. On `turn90_right`, the model holds 1.96 times MF1b's cells at 99.84 % right, and it is
+merged (#44).
+
+**The finding:** within about 4 px of an occluding edge, windowed matching at this resolution mixes the two surfaces,
+and no test, weighting or pairing tried on #43 unmixes them. The band is refused more precisely than before, not read.
+
+| step | what it tested | outcome |
+|---|---|---|
+| MF3a, `edge_classes.py` | the zone's cost; where R3's misses lie | at sharp edges, ~6 % too near |
+| P-D23, `voxel_memory.py` | free space from time-stamped rays | removes 0–160 cells, mostly right ones |
+| sandbox rooms, `window_screen.py` | window weights, splits, centroid, own support | own support helps most |
+| P-D25–P-D27, MF1c | the 6 px zone and own support | **validated: twice MF1b's cells** |
+| P-D28, `side_screen.py` | the edge's side at pixel scale | does not split the band |
+| P-D29, `mf3c_r3.py` | own support with a 2 px zone (C2) | fails S2's gate on R3 |
+| P-D30, `mf3d_r3.py` | where T1's jumps put the edges | 65–80 % within 4 px; recall 84–86 % |
+| P-D31, `mf3d_pairs.py` | each edge's two ranges from its jump pair | 17–24 % ranged right |
