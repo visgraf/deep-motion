@@ -604,6 +604,22 @@ Later decisions, numbered P-D1, P-D2, …:
     - **Checks:** the join, the zones against MF3a's rings, and MF1c reproducing `own_support_r3.json`.
   - **Candidate for MF3c if,** on both paths, T1 and track-confirmed, C2 passes S2's gate with more cells than MF1c,
     and the random control fails where it applies. It would then be validated on a new fresh path (P-D21).
+  - **The outcome** (Code, `ed195a6`, `mf3c_r3.txt`; R3, development): **C2 fails S2's gate in all four sets**
+    (straight T1 99.10 %; the turn's 120–165° sector 99.21 and 99.43 %). It keeps 1.9 times MF1c's cells and beats
+    every random draw.
+    - **Why:** on R3, a 2 px zone around the flow's jumps does not cover the far side of the sharp edges. Own support
+      keeps 28–30 % of the far side's 0–1 px features, about half of them wrong. Zones of 3 and 4 px fail too; 6 px
+      (C6) is the narrowest that passes on both paths.
+    - **The sandbox misled:** its jumps sat close to the true edges, and R3's do not. Near edges, the sandbox shows
+      mechanisms but cannot rank rules; R3's arrays can, in minutes, and a screen goes to them as soon as it has a
+      candidate.
+- **P-D30** (Luiz, 2026-12-05, in Chat: "Let's go with option (1)"; #43). **MF3c (a) is closed as tested; MF1c stays
+  as it is; MF3 goes on to MF3d, depth edges as an output.**
+  - **Not taken:** C6 as MF1d (about 13 % more cells, for a new fresh path), and the off-edge misses first.
+  - **First step, as MF3a was for the zone:** `docs/runs/dm-issue-43/mf3d_r3.py`, a measurement on R3 of where the
+    flow's jumps (on MF1's seeds and on T1's estimates) put the depth edges against the true occluding contours:
+    precision and recall at 2, 4 and 6 px, and whether each recalled edge has a near-side and a far-side feature to
+    range it from.
 
 ## The plan
 

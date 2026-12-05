@@ -1,0 +1,8 @@
+== dry (18 s): PASS join; control (shifted by one): disagrees, as it must
+   PASS jump test (dry): on MF1's estimates it reproduces MF1b's map; control (5 x 5): differs, as it must
+   dry: true occluding-contour pixels 292 (sharp edge pixels 596) over 2 references
+      way: detected; band; precision at 2 / 4 / 6 px; recall at 2 / 4 / 6 px; shifted precision at 4 px; recalled at 4 px with a near-side feature within 2 px / a far-side one 5-12 px away / both
+          MF1's jumps: 3,995; 13.68; 0.9 / 1.4 / 2.3 %; 11.0 / 21.2 / 33.2 %; 0.6 % (below, as it must); 0 / 56 / 0 %
+       T1's jumps 9x9: 0; 0.00; 0.0 / 0.0 / 0.0 %; 0.0 / 0.0 / 0.0 %; 0.0 % (not applicable); 0 / 0 / 0 %
+       T1's jumps 5x5: 0; 0.00; 0.0 / 0.0 / 0.0 %; 0.0 / 0.0 / 0.0 %; 0.0 % (not applicable); 0 / 0 / 0 %
+== 24.3 s; deep-motion ed195a6 (deep/, motion/ clean: True)
