@@ -538,6 +538,31 @@ Later decisions, numbered P-D1, P-D2, …:
     - **Controls:** as many features removed at random (20 draws); the points moved 20 %.
     - **Candidate for MF3b if,** on both paths, it passes S2's gate where no zone and 6 px fail, with more cells than
       12 px, and beats every random draw.
+  - **The outcome** (Code, `491238b`, `own_support_r3.txt`; R3, development): **zone 6 px + S meets the rule on both
+    paths.**
+    - It passes S2's gate in all four sets (99.79–99.89 %), where the 6 px zone alone fails (straight T1; the turn's
+      T1 and track-confirmed).
+    - It keeps 1.8–2.6 times the 12 px zone's cells, and beats every random draw.
+    - **S alone fails everywhere.** At 0–1 px on the far side, the nearer surface's texture lies in the feature's own
+      3×3 (median support 0.087–0.090), so S keeps those features. The zone removes the edge band; S cleans 2–4 px
+      beyond it.
+    - **Costs:** S refuses 23–30 % of the features ≥ 5 px from an edge, 91–97 % of them right. The margin over chance
+      is thin on track-confirmed (0.045 and 0.058 points), and the draws' gates were not recorded.
+    - **NaN support** (features near no-hit pixels; Code's `own_support_nan.py`, `7592af2`): refused, as tested.
+- **P-D26** (Luiz, 2026-12-05, in Chat: "Yes, go ahead."; #43). **Zone 6 px + S is frozen as MF1c and validated on the
+  fresh path.**
+  - **The rule:** `mflow.SETTINGS_C`. MF1b with its zone grown 6 px from the same jumps, and own support ≥ 0.04 (0.7 px,
+    3×3 over 9×9), a feature whose 9×9 holds a no-image pixel refused. Built and checked in the sandbox
+    (`docs/runs/dm-issue-43/mf1c/build_checks.md`): MF1b and stage 16 with it are unchanged, and MF1c's selection is
+    the composition tested on R3.
+  - **The run:** `stage16 --detector C` on the fresh path (`turn90_right`, validation) and R3 (development), MF2 as
+    merged (P-D19's σ̂ model). MF3's data on the fresh path has not been looked at.
+  - **What judges MF1c:** T1b (S2's gate on the fresh path's confirmed model) with its controls:
+    - mirrored poses and moved 20 %: the gate must not pass;
+    - random from the 6 px set (20 draws of as many seeds as the rule keeps): no draw may pass the gate, and every
+      draw's share right must stay below the rule's. This applies where the 6 px set alone fails the gate.
+  - **Reported, not judged:** T0a and T1a (MF2's checks; P-D20's T1a sector on the fresh path is not judged again); the
+    6 px set's model; S tested inside the 12 px zone only (the coverage variant); the cells against MF1b's run 2.
 
 ## The plan
 
