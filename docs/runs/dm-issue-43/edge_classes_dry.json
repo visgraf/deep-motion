@@ -1,0 +1,393 @@
+{
+ "script": "docs/runs/dm-issue-43/edge_classes.py",
+ "mode": "dry",
+ "paths": {
+  "dry": {
+   "join": {
+    "check": "MF3a's arrays and the recomputed features agree (dry: reference and true inverse range, feature by feature)",
+    "ok": true,
+    "features": 3000,
+    "control": "the arrays shifted by one feature must not agree",
+    "control_fails": true
+   },
+   "by_edge": {
+    "0-1 px": {
+     "jump <= 2 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    },
+    "2 px": {
+     "jump <= 2 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    },
+    "3-4 px": {
+     "jump <= 2 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 2,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 3,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 5,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    },
+    "5-12 px": {
+     "jump <= 2 px": {
+      "n": 3,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 2,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 3,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 15,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 23,
+      "within_10pc": 1.0,
+      "calibrated": 1.0,
+      "median_signed": 0.0010916019275002409
+     }
+    },
+    "> 12 px": {
+     "jump <= 2 px": {
+      "n": 78,
+      "within_10pc": 0.9615384615384616,
+      "calibrated": 0.9615384615384616,
+      "median_signed": -0.0001453568545096151
+     },
+     "jump 3-6 px": {
+      "n": 119,
+      "within_10pc": 1.0,
+      "calibrated": 1.0,
+      "median_signed": -0.0009105929898804987
+     },
+     "jump 7-12 px": {
+      "n": 243,
+      "within_10pc": 0.9958847736625515,
+      "calibrated": 1.0,
+      "median_signed": -0.0003860469411145484
+     },
+     "jump > 12 px": {
+      "n": 1844,
+      "within_10pc": 1.0,
+      "calibrated": 0.9989154013015185,
+      "median_signed": -0.0002211570011640407
+     },
+     "all": {
+      "n": 2284,
+      "within_10pc": 0.9982486865148862,
+      "calibrated": 0.9978108581436077,
+      "median_signed": -0.00025448695122537446
+     }
+    }
+   },
+   "by_graze": {
+    "< 60": {
+     "jump <= 2 px": {
+      "n": 78,
+      "within_10pc": 0.9615384615384616,
+      "calibrated": 0.9615384615384616,
+      "median_signed": -0.0001453568545096151
+     },
+     "jump 3-6 px": {
+      "n": 121,
+      "within_10pc": 1.0,
+      "calibrated": 1.0,
+      "median_signed": -0.0009837174461095888
+     },
+     "jump 7-12 px": {
+      "n": 244,
+      "within_10pc": 0.9959016393442623,
+      "calibrated": 1.0,
+      "median_signed": -0.000529330258025762
+     },
+     "jump > 12 px": {
+      "n": 1851,
+      "within_10pc": 1.0,
+      "calibrated": 0.9989195029713668,
+      "median_signed": -0.0002399697754094099
+     },
+     "all": {
+      "n": 2294,
+      "within_10pc": 0.998256320836966,
+      "calibrated": 0.9978204010462075,
+      "median_signed": -0.00028979507875182
+     }
+    },
+    "60-75": {
+     "jump <= 2 px": {
+      "n": 3,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 2,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 2,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 11,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 18,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    },
+    "75-85": {
+     "jump <= 2 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    },
+    "> 85": {
+     "jump <= 2 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    },
+    "unknown": {
+     "jump <= 2 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 3-6 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump 7-12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "jump > 12 px": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     },
+     "all": {
+      "n": 0,
+      "within_10pc": null,
+      "calibrated": null,
+      "median_signed": null
+     }
+    }
+   },
+   "misses": {
+    "jump <= 2 px": {
+     "at a sharp edge (<= 2 px)": 0.0,
+     "near one (3-4 px)": 0.0,
+     "grazing (> 75 deg, not within 4 px)": 0.0,
+     "neither": 1.0,
+     "misses": 3,
+     "tracked": 81
+    },
+    "jump 3-6 px": {
+     "at a sharp edge (<= 2 px)": 0.0,
+     "near one (3-4 px)": 0.0,
+     "grazing (> 75 deg, not within 4 px)": 0.0,
+     "neither": 0.0,
+     "misses": 0,
+     "tracked": 123
+    },
+    "jump 7-12 px": {
+     "at a sharp edge (<= 2 px)": 0.0,
+     "near one (3-4 px)": 0.0,
+     "grazing (> 75 deg, not within 4 px)": 0.0,
+     "neither": 1.0,
+     "misses": 1,
+     "tracked": 246
+    },
+    "jump > 12 px": {
+     "at a sharp edge (<= 2 px)": 0.0,
+     "near one (3-4 px)": 0.0,
+     "grazing (> 75 deg, not within 4 px)": 0.0,
+     "neither": 0.0,
+     "misses": 0,
+     "tracked": 1862
+    }
+   },
+   "coarse_le2": {
+    "tracked": 0
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "MF3a's arrays and the recomputed features agree (dry: reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 3000,
+   "control": "the arrays shifted by one feature must not agree",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "e59c408e7f06b034d4f55c8a3ee62cc9ac2fc44a",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 24.1
+}

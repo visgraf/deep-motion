@@ -1,0 +1,21 @@
+== dry: 3,000 features recomputed (18 s)
+   PASS MF3a's arrays and the recomputed features agree (dry: reference and true inverse range, feature by feature): 3,000 features; control (shifted by one): disagrees, as it must
+   T1 by the distance to the sharp edge x the flow jump ring: tracked n / within 10 % / calibrated / median signed (rows: jump <= 2 px, jump 3-6 px, jump 7-12 px, jump > 12 px; all)
+       0-1 px: 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/-
+         2 px: 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/-
+       3-4 px: 0/-/-/- | 2/-/-/- | 0/-/-/- | 3/-/-/- | 5/-/-/-
+      5-12 px: 3/-/-/- | 2/-/-/- | 3/-/-/- | 15/-/-/- | 23/1.00/1.00/+0.001
+      > 12 px: 78/0.96/0.96/-0.000 | 119/1.00/1.00/-0.001 | 243/1.00/1.00/-0.000 | 1,844/1.00/1.00/-0.000 | 2,284/1.00/1.00/-0.000
+   T1 by the grazing angle (deg) x the flow jump ring: tracked n / within 10 % / calibrated / median signed (rows: jump <= 2 px, jump 3-6 px, jump 7-12 px, jump > 12 px; all)
+         < 60: 78/0.96/0.96/-0.000 | 121/1.00/1.00/-0.001 | 244/1.00/1.00/-0.001 | 1,851/1.00/1.00/-0.000 | 2,294/1.00/1.00/-0.000
+        60-75: 3/-/-/- | 2/-/-/- | 2/-/-/- | 11/-/-/- | 18/-/-/-
+        75-85: 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/-
+         > 85: 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/-
+      unknown: 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/- | 0/-/-/-
+   T1's misses (not within 10 %) in each ring, split: at a sharp edge (<= 2 px), near one (3-4 px), grazing (> 75 deg, not within 4 px), neither
+   jump <= 2 px: 3 misses of 81 tracked: 0.0 %, 0.0 %, 0.0 %, 100.0 %
+    jump 3-6 px: 0 misses of 123 tracked: 0.0 %, 0.0 %, 0.0 %, 0.0 %
+   jump 7-12 px: 1 misses of 246 tracked: 0.0 %, 0.0 %, 0.0 %, 100.0 %
+   jump > 12 px: 0 misses of 1,862 tracked: 0.0 %, 0.0 %, 0.0 %, 0.0 %
+   MF3a's coarse 'true edge <= 2 px': no tracked feature
+== 24.1 s; deep-motion e59c408 (deep/, motion/ clean: True)
