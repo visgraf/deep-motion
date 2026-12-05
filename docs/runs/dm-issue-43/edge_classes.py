@@ -159,12 +159,16 @@ def analyse(name, A, C):
         out["misses"][RINGS[i]] = r
         say(f"   {RINGS[i]:>12}: {r['misses']:,} misses of {r['tracked']:,} tracked: " + ", ".join(
             f"{100 * r[k]:.1f} %" for k in parts))
-    coarse = A["tedge"] == 0
-    out["coarse_le2"] = {"tracked": int((coarse & t1ok).sum()),
-                         "share_sharp_edge_le2": float(np.mean(near_e[coarse & t1ok])),
-                         "share_sharp_edge_3_4": float(np.mean(mid_e[coarse & t1ok])),
-                         "share_grazing_gt75": float(np.mean((gz > 75)[coarse & t1ok])),
-                         "share_neither": float(np.mean(~(near_e | mid_e | (gz > 75))[coarse & t1ok]))}
+    coarse = (A["tedge"] == 0) & t1ok
+    if not coarse.any():
+        out["coarse_le2"] = {"tracked": 0}
+        say("   MF3a's coarse 'true edge <= 2 px': no tracked feature")
+        return out
+    out["coarse_le2"] = {"tracked": int(coarse.sum()),
+                         "share_sharp_edge_le2": float(np.mean(near_e[coarse])),
+                         "share_sharp_edge_3_4": float(np.mean(mid_e[coarse])),
+                         "share_grazing_gt75": float(np.mean((gz > 75)[coarse])),
+                         "share_neither": float(np.mean(~(near_e | mid_e | (gz > 75))[coarse]))}
     c2 = out["coarse_le2"]
     say(f"   MF3a's coarse 'true edge <= 2 px' ({c2['tracked']:,} tracked): sharp edge <= 2 px "
         f"{100 * c2['share_sharp_edge_le2']:.1f} %, 3-4 px {100 * c2['share_sharp_edge_3_4']:.1f} %, grazing > 75 deg "
