@@ -456,6 +456,25 @@ Later decisions, numbered P-D1, P-D2, …:
     One-sided windows should lift the first band toward the second. What the blur mixes needs more.
   - **Next (Chat sandbox):** a step-edge room, the profile reproduced there, and shifted windows tested (post hoc
     first). Then MF3b's rule comes to Luiz.
+- **P-D23** (Luiz, 2026-12-05, in Chat; #43). **Time-stamped rays and a voxel memory: MF3b's first candidate.**
+  - **Luiz's idea:** each matched pixel's ray, stamped with its time, ends in a scene voxel at its depth. The voxels
+    keep a memory of what reached them, and robust statistics over time tell the cases apart.
+  - **What it would add to S2's fusion:**
+    - **Free space.** A ray also says the voxels it crosses before its end were empty at its time. S2 already keeps
+      which references hit a 2 cm cell, and confirms a cell hit from ≥ 2 references ≥ 0.5 m apart. But it never uses
+      what a ray passes through. A fattened point beside a silhouette, or a floating outlier, is crossed by rays from
+      other times.
+    - **Agreement statistics** per voxel.
+    - **Occlusion over time** (for MF3c).
+  - **Why now:** Chat's sandbox (`edge_sandbox.txt`) found the flow's jumps to be MF1's local outliers rather than
+    depth edges. With no zone, MF3a's track-confirmed model holds about 2.4 times 6 px's cells, but only 97.1–98.9 % of
+    them right.
+  - **The test** (declared on #43 before its data): MF3a's no-zone T1 tracks on R3, in a voxel memory with each cell's
+    hits and free-space passes, under a rule declared beforehand. It is judged with S2's metric against the 12 px and
+    6 px models, beside a control (as many cells removed at random).
+  - **Precedent:** occupancy grids (Elfes), space carving (Kutulakos and Seitz), volumetric depth fusion with
+    visibility constraints (Curless and Levoy; Merrell et al.), and depth filters with an inlier/outlier model
+    (Vogiatzis and Hernández).
 
 ## The plan
 
