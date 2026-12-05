@@ -1,0 +1,21 @@
+== dry: 3,000 features recomputed (21 s)
+   PASS join (dry): 3,000 features; control (shifted by one): disagrees, as it must
+   (dry) no bound, confirmed at 0.5 m: 5 cells, 100.00 % right (not judged)
+   dry: the bar is none (the dry room): 100.0 % coverage at 100.00 % right
+      bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 0; 0; - %; 0.0 % | control not evaluated
+        0.75 %: 7; 7; 100.00 %; 0.0 % | control not evaluated
+           1 %: 70; 70; 100.00 %; 0.1 % | control not evaluated
+         1.5 %: 416; 411; 100.00 %; 0.7 % | control not evaluated
+           2 %: 1,108; 1,090; 100.00 %; 1.8 % | 99.73 %; 1.4 % (below, as it must)
+           3 %: 2,009; 1,980; 100.00 %; 2.7 % | control not evaluated
+           5 %: 2,271; 2,240; 100.00 %; 2.8 % | control not evaluated
+          10 %: 2,309; 2,278; 99.87 %; 2.8 % | control not evaluated
+          none: 2,312; 2,281; 99.82 %; 2.8 %
+      tracked features, and those with sigma^/rho^ <= 2 %, by MF1b's zone: outside MF1b's 12 px zone: 1,862, 951; inside it: 450, 157
+      control moved 20 % (2 %): 1,103 cells, 0.00 % right: below the bar, as it must
+      control moved 20 % (none): 2,299 cells, 0.30 % right: below the bar, as it must
+   dry: does not pass the bar; best coverage at >= 100.00 % right: 2.8 %
+   PASS the random control was evaluated at 1 bound(s) (dry); elsewhere not evaluated (fewer than 1,000 cells, or more than half the tracked features kept)
+   S1 record: profile dry; check_record: conforms
+== 29.9 s; deep-motion 6078f53 (deep/, motion/ clean: True)

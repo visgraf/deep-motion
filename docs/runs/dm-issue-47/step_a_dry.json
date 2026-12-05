@@ -1,0 +1,204 @@
+{
+ "script": "docs/runs/dm-issue-47/step_a.py",
+ "mode": "dry",
+ "bounds": [
+  0.005,
+  0.0075,
+  0.01,
+  0.015,
+  0.02,
+  0.03,
+  0.05,
+  0.1,
+  null
+ ],
+ "bars": {
+  "straight": {
+   "source": "N's coverage map (P-D8, stage13a.json)",
+   "coverage": 0.265,
+   "right": 0.9791
+  },
+  "turn": {
+   "source": "N (stage14.json; the coverage map was not run on the turn)",
+   "coverage": 0.2661,
+   "right": 0.9824
+  },
+  "dry": {
+   "source": "none (the dry room)",
+   "coverage": 1.0,
+   "right": 1.0
+  }
+ },
+ "paths": {
+  "dry": {
+   "bar": {
+    "source": "none (the dry room)",
+    "coverage": 1.0,
+    "right": 1.0
+   },
+   "curve": [
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.005,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 7,
+     "right": 1.0,
+     "coverage": 0.000167030554660749,
+     "bound": 0.0075,
+     "features": 7,
+     "passes_bar": false
+    },
+    {
+     "cells": 70,
+     "right": 1.0,
+     "coverage": 0.0014555519763293843,
+     "bound": 0.01,
+     "features": 70,
+     "passes_bar": false
+    },
+    {
+     "cells": 411,
+     "right": 1.0,
+     "coverage": 0.006740875955951657,
+     "bound": 0.015,
+     "features": 416,
+     "passes_bar": false
+    },
+    {
+     "cells": 1090,
+     "right": 1.0,
+     "coverage": 0.01759786200890034,
+     "bound": 0.02,
+     "features": 1108,
+     "random": {
+      "cells": 1098,
+      "right": 0.9972677595628415,
+      "coverage": 0.014388489208633094
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 1980,
+     "right": 1.0,
+     "coverage": 0.027273703425319446,
+     "bound": 0.03,
+     "features": 2009,
+     "passes_bar": false
+    },
+    {
+     "cells": 2240,
+     "right": 1.0,
+     "coverage": 0.02839519429232733,
+     "bound": 0.05,
+     "features": 2271,
+     "passes_bar": false
+    },
+    {
+     "cells": 2278,
+     "right": 0.9986830553116769,
+     "coverage": 0.02839519429232733,
+     "bound": 0.1,
+     "features": 2309,
+     "passes_bar": false
+    },
+    {
+     "cells": 2281,
+     "right": 0.9982463831652784,
+     "coverage": 0.02839519429232733,
+     "bound": null,
+     "features": 2312,
+     "passes_bar": false
+    }
+   ],
+   "zone": {
+    "outside MF1b's 12 px zone": {
+     "tracked": 1862,
+     "kept_at_2pc": 951
+    },
+    "inside it": {
+     "tracked": 450,
+     "kept_at_2pc": 157
+    }
+   },
+   "moved": [
+    {
+     "bound": 0.02,
+     "cells": 1103,
+     "right": 0.0,
+     "coverage": 0.0,
+     "control_fails": true
+    },
+    {
+     "bound": null,
+     "cells": 2299,
+     "right": 0.003044802087864289,
+     "coverage": 0.0,
+     "control_fails": true
+    }
+   ],
+   "passes_bar": false,
+   "best_coverage_at_bar_right": 0.02839519429232733
+  }
+ },
+ "checks": [
+  {
+   "check": "join (dry)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (dry, bound 0.02)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (dry, bound None)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (dry, bound 0.02)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control evaluated at one bound at least (dry)",
+   "ok": true,
+   "value": [
+    0.02
+   ]
+  }
+ ],
+ "standard": {
+  "standard": "S2",
+  "profile": "dry",
+  "values": {
+   "scene": "synthetic room of M4's fixture planes, ray-cast",
+   "gated": false
+  },
+  "departures": {},
+  "standard_controls": [
+   "moved 20 %",
+   "random selection, as many (seed 47)"
+  ],
+  "check_record": []
+ },
+ "computed_by": {
+  "deep-motion": {
+   "commit": "6078f533f9ed6bb0cb8ca486d41abeb3074d5de9",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 29.9
+}

@@ -669,6 +669,38 @@ Later decisions, numbered P-D1, P-D2, …:
     - **The runs were cheap, and Chat moved faster than its designs deserved.**
   - **Next:** MF4, the demo on the L-tour with MF1c and MF2 (#46; branch `experiment/p19-demo` from `main` once PR #45
     is merged).
+- **P-D33** (Luiz, 2026-12-05, in Chat: "That's a good proposal! In the spirit of what I had in mind ; )"; #47). **A
+  new direction: dense, incremental depth from motion along smooth planar paths. MF4 (#46) is set aside, not run.**
+  - **The goal** (Luiz, in Chat, the same day): "good scene coverage (> 50%), at a reasonable bounded precision from
+    arbitrary smooth planar paths". The first mark: "a result a little better than Mobius Traces, (i.e. N's coverage
+    38 % at 97.7 % right)", which is D5's coverage map on the Classroom tour (38.1 % at 97.67 %).
+  - **The constraints** (Luiz): depth from motion with tracking, "extending the classical forward-only motion methods
+    to smooth planar paths"; a method "lightweight, but at the same time both efficient and effective"; no cost
+    volumes and no large neural networks.
+  - **Why MF4 is set aside:** its dry run showed how sparse its model is (17,154 confirmed cells against the perfect
+    matcher's 268,382; Chat sandbox, `mf4_dry.json`). Luiz: "It looks very, very disappointing for what I can see...".
+    Two filters account for most of the loss (Chat's reading of the records):
+    - MF1 decides at the shortest baseline (z ≥ 3 on ±1–2 cm), and MF1b kept 7–12 % of the ray set (#39);
+    - S2's confirmation then kept about one cell in ten: on R3's straight path, 123,369 fused T1 cells at 95.87 %
+      right became 11,576 confirmed (`stage16_all_C.json`, measured by Code).
+  - **The method (proposed by Chat):** per-pixel ("iconic") filtering of inverse depth, after Matthies, Kanade and
+    Szeliski (1989), extended from lateral motion to smooth planar paths.
+    - **The state:** ρ and σ² for each pixel of the current keyframe: two numbers per pixel, no volume.
+    - **The prediction:** carried to the next look by the exact warp of the known head motion, with process noise.
+    - **The measurement:** MF1's direct estimate at each look, with its σ.
+    - **The update:** a Kalman gain per pixel; light smoothing only where σ² stays large.
+    - **The output:** the pixels whose σ/ρ is under a bound, as points, fused as stage 8's.
+  - **The decisive test, declared before data** (R3, development):
+    - **Step A** (`docs/runs/dm-issue-47/step_a.py`, no new tracking): MF3a's tracks of every feature MF1 detected,
+      each kept by its own final σ̂/ρ̂ alone (bounds 0.5–10 %), fused without S2's confirmation. The result is a curve of
+      coverage against share right.
+    - **Step B** (after A reports): seeds at z ≥ 1, no q test, no zone, MF2 unchanged; the same curve.
+    - **The bar:** on the straight path, N's coverage map (P-D8, stage 13a) at the same 12 references: 26.5 % coverage
+      at 97.91 % right. On the turn the map was not run; N1024 (stage 14), 26.6 % at 98.24 %, is reported beside it.
+    - **The criterion:** a curve passes if, at some bound, its coverage on the straight path exceeds 26.5 % at 97.91 %
+      right or better.
+    - **What follows:** if A or B passes, the filter is built and tested on the tour against D5's 38.1 % at 97.67 %.
+      If neither passes, that is a reason to stop this line, recorded with the curves.
 
 ## The plan
 
