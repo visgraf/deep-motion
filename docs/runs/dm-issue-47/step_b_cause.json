@@ -1,0 +1,42 @@
+{
+ "script": "docs/runs/dm-issue-47/step_b_cause.py",
+ "by": "Code, post hoc, not declared",
+ "path": "straight",
+ "ref": 50,
+ "seeds": 16790,
+ "inside": true,
+ "same_seed": true,
+ "ways": {
+  "mk.TRACK as it stands (step_b.py at 0011181)": {
+   "differ_from_mf3a": {
+    "rho": 14608,
+    "sigma": 15059,
+    "rungs": 366,
+    "last_m": 366
+   },
+   "tracked": 15059,
+   "sigma_rel_min": 0.015003183616327805,
+   "sigma_rel_median": 0.017790271535763645,
+   "seconds": 30.1
+  },
+  "mk.TRACK + P-D19's M2+Q (stage 16's, MF3a's)": {
+   "differ_from_mf3a": {
+    "rho": 0,
+    "sigma": 0,
+    "rungs": 0,
+    "last_m": 0
+   },
+   "tracked": 15059,
+   "sigma_rel_min": 0.00503788428769714,
+   "sigma_rel_median": 0.02603583815379526,
+   "seconds": 30.5
+  }
+ },
+ "computed_by": {
+  "deep-motion": {
+   "commit": "0011181972c9a86a3126fdce7219a6d82479de01"
+  }
+ },
+ "machine": "as run",
+ "seconds": 106.2
+}

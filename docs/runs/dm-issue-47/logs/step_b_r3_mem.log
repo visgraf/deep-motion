@@ -1,0 +1,25 @@
+2026-12-05T19:01:16-03:00 watching pid 670736 and its descendants (/usr/bin/time -v .venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b.py --r3 --workers 12 --out docs/runs/dm-issue-47/step_b_r3.txt ); limits 5400 s, PSS 31250000 KiB
+2026-12-05T19:01:16-03:00 t=0s pss=0.01GB rss=0.01GB procs=2
+2026-12-05T19:01:31-03:00 t=15s pss=1.04GB rss=1.06GB procs=2
+2026-12-05T19:01:46-03:00 t=30s pss=1.41GB rss=1.42GB procs=2
+2026-12-05T19:02:01-03:00 t=45s pss=1.90GB rss=1.92GB procs=2
+2026-12-05T19:02:17-03:00 t=61s pss=4.13GB rss=25.16GB procs=14
+2026-12-05T19:02:33-03:00 t=77s pss=4.16GB rss=25.19GB procs=14
+2026-12-05T19:02:49-03:00 t=93s pss=5.76GB rss=26.45GB procs=14
+2026-12-05T19:03:05-03:00 t=109s pss=6.34GB rss=26.73GB procs=14
+2026-12-05T19:03:21-03:00 t=125s pss=7.20GB rss=27.46GB procs=14
+2026-12-05T19:03:37-03:00 t=141s pss=7.58GB rss=27.83GB procs=14
+2026-12-05T19:03:53-03:00 t=157s pss=7.23GB rss=27.47GB procs=14
+2026-12-05T19:04:09-03:00 t=173s pss=7.52GB rss=27.76GB procs=14
+2026-12-05T19:04:25-03:00 t=189s pss=7.44GB rss=27.68GB procs=14
+2026-12-05T19:04:40-03:00 t=204s pss=7.86GB rss=28.10GB procs=14
+2026-12-05T19:04:56-03:00 t=220s pss=7.67GB rss=27.90GB procs=14
+2026-12-05T19:05:12-03:00 t=236s pss=7.14GB rss=27.38GB procs=14
+2026-12-05T19:05:28-03:00 t=252s pss=7.47GB rss=27.69GB procs=14
+2026-12-05T19:05:44-03:00 t=268s pss=6.92GB rss=27.15GB procs=14
+2026-12-05T19:05:59-03:00 t=283s pss=5.96GB rss=26.18GB procs=14
+2026-12-05T19:06:15-03:00 t=299s pss=5.33GB rss=25.53GB procs=14
+2026-12-05T19:06:30-03:00 t=314s pss=5.27GB rss=25.48GB procs=14
+2026-12-05T19:06:45-03:00 t=329s pss=2.46GB rss=24.85GB procs=14
+2026-12-05T19:06:59-03:00 Code: stopped by hand (TERM to the run's processes): the baseline check failed on the straight path; the handover says to stop and report
+2026-12-05T19:07:00-03:00 done; peak PSS 7.86 GB

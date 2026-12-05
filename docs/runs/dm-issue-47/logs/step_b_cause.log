@@ -1,0 +1,30 @@
+2026-12-05T19:08:36-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b_cause.py --path straight --ref 50 --out docs/runs/dm-issue-47/step_b_cause.txt (at 0011181; tree 0 changed files)
+== straight, reference 50: MF3a's features 74,238 (det0 74,238); MF1c's seeds 16,790
+   PASS MF1c's seeds are all among MF3a's features; PASS their seeds (rho0, sigma0) are MF3a's
+   mk.TRACK as it stands (step_b.py at 0011181): tracks differing from MF3a's, of 16,790: rho 14,608; sigma 15,059; rungs 366; last_m 366; tracked 15,059; sigma^/rho^ min 1.50 %, median 1.78 % (30 s)
+   mk.TRACK + P-D19's M2+Q (stage 16's, MF3a's): tracks differing from MF3a's, of 16,790: rho 0; sigma 0; rungs 0; last_m 0; tracked 15,059; sigma^/rho^ min 0.50 %, median 2.60 % (31 s)
+== 106.2 s; deep-motion 0011181
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b_cause.py --path straight --ref 50 --out docs/runs/dm-issue-47/step_b_cause.txt"
+	User time (seconds): 913.59
+	System time (seconds): 6.24
+	Percent of CPU this job got: 858%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:47.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1835992
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3613154
+	Voluntary context switches: 758
+	Involuntary context switches: 177840
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T19:10:23-03:00 exit 0

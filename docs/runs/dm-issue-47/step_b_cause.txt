@@ -1,0 +1,5 @@
+== straight, reference 50: MF3a's features 74,238 (det0 74,238); MF1c's seeds 16,790
+   PASS MF1c's seeds are all among MF3a's features; PASS their seeds (rho0, sigma0) are MF3a's
+   mk.TRACK as it stands (step_b.py at 0011181): tracks differing from MF3a's, of 16,790: rho 14,608; sigma 15,059; rungs 366; last_m 366; tracked 15,059; sigma^/rho^ min 1.50 %, median 1.78 % (30 s)
+   mk.TRACK + P-D19's M2+Q (stage 16's, MF3a's): tracks differing from MF3a's, of 16,790: rho 0; sigma 0; rungs 0; last_m 0; tracked 15,059; sigma^/rho^ min 0.50 %, median 2.60 % (31 s)
+== 106.2 s; deep-motion 0011181

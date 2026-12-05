@@ -1,0 +1,82 @@
+2026-12-05T19:01:16-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b.py --r3 --workers 12 --out docs/runs/dm-issue-47/step_b_r3.txt (at 0011181; tree 0 changed files)
+== straight: 12 references
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+   reference 50: 20,322 seeds (MF1c's 16,790), T1 tracked 17,954, mirrored 395 (206 s)
+   reference 60: 19,911 seeds (MF1c's 16,465), T1 tracked 17,721, mirrored 421 (224 s)
+   reference 70: 20,998 seeds (MF1c's 17,861), T1 tracked 18,640, mirrored 236 (224 s)
+   reference 80: 20,136 seeds (MF1c's 16,511), T1 tracked 17,775, mirrored 352 (208 s)
+   reference 90: 22,036 seeds (MF1c's 18,772), T1 tracked 19,658, mirrored 349 (219 s)
+   reference 100: 22,985 seeds (MF1c's 19,072), T1 tracked 20,457, mirrored 278 (226 s)
+   reference 110: 25,010 seeds (MF1c's 20,988), T1 tracked 21,923, mirrored 338 (233 s)
+   reference 120: 25,703 seeds (MF1c's 22,123), T1 tracked 22,834, mirrored 333 (249 s)
+   reference 130: 25,545 seeds (MF1c's 22,521), T1 tracked 22,514, mirrored 311 (229 s)
+   reference 140: 25,403 seeds (MF1c's 21,811), T1 tracked 22,818, mirrored 293 (242 s)
+   reference 150: 26,050 seeds (MF1c's 23,009), T1 tracked 23,588, mirrored 322 (264 s)
+   reference 160: 28,123 seeds (MF1c's 24,489), T1 tracked 25,330, mirrored 260 (257 s)
+   282,222 seeds tracked (265 s)
+   PASS nested (straight): MF1c's seeds outside step B's: 0; control: step B's outside MF1c's: 41,810 (step B adds seeds, as it must)
+   straight: step B's seeds before any subsampling, by z (>= 3; 2-3; 1-2): 251,947; 17,874; 12,401; removed by MF1's capture test, by z: 150,713; 91,562; 116,508
+   straight: seeds; tracked; kept at 3 %, by band: MF1c's seeds: 240,412, 216,759, 187,268; z >= 3, q > 1.5: 11,535, 7,469, 5,824; 2 <= z < 3: 17,874, 16,054, 7,158; 1 <= z < 2: 12,401, 10,917, 2,593
+   FAIL baseline (straight): T1 124,429 cells, 94.4539 %, 14.75 % (stage 16: 123,369, 95.8669 %, 14.95 %); track-confirmed 102,216 cells, 97.9876 %, 13.64 % (stage 16: 104,383, 97.9834 %, 13.85 %); control (step B's whole set, 153,544 cells): differs, as it must
+   straight: the bar is N's coverage map (P-D8, stage13a.json): 26.5 % coverage at 97.91 % right
+   step B (z >= 1, MF1c's rule): bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 0; 0; - %; 0.0 % | control not evaluated
+        0.75 %: 0; 0; - %; 0.0 % | control not evaluated
+           1 %: 0; 0; - %; 0.0 % | control not evaluated
+         1.5 %: 0; 0; - %; 0.0 % | control not evaluated
+           2 %: 144,963; 70,357; 98.55 %; 11.4 % | control not evaluated
+         2.5 %: 182,347; 96,419; 98.32 %; 13.7 % | control not evaluated
+           3 %: 202,843; 112,229; 98.07 %; 14.8 % | control not evaluated
+           4 %: 223,360; 128,780; 97.62 %; 15.8 % | control not evaluated
+           5 %: 232,721; 136,627; 97.14 %; 16.1 % | control not evaluated
+           7 %: 241,047; 143,880; 96.18 %; 16.3 % | control not evaluated
+          10 %: 245,657; 148,140; 95.12 %; 16.4 % | control not evaluated
+          none: 251,199; 153,544; 92.75 %; 16.4 %
+   baseline (MF1c's seeds, z >= 3), reported: bound on sigma^/rho^: features kept; cells; right; coverage
+         0.5 %: 0; 0; - %; 0.0 %
+        0.75 %: 0; 0; - %; 0.0 %
+           1 %: 0; 0; - %; 0.0 %
+         1.5 %: 0; 0; - %; 0.0 %
+           2 %: 139,391; 67,505; 98.68 %; 11.1 %
+         2.5 %: 171,896; 89,552; 98.46 %; 13.0 %
+           3 %: 187,268; 100,842; 98.22 %; 13.9 %
+           4 %: 200,679; 110,949; 97.84 %; 14.4 %
+           5 %: 206,304; 115,313; 97.40 %; 14.6 %
+           7 %: 211,142; 119,233; 96.66 %; 14.7 %
+          10 %: 213,956; 121,734; 95.82 %; 14.7 %
+          none: 216,759; 124,429; 94.45 %; 14.8 %
+   FAIL the random control was evaluated at 0 bound(s) (straight)
+      control moved 20 % (2 %): 95,619 cells, 3.45 % right: below the bar, as it must
+      control moved 20 % (none): 186,128 cells, 7.79 % right: below the bar, as it must
+      control mirrored poses: tracked 2,701; with no bound 2,687 cells, 21.40 % right, 0.1 % coverage: its curve passes the bar at no bound, as it must
+      by band, at the 3 % bound (each fused alone; reported): MF1c's seeds: 100,842 cells, 98.22 %, 13.9 %; z >= 3, q > 1.5: 4,908 cells, 96.25 %, 1.4 %; 2 <= z < 3: 6,958 cells, 97.37 %, 0.9 %; 1 <= z < 2: 2,558 cells, 97.46 %, 0.3 %
+   straight: step B does not pass the bar; best coverage at >= 97.91 % right (>= 1,000 cells): 14.8 %
+== turn: 12 references
+Command terminated by signal 15
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b.py --r3 --workers 12 --out docs/runs/dm-issue-47/step_b_r3.txt"
+	User time (seconds): 4344.80
+	System time (seconds): 74.03
+	Percent of CPU this job got: 1289%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:42.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2266664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 26390651
+	Voluntary context switches: 11435
+	Involuntary context switches: 243880
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T19:06:59-03:00 exit 143
