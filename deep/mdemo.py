@@ -381,10 +381,9 @@ def run(T, looks128, looks1024, truth, vis_fn, fan, refs, rgb_of, out, ply_dir, 
 
 def dry_tour(cache="runs/stage15-dry/room"):
     """The dry run's tour (Chat sandbox): TourRoom at the dry runs' two noise levels; T, looks128, looks1024, truth at
-    the references, the visibility test (ray-cast: a point is seen when the first hit along its ray is within the
-    oracle's tolerance of it), the fan, the references and rgb_of (the grey look)."""
+    the references, the visibility test (the look's range map at the point's pixel), the fan, the references and
+    rgb_of (the grey look)."""
     from motion import flow_fixtures as fx
-    from . import oracle as orc
     from . import sensor as sn
     hi = TourRoom(level="1024", cache=cache)
     lo = TourRoom(level="128", cache=cache, shared=hi)
@@ -392,14 +391,27 @@ def dry_tour(cache="runs/stage15-dry/room"):
     refs = d2.tour_references(len(T))
     truth = {j: hi.truth(j) for j in refs}
     fan = sn.SlitFan(width=hi.W)
-    res = 2 * np.pi / hi.W
+
+    vloc, _ = mf.local_dirs(hi.W)
+    last = {}
 
     def vis(k, Pq):
+        """Seen in look k: the look's true range at the point's pixel (its range map ray-cast once per look) within 2 %
+        of the point's own range (dry run only: a pixel's centre and the point differ by up to half a pixel)."""
         c, R = hi.pose(k)
-        v = Pq - c
+        if last.get("k") != k:
+            rng_map, _, _ = fx._hit(hi.planes, c, (vloc @ np.asarray(R, float).T).reshape(-1, 3))
+            last.update(k=k, rng=rng_map.reshape(vloc.shape[:2]))
+        v = (Pq - c) @ np.asarray(R, float)
         r = np.linalg.norm(v, axis=-1)
-        rng, _, _ = fx._hit(hi.planes, c, v / r[:, None])
-        return np.isfinite(rng) & (np.abs(rng - r) <= orc.TOL_PX * res * r)
+        rc, _ = fan.model().pixel_of(v)
+        i = np.rint(rc[:, 0]).astype(np.int64)
+        jj = np.rint(rc[:, 1]).astype(np.int64) % hi.W
+        ok = (i >= 0) & (i < last["rng"].shape[0])
+        out = np.zeros(len(Pq), bool)
+        rr = last["rng"][i[ok], jj[ok]]
+        out[ok] = np.isfinite(rr) & (np.abs(rr - r[ok]) <= 0.02 * r[ok])
+        return out
 
     rgb_of = lambda j: np.repeat(np.nan_to_num(np.asarray(lo[j][3], float))[..., None], 3, axis=2)
     return T, lo, hi, truth, vis, fan, refs, rgb_of
