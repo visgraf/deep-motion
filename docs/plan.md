@@ -701,6 +701,25 @@ Later decisions, numbered P-D1, P-D2, …:
       right or better.
     - **What follows:** if A or B passes, the filter is built and tested on the tour against D5's 38.1 % at 97.67 %.
       If neither passes, that is a reason to stop this line, recorded with the curves.
+  - **Step A's outcome: it fails** (measured by Code on the workstation; `step_a_r3.txt` at `08b229a`).
+    - **The curves:** no bound reaches the bar's share right. The best with ≥ 1,000 cells is 94.35 % at 10.1 % coverage
+      (straight) and 96.24 % at 13.3 % (turn). With no bound: 81.20 % at 31.1 % and 85.35 % at 41.6 %.
+    - **Why** (Code's post hoc split, `step_a_split_r3.txt` at `fab3eeb`): the tracks within 4 px of a true depth
+      edge are 40–55 % of them and 82–95 % right, with σ̂ as small as anywhere. Those 5 px or more away are 98.3–99.9 %
+      right at the 2–3 % bounds. σ̂ measures noise; the edge error is a bias.
+    - **Chat's reading (#47):** the edge rule, not S2's confirmation, keeps MF precise. With MF1c's rule and no
+      confirmation, MF reaches 13.9 % coverage at 97.98 % right on the straight path (`stage16_all_C.json`), about
+      half of N's map. Without an edge zone, S2's confirmation reaches 92.88 % (straight) and 97.18 % (turn).
+      Step A dropped the zone and the confirmation together; the stage 16 rows should have been read first.
+- **P-D34** (Luiz, 2026-12-05, in Chat: "Let's give a shot at option 1."; #47). **Step B, amended before its data:
+  MF1c's edge rule is kept.**
+  - **The seeds:** z ≥ 1 with no q test, MF1's capture test kept. They lie outside MF1c's 6 px zone and have own
+    support ≥ 0.04, with the zone and support exactly as P-D27 validated them (the jumps from MF1's z ≥ 3 detections).
+  - **The rest is P-D33's:** MF2's T1 unchanged, each track kept by σ̂/ρ̂ alone, and no S2 confirmation. The bounds
+    run from 0.5 to 10 %, with 2.5, 4 and 7 % added before the data. The bar and the criterion are P-D33's.
+  - **The baseline:** MF1c's own seeds, a subset of step B's; their rows must reproduce stage 16's.
+  - **The stop rule:** if step B does not pass on the straight path, this line stops, and the record says why.
+  - **The script:** `docs/runs/dm-issue-47/step_b.py`.
 
 ## The plan
 

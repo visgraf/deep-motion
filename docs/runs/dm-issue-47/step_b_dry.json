@@ -1,0 +1,484 @@
+{
+ "script": "docs/runs/dm-issue-47/step_b.py",
+ "mode": "dry",
+ "z_b": 1.0,
+ "bounds": [
+  0.005,
+  0.0075,
+  0.01,
+  0.015,
+  0.02,
+  0.025,
+  0.03,
+  0.04,
+  0.05,
+  0.07,
+  0.1,
+  null
+ ],
+ "bars": {
+  "straight": {
+   "source": "N's coverage map (P-D8, stage13a.json)",
+   "coverage": 0.265,
+   "right": 0.9791
+  },
+  "turn": {
+   "source": "N (stage14.json; the coverage map was not run on the turn)",
+   "coverage": 0.2661,
+   "right": 0.9824
+  },
+  "dry": {
+   "source": "none (the dry room)",
+   "coverage": 1.0,
+   "right": 1.0
+  }
+ },
+ "paths": {
+  "dry": {
+   "bar": {
+    "source": "none (the dry room)",
+    "coverage": 1.0,
+    "right": 1.0
+   },
+   "seeds": {
+    "MF1c's seeds": {
+     "seeds": 763,
+     "tracked": 580,
+     "kept_at_3pc": 570
+    },
+    "z >= 3, q > 1.5": {
+     "seeds": 2236,
+     "tracked": 517,
+     "kept_at_3pc": 506
+    },
+    "2 <= z < 3": {
+     "seeds": 0,
+     "tracked": 0,
+     "kept_at_3pc": 0
+    },
+    "1 <= z < 2": {
+     "seeds": 1,
+     "tracked": 0,
+     "kept_at_3pc": 0
+    }
+   },
+   "curves": {
+    "step B": [
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.005,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.0075,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.01,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.015,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 977,
+      "right": 1.0,
+      "coverage": 0.013159621556486154,
+      "bound": 0.02,
+      "features": 981,
+      "passes_bar": false
+     },
+     {
+      "cells": 1057,
+      "right": 1.0,
+      "coverage": 0.01337437512676426,
+      "bound": 0.025,
+      "features": 1061,
+      "passes_bar": false
+     },
+     {
+      "cells": 1072,
+      "right": 1.0,
+      "coverage": 0.013410167388477279,
+      "bound": 0.03,
+      "features": 1076,
+      "passes_bar": false
+     },
+     {
+      "cells": 1085,
+      "right": 1.0,
+      "coverage": 0.013410167388477279,
+      "bound": 0.04,
+      "features": 1089,
+      "passes_bar": false
+     },
+     {
+      "cells": 1088,
+      "right": 1.0,
+      "coverage": 0.013410167388477279,
+      "bound": 0.05,
+      "features": 1092,
+      "passes_bar": false
+     },
+     {
+      "cells": 1093,
+      "right": 0.9990850869167429,
+      "coverage": 0.013410167388477279,
+      "bound": 0.07,
+      "features": 1097,
+      "passes_bar": false
+     },
+     {
+      "cells": 1093,
+      "right": 0.9990850869167429,
+      "coverage": 0.013410167388477279,
+      "bound": 0.1,
+      "features": 1097,
+      "passes_bar": false
+     },
+     {
+      "cells": 1093,
+      "right": 0.9990850869167429,
+      "coverage": 0.013410167388477279,
+      "bound": null,
+      "features": 1097,
+      "passes_bar": false
+     }
+    ],
+    "baseline": [
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.005,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.0075,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.01,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.015,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 531,
+      "right": 1.0,
+      "coverage": 0.008041328131524632,
+      "bound": 0.02,
+      "features": 532,
+      "passes_bar": false
+     },
+     {
+      "cells": 562,
+      "right": 1.0,
+      "coverage": 0.008220289440089719,
+      "bound": 0.025,
+      "features": 563,
+      "passes_bar": false
+     },
+     {
+      "cells": 569,
+      "right": 1.0,
+      "coverage": 0.008244150947898397,
+      "bound": 0.03,
+      "features": 570,
+      "passes_bar": false
+     },
+     {
+      "cells": 575,
+      "right": 1.0,
+      "coverage": 0.008244150947898397,
+      "bound": 0.04,
+      "features": 576,
+      "passes_bar": false
+     },
+     {
+      "cells": 577,
+      "right": 1.0,
+      "coverage": 0.008244150947898397,
+      "bound": 0.05,
+      "features": 578,
+      "passes_bar": false
+     },
+     {
+      "cells": 579,
+      "right": 1.0,
+      "coverage": 0.008244150947898397,
+      "bound": 0.07,
+      "features": 580,
+      "passes_bar": false
+     },
+     {
+      "cells": 579,
+      "right": 1.0,
+      "coverage": 0.008244150947898397,
+      "bound": 0.1,
+      "features": 580,
+      "passes_bar": false
+     },
+     {
+      "cells": 579,
+      "right": 1.0,
+      "coverage": 0.008244150947898397,
+      "bound": null,
+      "features": 580,
+      "passes_bar": false
+     }
+    ]
+   },
+   "seeds_all": {
+    "by z (>= 3, 2-3, 1-2)": [
+     337016,
+     96,
+     90
+    ],
+    "removed by the capture test, by z": [
+     0,
+     0,
+     0
+    ]
+   },
+   "moved": [
+    {
+     "bound": 0.02,
+     "cells": 979,
+     "right": 0.0,
+     "coverage": 0.0,
+     "control_fails": null
+    },
+    {
+     "bound": null,
+     "cells": 1095,
+     "right": 0.0036529680365296802,
+     "coverage": 0.0,
+     "control_fails": true
+    }
+   ],
+   "mirrored": [
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.005,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.0075,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.01,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.015,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.02,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.025,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.03,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.04,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.05,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.07,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.1,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": null,
+     "features": 0,
+     "passes_bar": false
+    }
+   ],
+   "by_band_at_3pc": {
+    "MF1c's seeds": {
+     "cells": 569,
+     "right": 1.0,
+     "coverage": 0.008244150947898397
+    },
+    "z >= 3, q > 1.5": {
+     "cells": 505,
+     "right": 1.0,
+     "coverage": 0.005225670210100577
+    },
+    "2 <= z < 3": {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0
+    },
+    "1 <= z < 2": {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0
+    }
+   },
+   "passes_bar": false,
+   "best_coverage_at_bar_right": 0.013410167388477279,
+   "seconds": 26.5
+  }
+ },
+ "checks": [
+  {
+   "check": "nested (dry): MF1c's seeds are all among step B's",
+   "ok": true,
+   "value": [
+    0,
+    253439,
+    [
+     337016,
+     96,
+     90
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "control": "the reverse must not hold (step B adds seeds)",
+   "control_fails": true
+  },
+  {
+   "check": "random control evaluated at one bound at least (dry)",
+   "ok": false,
+   "value": []
+  },
+  {
+   "check": "moved 20 % (dry, bound 0.02)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": null
+  },
+  {
+   "check": "moved 20 % (dry, bound None)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "mirrored poses (dry)",
+   "ok": true,
+   "control": "the mirrored tracks' curve passes the bar at no bound",
+   "control_fails": true
+  }
+ ],
+ "standard": {
+  "standard": "S2",
+  "profile": "dry",
+  "values": {
+   "scene": "synthetic room of M4's fixture planes, ray-cast",
+   "gated": false
+  },
+  "departures": {},
+  "standard_controls": [
+   "mirrored poses",
+   "moved 20 %",
+   "random selection, as many (seed 47)"
+  ],
+  "check_record": []
+ },
+ "computed_by": {
+  "deep-motion": {
+   "commit": "fab3eeba76bf7984d2a0cbafaf065d58e7b686a4",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 32.9
+}
