@@ -11,7 +11,13 @@ The seeds, per reference (MF1, mf.detect with SETTINGS_C, as P-D27 validated it)
                 capture), outside MF1c's 6 px zone and with own support >= 0.04. The zone and the support are
                 MF1c's exactly: the jump map is computed from MF1's z >= 3 detections, as P-D27's rule.
     baseline    MF1c's own seeds (z >= 3, q <= 1.5, the zone and the support): a subset of step B's.
-Each seed is tracked by MF2's T1, unchanged (mk.track_reference, mk.TRACK), and again with mirrored poses (S1's control).
+Each seed is tracked by MF2's T1 as merged: mk.track_reference with md.tracker_settings (mk.TRACK with P-D19's sigma^
+model M2+Q, as stage 16 and MF3a tracked; the first R3 run lacked it, and the baseline check caught it, #47), and again
+with mirrored poses (S1's control).
+
+--capture kept (the default) is P-D34 as first declared. --capture dropped also takes the seeds that fail MF1's capture
+test, and reports both curves: each seed's track is computed on its own, so the capture-kept curve is the same as the
+default run's.
 For each bound b on the final sigma^ / rho^ (0.5 % to 10 %, and none): keep the tracked seeds with sigma^ / rho^ <= b,
 fuse their points in 2 cm cells (e2e.fuse_fast), every cell kept (no S2 confirmation); judge with stage 9's metric and
 stage 8's coverage, as step A.
@@ -56,12 +62,13 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "external" / "fov-render"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import step_a as sa  # noqa: E402  (the bars, the bounds' judging, the S1 values: step A's, unchanged)
-from deep import assess as asx, e2e, mflow as mf, mtrack as mk, standard as sd, straight as st  # noqa: E402
+from deep import assess as asx, e2e, mdemo as md, mflow as mf, mtrack as mk, standard as sd, straight as st  # noqa: E402
 
 Z_B = 1.0                                                  # step B's seeds: z >= 1, no q test (P-D34)
+S_TRACK = md.tracker_settings(ROOT)                        # MF2 as merged: mk.TRACK with P-D19's sigma^ model (M2+Q)
 BOUNDS = (0.005, 0.0075, 0.01, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05, 0.07, 0.10, None)
 STAGE16 = "docs/runs/dm-issue-43/stage16_all_C.json"
-BANDS = ("MF1c's seeds", "z >= 3, q > 1.5", "2 <= z < 3", "1 <= z < 2")
+BANDS = ("MF1c's seeds", "z >= 3, q > 1.5", "2 <= z < 3", "1 <= z < 2", "failing MF1's capture test (any z)")
 CTX = {}
 say = sa.say
 
@@ -85,29 +92,29 @@ def one_reference(j):
     nested = (int((mf1c & ~seed_b).sum()), int((seed_b & ~mf1c).sum()),
               [int((seed_b & (zb == i)).sum()) for i in range(3)], [int((pre & ~o["capture"] & (zb == i)).sum())
                                                                     for i in range(3)])
-    r_, c_ = np.nonzero(seed_b)
+    r_, c_ = np.nonzero(pre if CTX["capture"] == "dropped" else seed_b)
     if max_seeds and len(r_) > max_seeds:
         sel = np.sort(np.random.default_rng(j).choice(len(r_), max_seeds, replace=False))
         r_, c_ = r_[sel], c_[sel]
     seeds = {"rows": r_, "cols": c_, "rho0": rho[r_, c_], "sig0": o["sigma"][r_, c_],
              "sig0_noise": o["sigma_noise"][r_, c_]}
     imgs = {}
-    t1 = mk.track_reference(hi, j, nz, seeds, s=mk.TRACK, mode="real", imgs=imgs)
-    tm = mk.track_reference(hi, j, nz, seeds, s=mk.TRACK, mode="real", mirror=True, imgs=imgs)
+    t1 = mk.track_reference(hi, j, nz, seeds, s=S_TRACK, mode="real", imgs=imgs)
+    tm = mk.track_reference(hi, j, nz, seeds, s=S_TRACK, mode="real", mirror=True, imgs=imgs)
     vloc, _ = mf.local_dirs(np.asarray(I).shape[1])
-    zz, qq, m1 = z[r_, c_], q[r_, c_], mf1c[r_, c_]
-    band = np.where(m1, 0, np.where(zz >= 3.0, 1, np.where(zz >= 2.0, 2, 3)))
+    zz, m1, cap = z[r_, c_], mf1c[r_, c_], o["capture"][r_, c_]
+    band = np.where(m1, 0, np.where(~cap, 4, np.where(zz >= 3.0, 1, np.where(zz >= 2.0, 2, 3))))
     rng = mk._truth_range(truth, j, c)
     msg = (f"   reference {j}: {len(r_):,} seeds (MF1c's {int(m1.sum()):,}), T1 tracked {int((t1['rungs'] >= 1).sum()):,}, "
            f"mirrored {int((tm['rungs'] >= 1).sum()):,} ({time.perf_counter() - t0:.0f} s)")
     return {"j": np.full(len(r_), j), "rt": 1.0 / rng[r_, c_], "O": np.broadcast_to(c, (len(r_), 3)).copy(),
-            "D": vloc[r_, c_] @ R.T, "band": band, "mf1c": m1,
+            "D": vloc[r_, c_] @ R.T, "band": band, "mf1c": m1, "cap": cap,
             **{k: t1[k] for k in ("rho", "sigma", "rungs", "last_m")},
             **{f"{k}_m": tm[k] for k in ("rho", "sigma", "rungs")}}, nested, msg
 
 
-def features(looks, lo, truth, refs, workers, max_seeds):
-    CTX.update(hi=looks, lo=lo, truth=truth, max_seeds=max_seeds)
+def features(looks, lo, truth, refs, workers, max_seeds, capture):
+    CTX.update(hi=looks, lo=lo, truth=truth, max_seeds=max_seeds, capture=capture)
     if workers > 1:
         with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as ex:
             parts = list(ex.map(one_reference, refs))
@@ -161,7 +168,7 @@ def curve(label, keep0, X, srel, F, per_ref, truth, fan, rep, bar, g=None, log=T
     return out
 
 
-def evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16=None):
+def evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16=None, capture="kept"):
     bar = sa.BARS[name]
     out = {"bar": bar, "seeds": {}, "curves": {}}
     ok_n, ctl_n = nested[0] == 0, nested[1] > 0
@@ -186,7 +193,7 @@ def evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16=None):
         f"{k}: {v['seeds']:,}, {v['tracked']:,}, {v['kept_at_3pc']:,}" for k, v in out["seeds"].items()))
     if s16 is not None:                                    # the baseline check, against stage 16's MF1c rows
         mods = s16["paths"][name]["models"]
-        conf = (F["last_m"] >= mk.TRACK["track_confirm_m"] - 1e-9) & np.isfinite(F["rho"]) & (F["rho"] > 0) & F["mf1c"]
+        conf = (F["last_m"] >= S_TRACK["track_confirm_m"] - 1e-9) & np.isfinite(F["rho"]) & (F["rho"] > 0) & F["mf1c"]
         res = {}
         for row, keep in (("T1", base), ("track-confirmed", conf & np.all(np.isfinite(X), 1))):
             r = sa.unconfirmed(X[keep], F["j"][keep], per_ref, truth, fan, rep)
@@ -210,8 +217,17 @@ def evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16=None):
         say(f"   (dry) the baseline check needs stage 16's R3 record; not judged here")
     say(f"   {name}: the bar is {bar['source']}: {100 * bar['coverage']:.1f} % coverage at {100 * bar['right']:.2f} % right")
     g = np.random.default_rng(47)
-    out["curves"]["step B"] = cb = curve("step B (z >= 1, MF1c's rule)", tracked, X, srel, F, per_ref, truth, fan, rep,
-                                         bar, g=g)
+    if capture == "dropped":
+        out["curves"]["step B, capture dropped"] = cb = curve(
+            "step B, MF1's gate off (z >= 1, no q test, no capture test; MF1c's rule)", tracked, X, srel, F, per_ref,
+            truth, fan, rep, bar, g=g)
+        out["curves"]["step B, capture kept"] = ck = curve("step B, capture kept (P-D34 as first declared)",
+                                                           tracked & F["cap"], X, srel, F, per_ref, truth, fan, rep, bar)
+        decisive = cb + ck
+    else:
+        out["curves"]["step B"] = cb = curve("step B (z >= 1, no q test, MF1c's rule)", tracked, X, srel, F, per_ref,
+                                             truth, fan, rep, bar, g=g)
+        decisive = cb
     out["curves"]["baseline"] = curve("baseline (MF1c's seeds, z >= 3), reported", base, X, srel, F, per_ref, truth,
                                       fan, rep, bar)
     done = [r for r in cb if "control_fails" in r]
@@ -253,8 +269,9 @@ def evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16=None):
     say("      by band, at the 3 % bound (each fused alone; reported): " + "; ".join(
         f"{k}: {v['cells']:,} cells, {'-' if v['right'] is None else format(100 * v['right'], '.2f')} %, "
         f"{100 * v['coverage']:.1f} %" for k, v in out["by_band_at_3pc"].items()))
-    out["passes_bar"] = any(r["passes_bar"] for r in cb)
-    ok_right = [r for r in cb if r["right"] is not None and r["right"] >= bar["right"] and r["cells"] >= sa.MIN_CELLS]
+    out["passes_bar"] = any(r["passes_bar"] for r in decisive)
+    ok_right = [r for r in decisive if r["right"] is not None and r["right"] >= bar["right"]
+                and r["cells"] >= sa.MIN_CELLS]
     out["best_coverage_at_bar_right"] = max((r["coverage"] for r in ok_right), default=None)
     say(f"   {name}: step B {'PASSES' if out['passes_bar'] else 'does not pass'} the bar; best coverage at >= "
         f"{100 * bar['right']:.2f} % right (>= 1,000 cells): "
@@ -267,6 +284,8 @@ def main():
     ap.add_argument("--r3", action="store_true")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--capture", choices=("kept", "dropped"), default="kept",
+                    help="kept: P-D34 as first declared; dropped: MF1's capture test off too (both curves reported)")
     ap.add_argument("--chat", action="store_true")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
@@ -275,6 +294,7 @@ def main():
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "deep", "motion"], capture_output=True, text=True,
                                 cwd=ROOT).stdout.strip())
     rec = {"script": "docs/runs/dm-issue-47/step_b.py", "mode": "r3" if a.r3 else "dry", "z_b": Z_B,
+           "capture": a.capture, "tracker": {k: v for k, v in S_TRACK.items() if k == "sigma_model"},
            "bounds": BOUNDS, "bars": sa.BARS, "paths": {}, "checks": []}
     if a.r3:
         from deep import oracle as orc
@@ -292,15 +312,15 @@ def main():
         hi = mf.RoomLooks("line", K=170, cache="runs/stage15-dry/room", level="1024")
         lo = mf.RoomLooks("line", K=170, cache="runs/stage15-dry/room", level="128", shared=hi)
         refs = [50, 100]
-        todo = [("dry", hi, lo, {j: hi.truth(j) for j in refs}, sn.SlitFan(width=hi.W), refs, 1500)]
+        todo = [("dry", hi, lo, {j: hi.truth(j) for j in refs}, sn.SlitFan(width=hi.W), refs, 4000)]
     for name, looks, lo, truth, fan, refs, ms_ in todo:
         t1 = time.perf_counter()
         say(f"== {name}: {len(refs)} references")
-        F, nested = features(looks, lo, truth, refs, a.workers, ms_)
+        F, nested = features(looks, lo, truth, refs, a.workers, ms_, a.capture)
         per_ref = {j: mk.per_ref_entry(np.asarray(looks[j][1], float), np.asarray(looks[j][2], float), truth[j][1])
                    for j in refs}
         say(f"   {len(F['j']):,} seeds tracked ({time.perf_counter() - t1:.0f} s)")
-        rec["paths"][name] = evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16)
+        rec["paths"][name] = evaluate(name, F, nested, per_ref, truth, fan, looks, rec, s16, a.capture)
         rec["paths"][name]["seconds"] = round(time.perf_counter() - t1, 1)
     controls = ["mirrored poses", "moved 20 %", "random selection, as many (seed 47)"]
     if a.r3:

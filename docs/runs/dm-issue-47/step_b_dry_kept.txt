@@ -1,0 +1,43 @@
+== dry: 2 references
+   reference 50: 4,000 seeds (MF1c's 1,025), T1 tracked 1,456, mirrored 0 (29 s)
+   reference 100: 4,000 seeds (MF1c's 1,022), T1 tracked 1,472, mirrored 0 (27 s)
+   8,000 seeds tracked (29 s)
+   PASS nested (dry): MF1c's seeds outside step B's: 0; control: step B's outside MF1c's: 253,439 (step B adds seeds, as it must)
+   dry: step B's seeds before any subsampling, by z (>= 3; 2-3; 1-2): 337,016; 96; 90; removed by MF1's capture test, by z: 0; 0; 0
+   dry: seeds; tracked; kept at 3 %, by band: MF1c's seeds: 2,047, 1,607, 1,447; z >= 3, q > 1.5: 5,945, 1,321, 1,082; 2 <= z < 3: 4, 0, 0; 1 <= z < 2: 4, 0, 0; failing MF1's capture test (any z): 0, 0, 0
+   (dry) the baseline check needs stage 16's R3 record; not judged here
+   dry: the bar is none (the dry room): 100.0 % coverage at 100.00 % right
+   step B (z >= 1, no q test, MF1c's rule): bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 0; 0; - %; 0.0 % | control not evaluated
+        0.75 %: 12; 12; 100.00 %; 0.0 % | control not evaluated
+           1 %: 86; 86; 100.00 %; 0.2 % | control not evaluated
+         1.5 %: 582; 577; 100.00 %; 1.0 % | control not evaluated
+           2 %: 1,332; 1,315; 100.00 %; 2.1 % | 99.77 %; 1.6 % (below, as it must)
+         2.5 %: 2,077; 2,048; 100.00 %; 3.0 % | control not evaluated
+           3 %: 2,529; 2,496; 100.00 %; 3.4 % | control not evaluated
+           4 %: 2,833; 2,799; 99.96 %; 3.5 % | control not evaluated
+           5 %: 2,888; 2,854; 99.93 %; 3.5 % | control not evaluated
+           7 %: 2,920; 2,886; 99.83 %; 3.5 % | control not evaluated
+          10 %: 2,928; 2,894; 99.72 %; 3.5 % | control not evaluated
+          none: 2,928; 2,894; 99.72 %; 3.5 %
+   baseline (MF1c's seeds, z >= 3), reported: bound on sigma^/rho^: features kept; cells; right; coverage
+         0.5 %: 0; 0; - %; 0.0 %
+        0.75 %: 8; 8; 100.00 %; 0.0 %
+           1 %: 57; 57; 100.00 %; 0.1 %
+         1.5 %: 342; 339; 100.00 %; 0.6 %
+           2 %: 769; 760; 100.00 %; 1.2 %
+         2.5 %: 1,215; 1,198; 100.00 %; 1.8 %
+           3 %: 1,447; 1,427; 100.00 %; 2.1 %
+           4 %: 1,574; 1,554; 100.00 %; 2.2 %
+           5 %: 1,595; 1,575; 100.00 %; 2.2 %
+           7 %: 1,603; 1,583; 100.00 %; 2.2 %
+          10 %: 1,607; 1,587; 99.94 %; 2.2 %
+          none: 1,607; 1,587; 99.94 %; 2.2 %
+   PASS the random control was evaluated at 1 bound(s) (dry)
+      control moved 20 % (2 %): 1,323 cells, 0.00 % right: below the bar, as it must
+      control moved 20 % (none): 2,910 cells, 0.34 % right: below the bar, as it must
+      control mirrored poses: tracked 0; with no bound 0 cells, - % right, 0.0 % coverage: its curve passes the bar at no bound, as it must
+      by band, at the 3 % bound (each fused alone; reported): MF1c's seeds: 1,427 cells, 100.00 %, 2.1 %; z >= 3, q > 1.5: 1,076 cells, 100.00 %, 1.4 %; 2 <= z < 3: 0 cells, - %, 0.0 %; 1 <= z < 2: 0 cells, - %, 0.0 %; failing MF1's capture test (any z): 0 cells, - %, 0.0 %
+   dry: step B does not pass the bar; best coverage at >= 100.00 % right (>= 1,000 cells): 3.4 %
+   S1 record: profile dry; check_record: conforms
+== 39.8 s; deep-motion 514b84a (deep/, motion/ clean: True)
