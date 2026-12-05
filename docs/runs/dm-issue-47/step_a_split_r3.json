@@ -1,0 +1,878 @@
+{
+ "script": "docs/runs/dm-issue-47/step_a_split.py",
+ "by": "Code, post hoc, not declared",
+ "source": "docs/runs/dm-issue-47/step_a_r3.json",
+ "bounds": [
+  0.005,
+  0.0075,
+  0.01,
+  0.015,
+  0.02,
+  0.03,
+  0.05,
+  0.1,
+  null
+ ],
+ "paths": {
+  "straight": {
+   "all": {
+    "tracked": 763781,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 167,
+      "cells": 58,
+      "right": 0.9482758620689655
+     },
+     {
+      "bound": 0.0075,
+      "features": 1642,
+      "cells": 549,
+      "right": 0.8943533697632058
+     },
+     {
+      "bound": 0.01,
+      "features": 7419,
+      "cells": 2783,
+      "right": 0.9223859144807761
+     },
+     {
+      "bound": 0.015,
+      "features": 57848,
+      "cells": 21103,
+      "right": 0.9416670615552292
+     },
+     {
+      "bound": 0.02,
+      "features": 150847,
+      "cells": 59377,
+      "right": 0.9434966401131751
+     },
+     {
+      "bound": 0.03,
+      "features": 356408,
+      "cells": 170127,
+      "right": 0.9297818688391614
+     },
+     {
+      "bound": 0.05,
+      "features": 598046,
+      "cells": 332465,
+      "right": 0.8931436391800641
+     },
+     {
+      "bound": 0.1,
+      "features": 733518,
+      "cells": 440331,
+      "right": 0.8379400950648489
+     },
+     {
+      "bound": null,
+      "features": 763781,
+      "cells": 468732,
+      "right": 0.8120439824889276
+     }
+    ]
+   },
+   "true edge <= 2 px": {
+    "tracked": 219072,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 121,
+      "cells": 46,
+      "right": 0.9565217391304348
+     },
+     {
+      "bound": 0.0075,
+      "features": 1117,
+      "cells": 324,
+      "right": 0.8858024691358025
+     },
+     {
+      "bound": 0.01,
+      "features": 3626,
+      "cells": 1228,
+      "right": 0.8672638436482085
+     },
+     {
+      "bound": 0.015,
+      "features": 13436,
+      "cells": 5152,
+      "right": 0.827251552795031
+     },
+     {
+      "bound": 0.02,
+      "features": 30626,
+      "cells": 14217,
+      "right": 0.8356896672997116
+     },
+     {
+      "bound": 0.03,
+      "features": 76689,
+      "cells": 42745,
+      "right": 0.821756930635162
+     },
+     {
+      "bound": 0.05,
+      "features": 150698,
+      "cells": 95329,
+      "right": 0.7730491246105592
+     },
+     {
+      "bound": 0.1,
+      "features": 207914,
+      "cells": 142498,
+      "right": 0.7213153868826229
+     },
+     {
+      "bound": null,
+      "features": 219072,
+      "cells": 152962,
+      "right": 0.7053255056811496
+     }
+    ]
+   },
+   "true edge 3-4 px": {
+    "tracked": 203630,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 46,
+      "cells": 15,
+      "right": 0.9333333333333333
+     },
+     {
+      "bound": 0.0075,
+      "features": 348,
+      "cells": 143,
+      "right": 0.8181818181818182
+     },
+     {
+      "bound": 0.01,
+      "features": 1426,
+      "cells": 620,
+      "right": 0.8919354838709678
+     },
+     {
+      "bound": 0.015,
+      "features": 11322,
+      "cells": 5533,
+      "right": 0.9217422736309416
+     },
+     {
+      "bound": 0.02,
+      "features": 32801,
+      "cells": 16577,
+      "right": 0.9259817819870906
+     },
+     {
+      "bound": 0.03,
+      "features": 87022,
+      "cells": 51871,
+      "right": 0.9096797825374486
+     },
+     {
+      "bound": 0.05,
+      "features": 157892,
+      "cells": 106056,
+      "right": 0.8713604133665234
+     },
+     {
+      "bound": 0.1,
+      "features": 195375,
+      "cells": 138501,
+      "right": 0.8078064418307449
+     },
+     {
+      "bound": null,
+      "features": 203630,
+      "cells": 146428,
+      "right": 0.7841533040128937
+     }
+    ]
+   },
+   "true edge 5-12 px": {
+    "tracked": 297690,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 0,
+      "cells": 0,
+      "right": null
+     },
+     {
+      "bound": 0.0075,
+      "features": 129,
+      "cells": 82,
+      "right": 1.0
+     },
+     {
+      "bound": 0.01,
+      "features": 1636,
+      "cells": 770,
+      "right": 0.9987012987012988
+     },
+     {
+      "bound": 0.015,
+      "features": 27252,
+      "cells": 10204,
+      "right": 0.9971579772638182
+     },
+     {
+      "bound": 0.02,
+      "features": 74605,
+      "cells": 28896,
+      "right": 0.9964700996677741
+     },
+     {
+      "bound": 0.03,
+      "features": 169398,
+      "cells": 77178,
+      "right": 0.9943766358288632
+     },
+     {
+      "bound": 0.05,
+      "features": 255567,
+      "cells": 133141,
+      "right": 0.9844450620019378
+     },
+     {
+      "bound": 0.1,
+      "features": 289158,
+      "cells": 159893,
+      "right": 0.9543194511329451
+     },
+     {
+      "bound": null,
+      "features": 297690,
+      "cells": 168114,
+      "right": 0.9249378397991839
+     }
+    ]
+   },
+   "true edge > 12 px": {
+    "tracked": 43389,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 0,
+      "cells": 0,
+      "right": null
+     },
+     {
+      "bound": 0.0075,
+      "features": 48,
+      "cells": 38,
+      "right": 1.0
+     },
+     {
+      "bound": 0.01,
+      "features": 731,
+      "cells": 382,
+      "right": 1.0
+     },
+     {
+      "bound": 0.015,
+      "features": 5838,
+      "cells": 2782,
+      "right": 0.9992810927390366
+     },
+     {
+      "bound": 0.02,
+      "features": 12815,
+      "cells": 6232,
+      "right": 0.9988767650834403
+     },
+     {
+      "bound": 0.03,
+      "features": 23299,
+      "cells": 12774,
+      "right": 0.9986691717551276
+     },
+     {
+      "bound": 0.05,
+      "features": 33889,
+      "cells": 20891,
+      "right": 0.9949260447082475
+     },
+     {
+      "bound": 0.1,
+      "features": 41071,
+      "cells": 26456,
+      "right": 0.9771318415482311
+     },
+     {
+      "bound": null,
+      "features": 43389,
+      "cells": 28605,
+      "right": 0.9383674182835169
+     }
+    ]
+   },
+   "inside MF1b's zone (jump <= 12 px)": {
+    "tracked": 623992,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 152,
+      "cells": 58,
+      "right": 0.9482758620689655
+     },
+     {
+      "bound": 0.0075,
+      "features": 1489,
+      "cells": 489,
+      "right": 0.8895705521472392
+     },
+     {
+      "bound": 0.01,
+      "features": 6176,
+      "cells": 2413,
+      "right": 0.9150435142975549
+     },
+     {
+      "bound": 0.015,
+      "features": 42488,
+      "cells": 17773,
+      "right": 0.9316378776796264
+     },
+     {
+      "bound": 0.02,
+      "features": 111501,
+      "cells": 51407,
+      "right": 0.9360787441399031
+     },
+     {
+      "bound": 0.03,
+      "features": 274882,
+      "cells": 150507,
+      "right": 0.9219106088088926
+     },
+     {
+      "bound": 0.05,
+      "features": 476464,
+      "cells": 294641,
+      "right": 0.8814150101309729
+     },
+     {
+      "bound": 0.1,
+      "features": 596109,
+      "cells": 393385,
+      "right": 0.8219810109688982
+     },
+     {
+      "bound": null,
+      "features": 623992,
+      "cells": 419834,
+      "right": 0.7956668588060996
+     }
+    ]
+   },
+   "outside it (jump > 12 px)": {
+    "tracked": 139789,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 15,
+      "cells": 6,
+      "right": 1.0
+     },
+     {
+      "bound": 0.0075,
+      "features": 153,
+      "cells": 96,
+      "right": 0.9479166666666666
+     },
+     {
+      "bound": 0.01,
+      "features": 1243,
+      "cells": 671,
+      "right": 0.977645305514158
+     },
+     {
+      "bound": 0.015,
+      "features": 15360,
+      "cells": 7126,
+      "right": 0.9931237721021611
+     },
+     {
+      "bound": 0.02,
+      "features": 39346,
+      "cells": 17357,
+      "right": 0.9926830673503486
+     },
+     {
+      "bound": 0.03,
+      "features": 81526,
+      "cells": 39272,
+      "right": 0.9925901405581585
+     },
+     {
+      "bound": 0.05,
+      "features": 121582,
+      "cells": 66084,
+      "right": 0.9884994855032988
+     },
+     {
+      "bound": 0.1,
+      "features": 137409,
+      "cells": 77560,
+      "right": 0.9801959773078907
+     },
+     {
+      "bound": null,
+      "features": 139789,
+      "cells": 79685,
+      "right": 0.968300181966493
+     }
+    ]
+   }
+  },
+  "turn": {
+   "all": {
+    "tracked": 813281,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 55,
+      "cells": 27,
+      "right": 0.9629629629629629
+     },
+     {
+      "bound": 0.0075,
+      "features": 679,
+      "cells": 371,
+      "right": 0.9164420485175202
+     },
+     {
+      "bound": 0.01,
+      "features": 6011,
+      "cells": 2854,
+      "right": 0.9477925718290119
+     },
+     {
+      "bound": 0.015,
+      "features": 54579,
+      "cells": 22798,
+      "right": 0.9597333099394684
+     },
+     {
+      "bound": 0.02,
+      "features": 150716,
+      "cells": 67551,
+      "right": 0.9624431910704505
+     },
+     {
+      "bound": 0.03,
+      "features": 375270,
+      "cells": 188744,
+      "right": 0.9567880303479845
+     },
+     {
+      "bound": 0.05,
+      "features": 633063,
+      "cells": 358177,
+      "right": 0.9272817629272678
+     },
+     {
+      "bound": 0.1,
+      "features": 781960,
+      "cells": 475511,
+      "right": 0.8787767265110586
+     },
+     {
+      "bound": null,
+      "features": 813281,
+      "cells": 504192,
+      "right": 0.8534784367859863
+     }
+    ]
+   },
+   "true edge <= 2 px": {
+    "tracked": 142559,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 2,
+      "cells": 2,
+      "right": 1.0
+     },
+     {
+      "bound": 0.0075,
+      "features": 122,
+      "cells": 80,
+      "right": 0.725
+     },
+     {
+      "bound": 0.01,
+      "features": 905,
+      "cells": 583,
+      "right": 0.8078902229845626
+     },
+     {
+      "bound": 0.015,
+      "features": 5780,
+      "cells": 3107,
+      "right": 0.8284518828451883
+     },
+     {
+      "bound": 0.02,
+      "features": 13922,
+      "cells": 8130,
+      "right": 0.8435424354243543
+     },
+     {
+      "bound": 0.03,
+      "features": 35576,
+      "cells": 23434,
+      "right": 0.8389092771187164
+     },
+     {
+      "bound": 0.05,
+      "features": 83159,
+      "cells": 61298,
+      "right": 0.7890469509608796
+     },
+     {
+      "bound": 0.1,
+      "features": 131632,
+      "cells": 103594,
+      "right": 0.7400332065563643
+     },
+     {
+      "bound": null,
+      "features": 142559,
+      "cells": 113900,
+      "right": 0.7209657594381036
+     }
+    ]
+   },
+   "true edge 3-4 px": {
+    "tracked": 180156,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 50,
+      "cells": 23,
+      "right": 0.9565217391304348
+     },
+     {
+      "bound": 0.0075,
+      "features": 209,
+      "cells": 95,
+      "right": 0.8947368421052632
+     },
+     {
+      "bound": 0.01,
+      "features": 647,
+      "cells": 338,
+      "right": 0.8875739644970414
+     },
+     {
+      "bound": 0.015,
+      "features": 5341,
+      "cells": 3228,
+      "right": 0.8968401486988847
+     },
+     {
+      "bound": 0.02,
+      "features": 20188,
+      "cells": 12600,
+      "right": 0.9308730158730159
+     },
+     {
+      "bound": 0.03,
+      "features": 70294,
+      "cells": 47731,
+      "right": 0.945779472460246
+     },
+     {
+      "bound": 0.05,
+      "features": 138227,
+      "cells": 100706,
+      "right": 0.9222985720811074
+     },
+     {
+      "bound": 0.1,
+      "features": 172892,
+      "cells": 130599,
+      "right": 0.8738351748481995
+     },
+     {
+      "bound": null,
+      "features": 180156,
+      "cells": 137528,
+      "right": 0.8507067651678204
+     }
+    ]
+   },
+   "true edge 5-12 px": {
+    "tracked": 444197,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 3,
+      "cells": 3,
+      "right": 1.0
+     },
+     {
+      "bound": 0.0075,
+      "features": 296,
+      "cells": 189,
+      "right": 1.0
+     },
+     {
+      "bound": 0.01,
+      "features": 3672,
+      "cells": 1688,
+      "right": 0.9988151658767772
+     },
+     {
+      "bound": 0.015,
+      "features": 37435,
+      "cells": 15590,
+      "right": 0.9955099422706863
+     },
+     {
+      "bound": 0.02,
+      "features": 105230,
+      "cells": 46437,
+      "right": 0.9909985571850033
+     },
+     {
+      "bound": 0.03,
+      "features": 249162,
+      "cells": 120280,
+      "right": 0.9854090455603591
+     },
+     {
+      "bound": 0.05,
+      "features": 380137,
+      "cells": 200714,
+      "right": 0.9753729186803113
+     },
+     {
+      "bound": 0.1,
+      "features": 433775,
+      "cells": 241184,
+      "right": 0.9484708770067666
+     },
+     {
+      "bound": null,
+      "features": 444197,
+      "cells": 250813,
+      "right": 0.9257853460546304
+     }
+    ]
+   },
+   "true edge > 12 px": {
+    "tracked": 46369,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 0,
+      "cells": 0,
+      "right": null
+     },
+     {
+      "bound": 0.0075,
+      "features": 52,
+      "cells": 27,
+      "right": 1.0
+     },
+     {
+      "bound": 0.01,
+      "features": 787,
+      "cells": 427,
+      "right": 1.0
+     },
+     {
+      "bound": 0.015,
+      "features": 6023,
+      "cells": 2725,
+      "right": 0.9930275229357798
+     },
+     {
+      "bound": 0.02,
+      "features": 11376,
+      "cells": 5518,
+      "right": 0.9826023921710765
+     },
+     {
+      "bound": 0.03,
+      "features": 20238,
+      "cells": 11116,
+      "right": 0.9679740913997841
+     },
+     {
+      "bound": 0.05,
+      "features": 31540,
+      "cells": 19165,
+      "right": 0.9378032872423689
+     },
+     {
+      "bound": 0.1,
+      "features": 43661,
+      "cells": 28518,
+      "right": 0.8855810365383266
+     },
+     {
+      "bound": null,
+      "features": 46369,
+      "cells": 30885,
+      "right": 0.854168690302736
+     }
+    ]
+   },
+   "inside MF1b's zone (jump <= 12 px)": {
+    "tracked": 647939,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 55,
+      "cells": 27,
+      "right": 0.9629629629629629
+     },
+     {
+      "bound": 0.0075,
+      "features": 523,
+      "cells": 298,
+      "right": 0.8993288590604027
+     },
+     {
+      "bound": 0.01,
+      "features": 3989,
+      "cells": 2264,
+      "right": 0.9381625441696113
+     },
+     {
+      "bound": 0.015,
+      "features": 38501,
+      "cells": 19223,
+      "right": 0.9566664932632784
+     },
+     {
+      "bound": 0.02,
+      "features": 110637,
+      "cells": 57866,
+      "right": 0.960996094425051
+     },
+     {
+      "bound": 0.03,
+      "features": 284495,
+      "cells": 162625,
+      "right": 0.9544903920061492
+     },
+     {
+      "bound": 0.05,
+      "features": 490875,
+      "cells": 309193,
+      "right": 0.9206806104924756
+     },
+     {
+      "bound": 0.1,
+      "features": 619786,
+      "cells": 414813,
+      "right": 0.8685359427018922
+     },
+     {
+      "bound": null,
+      "features": 647939,
+      "cells": 440983,
+      "right": 0.8426946163457548
+     }
+    ]
+   },
+   "outside it (jump > 12 px)": {
+    "tracked": 165342,
+    "curve": [
+     {
+      "bound": 0.005,
+      "features": 0,
+      "cells": 0,
+      "right": null
+     },
+     {
+      "bound": 0.0075,
+      "features": 156,
+      "cells": 105,
+      "right": 0.9714285714285714
+     },
+     {
+      "bound": 0.01,
+      "features": 2022,
+      "cells": 1135,
+      "right": 0.9832599118942731
+     },
+     {
+      "bound": 0.015,
+      "features": 16078,
+      "cells": 7993,
+      "right": 0.9866132866257976
+     },
+     {
+      "bound": 0.02,
+      "features": 40079,
+      "cells": 20698,
+      "right": 0.9828485844042902
+     },
+     {
+      "bound": 0.03,
+      "features": 90775,
+      "cells": 52146,
+      "right": 0.9826448816783646
+     },
+     {
+      "bound": 0.05,
+      "features": 142188,
+      "cells": 88237,
+      "right": 0.9795323957070163
+     },
+     {
+      "bound": 0.1,
+      "features": 162174,
+      "cells": 103987,
+      "right": 0.9654764537874927
+     },
+     {
+      "bound": null,
+      "features": 165342,
+      "cells": 106853,
+      "right": 0.9528043199535811
+     }
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "join (straight)",
+   "ok": true
+  },
+  {
+   "check": "the all-features row reproduces docs/runs/dm-issue-47/step_a_r3.json's curve (straight)",
+   "ok": true,
+   "control": "features > 12 px from a true edge, no bound: must differ",
+   "control_fails": true
+  },
+  {
+   "check": "join (turn)",
+   "ok": true
+  },
+  {
+   "check": "the all-features row reproduces docs/runs/dm-issue-47/step_a_r3.json's curve (turn)",
+   "ok": true,
+   "control": "features > 12 px from a true edge, no bound: must differ",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "08b229ac6af99f3a00942d27bfdd524864d42345",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 173.7
+}
