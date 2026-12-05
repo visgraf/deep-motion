@@ -667,7 +667,8 @@ Later decisions, numbered P-D1, P-D2, …:
       slopes too (`mf3d_baseline_r3.txt`).
     - **A selection rule is checked for what it favours.** The most confident near feature was the fattened one.
     - **The runs were cheap, and Chat moved faster than its designs deserved.**
-  - **Next:** MF4, the demo on the L-tour with MF1c and MF2.
+  - **Next:** MF4, the demo on the L-tour with MF1c and MF2 (#46; branch `experiment/p19-demo` from `main` once PR #45
+    is merged).
 
 ## The plan
 
