@@ -133,8 +133,10 @@ def model_of(pts, released, pos, per_ref, truth, fan, judge_all=True):
                 "keep": z.astype(bool)}
     X = np.concatenate([pts[j] for j in released])
     ref = np.concatenate([np.full(len(pts[j]), j) for j in released])
-    fin = np.all(np.isfinite(X), 1)
+    fin = np.all(np.isfinite(X), 1) if len(X) else np.zeros(0, bool)
     X, ref = X[fin], ref[fin]
+    if not len(X):
+        return model_of(pts, [], pos, per_ref, truth, fan)
     Xf, nref, dom, cell_of = e2e.fuse_fast(X, ref)
     keep = cf.confirmed(nref, cf.spans(ref, cell_of, len(Xf), pos), SPAN)
     right = np.zeros(len(Xf), bool)
@@ -208,7 +210,12 @@ def run(T, looks128, looks1024, truth, vis_fn, fan, refs, rgb_of, out, ply_dir, 
     out.mkdir(parents=True, exist_ok=True)
     per_ref = {j: mk.per_ref_entry(np.asarray(looks128[j][1], float), np.asarray(looks128[j][2], float), truth[j][1])
                for j in refs}                                                         # stage 9's judge (T1b's)
-    perfect = d5.perfect_points(looks128, truth, vis_fn, fan, refs)
+    pc = (Path(cache) / "perfect.npz") if cache else None
+    pp = st._cache(pc, lambda: {"pts": {int(j): v for j, v in d5.perfect_points(looks128, truth, vis_fn, fan,
+                                                                                  refs).items()}, "refs": list(refs)})
+    if list(pp["refs"]) != list(refs):
+        raise SystemExit(f"[mf4] refused: {pc} holds another set of references")
+    perfect = {int(j): v for j, v in pp["pts"].items()}
     log(f"[mf4] the perfect matcher ({time.perf_counter() - t0:.0f} s)")
     mfp, mpsi, mirrored, edges, counts = mf_points(looks1024, looks128, refs, s_track, cache, workers, log)
     pos = cf.positions(looks128, refs)

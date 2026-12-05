@@ -122,6 +122,8 @@ def fuse_fast(X, ref):
     dominant reference (the most points; the smallest id on a tie, as fuse's np.unique + argmax). Also returns cell_of.
     Checked equal to fuse on R3's no-zone T1 sets (own_support_r3.txt) and in each MF1c stage run."""
     ref = np.asarray(ref, np.int64)
+    if len(X) == 0:                                    # no points: no cells (fuse gives the same)
+        return np.zeros((0, 3)), np.zeros(0, int), np.zeros(0, int), np.zeros(0, int)
     code = _encode(_keys(X))
     u, cell_of, cnt = np.unique(code, return_inverse=True, return_counts=True)
     n = len(u)
