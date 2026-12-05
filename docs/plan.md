@@ -436,7 +436,8 @@ Later decisions, numbered P-D1, P-D2, …:
   - **The steps:**
     - **MF3a,** what the zone costs now with MF2's tracker and the confirmation. It comes first, on R3 (development).
     - **Then** MF3b (one-sided windows), MF3c (occlusion predicted) and MF3d (depth edges as an output).
-  - **Validation:** a new fresh path, chosen by Code before any of its data. R3 stays development.
+  - **Validation:** a new fresh path, chosen by Code before any of its data. R3 stays development. *Amended by P-D27
+    for MF3b: `turn90_right` (MF1b's and MF2's fresh path), on which nothing of MF3 had run.*
   - **Branch:** `experiment/p18-edges`.
 - **P-D22** (Luiz, 2026-12-05, in Chat: "Good! Go on.."; #43). **MF3a is accepted: the zone stays at 12 px, and MF3b is
   designed in the sandbox first.**
@@ -563,6 +564,19 @@ Later decisions, numbered P-D1, P-D2, …:
       draw's share right must stay below the rule's. This applies where the 6 px set alone fails the gate.
   - **Reported, not judged:** T0a and T1a (MF2's checks; P-D20's T1a sector on the fresh path is not judged again); the
     6 px set's model; S tested inside the 12 px zone only (the coverage variant); the cells against MF1b's run 2.
+- **P-D27** (Luiz, 2026-12-05, in Chat: "I vote to Amend P-D21 and move on."; #43). **MF1c passes on `turn90_right`,
+  and that is MF3b's validation: P-D21 is amended.**
+  - **Chat's slip:** P-D21 set a new fresh path for MF3's validation. Chat proposed `turn90_right` (P-D26) without
+    noticing, and Luiz approved the proposal as written.
+    - **What still holds:** nothing of MF3 had run on that path, and the rule was frozen on R3 alone.
+    - **What Luiz chose:** to accept it rather than render a new path.
+  - **The verdict** (Code, `ee01cd0`, `stage16_all_C.json`): T1b passes with its three controls failing as they must.
+    The results are in "MF3b (MF1c)", below.
+  - **Known, and not judged:**
+    - **The random control's gate half fails on R3's turn** (development): 8 of 20 thinnings of the 6 px set pass,
+      though none reaches the rule's share right.
+    - **The coverage variant** (S only inside the 12 px zone) passes on all three paths with 12–14 % more cells. It
+      has no random control, and its numbers on `turn90_right` are now seen: adopting it needs its own validation.
 
 ## The plan
 
@@ -1690,3 +1704,30 @@ Every control fails as it must.
   along the arc. This is attributed after the verdict and not confirmed by a direct test.
 - **R3's paths sit on either side of one fitted σ̂:** the straight path is over-covered and the turn under-covered.
 
+### MF3b (MF1c): the 6 px zone and own support, validated on `turn90_right` (#43)
+
+**The rule** (P-D25, P-D26; `mflow.SETTINGS_C`): MF1b with its zone grown 6 px from the same jumps, and own support
+≥ 0.04 (the share of a feature's gradient energy in its 9×9, at 0.7 px, that lies in its own 3×3). Features whose 9×9
+holds a no-image pixel are refused. MF2 as merged.
+
+**The Classroom** (measured, Code, workstation, at `c2a75f8`; record `docs/runs/dm-issue-43/stage16_all_C.json` at
+`ee01cd0`; 22 min 42 s wall):
+
+| | **`turn90_right` (validation)** | R3 straight (development) | R3 turn (development) |
+|---|---|---|---|
+| T1b: cells at 0.5 m, right | **15,143, 99.84 %** | 11,576, 99.79 % | 14,405, 99.82 % |
+| sectors 15–60 / 60–120 / 120–165° | 99.89 / 99.89 / 99.72 % | in the record | in the record |
+| MF1b (run 2): cells, right | 7,723, 99.88 % | 6,328, 99.86 % | 5,963, 99.80 % |
+| the 6 px set alone | 20,046, 99.43 %, fails | 15,587, 99.45 %, fails | 19,373, 99.62 %, fails |
+| random thinnings of it (20): passing; best share | **0; 99.61 %** | 0; 99.57 % | 8; 99.72 % |
+| T1a: calibrated (reported) | 93.9 % (MF1b 94.2 %) | 94.3 % (96.5 %) | 92.1 % (92.5 %) |
+
+The mirrored and moved-20 % controls fail everywhere, as they must. The R3 rows reproduce `own_support_r3.json` to the
+last digit.
+
+**Reading (P-D27):**
+- **MF3b's question is answered.** On a path it never saw, a per-feature test lets the zone shrink from 12 to 6 px: the
+  model holds twice MF1b's cells and stays 99.8 % right.
+- **What it does not do:** range the edge band itself. The 6 px zone still removes it (MF3c, MF3d).
+- **Its contribution shows in the share right everywhere,** and in the gate where the 6 px zone fails by more than
+  thinning can make up.
