@@ -1,0 +1,25 @@
+== reference 50: 129,146 detected by MF1 (before the zone), 28,878 tracked by T1 (25,062 with >= 1 rung; 106 s)
+   detected by distance to the sharp edge: {'0-1 px': 2144, '2 px': 1217, '3-4 px': 3354, '5-12 px': 17163, '> 12 px': 105268}
+   MF1b's zone rejects: 0-1 px 100 %, 2 px 100 %, 3-4 px 100 %, 5-12 px 98 %, > 12 px 78 %
+   MF1 by class: n / within 10 % / median signed
+      0-1 px 2,144 / 0.55 / +0.0425 | 2 px 1,217 / 0.63 / +0.0205 | 3-4 px 3,354 / 0.66 / +0.0071 | 5-12 px 17,163 / 0.72 / +0.0023 | > 12 px 5,000 / 0.64 / +0.0028
+   MF1 by side (near: the window's nearest surface; far: a nearer one is in the window):
+      0-1 px, near side 1,138 / 0.98 / +0.0047 | 0-1 px, far side 1,006 / 0.06 / +0.9555 | 2 px, near side 1,209 / 0.62 / +0.0202 | 2 px, far side 8 | 3-4 px, near side 3,349 / 0.66 / +0.0070 | 3-4 px, far side 5
+   T1 by class: n / within 10 % / median signed / calibrated
+      0-1 px 1,515 / 0.60 / +0.0181 / 0.58 | 2 px 944 / 0.66 / +0.0050 / 0.68 | 3-4 px 2,844 / 0.78 / +0.0019 / 0.85 | 5-12 px 15,409 / 0.96 / +0.0005 / 0.98 | > 12 px 4,350 / 0.98 / -0.0003 / 0.99
+   T1 by side (near: the window's nearest surface; far: a nearer one is in the window):
+      0-1 px, near side 860 / 1.00 / -0.0003 | 0-1 px, far side 655 / 0.07 / +0.9161 | 2 px, near side 936 / 0.66 / +0.0050 | 2 px, far side 8 | 3-4 px, near side 2,839 / 0.78 / +0.0018 | 3-4 px, far side 5
+   reproduces R3's edge errors (declared: at 0-1 px, T1 within 10 % <= 70%, median signed >= +2%, n >= 200): NO
+== reference 100: 129,865 detected by MF1 (before the zone), 29,815 tracked by T1 (25,730 with >= 1 rung; 111 s)
+   detected by distance to the sharp edge: {'0-1 px': 1819, '2 px': 1155, '3-4 px': 3427, '5-12 px': 18414, '> 12 px': 105050}
+   MF1b's zone rejects: 0-1 px 100 %, 2 px 100 %, 3-4 px 100 %, 5-12 px 98 %, > 12 px 72 %
+   MF1 by class: n / within 10 % / median signed
+      0-1 px 1,819 / 0.56 / +0.0458 | 2 px 1,155 / 0.64 / +0.0210 | 3-4 px 3,427 / 0.71 / +0.0090 | 5-12 px 18,414 / 0.74 / +0.0005 | > 12 px 5,000 / 0.65 / +0.0012
+   MF1 by side (near: the window's nearest surface; far: a nearer one is in the window):
+      0-1 px, near side 927 / 1.00 / +0.0082 | 0-1 px, far side 892 / 0.11 / +0.9158 | 2 px, near side 1,115 / 0.63 / +0.0208 | 2 px, far side 40 / 0.95 / +0.0303 | 3-4 px, near side 3,390 / 0.70 / +0.0089 | 3-4 px, far side 37 / 1.00 / +0.0131
+   T1 by class: n / within 10 % / median signed / calibrated
+      0-1 px 1,188 / 0.60 / +0.0257 / 0.60 | 2 px 873 / 0.70 / +0.0053 / 0.73 | 3-4 px 2,818 / 0.82 / +0.0017 / 0.87 | 5-12 px 16,498 / 0.97 / +0.0003 / 0.99 | > 12 px 4,353 / 0.99 / -0.0003 / 0.99
+   T1 by side (near: the window's nearest surface; far: a nearer one is in the window):
+      0-1 px, near side 652 / 1.00 / +0.0022 | 0-1 px, far side 536 / 0.11 / +0.6725 | 2 px, near side 850 / 0.69 / +0.0050 | 2 px, far side 23 / 1.00 / +0.0209 | 3-4 px, near side 2,792 / 0.82 / +0.0017 | 3-4 px, far side 26 / 1.00 / +0.0075
+   reproduces R3's edge errors (declared: at 0-1 px, T1 within 10 % <= 70%, median signed >= +2%, n >= 200): YES
+== 217.3 s; deep-motion c850ba5 (deep/, motion/ clean: True)
