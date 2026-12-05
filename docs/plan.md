@@ -577,6 +577,17 @@ Later decisions, numbered P-D1, P-D2, …:
       though none reaches the rule's share right.
     - **The coverage variant** (S only inside the 12 px zone) passes on all three paths with 12–14 % more cells. It
       has no random control, and its numbers on `turn90_right` are now seen: adopting it needs its own validation.
+  - **Next** (Luiz, the same day): MF1c is merged as MF1 and MF2 were (PR #44), and MF3 goes on to MF3c.
+- **P-D28** (Luiz, 2026-12-05, in Chat: "Yes, agreed with (a)"; #43). **MF3c starts by locating each occluding edge
+  and refusing only its far side, sandbox first.**
+  - **What is left after MF1c:** the 6 px band around the flow's jumps. In it the near side's features are mostly right
+    (R3, 0–1 px: 82–84 % within 10 %), and the far side's read the near surface's depth.
+  - **The idea:** a pixel on the far side of an occluding edge carries little of the texture its window measured, so
+    the edge lies where the image's own texture stops. Own support at 3×3 cannot see the edge itself; at pixel scale
+    it may. Inside MF1b's 12 px zone, keep a feature where its own pixel's share of the gradient energy is high enough.
+  - **Not taken now:** occlusion over time (P-D23's third part). It helps tracking near edges, but the error starts
+    in the reference window.
+  - **First step:** `docs/runs/dm-issue-43/side_screen.py`, a post-hoc screen on MF1 in three sandbox rooms.
 
 ## The plan
 
