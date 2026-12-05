@@ -1,0 +1,31 @@
+== dry: 3,000 features recomputed (19 s)
+   PASS join (dry): 3,000 features; control (shifted by one): disagrees, as it must
+   PASS zones (dry): the recomputed zones equal MF3a's rings; control (shifted): disagrees, as it must
+   T1 by the sharp edge and side: tracked; within 10 %; C2 keeps (MF1c keeps); within 10 % among C2's kept
+        5-12 px, near side: 20; 1.00; 0.85 (0.60); -
+        > 12 px, near side: 1,817; 1.00; 0.97 (0.87); 1.00
+         > 12 px, far side: 467; 1.00; 0.90 (0.74); 1.00
+   models at 0.5 m: features; cells / share right / gate (sectors 15-60, 60-120, 120-165: right, cells)
+                                T1, MF1b (1,862): 2 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 1; 120-165: -, 0)
+                                T1, MF1c (1,946): 3 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 2; 120-165: -, 0)
+                           T1, zone 2 px (2,231): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                             T1, no zone (2,312): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                  T1, C2 (the candidate) (2,208): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                                  T1, C3 (2,184): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                                  T1, C4 (2,151): 4 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 3; 120-165: -, 0)
+                                  T1, C6 (2,095): 3 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 2; 120-165: -, 0)
+                              T1, C2 + P (2,159): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+      T1, control random (20 draws of the zone-2 set at C2's count): 0 pass; share mean 1.0000, best 1.0000: DOES NOT FAIL
+      T1, control moved 20 %: 1 / 0.0000 / not evaluated: not evaluated
+                   track-confirmed, MF1b (200): 0 / - / not evaluated
+                   track-confirmed, MF1c (208): 0 / - / not evaluated
+              track-confirmed, zone 2 px (245): 0 / - / not evaluated
+                track-confirmed, no zone (263): 0 / - / not evaluated
+      track-confirmed, C2 (the candidate) (242): 0 / - / not evaluated
+                     track-confirmed, C3 (238): 0 / - / not evaluated
+                     track-confirmed, C4 (234): 0 / - / not evaluated
+                     track-confirmed, C6 (225): 0 / - / not evaluated
+                 track-confirmed, C2 + P (236): 0 / - / not evaluated
+      track-confirmed, control random (20 draws of the zone-2 set at C2's count): 0 pass; share mean -, best -: DOES NOT FAIL
+      track-confirmed, control moved 20 %: 0 / - / not evaluated: not evaluated
+== 26.4 s; deep-motion b590dde (deep/, motion/ clean: True)

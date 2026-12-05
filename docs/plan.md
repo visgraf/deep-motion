@@ -588,6 +588,22 @@ Later decisions, numbered P-D1, P-D2, …:
   - **Not taken now:** occlusion over time (P-D23's third part). It helps tracking near edges, but the error starts
     in the reference window.
   - **First step:** `docs/runs/dm-issue-43/side_screen.py`, a post-hoc screen on MF1 in three sandbox rooms.
+  - **What the screen found** (Chat sandbox, post hoc on MF1, not gated; `side_screen.txt`):
+    - **Pixel-scale support does not split the edge band by side.** With no zone, it keeps 53–80 % of the far side
+      at 0–1 px, and 150–600 wrong features stay within 4 px per reference.
+    - **What holds in all three rooms:** own support inside MF1b's 12 px zone, with a 2 px zone around the jumps.
+      Within 4 px of an edge it keeps 850–1,900 right features per reference with 17–30 wrong, where MF1c keeps
+      10–584.
+- **P-D29** (Luiz, 2026-12-05, in Chat: "Great! Yes ; )"; #43). **MF3c's candidate, C2 (own support inside the 12 px
+  zone, with a 2 px zone), goes to R3 first.**
+  - **The test** (`docs/runs/dm-issue-43/mf3c_r3.py`, declared on #43 before its data): MF3a's tracks on R3, with C2
+    against MF1b, MF1c and the zone-2 set. Reported beside it: the 3, 4 and 6 px zones (6 px is P-D27's coverage
+    variant) and C2 + pixel support.
+    - **Controls:** the zone-2 set thinned at random to C2's count at each reference (20 draws, each draw's gate
+      recorded); moved 20 %.
+    - **Checks:** the join, the zones against MF3a's rings, and MF1c reproducing `own_support_r3.json`.
+  - **Candidate for MF3c if,** on both paths, T1 and track-confirmed, C2 passes S2's gate with more cells than MF1c,
+    and the random control fails where it applies. It would then be validated on a new fresh path (P-D21).
 
 ## The plan
 
