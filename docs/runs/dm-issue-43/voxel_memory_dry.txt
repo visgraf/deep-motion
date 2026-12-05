@@ -1,0 +1,86 @@
+   PASS VM1: free_refs 2 at the fake point and 0 at the surface; V keeps the surface and drops the fake: {'free_fake': 2, 'free_surface': 0, 'V_keeps_surface': True, 'V_keeps_fake': False}; control (the fake moved off those rays: the claim must fail there (it gets 0 and V keeps it)): fails, as it must {'free_moved': 0, 'V_keeps_moved': True}
+   PASS VM2: on a grazing floor (2 % range noise), V removes <= 1 % of the true confirmed cells and >= 90 % of a floating phantom's: {'floor removed': 0.000953494094488189, 'phantom removed': 0.993103448275862}; control (S2 alone (no free space) removes the phantom): fails, as it must {'phantom removed by S2': 0.0, 'confirmed phantom cells': 145}
+      VM2 at 1% noise: confirmed floor 46,684, phantom 145; cell: floor removed 0.40 %, phantom removed 100 %; footprint: floor removed 0.05 %, phantom removed 91 %
+      VM2 at 2% noise: confirmed floor 32,512, phantom 145; cell: floor removed 0.10 %, phantom removed 99 %; footprint: floor removed 0.02 %, phantom removed 74 %
+      VM2 at 4% noise: confirmed floor 19,435, phantom 145; cell: floor removed 0.01 %, phantom removed 97 %; footprint: floor removed 0.00 %, phantom removed 54 %
+== dry: 3,000 rays recomputed (22 s); per set: cells / right / gate under each rule
+   PASS MF3a's arrays and the recomputed rays agree (dry: reference and true inverse range, feature by feature): 3,000 features; control (shifted by one): disagrees, as it must
+   zone 12 px, T1 (1,862 rays, 0 s): cells / right / gate
+                        S2: 2 / 1.0000 / not evaluated
+                         V: 2 / 1.0000 / not evaluated
+              V, footprint: 2 / 1.0000 / not evaluated
+        V, every ray votes: 2 / 1.0000 / not evaluated
+                  free = 0: 2 / 1.0000 / not evaluated
+                  free < 2: 2 / 1.0000 / not evaluated
+                  free < 3: 2 / 1.0000 / not evaluated
+                  free < 4: 2 / 1.0000 / not evaluated
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 1 / 0.0000 / not evaluated: not evaluated
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 0, -; 0, -; - ; 3-4 px 0, -; 0, -; - ; 5-12 px 0, -; 0, -; - ; > 12 px 2, 1.0000; 0, -; 1.0000
+      free_refs over S2's cells: {'0': 2, '1': 0, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 12 px, track-confirmed (200 rays, 0 s): cells / right / gate
+                        S2: 0 / - / not evaluated
+                         V: 0 / - / not evaluated
+              V, footprint: 0 / - / not evaluated
+        V, every ray votes: 0 / - / not evaluated
+                  free = 0: 0 / - / not evaluated
+                  free < 2: 0 / - / not evaluated
+                  free < 3: 0 / - / not evaluated
+                  free < 4: 0 / - / not evaluated
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 0 / - / not evaluated: not evaluated
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 0, -; 0, -; - ; 3-4 px 0, -; 0, -; - ; 5-12 px 0, -; 0, -; - ; > 12 px 0, -; 0, -; -
+      free_refs over S2's cells: {'0': 0, '1': 0, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 6 px, T1 (2,108 rays, 0 s): cells / right / gate
+                        S2: 3 / 1.0000 / not evaluated
+                         V: 3 / 1.0000 / not evaluated
+              V, footprint: 3 / 1.0000 / not evaluated
+        V, every ray votes: 3 / 1.0000 / not evaluated
+                  free = 0: 3 / 1.0000 / not evaluated
+                  free < 2: 3 / 1.0000 / not evaluated
+                  free < 3: 3 / 1.0000 / not evaluated
+                  free < 4: 3 / 1.0000 / not evaluated
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 1 / 0.0000 / not evaluated: not evaluated
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 0, -; 0, -; - ; 3-4 px 0, -; 0, -; - ; 5-12 px 0, -; 0, -; - ; > 12 px 3, 1.0000; 0, -; 1.0000
+      free_refs over S2's cells: {'0': 3, '1': 0, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 6 px, track-confirmed (228 rays, 0 s): cells / right / gate
+                        S2: 0 / - / not evaluated
+                         V: 0 / - / not evaluated
+              V, footprint: 0 / - / not evaluated
+        V, every ray votes: 0 / - / not evaluated
+                  free = 0: 0 / - / not evaluated
+                  free < 2: 0 / - / not evaluated
+                  free < 3: 0 / - / not evaluated
+                  free < 4: 0 / - / not evaluated
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 0 / - / not evaluated: not evaluated
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 0, -; 0, -; - ; 3-4 px 0, -; 0, -; - ; 5-12 px 0, -; 0, -; - ; > 12 px 0, -; 0, -; -
+      free_refs over S2's cells: {'0': 0, '1': 0, '2': 0, '3': 0, '4': 0, '5+': 0}
+   no zone, T1 (2,312 rays, 0 s): cells / right / gate
+                        S2: 5 / 1.0000 / not evaluated
+                         V: 5 / 1.0000 / not evaluated
+              V, footprint: 5 / 1.0000 / not evaluated
+        V, every ray votes: 5 / 1.0000 / not evaluated
+                  free = 0: 5 / 1.0000 / not evaluated
+                  free < 2: 5 / 1.0000 / not evaluated
+                  free < 3: 5 / 1.0000 / not evaluated
+                  free < 4: 5 / 1.0000 / not evaluated
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 1 / 0.0000 / not evaluated: not evaluated
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 0, -; 0, -; - ; 3-4 px 0, -; 0, -; - ; 5-12 px 0, -; 0, -; - ; > 12 px 5, 1.0000; 0, -; 1.0000
+      free_refs over S2's cells: {'0': 5, '1': 0, '2': 0, '3': 0, '4': 0, '5+': 0}
+   no zone, track-confirmed (263 rays, 0 s): cells / right / gate
+                        S2: 0 / - / not evaluated
+                         V: 0 / - / not evaluated
+              V, footprint: 0 / - / not evaluated
+        V, every ray votes: 0 / - / not evaluated
+                  free = 0: 0 / - / not evaluated
+                  free < 2: 0 / - / not evaluated
+                  free < 3: 0 / - / not evaluated
+                  free < 4: 0 / - / not evaluated
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 0 / - / not evaluated: not evaluated
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 0, -; 0, -; - ; 3-4 px 0, -; 0, -; - ; 5-12 px 0, -; 0, -; - ; > 12 px 0, -; 0, -; -
+      free_refs over S2's cells: {'0': 0, '1': 0, '2': 0, '3': 0, '4': 0, '5+': 0}
+== 68.1 s; deep-motion 3d96a4a (deep/, motion/ clean: True)

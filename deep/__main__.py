@@ -1085,7 +1085,8 @@ def stage16(a) -> int:
             refs = asx.references(len(hi))[: a.n_refs] if a.n_refs else asx.references(len(hi))
             paths[name] = (hi, lo, {j: hi.truth(j) for j in refs}, refs, sn.SlitFan(width=hi.W), None)
         std = sd.stamp("dry", {"scene": f"synthetic room ({a.room}), ray-cast", "gated": False},
-                       controls=["mirrored poses", "sigma halved", "no derotation (turn)", "moved 20 %"])
+                       controls=["mirrored poses", "sigma halved", "no derotation (turn)", "moved 20 %"]
+                       + (["random from the 6 px set (MF1c)"] if a.detector == "C" else []))
         src = {"dry_run": f"deep/mflow.py RoomLooks ({a.room} textures), K {a.K}, Chat sandbox, not gated"}
     else:
         for name, r128, r1024, ncache in (("straight", a.r128, a.r1024, a.n_cache),
@@ -1104,22 +1105,32 @@ def stage16(a) -> int:
         dep = {"frames": "MF2 tracks each seed through rungs 4-64 cm ahead, the spacing doubling (#41)",
                "psi_deg": "P-D13: MF1b's ray set"}
         std = sd.stamp("ablation", vals, dep, controls=["mirrored poses", "sigma halved", "no derotation (turn)",
-                                                        "moved 20 %"])
+                                                        "moved 20 %"]
+                       + (["random from the 6 px set (MF1c)"] if a.detector == "C" else []))
         src = {k: getattr(a, k) for k in ("r128", "r1024", "turn128", "turn1024", "fresh128", "fresh1024",
                                           "n_cache", "turn_n_cache")}
+    det = mf.SETTINGS_C if a.detector == "C" else mf.SETTINGS_B
     roles = {n: ("dry run (synthetic room, not gated)" if a.dry_run else
-                 "validation: declared on #41 before MF2 has data on it" if n == "fresh" else
-                 ("development: sigma^'s model was fitted on it (P-D19); reported, not judged" if a.sigma_from else
+                 ("validation: declared on #43 before MF1c has data on it (P-D26)" if a.detector == "C" else
+                  "validation: declared on #41 before MF2 has data on it") if n == "fresh" else
+                 ("development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged" if a.detector == "C"
+                  else "development: sigma^'s model was fitted on it (P-D19); reported, not judged" if a.sigma_from else
                   "development: the model term came from T0 on it (P-D16); reported, not judged")) for n in paths}
     judged = {n: a.dry_run or n == "fresh" for n in paths}
+    # MF1c's verdict (#43, P-D26) rests on what MF1c changes: T1b (S2's gate, with its controls) and the random
+    # control's fusion check. T0a and T1a are MF2's checks, reported beside run 2's (P-D20: T1a's 15-60 deg sector on
+    # the fresh path is below its bar for the floor's gloss, and that verdict is not judged again).
+    mf1c_judges = (lambda c: c["check"].startswith(("T1b", "MF1c"))) if a.detector == "C" else (lambda c: True)
     out = {"command": "stage16", "tiers": a.tiers, "window": a.window, "settings": s, "model_term_source": term_src,
-           "detector": mf.SETTINGS_B, "standard": std, "sources": src, "roles": roles, "paths": {}, "checks": []}
+           "detector": det, "detector_name": "MF1c" if a.detector == "C" else "MF1b", "standard": std, "sources": src,
+           "roles": roles, "paths": {}, "checks": []}
     for name, (hi, lo, truth, refs, fan, n_rows) in paths.items():
         res = mk.evaluate_path(name, hi, lo, truth, refs, fan, s=s, turn=(name in ("turn", "fresh")), n_rows=n_rows,
-                               max_seeds=a.max_seeds, workers=a.workers, tiers=a.tiers, log=log)
+                               max_seeds=a.max_seeds, workers=a.workers, tiers=a.tiers, log=log,
+                               detector=det if a.detector == "C" else None)
         res["role"] = roles[name]
         out["paths"][name] = res
-        out["checks"] += [dict(c, role=roles[name], judged=judged[name]) for c in res["checks"]]
+        out["checks"] += [dict(c, role=roles[name], judged=judged[name] and mf1c_judges(c)) for c in res["checks"]]
         log(f"{name}: done ({_t.perf_counter() - t0:.0f} s)")
     out.update({"seconds_total": round(_t.perf_counter() - t0, 1), "computed_by": git,
                 "machine": "Chat sandbox" if a.chat else "as run"})
@@ -1131,8 +1142,12 @@ def stage16(a) -> int:
     for c in out["checks"]:
         print(f"{PREFIX} {'PASS' if c['ok'] else 'FAIL'} {c['check']} [{c['role']}]: {c['value']}")
         for k, v in c["controls_fail"].items():
-            print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} "
-                  f"({c['controls_value'].get(k)})")
+            cv = c["controls_value"].get(k)
+            if isinstance(cv, dict) and "each" in cv:
+                cv = {kk: vv for kk, vv in cv.items() if kk != "each"}
+            print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} ({cv})")
+        for k, why in c.get("controls_not_applicable", {}).items():
+            print(f"{PREFIX}   control {k}: not applicable ({why})")
     for name, r in out["paths"].items():
         for tier in [t for t in ("T0", "T1") if t in r["report"]]:
             rp, cl = r["report"][tier], r["calibration"][tier]
@@ -1145,7 +1160,8 @@ def stage16(a) -> int:
                 f"cells, right {m['all']['right']}")
     if a.out:
         Path(a.out).mkdir(parents=True, exist_ok=True)
-        tag = f"stage16_{a.tiers}" + ("" if a.window == "plane" else f"_{a.window}") + (f"_dry_{a.room}" if a.dry_run else "")
+        tag = (f"stage16_{a.tiers}" + ("" if a.window == "plane" else f"_{a.window}") + ("_C" if a.detector == "C" else "")
+               + (f"_dry_{a.room}" if a.dry_run else ""))
         f = Path(a.out) / f"{tag}.json"
         f.write_text(json.dumps(out, indent=1, default=float))
         log(f"wrote {f}")
@@ -1405,6 +1421,9 @@ def main(argv=None) -> int:
     p.add_argument("--sigma-from", default=None, help="P-D19: sigma_model.py's record whose fitted sigma^ model the "
                                                       "tracker uses inside (deep/msigma.py), in place of a model term")
     p.add_argument("--sigma-candidate", default=None, help="P-D19: which candidate of that record (default: its selected)")
+    p.add_argument("--detector", default="B", choices=["B", "C"],
+                   help="the seeds: B, MF1b (SETTINGS_B); C, MF1c (SETTINGS_C: the 6 px zone and own support; #43, "
+                        "P-D26), with the 6 px set tracked too for the rows reported beside it and the random control")
     p.add_argument("--max-seeds", type=int, default=None, help="at most this many seeds per reference (a random subset)")
     p.add_argument("--workers", type=int, default=1, help="references processed in this many forked processes")
     p.add_argument("--dry-run", action="store_true")

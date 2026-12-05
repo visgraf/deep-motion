@@ -292,6 +292,31 @@ def support(X, ref, Xf, cell_of, refs, rule):
     return sup
 
 
+def model_gate(row, per_ref, truth, fan, looks, pos, sectors, span=0.5):
+    """The confirmed model's cells, share right and S2's gate for a row, at one span (#43: MF1c's random control).
+    As models() at that span, through e2e.fuse_fast and judging only the confirmed cells."""
+    Xs, refs_of = [], []
+    for j, o in row.items():
+        Xs.append(o["X"])
+        refs_of.append(np.full(len(o["X"]), j))
+    X = np.concatenate(Xs) if Xs else np.zeros((0, 3))
+    ref = np.concatenate(refs_of) if refs_of else np.zeros(0, int)
+    fin = np.all(np.isfinite(X), 1) if len(X) else np.zeros(0, bool)
+    X, ref = X[fin], ref[fin]                          # as asx.fuse_and_judge
+    if not len(X):
+        return {"cells": 0, "right": None, "gate": "not evaluated"}
+    from . import e2e
+    Xf, nref, dom, cell_of = e2e.fuse_fast(X, ref)
+    c = confirmed(nref, spans(ref, cell_of, len(Xf), pos), span)
+    sel = np.flatnonzero(c)
+    if not len(sel):
+        return {"cells": 0, "right": None, "gate": "not evaluated"}
+    right = e2e.cells_right(Xf[sel], dom[sel], per_ref, truth, fan)
+    g = sd.gate(right, cell_psi(Xf[sel], dom[sel], looks), sectors)
+    return {"cells": int(len(sel)), "right": float(right.mean()), "gate": g["result"],
+            "parts": {k: {"cells": v["cells"], "right": v["right"], "result": v["result"]} for k, v in g["parts"].items()}}
+
+
 def models_b(row, per_ref, truth, fan, surf, band, looks, pos, sectors, refs, perfect_cov=None, spans=SPANS_12B):
     """Stage 12b: one fusion of a row in a band (as models()), its models under both RULES at `spans` (SPANS_12B)."""
     Xs, refs_of = [], []

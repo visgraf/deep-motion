@@ -1,0 +1,191 @@
+2026-12-05T10:50:16-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-43/voxel_memory.py --r3 --workers 12 --out docs/runs/dm-issue-43/voxel_memory_r3.txt (at f6c0d40; tree 0 changed files)
+   PASS VM1: free_refs 2 at the fake point and 0 at the surface; V keeps the surface and drops the fake: {'free_fake': 2, 'free_surface': 0, 'V_keeps_surface': True, 'V_keeps_fake': False}; control (the fake moved off those rays: the claim must fail there (it gets 0 and V keeps it)): fails, as it must {'free_moved': 0, 'V_keeps_moved': True}
+   PASS VM2: on a grazing floor (2 % range noise), V removes <= 1 % of the true confirmed cells and >= 90 % of a floating phantom's: {'floor removed': 0.000953494094488189, 'phantom removed': 0.993103448275862}; control (S2 alone (no free space) removes the phantom): fails, as it must {'phantom removed by S2': 0.0, 'confirmed phantom cells': 145}
+      VM2 at 1% noise: confirmed floor 46,684, phantom 145; cell: floor removed 0.40 %, phantom removed 100 %; footprint: floor removed 0.05 %, phantom removed 91 %
+      VM2 at 2% noise: confirmed floor 32,512, phantom 145; cell: floor removed 0.10 %, phantom removed 99 %; footprint: floor removed 0.02 %, phantom removed 74 %
+      VM2 at 4% noise: confirmed floor 19,435, phantom 145; cell: floor removed 0.01 %, phantom removed 97 %; footprint: floor removed 0.00 %, phantom removed 54 %
+== straight: 889,174 rays recomputed (41 s); per set: cells / right / gate under each rule
+   PASS MF3a's arrays and the recomputed rays agree (straight: reference and true inverse range, feature by feature): 889,174 features; control (shifted by one): disagrees, as it must
+   zone 12 px, T1 (139,789 rays, 5 s): cells / right / gate
+                        S2: 6,328 / 0.9986 / pass
+                         V: 6,328 / 0.9986 / pass
+              V, footprint: 6,328 / 0.9986 / pass
+        V, every ray votes: 6,328 / 0.9986 / pass
+                  free = 0: 6,323 / 0.9986 / pass
+                  free < 2: 6,328 / 0.9986 / pass
+                  free < 3: 6,328 / 0.9986 / pass
+                  free < 4: 6,328 / 0.9986 / pass
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 3,724 / 0.0035 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 216, 0.9583; 0, -; 0.9583 ; 3-4 px 141, 1.0000; 0, -; 1.0000 ; 5-12 px 1,907, 1.0000; 0, -; 1.0000 ; > 12 px 4,064, 1.0000; 0, -; 1.0000
+      free_refs over S2's cells: {'0': 6323, '1': 5, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 12 px, track-confirmed (114,511 rays, 4 s): cells / right / gate
+                        S2: 5,417 / 0.9998 / pass
+                         V: 5,417 / 0.9998 / pass
+              V, footprint: 5,417 / 0.9998 / pass
+        V, every ray votes: 5,417 / 0.9998 / pass
+                  free = 0: 5,416 / 0.9998 / pass
+                  free < 2: 5,417 / 0.9998 / pass
+                  free < 3: 5,417 / 0.9998 / pass
+                  free < 4: 5,417 / 0.9998 / pass
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 2,822 / 0.0039 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 170, 0.9941; 0, -; 0.9941 ; 3-4 px 136, 1.0000; 0, -; 1.0000 ; 5-12 px 1,838, 1.0000; 0, -; 1.0000 ; > 12 px 3,273, 1.0000; 0, -; 1.0000
+      free_refs over S2's cells: {'0': 5416, '1': 1, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 6 px, T1 (294,021 rays, 11 s): cells / right / gate
+                        S2: 15,587 / 0.9945 / fail
+                         V: 15,584 / 0.9945 / fail
+              V, footprint: 15,585 / 0.9945 / fail
+        V, every ray votes: 15,579 / 0.9946 / fail
+                  free = 0: 15,564 / 0.9945 / fail
+                  free < 2: 15,580 / 0.9945 / fail
+                  free < 3: 15,586 / 0.9945 / fail
+                  free < 4: 15,587 / 0.9945 / fail
+      control, random (3 cells removed, 50 draws): mean 0.9945, max 0.9945: REACHES V
+      control, moved 20 % under V: 8,589 / 0.0095 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 1,131, 0.9257; 1, 1.000; 0.9257 ; 3-4 px 793, 0.9987; 0, -; 0.9987 ; 5-12 px 5,978, 1.0000; 1, 1.000; 1.0000 ; > 12 px 7,685, 0.9999; 1, 1.000; 0.9999
+      free_refs over S2's cells: {'0': 15564, '1': 16, '2': 6, '3': 1, '4': 0, '5+': 0}
+   zone 6 px, track-confirmed (245,353 rays, 9 s): cells / right / gate
+                        S2: 13,715 / 0.9963 / pass
+                         V: 13,715 / 0.9963 / pass
+              V, footprint: 13,715 / 0.9963 / pass
+        V, every ray votes: 13,714 / 0.9963 / pass
+                  free = 0: 13,706 / 0.9963 / pass
+                  free < 2: 13,713 / 0.9963 / pass
+                  free < 3: 13,715 / 0.9963 / pass
+                  free < 4: 13,715 / 0.9963 / pass
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 6,768 / 0.0106 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 831, 0.9398; 0, -; 0.9398 ; 3-4 px 710, 1.0000; 0, -; 1.0000 ; 5-12 px 5,654, 1.0000; 0, -; 1.0000 ; > 12 px 6,520, 0.9998; 0, -; 0.9998
+      free_refs over S2's cells: {'0': 13706, '1': 7, '2': 2, '3': 0, '4': 0, '5+': 0}
+   no zone, T1 (763,781 rays, 29 s): cells / right / gate
+                        S2: 45,347 / 0.9288 / fail
+                         V: 45,187 / 0.9295 / fail
+              V, footprint: 45,275 / 0.9292 / fail
+        V, every ray votes: 44,633 / 0.9352 / fail
+                  free = 0: 44,603 / 0.9319 / fail
+                  free < 2: 45,039 / 0.9299 / fail
+                  free < 3: 45,220 / 0.9291 / fail
+                  free < 4: 45,287 / 0.9291 / fail
+      control, random (160 cells removed, 50 draws): mean 0.9288, max 0.9289: below V, as it must
+      control, moved 20 % under V: 22,502 / 0.0687 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 14,868, 0.7982; 140, 0.707; 0.7991 ; 3-4 px 4,880, 0.9553; 15, 0.733; 0.9560 ; 5-12 px 13,885, 0.9994; 4, 1.000; 0.9994 ; > 12 px 11,714, 0.9998; 1, 1.000; 0.9998
+      free_refs over S2's cells: {'0': 44603, '1': 436, '2': 181, '3': 67, '4': 20, '5+': 40}
+   no zone, track-confirmed (530,540 rays, 21 s): cells / right / gate
+                        S2: 33,537 / 0.9713 / fail
+                         V: 33,520 / 0.9713 / fail
+              V, footprint: 33,532 / 0.9713 / fail
+        V, every ray votes: 33,457 / 0.9720 / fail
+                  free = 0: 33,420 / 0.9715 / fail
+                  free < 2: 33,481 / 0.9714 / fail
+                  free < 3: 33,515 / 0.9713 / fail
+                  free < 4: 33,527 / 0.9713 / fail
+      control, random (17 cells removed, 50 draws): mean 0.9713, max 0.9714: REACHES V
+      control, moved 20 % under V: 15,080 / 0.0374 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 6,702, 0.8677; 12, 1.000; 0.8674 ; 3-4 px 3,893, 0.9820; 5, 1.000; 0.9820 ; 5-12 px 12,855, 0.9998; 0, -; 0.9998 ; > 12 px 10,087, 0.9998; 0, -; 0.9998
+      free_refs over S2's cells: {'0': 33420, '1': 61, '2': 34, '3': 12, '4': 5, '5+': 5}
+== turn: 944,436 rays recomputed (40 s); per set: cells / right / gate under each rule
+   PASS MF3a's arrays and the recomputed rays agree (turn: reference and true inverse range, feature by feature): 944,436 features; control (shifted by one): disagrees, as it must
+   zone 12 px, T1 (165,342 rays, 6 s): cells / right / gate
+                        S2: 5,963 / 0.9980 / pass
+                         V: 5,963 / 0.9980 / pass
+              V, footprint: 5,963 / 0.9980 / pass
+        V, every ray votes: 5,956 / 0.9982 / pass
+                  free = 0: 5,959 / 0.9980 / pass
+                  free < 2: 5,963 / 0.9980 / pass
+                  free < 3: 5,963 / 0.9980 / pass
+                  free < 4: 5,963 / 0.9980 / pass
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 3,196 / 0.0031 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 55, 0.9636; 0, -; 0.9636 ; 3-4 px 35, 1.0000; 0, -; 1.0000 ; 5-12 px 842, 1.0000; 0, -; 1.0000 ; > 12 px 5,031, 0.9980; 0, -; 0.9980
+      free_refs over S2's cells: {'0': 5959, '1': 4, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 12 px, track-confirmed (130,761 rays, 4 s): cells / right / gate
+                        S2: 4,351 / 0.9989 / pass
+                         V: 4,351 / 0.9989 / pass
+              V, footprint: 4,351 / 0.9989 / pass
+        V, every ray votes: 4,350 / 0.9989 / pass
+                  free = 0: 4,350 / 0.9989 / pass
+                  free < 2: 4,351 / 0.9989 / pass
+                  free < 3: 4,351 / 0.9989 / pass
+                  free < 4: 4,351 / 0.9989 / pass
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 2,180 / 0.0009 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 38, 0.9737; 0, -; 0.9737 ; 3-4 px 30, 1.0000; 0, -; 1.0000 ; 5-12 px 748, 1.0000; 0, -; 1.0000 ; > 12 px 3,535, 0.9989; 0, -; 0.9989
+      free_refs over S2's cells: {'0': 4350, '1': 1, '2': 0, '3': 0, '4': 0, '5+': 0}
+   zone 6 px, T1 (367,655 rays, 14 s): cells / right / gate
+                        S2: 19,373 / 0.9962 / fail
+                         V: 19,360 / 0.9962 / fail
+              V, footprint: 19,370 / 0.9962 / fail
+        V, every ray votes: 19,333 / 0.9963 / fail
+                  free = 0: 19,330 / 0.9962 / fail
+                  free < 2: 19,355 / 0.9962 / fail
+                  free < 3: 19,369 / 0.9962 / fail
+                  free < 4: 19,372 / 0.9962 / fail
+      control, random (13 cells removed, 50 draws): mean 0.9962, max 0.9962: REACHES V
+      control, moved 20 % under V: 9,419 / 0.0091 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 575, 0.9304; 7, 1.000; 0.9296 ; 3-4 px 561, 0.9964; 0, -; 0.9964 ; 5-12 px 4,192, 1.0000; 1, 1.000; 1.0000 ; > 12 px 14,045, 0.9977; 5, 1.000; 0.9977
+      free_refs over S2's cells: {'0': 19330, '1': 25, '2': 14, '3': 3, '4': 1, '5+': 0}
+   zone 6 px, track-confirmed (295,926 rays, 11 s): cells / right / gate
+                        S2: 15,454 / 0.9975 / fail
+                         V: 15,454 / 0.9975 / fail
+              V, footprint: 15,454 / 0.9975 / fail
+        V, every ray votes: 15,448 / 0.9976 / fail
+                  free = 0: 15,449 / 0.9975 / fail
+                  free < 2: 15,453 / 0.9975 / fail
+                  free < 3: 15,454 / 0.9975 / fail
+                  free < 4: 15,454 / 0.9975 / fail
+      control, random (0 cells removed, 50 draws): not applicable
+      control, moved 20 % under V: 6,904 / 0.0035 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 376, 0.9495; 0, -; 0.9495 ; 3-4 px 479, 0.9979; 0, -; 0.9979 ; 5-12 px 3,771, 1.0000; 0, -; 1.0000 ; > 12 px 10,828, 0.9982; 0, -; 0.9982
+      free_refs over S2's cells: {'0': 15449, '1': 4, '2': 1, '3': 0, '4': 0, '5+': 0}
+   no zone, T1 (813,281 rays, 32 s): cells / right / gate
+                        S2: 50,896 / 0.9718 / fail
+                         V: 50,790 / 0.9722 / fail
+              V, footprint: 50,846 / 0.9721 / fail
+        V, every ray votes: 50,430 / 0.9740 / fail
+                  free = 0: 50,539 / 0.9730 / fail
+                  free < 2: 50,746 / 0.9722 / fail
+                  free < 3: 50,811 / 0.9720 / fail
+                  free < 4: 50,854 / 0.9719 / fail
+      control, random (106 cells removed, 50 draws): mean 0.9718, max 0.9719: below V, as it must
+      control, moved 20 % under V: 24,101 / 0.0441 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 7,498, 0.8514; 77, 0.844; 0.8515 ; 3-4 px 3,652, 0.9691; 2, 1.000; 0.9690 ; 5-12 px 11,923, 0.9979; 6, 0.833; 0.9980 ; > 12 px 27,823, 0.9935; 21, 0.714; 0.9937
+      free_refs over S2's cells: {'0': 50539, '1': 207, '2': 65, '3': 43, '4': 29, '5+': 13}
+   no zone, track-confirmed (588,291 rays, 23 s): cells / right / gate
+                        S2: 37,805 / 0.9888 / fail
+                         V: 37,795 / 0.9888 / fail
+              V, footprint: 37,802 / 0.9888 / fail
+        V, every ray votes: 37,749 / 0.9890 / fail
+                  free = 0: 37,753 / 0.9888 / fail
+                  free < 2: 37,790 / 0.9888 / fail
+                  free < 3: 37,801 / 0.9888 / fail
+                  free < 4: 37,801 / 0.9888 / fail
+      control, random (10 cells removed, 50 draws): mean 0.9888, max 0.9888: REACHES V
+      control, moved 20 % under V: 16,170 / 0.0189 / fail: fails, as it must
+      by the sharp true edge (S2 cells, right; V removes, right among them; V right): <= 2 px 3,159, 0.9072; 6, 1.000; 0.9071 ; 3-4 px 2,947, 0.9854; 0, -; 0.9854 ; 5-12 px 10,526, 0.9990; 0, -; 0.9990 ; > 12 px 21,173, 0.9964; 4, 1.000; 0.9964
+      free_refs over S2's cells: {'0': 37753, '1': 37, '2': 11, '3': 0, '4': 2, '5+': 2}
+== 322.4 s; deep-motion f6c0d40 (deep/, motion/ clean: True)
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-43/voxel_memory.py --r3 --workers 12 --out docs/runs/dm-issue-43/voxel_memory_r3.txt"
+	User time (seconds): 2757.02
+	System time (seconds): 13.99
+	Percent of CPU this job got: 857%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:23.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2797392
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4078195
+	Voluntary context switches: 3741
+	Involuntary context switches: 251891
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 264
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T10:55:39-03:00 exit 0

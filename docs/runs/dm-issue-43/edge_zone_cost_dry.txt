@@ -1,0 +1,19 @@
+   fixture line reference 50: 1500 seeds before the zone, 1196 kept by MF1b (same as detect's: True), 26 s
+   fixture line reference 100: 1500 seeds before the zone, 1213 kept by MF1b (same as detect's: True), 155 s
+   PASS X1: T1 on MF1b's 1196 seeds equals their tracks from T1 on all 1500 (reference 50); control (TRACK's sigma^): differs, as it must
+== fixture line (161 s): MF1b's subset equals detect's at every reference: True
+   variant: seeds | T1 tracked, calibrated (sectors 15-60/60-120/120-165) | median |e| seed -> final | at 0.5 m, cells / right / gate: T1 (added, net right) ; track-confirmed ; seeds ; T1 moved 20 % (control)
+    zone 12 px (MF1b): 2,409 | 1,862, 0.999 (-/1.000/0.998/1.000/-) | 0.0124 -> 0.0054 | T1 2/1.0000/not evaluated (+0, -) ; tc 0/-/not evaluated ; seeds 2/1.0000/not evaluated ; moved 1/0.0000/not evaluated
+            zone 6 px: 2,718 | 2,108, 0.999 (-/1.000/0.999/1.000/-) | 0.0126 -> 0.0056 | T1 3/1.0000/not evaluated (+1, 1.0000) ; tc 0/-/not evaluated ; seeds 4/1.0000/not evaluated ; moved 1/0.0000/not evaluated
+              no zone: 3,000 | 2,312, 0.998 (-/0.993/0.999/1.000/-) | 0.0133 -> 0.0060 | T1 5/1.0000/not evaluated (+3, 1.0000) ; tc 0/-/not evaluated ; seeds 4/1.0000/not evaluated ; moved 1/0.0000/not evaluated
+   per feature, by the distance to the nearest flow jump: seeds | tracked | seed within 10 % | T1 median |e|, within 10 %, calibrated
+                 jump <= 2 px: 111 | 0.730 | 0.730 | 0.0113, 0.963, 0.963
+                  jump 3-6 px: 171 | 0.719 | 0.918 | 0.0090, 1.000, 1.000
+                 jump 7-12 px: 309 | 0.796 | 0.987 | 0.0071, 0.996, 1.000
+    jump > 12 px (MF1b keeps): 2,409 | 0.773 | 0.994 | 0.0054, 1.000, 0.999
+   per feature, by the distance to the nearest true depth edge: seeds | tracked | seed within 10 % | T1 median |e|, within 10 %, calibrated
+            true edge <= 2 px: 0 | 0.000 | - | -, -, -
+             true edge 3-4 px: 131 | 0.710 | 0.954 | 0.0100, 1.000, 1.000
+            true edge 5-12 px: 2,403 | 0.804 | 0.986 | 0.0056, 0.999, 0.999
+            true edge > 12 px: 466 | 0.616 | 0.953 | 0.0075, 0.993, 0.990
+== 199.0 s; deep-motion 8b8cccd (deep/, motion/ clean: True)

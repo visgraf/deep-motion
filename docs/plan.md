@@ -423,6 +423,160 @@ Later decisions, numbered P-D1, P-D2, …:
   - **Not confirmed by a direct test:** the diffuse-floor render was offered and not taken. The verdict stands, and
     nothing is changed to make T1a pass. The fresh path cannot be judged again.
   - Results: Stage 16 (MF2), below.
+- **P-D21** (Luiz, 2026-12-04, in Chat: "Yes, I accept!"; #43). **MF3 wins back the edges.** MF2 is merged (#42,
+  `d340872`), and #41 is closed.
+  - **Why:** MF1b's edge zone removes 75–83 % of what MF1 detects on the Classroom, and 75–84 % of the removed seeds
+    are calibrated (`stage15b.json`).
+  - **The goal:**
+    - seeds and tracks on both sides of a depth edge, each ranged from its own side;
+    - depth edges as an output, with their two ranges;
+    - occlusion predicted.
+
+    T1b's gate (S2, 99.5 % of cells right at 0.5 m) still judges the model (P-D4).
+  - **The steps:**
+    - **MF3a,** what the zone costs now with MF2's tracker and the confirmation. It comes first, on R3 (development).
+    - **Then** MF3b (one-sided windows), MF3c (occlusion predicted) and MF3d (depth edges as an output).
+  - **Validation:** a new fresh path, chosen by Code before any of its data. R3 stays development. *Amended by P-D27
+    for MF3b: `turn90_right` (MF1b's and MF2's fresh path), on which nothing of MF3 had run.*
+  - **Branch:** `experiment/p18-edges`.
+- **P-D22** (Luiz, 2026-12-05, in Chat: "Good! Go on.."; #43). **MF3a is accepted: the zone stays at 12 px, and MF3b is
+  designed in the sandbox first.**
+  - **MF3a** (Code, `0e3d2dc`, `edge_zone_cost_r3.txt`; R3, development):
+    - The 12 px variant reproduces run 2's T1 exactly on both paths.
+    - At 6 px, the track-confirmed model holds 2.5–3.6 times the cells at 0.5 m. Its added cells are 99.4–99.7 % right,
+      and it passes S2's gate on the straight path, but fails the turn's 120–165° sector by 2 cells.
+    - With no zone, every gate fails.
+    - The errors sit within about 2 px of a true depth edge, and T1 reads them too near, as foreground fattening does.
+      The flow's jumps locate those edges only coarsely.
+  - **Chat's reading:** the band's width is MF1's and the tracker's own 5×5 window (half 2 px) on images pre-blurred at
+    1.5 px. T1's share within 10 %, by the distance to the true edge:
+    - ≤ 2 px: 51–54 %;
+    - 3–4 px: 80–86 %;
+    - 5–12 px: about 95 %.
+
+    One-sided windows should lift the first band toward the second. What the blur mixes needs more.
+  - **Next (Chat sandbox):** a step-edge room, the profile reproduced there, and shifted windows tested (post hoc
+    first). Then MF3b's rule comes to Luiz.
+- **P-D23** (Luiz, 2026-12-05, in Chat; #43). **Time-stamped rays and a voxel memory: MF3b's first candidate.**
+  - **Luiz's idea:** each matched pixel's ray, stamped with its time, ends in a scene voxel at its depth. The voxels
+    keep a memory of what reached them, and robust statistics over time tell the cases apart.
+  - **What it would add to S2's fusion:**
+    - **Free space.** A ray also says the voxels it crosses before its end were empty at its time. S2 already keeps
+      which references hit a 2 cm cell, and confirms a cell hit from ≥ 2 references ≥ 0.5 m apart. But it never uses
+      what a ray passes through. A fattened point beside a silhouette, or a floating outlier, is crossed by rays from
+      other times.
+    - **Agreement statistics** per voxel.
+    - **Occlusion over time** (for MF3c).
+  - **Why now:** Chat's sandbox (`edge_sandbox.txt`) found the flow's jumps to be MF1's local outliers rather than
+    depth edges. With no zone, MF3a's track-confirmed model holds about 2.4 times 6 px's cells, but only 97.1–98.9 % of
+    them right.
+  - **The test** (declared on #43 before its data; `docs/runs/dm-issue-43/voxel_memory.py`): MF3a's tracks on R3
+    (zone 12 px, 6 px and off; T1 and track-confirmed), in a voxel memory with each cell's hits and free-space passes.
+    - **The rule, V:** keep an S2-confirmed cell if fewer references' trusted rays cross it than hit it. A trusted ray
+      ends in a confirmed cell, and votes on the cells it crosses from 0.30 m to max(3σ_r, 4 cm) short of its end.
+    - **By cell, not by footprint** (Chat sandbox, VM2: a grazing floor and a floating phantom). Voting on every cell
+      a ray crosses removes 0.01–0.40 % of the true floor and 97–100 % of the phantom, at 4–1 % range noise. Voting
+      only where the ray passes within 1 cm of the cell's point removes less floor but only 54–91 % of the phantom.
+      Removing a true cell costs coverage, not correctness.
+    - **Judged** with S2's metric and gate in MF1b's sectors, and by the distance to the sharp true edge.
+    - **Controls:** as many cells removed at random, 50 draws, every one below V's share right; points moved 20 %, the
+      gate must not pass.
+  - **Precedent:** occupancy grids (Elfes), space carving (Kutulakos and Seitz), volumetric depth fusion with
+    visibility constraints (Curless and Levoy; Merrell et al.), and depth filters with an inlier/outlier model
+    (Vogiatzis and Hernández).
+  - **The outcome** (Code, `e43a6dc`, `voxel_memory_r3.txt`; R3, development): **tested; free space does not help.**
+    - VM1, VM2 and both joins pass with their controls, so the run is valid.
+    - V removes 0–160 of S2's 4,351–50,896 cells per set and turns no failing gate into a pass.
+    - It beats every random draw only with no zone's T1, by 0.02–0.06 points.
+    - At the sharp edge it removes few cells, and 71–84 % of those are right.
+    - 98.4–99.98 % of S2's cells get no free vote at all. Letting every tracked ray vote lifts straight, no zone, T1
+      only from 92.88 to 93.52 %.
+  - **Why** (Chat's and Code's reading, not measured):
+    - **The margin.** The wrong points lie about 6 % of range off the true surface, and a voting ray stops about 8 %
+      short of its end.
+    - **The rays that could carve them share the error.** A fattened point lies within a few cm of the object's edge,
+      so any ray through it is within a pixel or two of the edge in its own image, and fattened the same way.
+    - VM2's phantom (0.6 m above the floor) was the wrong regime.
+  - **Not tested:** the idea's agreement statistics and occlusion over time.
+- **P-D24** (Luiz, 2026-12-05, in Chat: "Yes, accepted. That's the direction!"; #43). **P-D23's free space is closed as
+  tested, and MF3b's next candidate is an edge-aware window, designed in the sandbox first.**
+  - **What `edge_classes.py` established** (Code, `feeebe1`, `edge_classes_r3.txt`; R3, development):
+    - **T1's misses are at the sharp depth edges** (an adjacent-pixel range jump > 1.10). At 0–1 px, 48–49 % are
+      within 10 %, read +5.9 to +6.6 % too near; the damage falls off over about 4 px, and from 5 px on 94–97 % are.
+    - **MF3a's target stands.** Its coarse "≤ 2 px" class is 86–91 % sharp edge.
+    - **Grazing surfaces hold few of the misses:** 0.2–3.1 %.
+    - **The flow's jumps sit at real edges on R3** much more than in the step-edge room: 56 % (straight) and 39 %
+      (turn) of the features within 2 px of a jump are within 2 px of a sharp edge, against 1.3–2.3 % there.
+      `edge_sandbox.txt`'s reading (jumps mark MF1's local outliers, not edges) does not hold on R3.
+    - **Away from edges**, the misses are of another kind ("neither"): 45.5 % (straight) and 65.6 % (turn) of those in
+      MF1b's kept set.
+  - **Decided:**
+    - **No retuning of V's margin.** It would move a threshold after the data, and even every ray voting gains little.
+    - **The remedy goes into the window**, where the error is made: the 5×5 window and the 1.5 px blur straddle the
+      edge, and the nearer surface's motion spreads onto the background beside it.
+    - **The sandbox must reproduce R3's edge errors first.** The step-edge room did not: textured noise everywhere put
+      few features at edges (350 of 122,343), and those were mostly right. On R3, 191,847 of 762,893 tracked features
+      (straight) lie within 1 px of a sharp edge.
+    - **The off-edge misses are their own item,** after MF3b.
+- **P-D25** (Luiz, 2026-12-05, in Chat: "Yes, definitely!"; #43). **MF3b's candidate becomes a per-feature test, own
+  support, checked on R3 before anything is built.**
+  - **What the sandbox found** (Chat sandbox, post hoc on MF1, not gated; `flat_sandbox.txt`,
+    `flat_walls_sandbox.txt`, `window_screen_walls.txt`):
+    - **R3's mechanism is reproduced** in `FlatWallRoom` (textured panels in front of near-flat walls). Wall pixels
+      within 1 px of a panel read about the panel's depth, and the panel's own edge pixels are right.
+      - **The declared test passes on reference 100** (T1 at 0–1 px: 60 % within 10 %, +2.6 %).
+      - **It misses on reference 50 by its median** (+1.8 % against +2 %).
+    - **The window follows the side with more texture.** In `FlatPanelRoom` (flat panels in front of textured walls),
+      the sign reverses.
+    - **Changing the window barely helps:** bilateral weights, a split test, the centroid. Every edge error is on the
+      far side, where the blur has already mixed the pixel.
+    - **A per-feature test helps most.** Own support is the share of the gradient energy in a feature's 9×9 (at 0.7 px)
+      that lies in its own 3×3. At ≥ 0.04, the far side within 4 px goes from 56–59 % right (S2's metric) to 78–79 %,
+      keeping 56–60 % of it, 93–95 % of the near side and 89–90 % beyond 4 px.
+  - **The test** (`docs/runs/dm-issue-43/own_support.py`, declared on #43 before its data): MF3a's tracks on R3, S2's
+    model with the 12 px zone against the zone replaced by own support ≥ 0.04 (and 6 px + it).
+    - **Judged** with S2's metric and gate in MF1b's sectors, and per feature by the sharp edge and side.
+    - **Controls:** as many features removed at random (20 draws); the points moved 20 %.
+    - **Candidate for MF3b if,** on both paths, it passes S2's gate where no zone and 6 px fail, with more cells than
+      12 px, and beats every random draw.
+  - **The outcome** (Code, `491238b`, `own_support_r3.txt`; R3, development): **zone 6 px + S meets the rule on both
+    paths.**
+    - It passes S2's gate in all four sets (99.79–99.89 %), where the 6 px zone alone fails (straight T1; the turn's
+      T1 and track-confirmed).
+    - It keeps 1.8–2.6 times the 12 px zone's cells, and beats every random draw.
+    - **S alone fails everywhere.** At 0–1 px on the far side, the nearer surface's texture lies in the feature's own
+      3×3 (median support 0.087–0.090), so S keeps those features. The zone removes the edge band; S cleans 2–4 px
+      beyond it.
+    - **Costs:** S refuses 23–30 % of the features ≥ 5 px from an edge, 91–97 % of them right. The margin over chance
+      is thin on track-confirmed (0.045 and 0.058 points), and the draws' gates were not recorded.
+    - **NaN support** (features near no-hit pixels; Code's `own_support_nan.py`, `7592af2`): refused, as tested.
+- **P-D26** (Luiz, 2026-12-05, in Chat: "Yes, go ahead."; #43). **Zone 6 px + S is frozen as MF1c and validated on the
+  fresh path.**
+  - **The rule:** `mflow.SETTINGS_C`. MF1b with its zone grown 6 px from the same jumps, and own support ≥ 0.04 (0.7 px,
+    3×3 over 9×9), a feature whose 9×9 holds a no-image pixel refused. Built and checked in the sandbox
+    (`docs/runs/dm-issue-43/mf1c/build_checks.md`): MF1b and stage 16 with it are unchanged, and MF1c's selection is
+    the composition tested on R3.
+  - **The run:** `stage16 --detector C` on the fresh path (`turn90_right`, validation) and R3 (development), MF2 as
+    merged (P-D19's σ̂ model). MF3's data on the fresh path has not been looked at.
+  - **What judges MF1c:** T1b (S2's gate on the fresh path's confirmed model) with its controls:
+    - mirrored poses and moved 20 %: the gate must not pass;
+    - random from the 6 px set (20 draws of as many seeds as the rule keeps): no draw may pass the gate, and every
+      draw's share right must stay below the rule's. This applies where the 6 px set alone fails the gate.
+  - **Reported, not judged:** T0a and T1a (MF2's checks; P-D20's T1a sector on the fresh path is not judged again); the
+    6 px set's model; S tested inside the 12 px zone only (the coverage variant); the cells against MF1b's run 2.
+- **P-D27** (Luiz, 2026-12-05, in Chat: "I vote to Amend P-D21 and move on."; #43). **MF1c passes on `turn90_right`,
+  and that is MF3b's validation: P-D21 is amended.**
+  - **Chat's slip:** P-D21 set a new fresh path for MF3's validation. Chat proposed `turn90_right` (P-D26) without
+    noticing, and Luiz approved the proposal as written.
+    - **What still holds:** nothing of MF3 had run on that path, and the rule was frozen on R3 alone.
+    - **What Luiz chose:** to accept it rather than render a new path.
+  - **The verdict** (Code, `ee01cd0`, `stage16_all_C.json`): T1b passes with its three controls failing as they must.
+    The results are in "MF3b (MF1c)", below.
+  - **Known, and not judged:**
+    - **The random control's gate half fails on R3's turn** (development): 8 of 20 thinnings of the 6 px set pass,
+      though none reaches the rule's share right.
+    - **The coverage variant** (S only inside the 12 px zone) passes on all three paths with 12–14 % more cells. It
+      has no random control, and its numbers on `turn90_right` are now seen: adopting it needs its own validation.
 
 ## The plan
 
@@ -1550,3 +1704,30 @@ Every control fails as it must.
   along the arc. This is attributed after the verdict and not confirmed by a direct test.
 - **R3's paths sit on either side of one fitted σ̂:** the straight path is over-covered and the turn under-covered.
 
+### MF3b (MF1c): the 6 px zone and own support, validated on `turn90_right` (#43)
+
+**The rule** (P-D25, P-D26; `mflow.SETTINGS_C`): MF1b with its zone grown 6 px from the same jumps, and own support
+≥ 0.04 (the share of a feature's gradient energy in its 9×9, at 0.7 px, that lies in its own 3×3). Features whose 9×9
+holds a no-image pixel are refused. MF2 as merged.
+
+**The Classroom** (measured, Code, workstation, at `c2a75f8`; record `docs/runs/dm-issue-43/stage16_all_C.json` at
+`ee01cd0`; 22 min 42 s wall):
+
+| | **`turn90_right` (validation)** | R3 straight (development) | R3 turn (development) |
+|---|---|---|---|
+| T1b: cells at 0.5 m, right | **15,143, 99.84 %** | 11,576, 99.79 % | 14,405, 99.82 % |
+| sectors 15–60 / 60–120 / 120–165° | 99.89 / 99.89 / 99.72 % | in the record | in the record |
+| MF1b (run 2): cells, right | 7,723, 99.88 % | 6,328, 99.86 % | 5,963, 99.80 % |
+| the 6 px set alone | 20,046, 99.43 %, fails | 15,587, 99.45 %, fails | 19,373, 99.62 %, fails |
+| random thinnings of it (20): passing; best share | **0; 99.61 %** | 0; 99.57 % | 8; 99.72 % |
+| T1a: calibrated (reported) | 93.9 % (MF1b 94.2 %) | 94.3 % (96.5 %) | 92.1 % (92.5 %) |
+
+The mirrored and moved-20 % controls fail everywhere, as they must. The R3 rows reproduce `own_support_r3.json` to the
+last digit.
+
+**Reading (P-D27):**
+- **MF3b's question is answered.** On a path it never saw, a per-feature test lets the zone shrink from 12 to 6 px: the
+  model holds twice MF1b's cells and stays 99.8 % right.
+- **What it does not do:** range the edge band itself. The 6 px zone still removes it (MF3c, MF3d).
+- **Its contribution shows in the share right everywhere,** and in the gate where the 6 px zone fails by more than
+  thinning can make up.

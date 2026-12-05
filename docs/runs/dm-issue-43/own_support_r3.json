@@ -1,0 +1,1465 @@
+{
+ "script": "docs/runs/dm-issue-43/own_support.py",
+ "mode": "r3",
+ "constants": {
+  "sharp_px": 0.7,
+  "own_half": 1,
+  "around_half": 4,
+  "r_declared": 0.04,
+  "r_sweep": [
+   0.02,
+   0.06,
+   0.08
+  ],
+  "side_half": 6,
+  "side_ratio": 1.05,
+  "span": 0.5,
+  "draws": 20,
+  "cell": 0.02
+ },
+ "paths": {
+  "straight": {
+   "sets": {
+    "T1, zone 12 px (MF1b)": {
+     "cells": 6328,
+     "right": 0.9985777496839444,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9985777496839444,
+       6328,
+       "pass"
+      ],
+      "15-60": [
+       0.9996470172961525,
+       2833,
+       "pass"
+      ],
+      "60-120": [
+       0.9966201943388255,
+       2367,
+       "pass"
+      ],
+      "120-165": [
+       1.0,
+       1128,
+       "pass"
+      ]
+     },
+     "features": 139789,
+     "seconds": 0.1
+    },
+    "T1, zone 6 px": {
+     "cells": 15587,
+     "right": 0.994482581638545,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.994482581638545,
+       15587,
+       "fail"
+      ],
+      "15-60": [
+       0.9959361393323658,
+       6890,
+       "pass"
+      ],
+      "60-120": [
+       0.9918667699457785,
+       5164,
+       "fail"
+      ],
+      "120-165": [
+       0.9954712708746108,
+       3533,
+       "pass"
+      ]
+     },
+     "features": 294021,
+     "seconds": 0.2
+    },
+    "T1, no zone": {
+     "cells": 45347,
+     "right": 0.9287935254812887,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9287935254812887,
+       45347,
+       "fail"
+      ],
+      "15-60": [
+       0.9650473605494931,
+       18053,
+       "fail"
+      ],
+      "60-120": [
+       0.8905525218718807,
+       17031,
+       "fail"
+      ],
+      "120-165": [
+       0.9284670110125719,
+       10261,
+       "fail"
+      ]
+     },
+     "features": 763781,
+     "seconds": 0.5
+    },
+    "T1, S (no zone, support >= 0.04)": {
+     "cells": 30144,
+     "right": 0.9700437898089171,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9700437898089171,
+       30144,
+       "fail"
+      ],
+      "15-60": [
+       0.9878326399246409,
+       12739,
+       "fail"
+      ],
+      "60-120": [
+       0.9551366635249764,
+       10610,
+       "fail"
+      ],
+      "120-165": [
+       0.9599705665930831,
+       6795,
+       "fail"
+      ]
+     },
+     "features": 515667,
+     "control: random": {
+      "removed": 248114,
+      "draws": 20,
+      "mean": 0.9347939896762982,
+      "max": 0.9367992573020067,
+      "fails": true
+     },
+     "control: moved 20 %": {
+      "cells": 13325,
+      "right": 0.050956848030018764,
+      "gate": "fail",
+      "sectors": {
+       "overall": [
+        0.050956848030018764,
+        13325,
+        "fail"
+       ],
+       "15-60": [
+        0.01852640545144804,
+        4696,
+        "fail"
+       ],
+       "60-120": [
+        0.05375552282768778,
+        5432,
+        "fail"
+       ],
+       "120-165": [
+        0.09383797309978105,
+        3197,
+        "fail"
+       ]
+      },
+      "fails": true
+     },
+     "seconds": 7.0
+    },
+    "T1, zone 6 px + S": {
+     "cells": 11576,
+     "right": 0.9979267449896337,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9979267449896337,
+       11576,
+       "pass"
+      ],
+      "15-60": [
+       0.9979565298160877,
+       5383,
+       "pass"
+      ],
+      "60-120": [
+       0.9981045220687788,
+       3693,
+       "pass"
+      ],
+      "120-165": [
+       0.9976,
+       2500,
+       "pass"
+      ]
+     },
+     "features": 216759,
+     "control: random": {
+      "removed": 77262,
+      "draws": 20,
+      "mean": 0.9951783730230959,
+      "max": 0.9957034463844958,
+      "fails": true
+     },
+     "seconds": 3.3
+    },
+    "T1, support >= 0.02": {
+     "cells": 35462,
+     "right": 0.964046021093001,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.964046021093001,
+       35462,
+       "fail"
+      ],
+      "15-60": [
+       0.9844176599853499,
+       15017,
+       "fail"
+      ],
+      "60-120": [
+       0.9460263835263836,
+       12432,
+       "fail"
+      ],
+      "120-165": [
+       0.95381927109336,
+       8012,
+       "fail"
+      ]
+     },
+     "features": 599787,
+     "seconds": 0.3
+    },
+    "T1, support >= 0.06": {
+     "cells": 25457,
+     "right": 0.9733275719841301,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9733275719841301,
+       25457,
+       "fail"
+      ],
+      "15-60": [
+       0.9895647268966814,
+       10637,
+       "fail"
+      ],
+      "60-120": [
+       0.9610547219770521,
+       9064,
+       "fail"
+      ],
+      "120-165": [
+       0.9626476719944406,
+       5756,
+       "fail"
+      ]
+     },
+     "features": 443088,
+     "seconds": 0.3
+    },
+    "T1, support >= 0.08": {
+     "cells": 21311,
+     "right": 0.976444089906621,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.976444089906621,
+       21311,
+       "fail"
+      ],
+      "15-60": [
+       0.9908319185059423,
+       8835,
+       "fail"
+      ],
+      "60-120": [
+       0.965444751018263,
+       7611,
+       "fail"
+      ],
+      "120-165": [
+       0.9675231243576567,
+       4865,
+       "fail"
+      ]
+     },
+     "features": 374797,
+     "seconds": 0.2
+    },
+    "T1, oracle > 4 px": {
+     "cells": 26777,
+     "right": 0.9995145087201703,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9995145087201703,
+       26777,
+       "pass"
+      ],
+      "15-60": [
+       0.9994822102226496,
+       13519,
+       "pass"
+      ],
+      "60-120": [
+       0.9993497203797633,
+       7689,
+       "pass"
+      ],
+      "120-165": [
+       0.9998203700377223,
+       5567,
+       "pass"
+      ]
+     },
+     "features": 424640,
+     "seconds": 0.3
+    },
+    "track-confirmed, zone 12 px (MF1b)": {
+     "cells": 5417,
+     "right": 0.9998153959756323,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9998153959756323,
+       5417,
+       "pass"
+      ],
+      "15-60": [
+       0.9995884773662551,
+       2430,
+       "pass"
+      ],
+      "60-120": [
+       1.0,
+       1906,
+       "pass"
+      ],
+      "120-165": [
+       1.0,
+       1081,
+       "pass"
+      ]
+     },
+     "features": 114511,
+     "seconds": 0.1
+    },
+    "track-confirmed, zone 6 px": {
+     "cells": 13715,
+     "right": 0.9962814436748086,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9962814436748086,
+       13715,
+       "pass"
+      ],
+      "15-60": [
+       0.9963305679642629,
+       6268,
+       "pass"
+      ],
+      "60-120": [
+       0.9953248031496063,
+       4064,
+       "pass"
+      ],
+      "120-165": [
+       0.9973396393733373,
+       3383,
+       "pass"
+      ]
+     },
+     "features": 245353,
+     "seconds": 0.2
+    },
+    "track-confirmed, no zone": {
+     "cells": 33537,
+     "right": 0.9713152637385574,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9713152637385574,
+       33537,
+       "fail"
+      ],
+      "15-60": [
+       0.9857785421352031,
+       15118,
+       "fail"
+      ],
+      "60-120": [
+       0.9523714627341571,
+       10036,
+       "fail"
+      ],
+      "120-165": [
+       0.9679035914568668,
+       8381,
+       "fail"
+      ]
+     },
+     "features": 530540,
+     "seconds": 0.3
+    },
+    "track-confirmed, S (no zone, support >= 0.04)": {
+     "cells": 22800,
+     "right": 0.9866228070175439,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9866228070175439,
+       22800,
+       "fail"
+      ],
+      "15-60": [
+       0.9935849758274451,
+       10756,
+       "fail"
+      ],
+      "60-120": [
+       0.9820003130380341,
+       6389,
+       "fail"
+      ],
+      "120-165": [
+       0.978603006189213,
+       5655,
+       "fail"
+      ]
+     },
+     "features": 362408,
+     "control: random": {
+      "removed": 168132,
+      "draws": 20,
+      "mean": 0.9742162621349341,
+      "max": 0.9759769839367058,
+      "fails": true
+     },
+     "control: moved 20 %": {
+      "cells": 8943,
+      "right": 0.03075030750307503,
+      "gate": "fail",
+      "sectors": {
+       "overall": [
+        0.03075030750307503,
+        8943,
+        "fail"
+       ],
+       "15-60": [
+        0.013534781240163676,
+        3177,
+        "fail"
+       ],
+       "60-120": [
+        0.014934858595487766,
+        3147,
+        "fail"
+       ],
+       "120-165": [
+        0.07063764795723558,
+        2619,
+        "fail"
+       ]
+      },
+      "fails": true
+     },
+     "seconds": 5.2
+    },
+    "track-confirmed, zone 6 px + S": {
+     "cells": 10077,
+     "right": 0.9982137540934802,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9982137540934802,
+       10077,
+       "pass"
+      ],
+      "15-60": [
+       0.9977445150707402,
+       4877,
+       "pass"
+      ],
+      "60-120": [
+       0.9989365473236441,
+       2821,
+       "pass"
+      ],
+      "120-165": [
+       0.9983186212694409,
+       2379,
+       "pass"
+      ]
+     },
+     "features": 179214,
+     "control: random": {
+      "removed": 66139,
+      "draws": 20,
+      "mean": 0.9967590492568371,
+      "max": 0.9977623867874268,
+      "fails": true
+     },
+     "seconds": 2.9
+    },
+    "track-confirmed, support >= 0.02": {
+     "cells": 26775,
+     "right": 0.9842390289449113,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9842390289449113,
+       26775,
+       "fail"
+      ],
+      "15-60": [
+       0.991574139696039,
+       12699,
+       "fail"
+      ],
+      "60-120": [
+       0.9799326599326599,
+       7425,
+       "fail"
+      ],
+      "120-165": [
+       0.9750375939849624,
+       6650,
+       "fail"
+      ]
+     },
+     "features": 421968,
+     "seconds": 0.3
+    },
+    "track-confirmed, support >= 0.06": {
+     "cells": 19286,
+     "right": 0.9876594420823395,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9876594420823395,
+       19286,
+       "fail"
+      ],
+      "15-60": [
+       0.9943016759776536,
+       8950,
+       "fail"
+      ],
+      "60-120": [
+       0.9841298467087466,
+       5545,
+       "fail"
+      ],
+      "120-165": [
+       0.9793362554790231,
+       4791,
+       "fail"
+      ]
+     },
+     "features": 310889,
+     "seconds": 0.2
+    },
+    "track-confirmed, support >= 0.08": {
+     "cells": 16186,
+     "right": 0.9889410601754602,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9889410601754602,
+       16186,
+       "fail"
+      ],
+      "15-60": [
+       0.9948931595215696,
+       7441,
+       "fail"
+      ],
+      "60-120": [
+       0.9857081911262798,
+       4688,
+       "fail"
+      ],
+      "120-165": [
+       0.9817599211239832,
+       4057,
+       "fail"
+      ]
+     },
+     "features": 262610,
+     "seconds": 0.2
+    },
+    "track-confirmed, oracle > 4 px": {
+     "cells": 23829,
+     "right": 0.9997482059675186,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9997482059675186,
+       23829,
+       "pass"
+      ],
+      "15-60": [
+       0.9997536743575006,
+       12179,
+       "pass"
+      ],
+      "60-120": [
+       0.9995215311004785,
+       6270,
+       "pass"
+      ],
+      "120-165": [
+       1.0,
+       5378,
+       "pass"
+      ]
+     },
+     "features": 355591,
+     "seconds": 0.2
+    }
+   },
+   "features": {
+    "0-1 px, near side": {
+     "tracked": 32617,
+     "within_10pc": 0.8390716497531961,
+     "S_keeps": 0.8594291320477052,
+     "within_10pc_kept": 0.851705194063927,
+     "within_10pc_refused": 0.7618320610687023,
+     "support_median": NaN
+    },
+    "0-1 px, far side": {
+     "tracked": 159236,
+     "within_10pc": 0.4040041196714311,
+     "S_keeps": 0.705380692808159,
+     "within_10pc_kept": 0.4444721425900536,
+     "within_10pc_refused": 0.30711514686447544,
+     "support_median": NaN
+    },
+    "2 px, near side": {
+     "tracked": 13613,
+     "within_10pc": 0.9410122676853008,
+     "S_keeps": 0.5588775435245721,
+     "within_10pc_kept": 0.9526813880126183,
+     "within_10pc_refused": 0.9262281432139884,
+     "support_median": NaN
+    },
+    "2 px, far side": {
+     "tracked": 50155,
+     "within_10pc": 0.5114345528860532,
+     "S_keeps": 0.32973781278038083,
+     "within_10pc_kept": 0.786673116459064,
+     "within_10pc_refused": 0.3760299848291043,
+     "support_median": NaN
+    },
+    "3-4 px, near side": {
+     "tracked": 19007,
+     "within_10pc": 0.939338138580523,
+     "S_keeps": 0.49802704266849057,
+     "within_10pc_kept": 0.9699978871751532,
+     "within_10pc_refused": 0.9089194004821297,
+     "support_median": NaN
+    },
+    "3-4 px, far side": {
+     "tracked": 64513,
+     "within_10pc": 0.7002619627051913,
+     "S_keeps": 0.44189543192844855,
+     "within_10pc_kept": 0.9097797109583274,
+     "within_10pc_refused": 0.5343702263574504,
+     "support_median": NaN
+    },
+    "5-12 px, near side": {
+     "tracked": 71167,
+     "within_10pc": 0.9405061334607332,
+     "S_keeps": 0.7062402518020993,
+     "within_10pc_kept": 0.9362328644475836,
+     "within_10pc_refused": 0.9507796804745049,
+     "support_median": NaN
+    },
+    "5-12 px, far side": {
+     "tracked": 116113,
+     "within_10pc": 0.9483606486784425,
+     "S_keeps": 0.7505102787801539,
+     "within_10pc_kept": 0.9515744055815661,
+     "within_10pc_refused": 0.9386930857123131,
+     "support_median": NaN
+    },
+    "> 12 px, near side": {
+     "tracked": 147086,
+     "within_10pc": 0.9676719742191643,
+     "S_keeps": 0.735970792597528,
+     "within_10pc_kept": 0.9774320791493843,
+     "within_10pc_refused": 0.9404660744174069,
+     "support_median": NaN
+    },
+    "> 12 px, far side": {
+     "tracked": 90274,
+     "within_10pc": 0.9770698096904978,
+     "S_keeps": 0.7481334603540333,
+     "within_10pc_kept": 0.9805884182003939,
+     "within_10pc_refused": 0.9666182873730044,
+     "support_median": NaN
+    }
+   }
+  },
+  "turn": {
+   "sets": {
+    "T1, zone 12 px (MF1b)": {
+     "cells": 5963,
+     "right": 0.9979875901391917,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9979875901391917,
+       5963,
+       "pass"
+      ],
+      "15-60": [
+       0.9967914438502674,
+       1870,
+       "pass"
+      ],
+      "60-120": [
+       0.9983755685510072,
+       3078,
+       "pass"
+      ],
+      "120-165": [
+       0.9990147783251232,
+       1015,
+       "pass"
+      ]
+     },
+     "features": 165342,
+     "seconds": 0.1
+    },
+    "T1, zone 6 px": {
+     "cells": 19373,
+     "right": 0.9961802508646054,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9961802508646054,
+       19373,
+       "pass"
+      ],
+      "15-60": [
+       0.9962595124467948,
+       7753,
+       "pass"
+      ],
+      "60-120": [
+       0.9970016657412548,
+       9005,
+       "pass"
+      ],
+      "120-165": [
+       0.9931113662456946,
+       2613,
+       "fail"
+      ]
+     },
+     "features": 367655,
+     "seconds": 0.2
+    },
+    "T1, no zone": {
+     "cells": 50896,
+     "right": 0.9718445457403332,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9718445457403332,
+       50896,
+       "fail"
+      ],
+      "15-60": [
+       0.9856521336665741,
+       21606,
+       "fail"
+      ],
+      "60-120": [
+       0.9736616605781807,
+       22173,
+       "fail"
+      ],
+      "120-165": [
+       0.9242573560467409,
+       7103,
+       "fail"
+      ]
+     },
+     "features": 813281,
+     "seconds": 0.5
+    },
+    "T1, S (no zone, support >= 0.04)": {
+     "cells": 35842,
+     "right": 0.9882540036828302,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9882540036828302,
+       35842,
+       "fail"
+      ],
+      "15-60": [
+       0.9930815983447563,
+       15466,
+       "fail"
+      ],
+      "60-120": [
+       0.9887647541500978,
+       15843,
+       "fail"
+      ],
+      "120-165": [
+       0.9701657458563536,
+       4525,
+       "fail"
+      ]
+     },
+     "features": 578204,
+     "control: random": {
+      "removed": 235077,
+      "draws": 20,
+      "mean": 0.9753725956969825,
+      "max": 0.976764173240431,
+      "fails": true
+     },
+     "control: moved 20 %": {
+      "cells": 14859,
+      "right": 0.036947304663840094,
+      "gate": "fail",
+      "sectors": {
+       "overall": [
+        0.036947304663840094,
+        14859,
+        "fail"
+       ],
+       "15-60": [
+        0.04436018957345972,
+        5275,
+        "fail"
+       ],
+       "60-120": [
+        0.025241837968561064,
+        6616,
+        "fail"
+       ],
+       "120-165": [
+        0.04988203572632288,
+        2967,
+        "fail"
+       ]
+      },
+      "fails": true
+     },
+     "seconds": 7.6
+    },
+    "T1, zone 6 px + S": {
+     "cells": 14405,
+     "right": 0.9981950711558487,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9981950711558487,
+       14405,
+       "pass"
+      ],
+      "15-60": [
+       0.9988085106382979,
+       5875,
+       "pass"
+      ],
+      "60-120": [
+       0.9980868285504048,
+       6795,
+       "pass"
+      ],
+      "120-165": [
+       0.9965357967667436,
+       1732,
+       "pass"
+      ]
+     },
+     "features": 277900,
+     "control: random": {
+      "removed": 89755,
+      "draws": 20,
+      "mean": 0.9965831803736721,
+      "max": 0.9972842486421243,
+      "fails": true
+     },
+     "seconds": 4.0
+    },
+    "T1, support >= 0.02": {
+     "cells": 41826,
+     "right": 0.9852484100798546,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9852484100798546,
+       41826,
+       "fail"
+      ],
+      "15-60": [
+       0.9909110939737799,
+       18154,
+       "fail"
+      ],
+      "60-120": [
+       0.9862231736099676,
+       18219,
+       "fail"
+      ],
+      "120-165": [
+       0.9632555575969135,
+       5443,
+       "fail"
+      ]
+     },
+     "features": 664435,
+     "seconds": 0.4
+    },
+    "T1, support >= 0.06": {
+     "cells": 30362,
+     "right": 0.9907779461168565,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9907779461168565,
+       30362,
+       "fail"
+      ],
+      "15-60": [
+       0.9950533312722214,
+       12938,
+       "pass"
+      ],
+      "60-120": [
+       0.9912928952952367,
+       13667,
+       "fail"
+      ],
+      "120-165": [
+       0.9744136460554371,
+       3752,
+       "fail"
+      ]
+     },
+     "features": 497321,
+     "seconds": 0.3
+    },
+    "T1, support >= 0.08": {
+     "cells": 25194,
+     "right": 0.9922997539096611,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9922997539096611,
+       25194,
+       "fail"
+      ],
+      "15-60": [
+       0.9955110820162724,
+       10693,
+       "pass"
+      ],
+      "60-120": [
+       0.9939383290872353,
+       11383,
+       "fail"
+      ],
+      "120-165": [
+       0.9755940912010276,
+       3114,
+       "fail"
+      ]
+     },
+     "features": 420021,
+     "seconds": 0.3
+    },
+    "T1, oracle > 4 px": {
+     "cells": 40302,
+     "right": 0.9948389658081485,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9948389658081485,
+       40302,
+       "fail"
+      ],
+      "15-60": [
+       0.9925276153346329,
+       18468,
+       "fail"
+      ],
+      "60-120": [
+       0.9962716077279403,
+       17702,
+       "pass"
+      ],
+      "120-165": [
+       0.9990305380513815,
+       4126,
+       "pass"
+      ]
+     },
+     "features": 593955,
+     "seconds": 0.4
+    },
+    "track-confirmed, zone 12 px (MF1b)": {
+     "cells": 4351,
+     "right": 0.9988508388876121,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9988508388876121,
+       4351,
+       "pass"
+      ],
+      "15-60": [
+       0.9975609756097561,
+       1230,
+       "pass"
+      ],
+      "60-120": [
+       0.9995448338643604,
+       2197,
+       "pass"
+      ],
+      "120-165": [
+       0.9989177489177489,
+       924,
+       "not evaluated"
+      ]
+     },
+     "features": 130761,
+     "seconds": 0.1
+    },
+    "track-confirmed, zone 6 px": {
+     "cells": 15454,
+     "right": 0.9974763815193477,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9974763815193477,
+       15454,
+       "pass"
+      ],
+      "15-60": [
+       0.9975405804230202,
+       6099,
+       "pass"
+      ],
+      "60-120": [
+       0.9984283469067009,
+       6999,
+       "pass"
+      ],
+      "120-165": [
+       0.99447983014862,
+       2355,
+       "fail"
+      ]
+     },
+     "features": 295926,
+     "seconds": 0.2
+    },
+    "track-confirmed, no zone": {
+     "cells": 37805,
+     "right": 0.9887845523078957,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9887845523078957,
+       37805,
+       "fail"
+      ],
+      "15-60": [
+       0.9928395210301462,
+       16619,
+       "fail"
+      ],
+      "60-120": [
+       0.9907355592862028,
+       16083,
+       "fail"
+      ],
+      "120-165": [
+       0.9695780176643768,
+       5095,
+       "fail"
+      ]
+     },
+     "features": 588291,
+     "seconds": 0.3
+    },
+    "track-confirmed, S (no zone, support >= 0.04)": {
+     "cells": 26872,
+     "right": 0.9955715986900864,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9955715986900864,
+       26872,
+       "pass"
+      ],
+      "15-60": [
+       0.9968695938709943,
+       12139,
+       "pass"
+      ],
+      "60-120": [
+       0.9963286713286713,
+       11440,
+       "pass"
+      ],
+      "120-165": [
+       0.9884393063583815,
+       3287,
+       "fail"
+      ]
+     },
+     "features": 419519,
+     "control: random": {
+      "removed": 168772,
+      "draws": 20,
+      "mean": 0.990240150789081,
+      "max": 0.9908617267614952,
+      "fails": true
+     },
+     "control: moved 20 %": {
+      "cells": 9834,
+      "right": 0.014948139109212935,
+      "gate": "fail",
+      "sectors": {
+       "overall": [
+        0.014948139109212935,
+        9834,
+        "fail"
+       ],
+       "15-60": [
+        0.012082853855005753,
+        3476,
+        "fail"
+       ],
+       "60-120": [
+        0.009560229445506692,
+        4184,
+        "fail"
+       ],
+       "120-165": [
+        0.02991256327657616,
+        2173,
+        "fail"
+       ]
+      },
+      "fails": true
+     },
+     "seconds": 5.8
+    },
+    "track-confirmed, zone 6 px + S": {
+     "cells": 11408,
+     "right": 0.9988604488078542,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9988604488078542,
+       11408,
+       "pass"
+      ],
+      "15-60": [
+       0.9997846683893196,
+       4644,
+       "pass"
+      ],
+      "60-120": [
+       0.9986579754601227,
+       5216,
+       "pass"
+      ],
+      "120-165": [
+       0.9967658473479948,
+       1546,
+       "pass"
+      ]
+     },
+     "features": 221508,
+     "control: random": {
+      "removed": 74418,
+      "draws": 20,
+      "mean": 0.9976786817035842,
+      "max": 0.9982778415614236,
+      "fails": true
+     },
+     "seconds": 3.4
+    },
+    "track-confirmed, support >= 0.02": {
+     "cells": 31233,
+     "right": 0.9941087951845804,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9941087951845804,
+       31233,
+       "fail"
+      ],
+      "15-60": [
+       0.9954741531716286,
+       14141,
+       "pass"
+      ],
+      "60-120": [
+       0.9956594578129759,
+       13132,
+       "pass"
+      ],
+      "120-165": [
+       0.9843196762771876,
+       3954,
+       "fail"
+      ]
+     },
+     "features": 481810,
+     "seconds": 0.3
+    },
+    "track-confirmed, support >= 0.06": {
+     "cells": 22907,
+     "right": 0.9965949273147946,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9965949273147946,
+       22907,
+       "pass"
+      ],
+      "15-60": [
+       0.9979484173505275,
+       10236,
+       "pass"
+      ],
+      "60-120": [
+       0.9971811134601832,
+       9933,
+       "pass"
+      ],
+      "120-165": [
+       0.9897585954645208,
+       2734,
+       "fail"
+      ]
+     },
+     "features": 361370,
+     "seconds": 0.2
+    },
+    "track-confirmed, support >= 0.08": {
+     "cells": 19158,
+     "right": 0.9971291366530953,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9971291366530953,
+       19158,
+       "pass"
+      ],
+      "15-60": [
+       0.9983631474336491,
+       8553,
+       "pass"
+      ],
+      "60-120": [
+       0.9980771541881985,
+       8321,
+       "pass"
+      ],
+      "120-165": [
+       0.9894782989916703,
+       2281,
+       "fail"
+      ]
+     },
+     "features": 305522,
+     "seconds": 0.2
+    },
+    "track-confirmed, oracle > 4 px": {
+     "cells": 32141,
+     "right": 0.9972309511216204,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9972309511216204,
+       32141,
+       "pass"
+      ],
+      "15-60": [
+       0.995369109234541,
+       14684,
+       "pass"
+      ],
+      "60-120": [
+       0.9986261749819234,
+       13830,
+       "pass"
+      ],
+      "120-165": [
+       0.9994479712945074,
+       3623,
+       "pass"
+      ]
+     },
+     "features": 472560,
+     "seconds": 0.3
+    }
+   },
+   "features": {
+    "0-1 px, near side": {
+     "tracked": 19172,
+     "within_10pc": 0.8162945962862508,
+     "S_keeps": 0.8421134988524932,
+     "within_10pc_kept": 0.8360483121709508,
+     "within_10pc_refused": 0.7109349190617773,
+     "support_median": NaN
+    },
+    "0-1 px, far side": {
+     "tracked": 97174,
+     "within_10pc": 0.4305987198221747,
+     "S_keeps": 0.7196266491036697,
+     "within_10pc_kept": 0.4699337899869868,
+     "within_10pc_refused": 0.32963846577353645,
+     "support_median": NaN
+    },
+    "2 px, near side": {
+     "tracked": 7572,
+     "within_10pc": 0.9078182778658215,
+     "S_keeps": 0.4486265187533016,
+     "within_10pc_kept": 0.9143361789814543,
+     "within_10pc_refused": 0.9025149700598802,
+     "support_median": NaN
+    },
+    "2 px, far side": {
+     "tracked": 32890,
+     "within_10pc": 0.5881118881118881,
+     "S_keeps": 0.39215567041654,
+     "within_10pc_kept": 0.8222980307024345,
+     "within_10pc_refused": 0.4370248099239696,
+     "support_median": NaN
+    },
+    "3-4 px, near side": {
+     "tracked": 11458,
+     "within_10pc": 0.9325362192354687,
+     "S_keeps": 0.38366207016931403,
+     "within_10pc_kept": 0.9570063694267515,
+     "within_10pc_refused": 0.9173038799207024,
+     "support_median": NaN
+    },
+    "3-4 px, far side": {
+     "tracked": 51060,
+     "within_10pc": 0.7560321190755973,
+     "S_keeps": 0.49388954171562865,
+     "within_10pc_kept": 0.9143468950749465,
+     "within_10pc_refused": 0.6015401284730284,
+     "support_median": NaN
+    },
+    "5-12 px, near side": {
+     "tracked": 51587,
+     "within_10pc": 0.941419349836199,
+     "S_keeps": 0.6999050148293174,
+     "within_10pc_kept": 0.956489226167396,
+     "within_10pc_refused": 0.9062722046379433,
+     "support_median": NaN
+    },
+    "5-12 px, far side": {
+     "tracked": 113507,
+     "within_10pc": 0.9413340146422687,
+     "S_keeps": 0.735760790083431,
+     "within_10pc_kept": 0.9487271595181647,
+     "within_10pc_refused": 0.9207481745740673,
+     "support_median": NaN
+    },
+    "> 12 px, near side": {
+     "tracked": 260289,
+     "within_10pc": 0.933550783936317,
+     "S_keeps": 0.7706357164536343,
+     "within_10pc_kept": 0.9360081360799251,
+     "within_10pc_refused": 0.9252943836786653,
+     "support_median": NaN
+    },
+    "> 12 px, far side": {
+     "tracked": 168572,
+     "within_10pc": 0.9655755404218969,
+     "S_keeps": 0.7475322117552143,
+     "within_10pc_kept": 0.9684715069080174,
+     "within_10pc_refused": 0.9570008693813294,
+     "support_median": NaN
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "OS1: 1 px into a flat half beside a textured one, support < 0.04; 1 px into the textured half, >= 0.04",
+   "ok": true,
+   "value": {
+    "flat side": 0.03577191010117531,
+    "textured side": 0.15886010229587555
+   },
+   "control": "both halves textured: the first pixel's support is >= the threshold (the claim fails there)",
+   "control_fails": true,
+   "control_value": {
+    "flat side, now textured": 0.08901912719011307
+   }
+  },
+  {
+   "check": "join: MF3a's arrays and the recomputed features agree (straight: reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 889174,
+   "control": "the arrays shifted by one feature must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "fuse: the vectorised fusion equals e2e.fuse (straight, no zone, T1)",
+   "ok": true,
+   "value": {
+    "cells": 468732,
+    "points": 763781,
+    "e2e_fuse_s": 5.6
+   },
+   "control": "one point moved by a cell must change the result",
+   "control_fails": true
+  },
+  {
+   "check": "join: MF3a's arrays and the recomputed features agree (turn: reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 944436,
+   "control": "the arrays shifted by one feature must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "fuse: the vectorised fusion equals e2e.fuse (turn, no zone, T1)",
+   "ok": true,
+   "value": {
+    "cells": 504192,
+    "points": 813281,
+    "e2e_fuse_s": 6.0
+   },
+   "control": "one point moved by a cell must change the result",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "c08e5aed909ab36381f39c481d65c360b4fba42d",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 195.9
+}

@@ -1,0 +1,80 @@
+   PASS OS1: 1 px into a flat half beside a textured one, support < 0.04; 1 px into the textured half, >= 0.04: {'flat side': 0.03577191010117531, 'textured side': 0.15886010229587555}; control (both halves textured: the first pixel's support is >= the threshold (the claim fails there)): fails, as it must {'flat side, now textured': 0.08901912719011307}
+== straight: 889,174 features recomputed (41 s)
+   PASS join: MF3a's arrays and the recomputed features agree (straight: reference and true inverse range, feature by feature): 889,174 features; control (shifted by one): disagrees, as it must
+   PASS fuse: the vectorised fusion equals e2e.fuse (straight, no zone, T1): {'cells': 468732, 'points': 763781, 'e2e_fuse_s': 5.6}; control (one point moved by a cell must change the result): fails, as it must
+   T1 by the sharp edge and side: tracked; within 10 %; S keeps; within 10 % among kept / refused; median support
+         0-1 px, near side: 32,617; 0.84; 0.86; 0.85 / 0.76; nan
+          0-1 px, far side: 159,236; 0.40; 0.71; 0.44 / 0.31; nan
+           2 px, near side: 13,613; 0.94; 0.56; 0.95 / 0.93; nan
+            2 px, far side: 50,155; 0.51; 0.33; 0.79 / 0.38; nan
+         3-4 px, near side: 19,007; 0.94; 0.50; 0.97 / 0.91; nan
+          3-4 px, far side: 64,513; 0.70; 0.44; 0.91 / 0.53; nan
+        5-12 px, near side: 71,167; 0.94; 0.71; 0.94 / 0.95; nan
+         5-12 px, far side: 116,113; 0.95; 0.75; 0.95 / 0.94; nan
+        > 12 px, near side: 147,086; 0.97; 0.74; 0.98 / 0.94; nan
+         > 12 px, far side: 90,274; 0.98; 0.75; 0.98 / 0.97; nan
+   models: cells / share right / gate (sectors 15-60, 60-120, 120-165: right, cells)
+                              T1, zone 12 px (MF1b) (139,789 features): 6,328 / 0.9986 / pass (15-60: 0.9996, 2833; 60-120: 0.9966, 2367; 120-165: 1.0000, 1128)
+                                      T1, zone 6 px (294,021 features): 15,587 / 0.9945 / fail (15-60: 0.9959, 6890; 60-120: 0.9919, 5164; 120-165: 0.9955, 3533)
+                                        T1, no zone (763,781 features): 45,347 / 0.9288 / fail (15-60: 0.9650, 18053; 60-120: 0.8906, 17031; 120-165: 0.9285, 10261)
+                   T1, S (no zone, support >= 0.04) (515,667 features): 30,144 / 0.9700 / fail (15-60: 0.9878, 12739; 60-120: 0.9551, 10610; 120-165: 0.9600, 6795)
+         control, random (248,114 removed, 20 draws): mean 0.9348, max 0.9368: below the test, as it must
+         control, moved 20 %: 13,325 / 0.0510 / fail: fails, as it must
+                                  T1, zone 6 px + S (216,759 features): 11,576 / 0.9979 / pass (15-60: 0.9980, 5383; 60-120: 0.9981, 3693; 120-165: 0.9976, 2500)
+         control, random (77,262 removed, 20 draws): mean 0.9952, max 0.9957: below the test, as it must
+                                T1, support >= 0.02 (599,787 features): 35,462 / 0.9640 / fail (15-60: 0.9844, 15017; 60-120: 0.9460, 12432; 120-165: 0.9538, 8012)
+                                T1, support >= 0.06 (443,088 features): 25,457 / 0.9733 / fail (15-60: 0.9896, 10637; 60-120: 0.9611, 9064; 120-165: 0.9626, 5756)
+                                T1, support >= 0.08 (374,797 features): 21,311 / 0.9764 / fail (15-60: 0.9908, 8835; 60-120: 0.9654, 7611; 120-165: 0.9675, 4865)
+                                  T1, oracle > 4 px (424,640 features): 26,777 / 0.9995 / pass (15-60: 0.9995, 13519; 60-120: 0.9993, 7689; 120-165: 0.9998, 5567)
+                 track-confirmed, zone 12 px (MF1b) (114,511 features): 5,417 / 0.9998 / pass (15-60: 0.9996, 2430; 60-120: 1.0000, 1906; 120-165: 1.0000, 1081)
+                         track-confirmed, zone 6 px (245,353 features): 13,715 / 0.9963 / pass (15-60: 0.9963, 6268; 60-120: 0.9953, 4064; 120-165: 0.9973, 3383)
+                           track-confirmed, no zone (530,540 features): 33,537 / 0.9713 / fail (15-60: 0.9858, 15118; 60-120: 0.9524, 10036; 120-165: 0.9679, 8381)
+      track-confirmed, S (no zone, support >= 0.04) (362,408 features): 22,800 / 0.9866 / fail (15-60: 0.9936, 10756; 60-120: 0.9820, 6389; 120-165: 0.9786, 5655)
+         control, random (168,132 removed, 20 draws): mean 0.9742, max 0.9760: below the test, as it must
+         control, moved 20 %: 8,943 / 0.0308 / fail: fails, as it must
+                     track-confirmed, zone 6 px + S (179,214 features): 10,077 / 0.9982 / pass (15-60: 0.9977, 4877; 60-120: 0.9989, 2821; 120-165: 0.9983, 2379)
+         control, random (66,139 removed, 20 draws): mean 0.9968, max 0.9978: below the test, as it must
+                   track-confirmed, support >= 0.02 (421,968 features): 26,775 / 0.9842 / fail (15-60: 0.9916, 12699; 60-120: 0.9799, 7425; 120-165: 0.9750, 6650)
+                   track-confirmed, support >= 0.06 (310,889 features): 19,286 / 0.9877 / fail (15-60: 0.9943, 8950; 60-120: 0.9841, 5545; 120-165: 0.9793, 4791)
+                   track-confirmed, support >= 0.08 (262,610 features): 16,186 / 0.9889 / fail (15-60: 0.9949, 7441; 60-120: 0.9857, 4688; 120-165: 0.9818, 4057)
+                     track-confirmed, oracle > 4 px (355,591 features): 23,829 / 0.9997 / pass (15-60: 0.9998, 12179; 60-120: 0.9995, 6270; 120-165: 1.0000, 5378)
+== turn: 944,436 features recomputed (44 s)
+   PASS join: MF3a's arrays and the recomputed features agree (turn: reference and true inverse range, feature by feature): 944,436 features; control (shifted by one): disagrees, as it must
+   PASS fuse: the vectorised fusion equals e2e.fuse (turn, no zone, T1): {'cells': 504192, 'points': 813281, 'e2e_fuse_s': 6.0}; control (one point moved by a cell must change the result): fails, as it must
+   T1 by the sharp edge and side: tracked; within 10 %; S keeps; within 10 % among kept / refused; median support
+         0-1 px, near side: 19,172; 0.82; 0.84; 0.84 / 0.71; nan
+          0-1 px, far side: 97,174; 0.43; 0.72; 0.47 / 0.33; nan
+           2 px, near side: 7,572; 0.91; 0.45; 0.91 / 0.90; nan
+            2 px, far side: 32,890; 0.59; 0.39; 0.82 / 0.44; nan
+         3-4 px, near side: 11,458; 0.93; 0.38; 0.96 / 0.92; nan
+          3-4 px, far side: 51,060; 0.76; 0.49; 0.91 / 0.60; nan
+        5-12 px, near side: 51,587; 0.94; 0.70; 0.96 / 0.91; nan
+         5-12 px, far side: 113,507; 0.94; 0.74; 0.95 / 0.92; nan
+        > 12 px, near side: 260,289; 0.93; 0.77; 0.94 / 0.93; nan
+         > 12 px, far side: 168,572; 0.97; 0.75; 0.97 / 0.96; nan
+   models: cells / share right / gate (sectors 15-60, 60-120, 120-165: right, cells)
+                              T1, zone 12 px (MF1b) (165,342 features): 5,963 / 0.9980 / pass (15-60: 0.9968, 1870; 60-120: 0.9984, 3078; 120-165: 0.9990, 1015)
+                                      T1, zone 6 px (367,655 features): 19,373 / 0.9962 / fail (15-60: 0.9963, 7753; 60-120: 0.9970, 9005; 120-165: 0.9931, 2613)
+                                        T1, no zone (813,281 features): 50,896 / 0.9718 / fail (15-60: 0.9857, 21606; 60-120: 0.9737, 22173; 120-165: 0.9243, 7103)
+                   T1, S (no zone, support >= 0.04) (578,204 features): 35,842 / 0.9883 / fail (15-60: 0.9931, 15466; 60-120: 0.9888, 15843; 120-165: 0.9702, 4525)
+         control, random (235,077 removed, 20 draws): mean 0.9754, max 0.9768: below the test, as it must
+         control, moved 20 %: 14,859 / 0.0369 / fail: fails, as it must
+                                  T1, zone 6 px + S (277,900 features): 14,405 / 0.9982 / pass (15-60: 0.9988, 5875; 60-120: 0.9981, 6795; 120-165: 0.9965, 1732)
+         control, random (89,755 removed, 20 draws): mean 0.9966, max 0.9973: below the test, as it must
+                                T1, support >= 0.02 (664,435 features): 41,826 / 0.9852 / fail (15-60: 0.9909, 18154; 60-120: 0.9862, 18219; 120-165: 0.9633, 5443)
+                                T1, support >= 0.06 (497,321 features): 30,362 / 0.9908 / fail (15-60: 0.9951, 12938; 60-120: 0.9913, 13667; 120-165: 0.9744, 3752)
+                                T1, support >= 0.08 (420,021 features): 25,194 / 0.9923 / fail (15-60: 0.9955, 10693; 60-120: 0.9939, 11383; 120-165: 0.9756, 3114)
+                                  T1, oracle > 4 px (593,955 features): 40,302 / 0.9948 / fail (15-60: 0.9925, 18468; 60-120: 0.9963, 17702; 120-165: 0.9990, 4126)
+                 track-confirmed, zone 12 px (MF1b) (130,761 features): 4,351 / 0.9989 / pass (15-60: 0.9976, 1230; 60-120: 0.9995, 2197; 120-165: 0.9989, 924)
+                         track-confirmed, zone 6 px (295,926 features): 15,454 / 0.9975 / fail (15-60: 0.9975, 6099; 60-120: 0.9984, 6999; 120-165: 0.9945, 2355)
+                           track-confirmed, no zone (588,291 features): 37,805 / 0.9888 / fail (15-60: 0.9928, 16619; 60-120: 0.9907, 16083; 120-165: 0.9696, 5095)
+      track-confirmed, S (no zone, support >= 0.04) (419,519 features): 26,872 / 0.9956 / fail (15-60: 0.9969, 12139; 60-120: 0.9963, 11440; 120-165: 0.9884, 3287)
+         control, random (168,772 removed, 20 draws): mean 0.9902, max 0.9909: below the test, as it must
+         control, moved 20 %: 9,834 / 0.0149 / fail: fails, as it must
+                     track-confirmed, zone 6 px + S (221,508 features): 11,408 / 0.9989 / pass (15-60: 0.9998, 4644; 60-120: 0.9987, 5216; 120-165: 0.9968, 1546)
+         control, random (74,418 removed, 20 draws): mean 0.9977, max 0.9983: below the test, as it must
+                   track-confirmed, support >= 0.02 (481,810 features): 31,233 / 0.9941 / fail (15-60: 0.9955, 14141; 60-120: 0.9957, 13132; 120-165: 0.9843, 3954)
+                   track-confirmed, support >= 0.06 (361,370 features): 22,907 / 0.9966 / fail (15-60: 0.9979, 10236; 60-120: 0.9972, 9933; 120-165: 0.9898, 2734)
+                   track-confirmed, support >= 0.08 (305,522 features): 19,158 / 0.9971 / fail (15-60: 0.9984, 8553; 60-120: 0.9981, 8321; 120-165: 0.9895, 2281)
+                     track-confirmed, oracle > 4 px (472,560 features): 32,141 / 0.9972 / pass (15-60: 0.9954, 14684; 60-120: 0.9986, 13830; 120-165: 0.9994, 3623)
+== 195.9 s; deep-motion c08e5ae (deep/, motion/ clean: True)

@@ -88,6 +88,24 @@ D1_BAR, D1_CONTROL_HALVED, D1_MIN = 0.90, 0.80, 1000
 # A smoothly slanted surface changes rho by a few % over 9 px and is not a jump; the 25-px zone is not the test.
 SETTINGS_B = dict(SETTINGS, psi_deg=[15.0, 165.0], edge_zone=True, edge_jump_half=4, edge_ratio=1.10,
                   edge_bound_z=2.0, edge_zone_px=12)
+# MF1c (#43; P-D25, P-D26, Luiz, 2026-12-05, in Chat; under validation): MF1b with its zone grown 6 px instead of 12, and
+# each feature outside it tested for its own support: the share of the gradient energy in its 9 x 9 (the reference look
+# blurred at 0.7 px, the 5-point gradient) that lies in its own 3 x 3 must be >= 0.04. A window whose texture comes
+# from beyond a depth edge has little of its own (#43's sandbox, window_screen_walls.txt); the 6 px zone removes the
+# edge band itself, where a nearer surface's texture lies inside the feature's own 3 x 3. A feature whose 9 x 9 holds a
+# pixel with no image (no-hit rays) has no support. As tested on R3 (own_support_r3.txt, 6 px + S).
+SETTINGS_C = dict(SETTINGS_B, edge_zone_px=6, own_support=0.04, support_blur_px=0.7, support_own_half=1,
+                  support_around_half=4)
+
+
+def own_support(I, s=SETTINGS_C):
+    """Own support at every pixel of the look I (H, W): sum over the 3 x 3 of |grad B|^2 over the sum over the 9 x 9,
+    B = I blurred at support_blur_px; nan where the 9 x 9 holds a pixel with no image."""
+    B = mt._gauss(np.asarray(I, np.float64), s["support_blur_px"])
+    gr, gc = _grad5(B)
+    E = gr * gr + gc * gc
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return _box(E, s["support_own_half"]) / _box(E, s["support_around_half"])
 E1_FACTOR = 2.0
 
 
@@ -542,6 +560,11 @@ def detect(looks, j, noise=None, s=SETTINGS, mirror=False, derot=True, corr_over
         if s.get("edge_zone"):
             jump, zone = edge_zone(rho, sigma, det, s)
             out.update({"detected_before_zone": det, "jump": jump, "zone": zone, "detected": det & ~zone})
+            if s.get("own_support") is not None:          # MF1c (SETTINGS_C): the support test outside the zone
+                sup = own_support(I_r, s)
+                with np.errstate(invalid="ignore"):
+                    ok = np.isfinite(sup) & (sup >= s["own_support"])
+                out.update({"support": sup, "detected_zone_only": det & ~zone, "detected": det & ~zone & ok})
     return out
 
 

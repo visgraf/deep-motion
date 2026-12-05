@@ -1,0 +1,57 @@
+== straight
+   PASS pixels (straight): the look's NaN pixels are its non-finite true-range pixels, every reference: 73,443 NaN pixels, 73,443 non-finite range pixels in 12 references (of 3,110,400 pixels); control (shifted by one column): disagrees, as it must
+   PASS join: 889,174 features (77 s); control (shifted by one): disagrees, as it must
+   tracked features with NaN support: 16,302 of 763,781 (2.13%); within 10 %: 0.845 (finite support: 0.785)
+   by the sharp edge and side: tracked; NaN support; within 10 % among them; median support (finite)
+         0-1 px, near side: 32,617; 119; 0.45; 0.137
+          0-1 px, far side: 159,236; 173; 0.65; 0.087
+           2 px, near side: 13,613; 249; 0.76; 0.053
+            2 px, far side: 50,155; 327; 0.87; 0.018
+         3-4 px, near side: 19,007; 920; 0.92; 0.045
+          3-4 px, far side: 64,513; 925; 0.85; 0.031
+        5-12 px, near side: 71,167; 2,754; 0.84; 0.086
+         5-12 px, far side: 116,113; 1,663; 0.94; 0.090
+        > 12 px, near side: 147,086; 7,493; 0.81; 0.096
+         > 12 px, far side: 90,274; 1,679; 0.92; 0.091
+   models: cells / share right / gate (sectors 15-60, 60-120, 120-165: right, cells)
+                             T1, zone 6 px + S (216,759 features): 11,576 / 0.9979 / pass (15-60: 0.9980, 5383; 60-120: 0.9981, 3693; 120-165: 0.9976, 2500)
+                               T1, S, NaN kept (531,969 features): 31,097 / 0.9710 / fail (15-60: 0.9879, 12858; 60-120: 0.9577, 11242; 120-165: 0.9611, 6997)
+                   T1, zone 6 px + S, NaN kept (224,866 features): 11,972 / 0.9980 / pass (15-60: 0.9980, 5420; 60-120: 0.9982, 3959; 120-165: 0.9977, 2593)
+                    T1, zone 6 px, NaN refused (285,914 features): 15,152 / 0.9943 / fail (15-60: 0.9959, 6845; 60-120: 0.9914, 4887; 120-165: 0.9953, 3420)
+                                 T1, zone 6 px (294,021 features): 15,587 / 0.9945 / fail (15-60: 0.9959, 6890; 60-120: 0.9919, 5164; 120-165: 0.9955, 3533)
+   PASS repro (straight, T1): zone 6 px + S equals own_support_r3.json: (11576, 0.9979267449896337, 'pass') vs (11576, 0.9979267449896337, 'pass'); control (zone 6 px (15587, 0.994482581638545, 'fail')): differs, as it must
+                track-confirmed, zone 6 px + S (179,214 features): 10,077 / 0.9982 / pass (15-60: 0.9977, 4877; 60-120: 0.9989, 2821; 120-165: 0.9983, 2379)
+                  track-confirmed, S, NaN kept (374,927 features): 23,696 / 0.9871 / fail (15-60: 0.9937, 10867; 60-120: 0.9835, 6979; 120-165: 0.9793, 5850)
+      track-confirmed, zone 6 px + S, NaN kept (185,853 features): 10,461 / 0.9983 / pass (15-60: 0.9978, 4911; 60-120: 0.9990, 3080; 120-165: 0.9984, 2470)
+       track-confirmed, zone 6 px, NaN refused (238,714 features): 13,293 / 0.9962 / fail (15-60: 0.9963, 6226; 60-120: 0.9950, 3795; 120-165: 0.9972, 3272)
+                    track-confirmed, zone 6 px (245,353 features): 13,715 / 0.9963 / pass (15-60: 0.9963, 6268; 60-120: 0.9953, 4064; 120-165: 0.9973, 3383)
+   PASS repro (straight, track-confirmed): zone 6 px + S equals own_support_r3.json: (10077, 0.9982137540934802, 'pass') vs (10077, 0.9982137540934802, 'pass'); control (zone 6 px (13715, 0.9962814436748086, 'pass')): differs, as it must
+== turn
+   PASS pixels (turn): the look's NaN pixels are its non-finite true-range pixels, every reference: 65,483 NaN pixels, 65,483 non-finite range pixels in 12 references (of 3,110,400 pixels); control (shifted by one column): disagrees, as it must
+   PASS join: 944,436 features (77 s); control (shifted by one): disagrees, as it must
+   tracked features with NaN support: 8,974 of 813,281 (1.10%); within 10 %: 0.821 (finite support: 0.854)
+   by the sharp edge and side: tracked; NaN support; within 10 % among them; median support (finite)
+         0-1 px, near side: 19,172; 38; 0.37; 0.138
+          0-1 px, far side: 97,174; 354; 0.57; 0.090
+           2 px, near side: 7,572; 144; 0.84; 0.035
+            2 px, far side: 32,890; 237; 0.66; 0.024
+         3-4 px, near side: 11,458; 804; 0.87; 0.025
+          3-4 px, far side: 51,060; 747; 0.77; 0.040
+        5-12 px, near side: 51,587; 1,537; 0.78; 0.084
+         5-12 px, far side: 113,507; 1,550; 0.92; 0.086
+        > 12 px, near side: 260,289; 2,566; 0.80; 0.095
+         > 12 px, far side: 168,572; 997; 0.92; 0.090
+   models: cells / share right / gate (sectors 15-60, 60-120, 120-165: right, cells)
+                             T1, zone 6 px + S (277,900 features): 14,405 / 0.9982 / pass (15-60: 0.9988, 5875; 60-120: 0.9981, 6795; 120-165: 0.9965, 1732)
+                               T1, S, NaN kept (587,178 features): 35,960 / 0.9883 / fail (15-60: 0.9931, 15476; 60-120: 0.9888, 15922; 120-165: 0.9704, 4554)
+                   T1, zone 6 px + S, NaN kept (281,494 features): 14,440 / 0.9982 / pass (15-60: 0.9988, 5877; 60-120: 0.9981, 6818; 120-165: 0.9966, 1742)
+                    T1, zone 6 px, NaN refused (364,061 features): 19,329 / 0.9962 / fail (15-60: 0.9963, 7749; 60-120: 0.9970, 8975; 120-165: 0.9931, 2603)
+                                 T1, zone 6 px (367,655 features): 19,373 / 0.9962 / fail (15-60: 0.9963, 7753; 60-120: 0.9970, 9005; 120-165: 0.9931, 2613)
+   PASS repro (turn, T1): zone 6 px + S equals own_support_r3.json: (14405, 0.9981950711558487, 'pass') vs (14405, 0.9981950711558487, 'pass'); control (zone 6 px (19373, 0.9961802508646054, 'fail')): differs, as it must
+                track-confirmed, zone 6 px + S (221,508 features): 11,408 / 0.9989 / pass (15-60: 0.9998, 4644; 60-120: 0.9987, 5216; 120-165: 0.9968, 1546)
+                  track-confirmed, S, NaN kept (425,475 features): 26,962 / 0.9956 / fail (15-60: 0.9969, 12143; 60-120: 0.9963, 11501; 120-165: 0.9885, 3312)
+      track-confirmed, zone 6 px + S, NaN kept (223,986 features): 11,435 / 0.9989 / pass (15-60: 0.9998, 4645; 60-120: 0.9987, 5233; 120-165: 0.9968, 1555)
+       track-confirmed, zone 6 px, NaN refused (293,448 features): 15,421 / 0.9975 / fail (15-60: 0.9975, 6096; 60-120: 0.9984, 6978; 120-165: 0.9945, 2346)
+                    track-confirmed, zone 6 px (295,926 features): 15,454 / 0.9975 / fail (15-60: 0.9975, 6099; 60-120: 0.9984, 6999; 120-165: 0.9945, 2355)
+   PASS repro (turn, track-confirmed): zone 6 px + S equals own_support_r3.json: (11408, 0.9988604488078542, 'pass') vs (11408, 0.9988604488078542, 'pass'); control (zone 6 px (15454, 0.9974763815193477, 'fail')): differs, as it must
+== 158.7 s; deep-motion c08e5ae

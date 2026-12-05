@@ -680,18 +680,27 @@ def _check_calib(name, tier, cal, ctl):
 _CTX = {}                                   # the path a forked worker reads (set before the pool forks)
 
 
+RANDOM_DRAWS = 20          # MF1c's random control (#43, P-D26): draws of the 6 px set, as many seeds as the rule keeps
+
+
+def _maxf_jump(jump, h):
+    return mf._maxf(np.asarray(jump, np.float64), h) > 0
+
+
 def _one_reference(j, log=None):
     """One reference's seeds, tracks and rows: (tier arrays, rows, per_ref entry, cost)."""
     hi, lo, truth, s, turn, max_seeds, name, tiers = (_CTX[k] for k in ("hi", "lo", "truth", "s", "turn", "max_seeds",
                                                                          "name", "tiers"))
+    det_s = _CTX.get("detector") or mf.SETTINGS_B
+    mf1c = det_s.get("own_support") is not None            # MF1c (SETTINGS_C, #43): the 6 px set is tracked too
     keys = ("j", "psi", "rng", "rt", "rho0", "sig0", "rho", "sigma", "sigma_noise", "rungs", "last_m", "stop")
     tj = time.perf_counter()
     _, c, R, I, _ = hi[j]
     c, R = np.asarray(c, float), np.asarray(R, float)
-    nz = mf.noise_model(np.asarray(I, float), np.asarray(lo[j][3], float), mf.SETTINGS_B)
-    o = mf.detect(hi, j, nz, mf.SETTINGS_B)
+    nz = mf.noise_model(np.asarray(I, float), np.asarray(lo[j][3], float), det_s)
+    o = mf.detect(hi, j, nz, det_s)
     rng = _truth_range(truth, j, c)
-    keep = o["detected"] & (o["rho"] > 0)
+    keep = (o["detected_zone_only"] if mf1c else o["detected"]) & (o["rho"] > 0)
     r_, c_ = np.nonzero(keep)
     if max_seeds and len(r_) > max_seeds:
         sel = np.sort(np.random.default_rng(j).choice(len(r_), max_seeds, replace=False))
@@ -703,11 +712,12 @@ def _one_reference(j, log=None):
     psi = o["psi"][r_, c_]
     imgs = {}
     allm = np.ones(len(r_), bool)
-    runs = {"T1": (allm, dict(mode="real")), "T0": (hit, dict(mode="oracle")),
-            "T1 mirrored poses": (allm, dict(mode="real", mirror=True)),
-            "T0 mirrored poses": (hit, dict(mode="oracle", mirror=True))}
+    rule = o["detected"][r_, c_] if mf1c else allm          # the detector's seeds (MF1c: the 6 px set's that pass)
+    runs = {"T1": (allm, dict(mode="real")), "T0": (hit & rule, dict(mode="oracle")),
+            "T1 mirrored poses": (rule, dict(mode="real", mirror=True)),
+            "T0 mirrored poses": (hit & rule, dict(mode="oracle", mirror=True))}
     if turn:
-        runs["T1 no derotation"] = (allm, dict(mode="real", derot=False))
+        runs["T1 no derotation"] = (rule, dict(mode="real", derot=False))
     if tiers == "T0":
         runs = {k: v for k, v in runs.items() if k.startswith("T0")}
     res, arrs = {}, {}
@@ -715,10 +725,11 @@ def _one_reference(j, log=None):
         sd_ = _sub(seeds, m)
         tr = track_reference(hi, j, nz, sd_, s=s, truth_rho=rt[m] if kw["mode"] == "oracle" else None, imgs=imgs, **kw)
         res[tier] = (m, tr)
-        arrs[tier] = {"j": np.full(int(m.sum()), j), "psi": psi[m], "rng": rng[r_, c_][m], "rt": rt[m],
-                      "rho0": sd_["rho0"], "sig0": sd_["sig0"], **{k: tr[k] for k in keys[6:]}}
+        rec = rule[m]                                       # what the tier records: the detector's seeds (T1: of all)
+        arrs[tier] = {"j": np.full(int(rec.sum()), j), "psi": psi[m][rec], "rng": rng[r_, c_][m][rec], "rt": rt[m][rec],
+                      "rho0": sd_["rho0"][rec], "sig0": sd_["sig0"][rec], **{k: tr[k][rec] for k in keys[6:]}}
     W = I.shape[1]
-    rows = {"seeds": _rows(c, R, r_, c_, seeds["rho0"], psi, W, allm)}
+    rows = {"seeds": _rows(c, R, r_, c_, seeds["rho0"], psi, W, rule)}
     cost = {"j": j, "seeds": int(len(r_)), "seconds": round(time.perf_counter() - tj, 1)}
     if tiers == "T0":
         t0r = res["T0"][1]
@@ -727,11 +738,22 @@ def _one_reference(j, log=None):
             f"{int((t0r['rungs'] >= 4).sum())} ({cost['seconds']:.0f} s)")
     for tier in ("T1", "T1 mirrored poses"):
         m, tr = res[tier]
-        rows[tier] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W, (tr["rungs"] >= 1) & (tr["rho"] > 0))
+        rows[tier] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W, (tr["rungs"] >= 1) & (tr["rho"] > 0) & rule[m])
     rows["T1 moved 20 %"] = {"X": c + MOVED * (rows["T1"]["X"] - c), "psi": rows["T1"]["psi"]}
     m, tr = res["T1"]
     rows["track-confirmed"] = _rows(c, R, r_[m], c_[m], tr["rho"], psi[m], W,
-                                    (tr["last_m"] >= s["track_confirm_m"] - 1e-9) & (tr["rho"] > 0))
+                                    (tr["last_m"] >= s["track_confirm_m"] - 1e-9) & (tr["rho"] > 0) & rule[m])
+    if mf1c:                                                # reported beside the rule, and the random control's rows
+        ok_t = (tr["rungs"] >= 1) & (tr["rho"] > 0)
+        z12 = (_maxf_jump(o["jump"], mf.SETTINGS_B["edge_zone_px"]))[r_, c_]
+        rows["T1, zone 6 px (no support test)"] = _rows(c, R, r_, c_, tr["rho"], psi, W, ok_t)
+        rows["T1, support tested inside the 12 px zone only"] = _rows(c, R, r_, c_, tr["rho"], psi, W,
+                                                                      ok_t & (rule | ~z12))
+        n_rule = int(rule.sum())
+        for d in range(RANDOM_DRAWS):
+            pick = np.zeros(len(r_), bool)
+            pick[np.random.default_rng([43, d, j]).choice(len(r_), n_rule, replace=False)] = True
+            rows[f"T1 random {d}"] = _rows(c, R, r_, c_, tr["rho"], psi, W, ok_t & pick)
     cost = {"j": j, "seeds": int(len(r_)), "seconds": round(time.perf_counter() - tj, 1)}
     t1 = res["T1"][1]
     msg = (f"[stage16] {name} reference {j}: {len(r_)} seeds, T1 tracked {int((t1['rungs'] >= 1).sum())}, "
@@ -740,7 +762,7 @@ def _one_reference(j, log=None):
 
 
 def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=None, max_seeds=None, workers=1,
-                  tiers="all", log=print):
+                  tiers="all", log=print, detector=None):
     """MF2 on one path: at each reference MF1b's seeds, T0 (the oracle) and T1 (the tracker) with their controls;
     then T0a, T1a and T1b (S2's error gate on the confirmed model), and what is reported beside them (#41).
     workers > 1: the references in forked processes (the same numbers; the order of the references is kept).
@@ -754,7 +776,9 @@ def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=No
     rows = {t: {} for t in ("seeds", "T1", "T1 mirrored poses", "T1 moved 20 %", "track-confirmed")}
     per_ref, cost = {}, []
     _CTX.clear()
-    _CTX.update(hi=hi, lo=lo, truth=truth, s=s, turn=turn, max_seeds=max_seeds, name=name, tiers=tiers)
+    _CTX.update(hi=hi, lo=lo, truth=truth, s=s, turn=turn, max_seeds=max_seeds, name=name, tiers=tiers,
+                detector=detector)
+    mf1c = detector is not None and detector.get("own_support") is not None
     if workers and workers > 1:
         import multiprocessing as mp
         from concurrent.futures import ProcessPoolExecutor
@@ -767,7 +791,7 @@ def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=No
             for k in keys:
                 acc[tier][k].append(a[k])
         for k, v in rw.items():
-            rows[k][j] = v
+            rows.setdefault(k, {})[j] = v
         per_ref[j] = pr
         cost.append(cs)
         log(msg)
@@ -790,6 +814,7 @@ def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=No
     surf = st.surface_band(per_ref, truth, hi, None)
     models = {}
     extra = {"N": n_rows} if n_rows else {}
+    rand = {k: rows.pop(k) for k in [k for k in rows if k.startswith("T1 random ")]}
     for label, row in {**rows, **extra}.items():
         r, _ = cf.models(row, per_ref, truth, fan, surf, None, hi, pos, SECTORS_B)
         models[label] = {"all": r["all"], "spans": {sp: {"model": e["model"], "gate": e["gate"]["result"],
@@ -811,8 +836,51 @@ def evaluate_path(name, hi, lo, truth, refs, fan, s=TRACK, turn=False, n_rows=No
                                               "gate": g("T1 mirrored poses")["gate"]},
                            "moved 20 %": {"cells": g("T1 moved 20 %")["model"]["cells"],
                                           "right": g("T1 moved 20 %")["model"]["right"], "gate": g("T1 moved 20 %")["gate"]}}})
+    if mf1c:
+        _random_control(out, name, rows, rand, per_ref, truth, fan, hi, pos, g)
     out["seconds"] = round(time.perf_counter() - t0, 1)
     return out
+
+
+def _random_control(out, name, rows, rand, per_ref, truth, fan, hi, pos, g):
+    """MF1c's T1b controls (#43, P-D26): the 6 px set's T1 thinned at random to as many seeds as the rule keeps
+    (RANDOM_DRAWS draws, per reference). Where the 6 px set alone fails the gate, no draw may pass it and every draw's
+    share right must stay below the rule's; where it passes alone, the control does not apply (said in the record).
+    The draws are fused with cf.model_gate (the vectorised fusion); a check that it equals cf.models on the rule's T1."""
+    chk = out["checks"][-1]
+    fast = cf.model_gate(rows["T1"], per_ref, truth, fan, hi, pos, SECTORS_B)
+    slow = g("T1")
+    same = (fast["cells"] == slow["model"]["cells"] and fast["gate"] == slow["gate"]
+            and (fast["right"] is None or abs(fast["right"] - slow["model"]["right"]) < 1e-12))
+    moved = cf.model_gate(rows["T1 moved 20 %"], per_ref, truth, fan, hi, pos, SECTORS_B)
+    out["checks"].append({
+        "check": f"MF1c's random control ({name}): its fusion (cf.model_gate) equals cf.models on the rule's T1 model",
+        "ok": bool(same), "value": {"fast": fast, "models": {"cells": slow["model"]["cells"],
+                                                             "right": slow["model"]["right"], "gate": slow["gate"]}},
+        "controls": {"moved 20 %": "a different row gives a different model"},
+        "controls_fail": {"moved 20 %": moved["cells"] != fast["cells"] or moved["right"] != fast["right"]},
+        "controls_value": {"moved 20 %": moved}})
+    draws = [cf.model_gate(rand[k], per_ref, truth, fan, hi, pos, SECTORS_B) for k in sorted(rand, key=lambda x:
+                                                                                              int(x.split()[-1]))]
+    six = g("T1, zone 6 px (no support test)")
+    rule_right = slow["model"]["right"]
+    applies = six["gate"] != "pass"
+    rights = [d["right"] for d in draws if d["right"] is not None]
+    val = {"draws": len(draws), "passing": int(sum(d["gate"] == "pass" for d in draws)),
+           "right_mean": float(np.mean(rights)) if rights else None,
+           "right_max": float(np.max(rights)) if rights else None,
+           "each": draws, "six_px_alone": {"cells": six["model"]["cells"], "right": six["model"]["right"],
+                                           "gate": six["gate"]}}
+    if applies:
+        chk["controls"]["random from the 6 px set"] = ("no draw passes the gate, and every draw's share right stays "
+                                                       "below the rule's")
+        chk["controls_fail"]["random from the 6 px set"] = bool(val["passing"] == 0 and rule_right is not None
+                                                                 and val["right_max"] is not None
+                                                                 and val["right_max"] < rule_right)
+        chk["controls_value"]["random from the 6 px set"] = val
+    else:
+        chk["controls_not_applicable"] = {"random from the 6 px set": "the 6 px set passes the gate alone"}
+        chk["controls_value"]["random from the 6 px set"] = val
 
 
 # ===================================================================================================== unit tests

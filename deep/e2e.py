@@ -117,6 +117,32 @@ def fuse(X, ref):
     return Xf, nref, dom
 
 
+def fuse_fast(X, ref):
+    """fuse, vectorised (#43): the same cells in the same order (by code), per-axis medians, distinct references and the
+    dominant reference (the most points; the smallest id on a tie, as fuse's np.unique + argmax). Also returns cell_of.
+    Checked equal to fuse on R3's no-zone T1 sets (own_support_r3.txt) and in each MF1c stage run."""
+    ref = np.asarray(ref, np.int64)
+    code = _encode(_keys(X))
+    u, cell_of, cnt = np.unique(code, return_inverse=True, return_counts=True)
+    n = len(u)
+    starts = np.r_[0, np.cumsum(cnt)[:-1]]
+    lo_i, hi_i = starts + (cnt - 1) // 2, starts + cnt // 2
+    Xf = np.zeros((n, 3))
+    for k in range(3):
+        o = np.lexsort((X[:, k], cell_of))
+        v = X[o, k]
+        Xf[:, k] = 0.5 * (v[lo_i] + v[hi_i])
+    base = int(ref.max()) + 1 if len(ref) else 1
+    pu, pc = np.unique(cell_of.astype(np.int64) * base + ref, return_counts=True)
+    pcell, pref = pu // base, pu % base
+    nref = np.bincount(pcell, minlength=n)
+    o = np.lexsort((pref, -pc, pcell))
+    first = np.r_[True, pcell[o][1:] != pcell[o][:-1]]
+    dom = np.zeros(n, int)
+    dom[pcell[o][first]] = pref[o][first]
+    return Xf, nref, dom, cell_of
+
+
 def cells_right(Xf, dom, per_ref, truth, fan):
     """K10's surface metric for each fused point, seen from its dominant reference."""
     ok = np.zeros(len(Xf), bool)
