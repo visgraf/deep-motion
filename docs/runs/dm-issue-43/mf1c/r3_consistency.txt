@@ -1,0 +1,11 @@
+PASS straight: T1 (MF1c) 11,576 / 0.9979267449896337 (pass) against own_support_r3 T1, zone 6 px + S 11,576 / 0.9979267449896337
+PASS straight: track-confirmed (MF1c) 10,077 / 0.9982137540934802 (pass) against own_support_r3 track-confirmed, zone 6 px + S 10,077 / 0.9982137540934802
+PASS straight: T1, zone 6 px (no support test) 15,587 / 0.994482581638545 (fail) against own_support_r3 T1, zone 6 px 15,587 / 0.994482581638545
+PASS straight: T1, zone 6 px (no support test) 15,587 / 0.994482581638545 (fail) against edge_zone_cost_r3 zone 6 px, T1 15,587 / 0.994482581638545
+   control (straight): MF1c's T1 against the 6 px set's 15,587 / 0.994482581638545: differs, as it must
+PASS turn: T1 (MF1c) 14,405 / 0.9981950711558487 (pass) against own_support_r3 T1, zone 6 px + S 14,405 / 0.9981950711558487
+PASS turn: track-confirmed (MF1c) 11,408 / 0.9988604488078542 (pass) against own_support_r3 track-confirmed, zone 6 px + S 11,408 / 0.9988604488078542
+PASS turn: T1, zone 6 px (no support test) 19,373 / 0.9961802508646054 (fail) against own_support_r3 T1, zone 6 px 19,373 / 0.9961802508646054
+PASS turn: T1, zone 6 px (no support test) 19,373 / 0.9961802508646054 (fail) against edge_zone_cost_r3 zone 6 px, T1 19,373 / 0.9961802508646054
+   control (turn): MF1c's T1 against the 6 px set's 19,373 / 0.9961802508646054: differs, as it must
+== R3 consistency: PASS; control fails, as it must (record stage16_all_C.json, computed at c2a75f8)

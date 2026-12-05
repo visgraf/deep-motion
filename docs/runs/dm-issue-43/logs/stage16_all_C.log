@@ -1,0 +1,276 @@
+2026-12-05T12:51:33-03:00 $ .venv/bin/python -X faulthandler -m deep stage16 --tiers all --detector C --sigma-from docs/runs/dm-issue-41/sigma-model/sigma_model_r3.json --sigma-candidate M2+Q --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn --turn1024 runs/r3-turn-1024 --fresh128 runs/r4-fresh --fresh1024 runs/r4-fresh-1024 --n-cache runs/stage11-cache --turn-n-cache runs/stage14-turn-cache --workers 12 --out docs/runs/dm-issue-43 (at c2a75f8; tree 0 changed files)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+[deep] [stage16] straight reference 50: 22888 seeds, T1 tracked 20585, reached 32 cm 17386 (282 s)
+[deep] [stage16] straight reference 60: 23029 seeds, T1 tracked 20653, reached 32 cm 17318 (251 s)
+[deep] [stage16] straight reference 70: 25097 seeds, T1 tracked 22642, reached 32 cm 19121 (262 s)
+[deep] [stage16] straight reference 80: 23649 seeds, T1 tracked 21201, reached 32 cm 18149 (257 s)
+[deep] [stage16] straight reference 90: 26094 seeds, T1 tracked 23416, reached 32 cm 19835 (267 s)
+[deep] [stage16] straight reference 100: 26093 seeds, T1 tracked 23753, reached 32 cm 19885 (278 s)
+[deep] [stage16] straight reference 110: 28144 seeds, T1 tracked 25150, reached 32 cm 20941 (266 s)
+[deep] [stage16] straight reference 120: 29869 seeds, T1 tracked 26999, reached 32 cm 21850 (284 s)
+[deep] [stage16] straight reference 130: 29794 seeds, T1 tracked 26412, reached 32 cm 21841 (305 s)
+[deep] [stage16] straight reference 140: 28977 seeds, T1 tracked 26273, reached 32 cm 22189 (279 s)
+[deep] [stage16] straight reference 150: 30548 seeds, T1 tracked 27691, reached 32 cm 22464 (286 s)
+[deep] [stage16] straight reference 160: 32226 seeds, T1 tracked 29246, reached 32 cm 24374 (278 s)
+[deep] straight: done (407 s)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+[deep] [stage16] turn reference 50: 29078 seeds, T1 tracked 26080, reached 32 cm 21921 (333 s)
+[deep] [stage16] turn reference 60: 31471 seeds, T1 tracked 28386, reached 32 cm 24040 (372 s)
+[deep] [stage16] turn reference 70: 39340 seeds, T1 tracked 35039, reached 32 cm 28276 (391 s)
+[deep] [stage16] turn reference 80: 35988 seeds, T1 tracked 32377, reached 32 cm 26490 (388 s)
+[deep] [stage16] turn reference 90: 37350 seeds, T1 tracked 33479, reached 32 cm 26573 (376 s)
+[deep] [stage16] turn reference 100: 34217 seeds, T1 tracked 30521, reached 32 cm 24762 (353 s)
+[deep] [stage16] turn reference 110: 35128 seeds, T1 tracked 31286, reached 32 cm 25371 (398 s)
+[deep] [stage16] turn reference 120: 34409 seeds, T1 tracked 30933, reached 32 cm 24327 (380 s)
+[deep] [stage16] turn reference 130: 33102 seeds, T1 tracked 30240, reached 32 cm 23924 (361 s)
+[deep] [stage16] turn reference 140: 33981 seeds, T1 tracked 30529, reached 32 cm 24047 (390 s)
+[deep] [stage16] turn reference 150: 33072 seeds, T1 tracked 29816, reached 32 cm 23375 (383 s)
+[deep] [stage16] turn reference 160: 32714 seeds, T1 tracked 28969, reached 32 cm 22820 (393 s)
+[deep] turn: done (833 s)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+[deep] [stage16] fresh reference 50: 43341 seeds, T1 tracked 40150, reached 32 cm 27254 (448 s)
+[deep] [stage16] fresh reference 60: 44929 seeds, T1 tracked 41044, reached 32 cm 28784 (462 s)
+[deep] [stage16] fresh reference 70: 42747 seeds, T1 tracked 39147, reached 32 cm 27135 (463 s)
+[deep] [stage16] fresh reference 80: 48055 seeds, T1 tracked 43748, reached 32 cm 31624 (455 s)
+[deep] [stage16] fresh reference 90: 49200 seeds, T1 tracked 44983, reached 32 cm 33120 (464 s)
+[deep] [stage16] fresh reference 100: 48759 seeds, T1 tracked 44275, reached 32 cm 33368 (480 s)
+[deep] [stage16] fresh reference 110: 46928 seeds, T1 tracked 42153, reached 32 cm 32679 (469 s)
+[deep] [stage16] fresh reference 120: 47087 seeds, T1 tracked 42333, reached 32 cm 32703 (470 s)
+[deep] [stage16] fresh reference 130: 42444 seeds, T1 tracked 38913, reached 32 cm 31528 (505 s)
+[deep] [stage16] fresh reference 140: 44552 seeds, T1 tracked 40752, reached 32 cm 32472 (462 s)
+[deep] [stage16] fresh reference 150: 41916 seeds, T1 tracked 37939, reached 32 cm 30487 (489 s)
+[deep] [stage16] fresh reference 160: 41272 seeds, T1 tracked 37119, reached 32 cm 29142 (396 s)
+[deep] fresh: done (1361 s)
+[deep] PASS T0a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'overall': 0.951049971251298, 'tracked': 233054, 'sectors': {'15-60': 0.9612812308687466, '60-120': 0.9470819506959731, '120-165': 0.9415624433568969}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 90%): fails (0.843092158898796)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 127428, 'calibrated': 0.0384295445271055})
+[deep] PASS T1a (straight): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'overall': 0.943001213329089, 'tracked': 216759, 'sectors': {'15-60': 0.9577544193738333, '60-120': 0.9331938891071717, '120-165': 0.9364758163710669}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 90%): fails (0.8295387965436268)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 726, 'calibrated': 0.7286501377410468})
+[deep] PASS T1b (straight): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000 [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'cells': 11576, 'right': 0.9979267449896337, 'gate': 'pass', 'parts': {'overall': {'cells': 11576, 'right': 0.9979267449896337, 'result': 'pass'}, '15-60': {'cells': 5383, 'right': 0.9979565298160877, 'result': 'pass'}, '60-120': {'cells': 3693, 'right': 0.9981045220687788, 'result': 'pass'}, '120-165': {'cells': 2500, 'right': 0.9976, 'result': 'pass'}}}
+[deep]   control mirrored poses (the gate does not pass): fails ({'cells': 0, 'right': None, 'gate': 'not evaluated'})
+[deep]   control moved 20 % (the gate does not pass): fails ({'cells': 5584, 'right': 0.010565902578796561, 'gate': 'fail'})
+[deep]   control random from the 6 px set (no draw passes the gate, and every draw's share right stays below the rule's): fails ({'draws': 20, 'passing': 0, 'right_mean': 0.9951426349370454, 'right_max': 0.9957462548548178, 'six_px_alone': {'cells': 15587, 'right': 0.994482581638545, 'gate': 'fail'}})
+[deep] PASS MF1c's random control (straight): its fusion (cf.model_gate) equals cf.models on the rule's T1 model [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'fast': {'cells': 11576, 'right': 0.9979267449896337, 'gate': 'pass', 'parts': {'overall': {'cells': 11576, 'right': 0.9979267449896337, 'result': 'pass'}, '15-60': {'cells': 5383, 'right': 0.9979565298160877, 'result': 'pass'}, '60-120': {'cells': 3693, 'right': 0.9981045220687788, 'result': 'pass'}, '120-165': {'cells': 2500, 'right': 0.9976, 'result': 'pass'}}}, 'models': {'cells': 11576, 'right': 0.9979267449896337, 'gate': 'pass'}}
+[deep]   control moved 20 % (a different row gives a different model): fails ({'cells': 5584, 'right': 0.010565902578796561, 'gate': 'fail', 'parts': {'overall': {'cells': 5584, 'right': 0.010565902578796561, 'result': 'fail'}, '15-60': {'cells': 2293, 'right': 0.005233318796336677, 'result': 'fail'}, '60-120': {'cells': 2023, 'right': 0.004943153732081068, 'result': 'fail'}, '120-165': {'cells': 1268, 'right': 0.02917981072555205, 'result': 'fail'}}})
+[deep] PASS T0a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'overall': 0.9354306832809162, 'tracked': 301428, 'sectors': {'15-60': 0.9454608215395236, '60-120': 0.9297900968783638, '120-165': 0.9333240072044345}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 90%): fails (0.7745630797404355)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 170705, 'calibrated': 0.029606631323042677})
+[deep] PASS T1a (turn): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'overall': 0.9213776277627043, 'tracked': 277898, 'sectors': {'15-60': 0.9321146131805158, '60-120': 0.9142749898943235, '120-165': 0.9222827755603316}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 90%): fails (0.7531324442781164)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 647, 'calibrated': 0.7341576506955177})
+[deep]   control no derotation (not >= 1000 tracked features at >= 90%): fails ({'tracked': 13359, 'calibrated': 0.6688374878359159})
+[deep] PASS T1b (turn): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000 [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'cells': 14405, 'right': 0.9981950711558487, 'gate': 'pass', 'parts': {'overall': {'cells': 14405, 'right': 0.9981950711558487, 'result': 'pass'}, '15-60': {'cells': 5875, 'right': 0.9988085106382979, 'result': 'pass'}, '60-120': {'cells': 6795, 'right': 0.9980868285504048, 'result': 'pass'}, '120-165': {'cells': 1732, 'right': 0.9965357967667436, 'result': 'pass'}}}
+[deep]   control mirrored poses (the gate does not pass): fails ({'cells': 0, 'right': None, 'gate': 'not evaluated'})
+[deep]   control moved 20 % (the gate does not pass): fails ({'cells': 6176, 'right': 0.009067357512953367, 'gate': 'fail'})
+[deep]   control random from the 6 px set (no draw passes the gate, and every draw's share right stays below the rule's): DOES NOT FAIL ({'draws': 20, 'passing': 8, 'right_mean': 0.9966799736707322, 'right_max': 0.9972346786248132, 'six_px_alone': {'cells': 19373, 'right': 0.9961802508646054, 'gate': 'fail'}})
+[deep] PASS MF1c's random control (turn): its fusion (cf.model_gate) equals cf.models on the rule's T1 model [development: MF1c's rule was chosen on it (#43, P-D25); reported, not judged]: {'fast': {'cells': 14405, 'right': 0.9981950711558487, 'gate': 'pass', 'parts': {'overall': {'cells': 14405, 'right': 0.9981950711558487, 'result': 'pass'}, '15-60': {'cells': 5875, 'right': 0.9988085106382979, 'result': 'pass'}, '60-120': {'cells': 6795, 'right': 0.9980868285504048, 'result': 'pass'}, '120-165': {'cells': 1732, 'right': 0.9965357967667436, 'result': 'pass'}}}, 'models': {'cells': 14405, 'right': 0.9981950711558487, 'gate': 'pass'}}
+[deep]   control moved 20 % (a different row gives a different model): fails ({'cells': 6176, 'right': 0.009067357512953367, 'gate': 'fail', 'parts': {'overall': {'cells': 6176, 'right': 0.009067357512953367, 'result': 'fail'}, '15-60': {'cells': 2041, 'right': 0.015188633023027927, 'result': 'fail'}, '60-120': {'cells': 2895, 'right': 0.0065630397236614854, 'result': 'fail'}, '120-165': {'cells': 1240, 'right': 0.004838709677419355, 'result': 'fail'}}})
+[deep] PASS T0a (fresh): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [validation: declared on #43 before MF1c has data on it (P-D26)]: {'overall': 0.9475544533824509, 'tracked': 388727, 'sectors': {'15-60': 0.9179437462038033, '60-120': 0.9489434200763925, '120-165': 0.9663915483657973}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 90%): fails (0.8194748499589687)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 135453, 'calibrated': 0.04391929303891387})
+[deep] PASS T1a (fresh): >= 90% of the tracked features have the true rho within rho^ +/- 1.96 sigma^, overall and in each sector of psi with >= 1000 of them [validation: declared on #43 before MF1c has data on it (P-D26)]: {'overall': 0.9390636456059157, 'tracked': 366891, 'sectors': {'15-60': 0.9039392981346822, '60-120': 0.9421905818894876, '120-165': 0.9586716644574559}, 'sectors_unverified': ['0-15', '165-180']}
+[deep]   control sigma halved (overall < 90%): fails (0.8017612860495351)
+[deep]   control mirrored poses (not >= 1000 tracked features at >= 90%): fails ({'tracked': 907, 'calibrated': 0.75303197353914})
+[deep]   control no derotation (not >= 1000 tracked features at >= 90%): fails ({'tracked': 15991, 'calibrated': 0.5794509411543993})
+[deep] PASS T1b (fresh): S2's error gate on the tracker's confirmed model (references 0.5 m apart): >= 99.5% of its cells right, overall and in each of ['15-60', '60-120', '120-165'] with >= 1000 [validation: declared on #43 before MF1c has data on it (P-D26)]: {'cells': 15143, 'right': 0.9984151092914217, 'gate': 'pass', 'parts': {'overall': {'cells': 15143, 'right': 0.9984151092914217, 'result': 'pass'}, '15-60': {'cells': 3491, 'right': 0.9988541965052994, 'result': 'pass'}, '60-120': {'cells': 7400, 'right': 0.9989189189189189, 'result': 'pass'}, '120-165': {'cells': 4251, 'right': 0.9971771347918137, 'result': 'pass'}}}
+[deep]   control mirrored poses (the gate does not pass): fails ({'cells': 0, 'right': None, 'gate': 'not evaluated'})
+[deep]   control moved 20 % (the gate does not pass): fails ({'cells': 4971, 'right': 0.009454838060752363, 'gate': 'fail'})
+[deep]   control random from the 6 px set (no draw passes the gate, and every draw's share right stays below the rule's): fails ({'draws': 20, 'passing': 0, 'right_mean': 0.995521521408383, 'right_max': 0.9961141546693847, 'six_px_alone': {'cells': 20046, 'right': 0.9943130799161928, 'gate': 'fail'}})
+[deep] PASS MF1c's random control (fresh): its fusion (cf.model_gate) equals cf.models on the rule's T1 model [validation: declared on #43 before MF1c has data on it (P-D26)]: {'fast': {'cells': 15143, 'right': 0.9984151092914217, 'gate': 'pass', 'parts': {'overall': {'cells': 15143, 'right': 0.9984151092914217, 'result': 'pass'}, '15-60': {'cells': 3491, 'right': 0.9988541965052994, 'result': 'pass'}, '60-120': {'cells': 7400, 'right': 0.9989189189189189, 'result': 'pass'}, '120-165': {'cells': 4251, 'right': 0.9971771347918137, 'result': 'pass'}}}, 'models': {'cells': 15143, 'right': 0.9984151092914217, 'gate': 'pass'}}
+[deep]   control moved 20 % (a different row gives a different model): fails ({'cells': 4971, 'right': 0.009454838060752363, 'gate': 'fail', 'parts': {'overall': {'cells': 4971, 'right': 0.009454838060752363, 'result': 'fail'}, '15-60': {'cells': 1558, 'right': 0.010269576379974325, 'result': 'fail'}, '60-120': {'cells': 2739, 'right': 0.002190580503833516, 'result': 'fail'}, '120-165': {'cells': 671, 'right': 0.037257824143070044, 'result': 'not evaluated'}}})
+[deep] straight T0: tracked 233054 of 240412; reach {'4 cm': 0.9693942066119827, '8 cm': 0.9392293229955243, '16 cm': 0.8901302763589172, '32 cm': 0.7987454869141307, '64 cm': 0.5858775768264479}; median rel err seed 0.060207780126920796 -> 0.009870023237235737; calibrated 0.951049971251298 (halved 0.843092158898796); by model term {'0.005': {'calibrated': 0.8207539883460485, 'halved': 0.5607970684905644}, '0.0075': {'calibrated': 0.8587623469238889, 'halved': 0.6168784916800398}, '0.01': {'calibrated': 0.8864211727754083, 'halved': 0.6667639259570743}, '0.0125': {'calibrated': 0.9051593192993899, 'halved': 0.7097153449415157}, '0.015': {'calibrated': 0.918593973928789, 'halved': 0.7469813862881564}, '0.0175': {'calibrated': 0.9285702026139865, 'halved': 0.7786564487200391}, '0.02': {'calibrated': 0.9361821723720682, 'halved': 0.8055000128725531}}; stops {'ran out of path': 19621, "minimum at the interval's end": 0, 'consistency q': 60880, 'latitude': 19056, 'not finite': 3, 'every rung accepted': 140852, 'mirror: no look behind': 0, 'brightness change': 0}
+[deep] straight T1: tracked 216759 of 240412; reach {'4 cm': 0.9016147280501805, '8 cm': 0.8735670432424338, '16 cm': 0.8297089995507712, '32 cm': 0.7454453188692745, '64 cm': 0.5493902134668819}; median rel err seed 0.05680608312973545 -> 0.010249668566786774; calibrated 0.943001213329089 (halved 0.8295387965436268); by model term {'0.005': {'calibrated': 0.807242144501497, 'halved': 0.5444525948172856}, '0.0075': {'calibrated': 0.8460040874888701, 'halved': 0.6010269469779802}, '0.01': {'calibrated': 0.874067512767636, 'halved': 0.6507965067194442}, '0.0125': {'calibrated': 0.8936699283536093, 'halved': 0.6943748587140557}, '0.015': {'calibrated': 0.9077916026554838, 'halved': 0.7314575173349204}, '0.0175': {'calibrated': 0.9184670532711444, 'halved': 0.763313172694098}, '0.02': {'calibrated': 0.9266697115229356, 'halved': 0.7906522912543423}}; stops {'ran out of path': 18454, "minimum at the interval's end": 22782, 'consistency q': 48834, 'latitude': 18259, 'not finite': 3, 'every rung accepted': 132080, 'mirror: no look behind': 0, 'brightness change': 0}
+[deep] straight model seeds: at 0.5 m 5575 cells, right 0.9388340807174888, gate fail; all 195443 cells, right 0.6815286298306923
+[deep] straight model T1: at 0.5 m 11576 cells, right 0.9979267449896337, gate pass; all 123369 cells, right 0.9586687093191969
+[deep] straight model T1 mirrored poses: at 0.5 m 0 cells, right None, gate not evaluated; all 714 cells, right 0.5056022408963585
+[deep] straight model T1 moved 20 %: at 0.5 m 5584 cells, right 0.010565902578796561, gate fail; all 154185 cells, right 0.06115380873625839
+[deep] straight model track-confirmed: at 0.5 m 10077 cells, right 0.9982137540934802, gate pass; all 104383 cells, right 0.9798338809959476
+[deep] straight model T1, zone 6 px (no support test): at 0.5 m 15587 cells, right 0.994482581638545, gate fail; all 173174 cells, right 0.9423181308972478
+[deep] straight model T1, support tested inside the 12 px zone only: at 0.5 m 13212 cells, right 0.9975779594308205, gate pass; all 144220 cells, right 0.9583067535709333
+[deep] straight model N: at 0.5 m 21904 cells, right 0.9919192841490139, gate fail; all 179823 cells, right 0.9723172230471074
+[deep] turn T0: tracked 301428 of 310142; reach {'4 cm': 0.9719031927310716, '8 cm': 0.94417073469572, '16 cm': 0.8861682713079815, '32 cm': 0.77004726867048, '64 cm': 0.5464496907868008}; median rel err seed 0.06042661982317632 -> 0.012890548158835113; calibrated 0.9354306832809162 (halved 0.7745630797404355); by model term {'0.005': {'calibrated': 0.7554440861499263, 'halved': 0.49153695078094933}, '0.0075': {'calibrated': 0.7978787637512109, 'halved': 0.5383176081850393}, '0.01': {'calibrated': 0.8331011054049392, 'halved': 0.5838840452778109}, '0.0125': {'calibrated': 0.8599035258834614, 'halved': 0.6261097177435407}, '0.015': {'calibrated': 0.8807443236859217, 'halved': 0.6653197446819804}, '0.0175': {'calibrated': 0.8975178151996497, 'halved': 0.6995600939527847}, '0.02': {'calibrated': 0.9105258967315578, 'halved': 0.7292487758270632}}; stops {'ran out of path': 18612, "minimum at the interval's end": 0, 'consistency q': 109255, 'latitude': 12790, 'not finite': 8, 'every rung accepted': 169477, 'mirror: no look behind': 0, 'brightness change': 0}
+[deep] turn T1: tracked 277898 of 310142; reach {'4 cm': 0.8960347195800633, '8 cm': 0.8691954008164002, '16 cm': 0.8170773387674033, '32 cm': 0.7142147790366993, '64 cm': 0.5114173507619091}; median rel err seed 0.057024506490578886 -> 0.013613946937163779; calibrated 0.9213776277627043 (halved 0.7531324442781164); by model term {'0.005': {'calibrated': 0.7338124059906872, 'halved': 0.4704891722862345}, '0.0075': {'calibrated': 0.7775586726064959, 'halved': 0.5164124966714406}, '0.01': {'calibrated': 0.8134279483839394, 'halved': 0.561810448437916}, '0.0125': {'calibrated': 0.8413878473396714, 'halved': 0.6034444292510202}, '0.015': {'calibrated': 0.8629209278224385, 'halved': 0.6426422644279556}, '0.0175': {'calibrated': 0.880441744812845, 'halved': 0.6771045491511274}, '0.02': {'calibrated': 0.894662789944512, 'halved': 0.7077057049708886}}; stops {'ran out of path': 17205, "minimum at the interval's end": 31510, 'consistency q': 90605, 'latitude': 12203, 'not finite': 7, 'every rung accepted': 158612, 'mirror: no look behind': 0, 'brightness change': 0}
+[deep] turn model seeds: at 0.5 m 7451 cells, right 0.946718561266944, gate fail; all 260963 cells, right 0.6879787556090327
+[deep] turn model T1: at 0.5 m 14405 cells, right 0.9981950711558487, gate pass; all 173306 cells, right 0.9460838055231786
+[deep] turn model T1 mirrored poses: at 0.5 m 0 cells, right None, gate not evaluated; all 634 cells, right 0.45425867507886436
+[deep] turn model T1 moved 20 %: at 0.5 m 6176 cells, right 0.009067357512953367, gate fail; all 216388 cells, right 0.054064920420725734
+[deep] turn model track-confirmed: at 0.5 m 11408 cells, right 0.9988604488078542, gate pass; all 139190 cells, right 0.9701559020044543
+[deep] turn model T1, zone 6 px (no support test): at 0.5 m 19373 cells, right 0.9961802508646054, gate fail; all 230938 cells, right 0.9365760507149105
+[deep] turn model T1, support tested inside the 12 px zone only: at 0.5 m 16150 cells, right 0.9976470588235294, gate pass; all 196523 cells, right 0.9453651735420282
+[deep] turn model N: at 0.5 m 20497 cells, right 0.996828804215251, gate fail; all 120463 cells, right 0.9824344404505948
+[deep] fresh T0: tracked 388727 of 404830; reach {'4 cm': 0.9602228095743892, '8 cm': 0.9093817157819332, '16 cm': 0.8259960971271892, '32 cm': 0.7089667267742015, '64 cm': 0.5218733789491885}; median rel err seed 0.04143402495659221 -> 0.009323592696019456; calibrated 0.9475544533824509 (halved 0.8194748499589687); by model term {'0.005': {'calibrated': 0.7978941519369634, 'halved': 0.5314449472251734}, '0.0075': {'calibrated': 0.8439084498889966, 'halved': 0.5971311485952867}, '0.01': {'calibrated': 0.8757431307833003, 'halved': 0.6543924142135741}, '0.0125': {'calibrated': 0.8977740162118917, 'halved': 0.7015051694376774}, '0.015': {'calibrated': 0.9137003604071752, 'halved': 0.7400154864467866}, '0.0175': {'calibrated': 0.9265808652344705, 'halved': 0.7722797747519468}, '0.02': {'calibrated': 0.9373802179936047, 'halved': 0.7989617392154391}}; stops {'ran out of path': 22677, "minimum at the interval's end": 0, 'consistency q': 156023, 'latitude': 14860, 'not finite': 0, 'every rung accepted': 211270, 'mirror: no look behind': 0, 'brightness change': 0}
+[deep] fresh T1: tracked 366891 of 404830; reach {'4 cm': 0.9062841192599362, '8 cm': 0.8574092829088753, '16 cm': 0.7792431390954228, '32 cm': 0.6713163550132154, '64 cm': 0.4980164513499494}; median rel err seed 0.039009998026101944 -> 0.009694444568281613; calibrated 0.9390636456059157 (halved 0.8017612860495351); by model term {'0.005': {'calibrated': 0.7791251352581557, 'halved': 0.5105521803478418}, '0.0075': {'calibrated': 0.8275455107920336, 'halved': 0.577035141227231}, '0.01': {'calibrated': 0.8609368995151149, 'halved': 0.6352758721255086}, '0.0125': {'calibrated': 0.8841972138864131, 'halved': 0.6831347729979749}, '0.015': {'calibrated': 0.9015238858407538, 'halved': 0.7223644079576768}, '0.0175': {'calibrated': 0.9156479717409258, 'halved': 0.7550607673668747}, '0.02': {'calibrated': 0.9273380922399296, 'halved': 0.7823304469174769}}; stops {'ran out of path': 20927, "minimum at the interval's end": 29610, 'consistency q': 138550, 'latitude': 14131, 'not finite': 0, 'every rung accepted': 201612, 'mirror: no look behind': 0, 'brightness change': 0}
+[deep] fresh model seeds: at 0.5 m 12069 cells, right 0.9560858397547436, gate fail; all 234166 cells, right 0.7020831376032387
+[deep] fresh model T1: at 0.5 m 15143 cells, right 0.9984151092914217, gate pass; all 146295 cells, right 0.9419734098909737
+[deep] fresh model T1 mirrored poses: at 0.5 m 0 cells, right None, gate not evaluated; all 826 cells, right 0.4854721549636804
+[deep] fresh model T1 moved 20 %: at 0.5 m 4971 cells, right 0.009454838060752363, gate fail; all 201271 cells, right 0.053609312817047665
+[deep] fresh model track-confirmed: at 0.5 m 11177 cells, right 0.9988368971996063, gate pass; all 112690 cells, right 0.9657023693317952
+[deep] fresh model T1, zone 6 px (no support test): at 0.5 m 20046 cells, right 0.9943130799161928, gate fail; all 187963 cells, right 0.9264748913349968
+[deep] fresh model T1, support tested inside the 12 px zone only: at 0.5 m 17114 cells, right 0.9980717541194344, gate pass; all 162410 cells, right 0.9377870820762269
+[deep] wrote docs/runs/dm-issue-43/stage16_all_C.json
+	Command being timed: ".venv/bin/python -X faulthandler -m deep stage16 --tiers all --detector C --sigma-from docs/runs/dm-issue-41/sigma-model/sigma_model_r3.json --sigma-candidate M2+Q --r128 runs/r3-straight --r1024 runs/r3-straight-1024 --turn128 runs/r3-turn --turn1024 runs/r3-turn-1024 --fresh128 runs/r4-fresh --fresh1024 runs/r4-fresh-1024 --n-cache runs/stage11-cache --turn-n-cache runs/stage14-turn-cache --workers 12 --out docs/runs/dm-issue-43"
+	User time (seconds): 15587.41
+	System time (seconds): 300.49
+	Percent of CPU this job got: 1166%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:41.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3469640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 91106646
+	Voluntary context switches: 21013
+	Involuntary context switches: 723023
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T13:14:15-03:00 exit 0
