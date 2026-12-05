@@ -620,6 +620,21 @@ Later decisions, numbered P-D1, P-D2, …:
     flow's jumps (on MF1's seeds and on T1's estimates) put the depth edges against the true occluding contours:
     precision and recall at 2, 4 and 6 px, and whether each recalled edge has a near-side and a far-side feature to
     range it from.
+  - **What it found** (Code, `9b8cad2`, `mf3d_r3.txt`; R3, development):
+    - **T1's jump test (9×9) locates the edges best:** precision at 4 px 79.6 / 64.8 % (straight / turn), recall
+      84.2 / 86.2 %. That is 2.4–3.4 times chance (32.5 / 19.0 %), and better than MF1's map at every distance.
+    - **Not tight:** precision at 2 px is 50–62 %, and the band holds 3–4 detected pixels per contour pixel.
+    - **Chat's far-side measure was flawed:** its test holds on slopes too, at 57 % of the pixels far from any edge
+      (Code's `mf3d_baseline_r3.txt`). So the run says where the edges are, not whether each can be ranged from both
+      sides.
+- **P-D31** (Luiz, 2026-12-05, in Chat: "Sure, let's go with the flow..."; #43). **MF3d's second measurement: the two
+  ranges from each detected edge's own jump.**
+  - **The test** (`docs/runs/dm-issue-43/mf3d_pairs.py`): at each pixel of T1's 9×9 jump map, its window's most
+    confidently near feature (the largest ρ̂ − 2σ̂) and most confidently far one (the smallest ρ̂ + 2σ̂). Each is checked
+    against the truth at its own pixel: within 10 %, whether a true edge lies between the two, and where the false
+    edges lie (by sector and elevation).
+  - **Control:** the far member's truth taken 16 columns away.
+  - **Then:** MF3d's rule and its thresholds come to Luiz, declared before a new fresh path (P-D21).
 
 ## The plan
 

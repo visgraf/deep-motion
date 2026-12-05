@@ -1,0 +1,11 @@
+== dry (21 s): PASS join; control (shifted by one): disagrees, as it must
+   PASS pair (dry); control (swapped): not applicable (no detected pixel)
+   dry: 0 detected pixels (T1's jumps, 9 x 9), 0 distinct pairs; separation median None px, p90 None
+      set: n; true pair; near right; far right; both right; both right and a true pair | control (far member's truth 16 columns away): true pair; both right
+                                  pixels: 0
+                          distinct pairs: 0
+       pixels within 4 px of a true edge: 0
+          pixels more than 4 px from one: 0
+      false edges (no true pair) by sector: 15-60 - % of 0; 60-120 - % of 0; 120-165 - % of 0
+      false edges by elevation: below -20 deg - % of 0; -20 to 20 deg - % of 0; above 20 deg - % of 0
+== 28.8 s; deep-motion c162abd (deep/, motion/ clean: True)
