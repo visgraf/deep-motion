@@ -43,6 +43,32 @@ class EdgeRoom(mf.RoomLooks):
         self.cache = Path(cache) / f"edges_fhi{f_hi:g}_ss{ss}" if cache else None
 
 
+FLAT_ALBEDO = (0.80, 0.22, 0.78, 0.25)    # the panels' mean albedo in FlatPanelRoom (PANELS' order); the walls' is 0.5
+
+
+def flat_panels(amp, f_hi, seed=0):
+    """PANELS with a flat albedo (FLAT_ALBEDO) plus `amp` times the walls' texture deviation (amp 0: uniform)."""
+    from motion import flow_fixtures as fx
+
+    def flat(a0, tex):
+        return lambda s, t: a0 + amp * (tex(s, t) - 0.5)
+    return [fx._plane(p0, n, t1, flat(a0, fx._texture_noise(seed + 40 + i, f_hi=f_hi)), label, bounds=b)
+            for i, ((label, p0, n, t1, b), a0) in enumerate(zip(PANELS, FLAT_ALBEDO))]
+
+
+class FlatPanelRoom(mf.RoomLooks):
+    """P-D24's sandbox (#43): EdgeRoom's panels made nearly flat (FLAT_ALBEDO, texture deviation x amp) against the
+    textured walls, so that, as in the Classroom, MF1's features gather at the panels' outlines rather than spreading
+    over textured noise. The same poses, noise and caching (key flat{amp}_fhi*_ss*)."""
+
+    def __init__(self, kind="line", K=170, cache=None, level="1024", f_hi=30.0, ss=4, amp=0.1, shared=None, **kw):
+        super().__init__(kind=kind, K=K, cache=None, level=level, shared=shared, f_hi=f_hi, ss=ss, **kw)
+        if shared is None:
+            self.planes = list(self.planes) + flat_panels(amp, f_hi, self.seed)
+        self.amp = amp
+        self.cache = Path(cache) / f"flat{amp:g}_fhi{f_hi:g}_ss{ss}" if cache else None
+
+
 NB8 = ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1))
 
 
