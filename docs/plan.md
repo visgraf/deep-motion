@@ -720,6 +720,22 @@ Later decisions, numbered P-D1, P-D2, …:
   - **The baseline:** MF1c's own seeds, a subset of step B's; their rows must reproduce stage 16's.
   - **The stop rule:** if step B does not pass on the straight path, this line stops, and the record says why.
   - **The script:** `docs/runs/dm-issue-47/step_b.py`.
+  - **The first R3 run was stopped** (Code, `514b84a`): its baseline check failed. `step_b.py` tracked without
+    P-D19's σ̂ model (Chat's error; Code's `step_b_cause.py` found it). Its curve is not read. Fixed at `aeebb0a`.
+- **P-D35** (Luiz, 2026-12-05, in Chat: "Yes, do it!", to Chat's option 1; #47). **P-D34 amended before its outcome
+  data: MF1's capture test is dropped too.**
+  - **Why:** Code's seed counts come from MF1's detector, before any tracking or truth (`step_b_r3.log`). They show
+    that the capture test removes 84–90 % of the z < 3 candidates on the straight path. P-D34 as declared would add
+    17 % to MF1c's 240,412 seeds, and could not double coverage.
+  - **The run** (`step_b.py --capture dropped`): seeds at z ≥ 1 with no q test and no capture test, under MF1c's edge
+    rule, 641,005 on the straight path. Two curves are reported: capture dropped, and capture kept. Each track is
+    computed on its own, so the capture-kept curve is P-D34's as declared.
+  - **The rule:** the line continues if either curve passes on the straight path, and stops if neither does. The
+    straight path decides; the turn is read against N1024 alone and reported (Luiz accepted this in Chat, the same
+    day).
+  - **What step B leaves open, either way** (Chat, in Chat):
+    - the edge band, which MF1c's rule cuts out;
+    - low-texture surfaces, where no seed exists; the filter's light smoothing is not tested.
 
 ## The plan
 
