@@ -1,0 +1,57 @@
+   straight reference 50: 74238 seeds before the zone, 11213 kept by MF1b (same as detect's: True), 539 s
+   straight reference 60: 72097 seeds before the zone, 11578 kept by MF1b (same as detect's: True), 490 s
+   straight reference 70: 71617 seeds before the zone, 11073 kept by MF1b (same as detect's: True), 483 s
+   straight reference 80: 72386 seeds before the zone, 9504 kept by MF1b (same as detect's: True), 506 s
+   straight reference 90: 73188 seeds before the zone, 11559 kept by MF1b (same as detect's: True), 492 s
+   straight reference 100: 72900 seeds before the zone, 12440 kept by MF1b (same as detect's: True), 490 s
+   straight reference 110: 74397 seeds before the zone, 13629 kept by MF1b (same as detect's: True), 535 s
+   straight reference 120: 74748 seeds before the zone, 14644 kept by MF1b (same as detect's: True), 538 s
+   straight reference 130: 75752 seeds before the zone, 15062 kept by MF1b (same as detect's: True), 536 s
+   straight reference 140: 76058 seeds before the zone, 13212 kept by MF1b (same as detect's: True), 516 s
+   straight reference 150: 76237 seeds before the zone, 14694 kept by MF1b (same as detect's: True), 504 s
+   straight reference 160: 75556 seeds before the zone, 16565 kept by MF1b (same as detect's: True), 453 s
+== straight (590 s): MF1b's subset equals detect's at every reference: True
+   PASS T1 on MF1b's seeds (straight) reproduces docs/runs/dm-issue-41/stage16_all.json: {'tracked': [139636, 139636], 'calibrated': [0.9646151422269329, 0.9646151422269329]}
+   variant: seeds | T1 tracked, calibrated (sectors 15-60/60-120/120-165) | median |e| seed -> final | at 0.5 m, cells / right / gate: T1 (added, net right) ; track-confirmed ; seeds ; T1 moved 20 % (control)
+    zone 12 px (MF1b): 155,173 | 139,636, 0.965 (-/0.968/0.961/0.968/-) | 0.0525 -> 0.0100 | T1 6,328/0.9986/pass (+0, -) ; tc 5,417/0.9998/pass ; seeds 3,047/0.9386/fail ; moved 3,724/0.0035/fail
+            zone 6 px: 326,408 | 293,670, 0.931 (-/0.952/0.914/0.928/-) | 0.0587 -> 0.0113 | T1 15,587/0.9945/fail (+9,259, 0.9917) ; tc 13,715/0.9963/pass ; seeds 7,868/0.9309/fail ; moved 8,596/0.0097/fail
+              no zone: 889,174 | 762,893, 0.782 (-/0.868/0.735/0.749/-) | 0.0805 -> 0.0191 | T1 45,347/0.9288/fail (+39,019, 0.9175) ; tc 33,537/0.9713/fail ; seeds 30,186/0.8057/fail ; moved 22,612/0.0694/fail
+   per feature, by the distance to the nearest flow jump: seeds | tracked | seed within 10 % | T1 median |e|, within 10 %, calibrated
+                 jump <= 2 px: 329,958 | 0.807 | 0.398 | 0.0516, 0.608, 0.616
+                  jump 3-6 px: 231,885 | 0.875 | 0.554 | 0.0187, 0.801, 0.782
+                 jump 7-12 px: 170,963 | 0.901 | 0.621 | 0.0127, 0.912, 0.901
+    jump > 12 px (MF1b keeps): 154,929 | 0.901 | 0.710 | 0.0100, 0.971, 0.965
+   per feature, by the distance to the nearest true depth edge: seeds | tracked | seed within 10 % | T1 median |e|, within 10 %, calibrated
+            true edge <= 2 px: 265,819 | 0.824 | 0.397 | 0.0924, 0.514, 0.505
+             true edge 3-4 px: 234,475 | 0.868 | 0.514 | 0.0219, 0.801, 0.787
+            true edge 5-12 px: 335,362 | 0.887 | 0.636 | 0.0101, 0.955, 0.954
+            true edge > 12 px: 52,079 | 0.823 | 0.702 | 0.0096, 0.961, 0.976
+   turn reference 50: 73486 seeds before the zone, 13574 kept by MF1b (same as detect's: True), 519 s
+   turn reference 60: 75443 seeds before the zone, 13433 kept by MF1b (same as detect's: True), 490 s
+   turn reference 70: 76273 seeds before the zone, 22307 kept by MF1b (same as detect's: True), 524 s
+   turn reference 80: 76951 seeds before the zone, 16763 kept by MF1b (same as detect's: True), 554 s
+   turn reference 90: 79146 seeds before the zone, 18063 kept by MF1b (same as detect's: True), 514 s
+   turn reference 100: 78368 seeds before the zone, 16568 kept by MF1b (same as detect's: True), 523 s
+   turn reference 110: 80234 seeds before the zone, 16831 kept by MF1b (same as detect's: True), 520 s
+   turn reference 120: 80164 seeds before the zone, 14056 kept by MF1b (same as detect's: True), 512 s
+   turn reference 130: 82579 seeds before the zone, 12256 kept by MF1b (same as detect's: True), 556 s
+   turn reference 140: 80891 seeds before the zone, 13971 kept by MF1b (same as detect's: True), 587 s
+   turn reference 150: 81008 seeds before the zone, 13799 kept by MF1b (same as detect's: True), 562 s
+   turn reference 160: 79893 seeds before the zone, 12387 kept by MF1b (same as detect's: True), 454 s
+== turn (643 s): MF1b's subset equals detect's at every reference: True
+   PASS T1 on MF1b's seeds (turn) reproduces docs/runs/dm-issue-41/stage16_all.json: {'tracked': [165315, 165315], 'calibrated': [0.9251247618183468, 0.9251247618183468]}
+   variant: seeds | T1 tracked, calibrated (sectors 15-60/60-120/120-165) | median |e| seed -> final | at 0.5 m, cells / right / gate: T1 (added, net right) ; track-confirmed ; seeds ; T1 moved 20 % (control)
+    zone 12 px (MF1b): 184,008 | 165,315, 0.925 (-/0.938/0.913/0.941/-) | 0.0553 -> 0.0143 | T1 5,963/0.9980/pass (+0, -) ; tc 4,351/0.9989/pass ; seeds 3,427/0.9492/fail ; moved 3,197/0.0031/fail
+            zone 6 px: 409,850 | 367,568, 0.918 (-/0.927/0.914/0.912/-) | 0.0581 -> 0.0144 | T1 19,373/0.9962/fail (+13,410, 0.9954) ; tc 15,454/0.9975/fail ; seeds 10,344/0.9379/fail ; moved 9,423/0.0091/fail
+              no zone: 944,436 | 813,124, 0.843 (-/0.890/0.847/0.771/-) | 0.0712 -> 0.0185 | T1 50,896/0.9718/fail (+44,933, 0.9684) ; tc 37,805/0.9888/fail ; seeds 31,191/0.8727/fail ; moved 24,130/0.0441/fail
+   per feature, by the distance to the nearest flow jump: seeds | tracked | seed within 10 % | T1 median |e|, within 10 %, calibrated
+                 jump <= 2 px: 293,013 | 0.805 | 0.444 | 0.0349, 0.705, 0.715
+                  jump 3-6 px: 241,395 | 0.869 | 0.598 | 0.0176, 0.867, 0.854
+                 jump 7-12 px: 225,737 | 0.896 | 0.659 | 0.0146, 0.928, 0.912
+    jump > 12 px (MF1b keeps): 183,960 | 0.899 | 0.695 | 0.0143, 0.958, 0.925
+   per feature, by the distance to the nearest true depth edge: seeds | tracked | seed within 10 % | T1 median |e|, within 10 %, calibrated
+            true edge <= 2 px: 172,222 | 0.828 | 0.401 | 0.0868, 0.536, 0.543
+             true edge 3-4 px: 208,075 | 0.866 | 0.535 | 0.0204, 0.855, 0.847
+            true edge 5-12 px: 507,369 | 0.875 | 0.655 | 0.0132, 0.951, 0.932
+            true edge > 12 px: 56,439 | 0.821 | 0.682 | 0.0182, 0.893, 0.892
+== 1287.3 s; deep-motion 8d143e7 (deep/, motion/ clean: True)
