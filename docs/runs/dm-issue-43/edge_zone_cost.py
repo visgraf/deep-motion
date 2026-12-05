@@ -276,6 +276,8 @@ def main():
             f"{len(r_)} (reference {j}); control (TRACK's sigma^): {'differs, as it must' if differs else 'DOES NOT DIFFER'}")
         rec["paths"]["fixture line"] = out
         show("fixture line", out)
+        Path("runs/mf3a").mkdir(parents=True, exist_ok=True)
+        np.savez_compressed("runs/mf3a/edge_zone_cost_dry.npz", **A)
     rec.update({"computed_by": {"deep-motion": {"commit": git, "deep_motion_clean": not dirty}},
                 "machine": "Chat sandbox" if a.chat else "as run", "seconds": round(time.perf_counter() - t0, 1)})
     say(f"== {rec['seconds']} s; deep-motion {git[:7]} (deep/, motion/ clean: {not dirty})")
