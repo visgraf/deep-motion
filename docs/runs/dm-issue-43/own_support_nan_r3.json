@@ -1,0 +1,777 @@
+{
+ "script": "docs/runs/dm-issue-43/own_support_nan.py",
+ "post_hoc": true,
+ "paths": {
+  "straight": {
+   "features": {
+    "all": {
+     "tracked": 763781,
+     "nan": 16302,
+     "within_10pc_nan": 0.8449270028217397,
+     "within_10pc_finite": 0.785309018714907
+    },
+    "0-1 px, near side": {
+     "tracked": 32617,
+     "nan": 119,
+     "within_10pc_nan": 0.453781512605042,
+     "support_median_finite": 0.13698408007621765
+    },
+    "0-1 px, far side": {
+     "tracked": 159236,
+     "nan": 173,
+     "within_10pc_nan": 0.653179190751445,
+     "support_median_finite": 0.08720383793115616
+    },
+    "2 px, near side": {
+     "tracked": 13613,
+     "nan": 249,
+     "within_10pc_nan": 0.7550200803212851,
+     "support_median_finite": 0.05260321497917175
+    },
+    "2 px, far side": {
+     "tracked": 50155,
+     "nan": 327,
+     "within_10pc_nan": 0.8746177370030581,
+     "support_median_finite": 0.017978878691792488
+    },
+    "3-4 px, near side": {
+     "tracked": 19007,
+     "nan": 920,
+     "within_10pc_nan": 0.9206521739130434,
+     "support_median_finite": 0.04454215243458748
+    },
+    "3-4 px, far side": {
+     "tracked": 64513,
+     "nan": 925,
+     "within_10pc_nan": 0.8454054054054054,
+     "support_median_finite": 0.031453441828489304
+    },
+    "5-12 px, near side": {
+     "tracked": 71167,
+     "nan": 2754,
+     "within_10pc_nan": 0.8358750907770516,
+     "support_median_finite": 0.08627291023731232
+    },
+    "5-12 px, far side": {
+     "tracked": 116113,
+     "nan": 1663,
+     "within_10pc_nan": 0.9368610944076969,
+     "support_median_finite": 0.09024077653884888
+    },
+    "> 12 px, near side": {
+     "tracked": 147086,
+     "nan": 7493,
+     "within_10pc_nan": 0.8142266115040705,
+     "support_median_finite": 0.09571164101362228
+    },
+    "> 12 px, far side": {
+     "tracked": 90274,
+     "nan": 1679,
+     "within_10pc_nan": 0.9189994044073854,
+     "support_median_finite": 0.09055373817682266
+    }
+   },
+   "sets": {
+    "T1, zone 6 px + S": {
+     "cells": 11576,
+     "right": 0.9979267449896337,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9979267449896337,
+       11576,
+       "pass"
+      ],
+      "15-60": [
+       0.9979565298160877,
+       5383,
+       "pass"
+      ],
+      "60-120": [
+       0.9981045220687788,
+       3693,
+       "pass"
+      ],
+      "120-165": [
+       0.9976,
+       2500,
+       "pass"
+      ]
+     },
+     "features": 216759
+    },
+    "T1, S, NaN kept": {
+     "cells": 31097,
+     "right": 0.9709618291153488,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9709618291153488,
+       31097,
+       "fail"
+      ],
+      "15-60": [
+       0.9879452480945715,
+       12858,
+       "fail"
+      ],
+      "60-120": [
+       0.9576587795765878,
+       11242,
+       "fail"
+      ],
+      "120-165": [
+       0.9611261969415463,
+       6997,
+       "fail"
+      ]
+     },
+     "features": 531969
+    },
+    "T1, zone 6 px + S, NaN kept": {
+     "cells": 11972,
+     "right": 0.9979953224189776,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9979953224189776,
+       11972,
+       "pass"
+      ],
+      "15-60": [
+       0.997970479704797,
+       5420,
+       "pass"
+      ],
+      "60-120": [
+       0.9982318767365497,
+       3959,
+       "pass"
+      ],
+      "120-165": [
+       0.997686077902044,
+       2593,
+       "pass"
+      ]
+     },
+     "features": 224866
+    },
+    "T1, zone 6 px, NaN refused": {
+     "cells": 15152,
+     "right": 0.994324181626188,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.994324181626188,
+       15152,
+       "fail"
+      ],
+      "15-60": [
+       0.99590942293645,
+       6845,
+       "pass"
+      ],
+      "60-120": [
+       0.9914057704112953,
+       4887,
+       "fail"
+      ],
+      "120-165": [
+       0.9953216374269006,
+       3420,
+       "pass"
+      ]
+     },
+     "features": 285914
+    },
+    "T1, zone 6 px": {
+     "cells": 15587,
+     "right": 0.994482581638545,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.994482581638545,
+       15587,
+       "fail"
+      ],
+      "15-60": [
+       0.9959361393323658,
+       6890,
+       "pass"
+      ],
+      "60-120": [
+       0.9918667699457785,
+       5164,
+       "fail"
+      ],
+      "120-165": [
+       0.9954712708746108,
+       3533,
+       "pass"
+      ]
+     },
+     "features": 294021
+    },
+    "track-confirmed, zone 6 px + S": {
+     "cells": 10077,
+     "right": 0.9982137540934802,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9982137540934802,
+       10077,
+       "pass"
+      ],
+      "15-60": [
+       0.9977445150707402,
+       4877,
+       "pass"
+      ],
+      "60-120": [
+       0.9989365473236441,
+       2821,
+       "pass"
+      ],
+      "120-165": [
+       0.9983186212694409,
+       2379,
+       "pass"
+      ]
+     },
+     "features": 179214
+    },
+    "track-confirmed, S, NaN kept": {
+     "cells": 23696,
+     "right": 0.9871286293045239,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9871286293045239,
+       23696,
+       "fail"
+      ],
+      "15-60": [
+       0.9936505015183583,
+       10867,
+       "fail"
+      ],
+      "60-120": [
+       0.9835219945550938,
+       6979,
+       "fail"
+      ],
+      "120-165": [
+       0.9793162393162393,
+       5850,
+       "fail"
+      ]
+     },
+     "features": 374927
+    },
+    "track-confirmed, zone 6 px + S, NaN kept": {
+     "cells": 10461,
+     "right": 0.9982793232004589,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9982793232004589,
+       10461,
+       "pass"
+      ],
+      "15-60": [
+       0.9977601303196905,
+       4911,
+       "pass"
+      ],
+      "60-120": [
+       0.999025974025974,
+       3080,
+       "pass"
+      ],
+      "120-165": [
+       0.9983805668016195,
+       2470,
+       "pass"
+      ]
+     },
+     "features": 185853
+    },
+    "track-confirmed, zone 6 px, NaN refused": {
+     "cells": 13293,
+     "right": 0.9961633942676597,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9961633942676597,
+       13293,
+       "pass"
+      ],
+      "15-60": [
+       0.9963058143270157,
+       6226,
+       "pass"
+      ],
+      "60-120": [
+       0.9949934123847167,
+       3795,
+       "fail"
+      ],
+      "120-165": [
+       0.9972493887530562,
+       3272,
+       "pass"
+      ]
+     },
+     "features": 238714
+    },
+    "track-confirmed, zone 6 px": {
+     "cells": 13715,
+     "right": 0.9962814436748086,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9962814436748086,
+       13715,
+       "pass"
+      ],
+      "15-60": [
+       0.9963305679642629,
+       6268,
+       "pass"
+      ],
+      "60-120": [
+       0.9953248031496063,
+       4064,
+       "pass"
+      ],
+      "120-165": [
+       0.9973396393733373,
+       3383,
+       "pass"
+      ]
+     },
+     "features": 245353
+    }
+   }
+  },
+  "turn": {
+   "features": {
+    "all": {
+     "tracked": 813281,
+     "nan": 8974,
+     "within_10pc_nan": 0.8209271227991977,
+     "within_10pc_finite": 0.8539102606343101
+    },
+    "0-1 px, near side": {
+     "tracked": 19172,
+     "nan": 38,
+     "within_10pc_nan": 0.3684210526315789,
+     "support_median_finite": 0.13776254653930664
+    },
+    "0-1 px, far side": {
+     "tracked": 97174,
+     "nan": 354,
+     "within_10pc_nan": 0.5734463276836158,
+     "support_median_finite": 0.08953005075454712
+    },
+    "2 px, near side": {
+     "tracked": 7572,
+     "nan": 144,
+     "within_10pc_nan": 0.8402777777777778,
+     "support_median_finite": 0.03457321971654892
+    },
+    "2 px, far side": {
+     "tracked": 32890,
+     "nan": 237,
+     "within_10pc_nan": 0.6624472573839663,
+     "support_median_finite": 0.023975346237421036
+    },
+    "3-4 px, near side": {
+     "tracked": 11458,
+     "nan": 804,
+     "within_10pc_nan": 0.8731343283582089,
+     "support_median_finite": 0.025083715096116066
+    },
+    "3-4 px, far side": {
+     "tracked": 51060,
+     "nan": 747,
+     "within_10pc_nan": 0.7737617135207496,
+     "support_median_finite": 0.040204007178545
+    },
+    "5-12 px, near side": {
+     "tracked": 51587,
+     "nan": 1537,
+     "within_10pc_nan": 0.7781392322706572,
+     "support_median_finite": 0.0836760550737381
+    },
+    "5-12 px, far side": {
+     "tracked": 113507,
+     "nan": 1550,
+     "within_10pc_nan": 0.9193548387096774,
+     "support_median_finite": 0.0855073407292366
+    },
+    "> 12 px, near side": {
+     "tracked": 260289,
+     "nan": 2566,
+     "within_10pc_nan": 0.8016367887763055,
+     "support_median_finite": 0.09536255151033401
+    },
+    "> 12 px, far side": {
+     "tracked": 168572,
+     "nan": 997,
+     "within_10pc_nan": 0.9167502507522568,
+     "support_median_finite": 0.08967433124780655
+    }
+   },
+   "sets": {
+    "T1, zone 6 px + S": {
+     "cells": 14405,
+     "right": 0.9981950711558487,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9981950711558487,
+       14405,
+       "pass"
+      ],
+      "15-60": [
+       0.9988085106382979,
+       5875,
+       "pass"
+      ],
+      "60-120": [
+       0.9980868285504048,
+       6795,
+       "pass"
+      ],
+      "120-165": [
+       0.9965357967667436,
+       1732,
+       "pass"
+      ]
+     },
+     "features": 277900
+    },
+    "T1, S, NaN kept": {
+     "cells": 35960,
+     "right": 0.9882925472747497,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9882925472747497,
+       35960,
+       "fail"
+      ],
+      "15-60": [
+       0.9930860687516154,
+       15476,
+       "fail"
+      ],
+      "60-120": [
+       0.9888204999371938,
+       15922,
+       "fail"
+      ],
+      "120-165": [
+       0.9703557312252964,
+       4554,
+       "fail"
+      ]
+     },
+     "features": 587178
+    },
+    "T1, zone 6 px + S, NaN kept": {
+     "cells": 14440,
+     "right": 0.9981994459833795,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9981994459833795,
+       14440,
+       "pass"
+      ],
+      "15-60": [
+       0.9988089161136634,
+       5877,
+       "pass"
+      ],
+      "60-120": [
+       0.998093282487533,
+       6818,
+       "pass"
+      ],
+      "120-165": [
+       0.9965556831228473,
+       1742,
+       "pass"
+      ]
+     },
+     "features": 281494
+    },
+    "T1, zone 6 px, NaN refused": {
+     "cells": 19329,
+     "right": 0.9961715556935176,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9961715556935176,
+       19329,
+       "pass"
+      ],
+      "15-60": [
+       0.9962575816234353,
+       7749,
+       "pass"
+      ],
+      "60-120": [
+       0.996991643454039,
+       8975,
+       "pass"
+      ],
+      "120-165": [
+       0.9930849020361122,
+       2603,
+       "fail"
+      ]
+     },
+     "features": 364061
+    },
+    "T1, zone 6 px": {
+     "cells": 19373,
+     "right": 0.9961802508646054,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9961802508646054,
+       19373,
+       "pass"
+      ],
+      "15-60": [
+       0.9962595124467948,
+       7753,
+       "pass"
+      ],
+      "60-120": [
+       0.9970016657412548,
+       9005,
+       "pass"
+      ],
+      "120-165": [
+       0.9931113662456946,
+       2613,
+       "fail"
+      ]
+     },
+     "features": 367655
+    },
+    "track-confirmed, zone 6 px + S": {
+     "cells": 11408,
+     "right": 0.9988604488078542,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9988604488078542,
+       11408,
+       "pass"
+      ],
+      "15-60": [
+       0.9997846683893196,
+       4644,
+       "pass"
+      ],
+      "60-120": [
+       0.9986579754601227,
+       5216,
+       "pass"
+      ],
+      "120-165": [
+       0.9967658473479948,
+       1546,
+       "pass"
+      ]
+     },
+     "features": 221508
+    },
+    "track-confirmed, S, NaN kept": {
+     "cells": 26962,
+     "right": 0.9955863808322825,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9955863808322825,
+       26962,
+       "pass"
+      ],
+      "15-60": [
+       0.99687062505147,
+       12143,
+       "pass"
+      ],
+      "60-120": [
+       0.9963481436396835,
+       11501,
+       "pass"
+      ],
+      "120-165": [
+       0.9885265700483091,
+       3312,
+       "fail"
+      ]
+     },
+     "features": 425475
+    },
+    "track-confirmed, zone 6 px + S, NaN kept": {
+     "cells": 11435,
+     "right": 0.9988631394840403,
+     "gate": "pass",
+     "sectors": {
+      "overall": [
+       0.9988631394840403,
+       11435,
+       "pass"
+      ],
+      "15-60": [
+       0.9997847147470398,
+       4645,
+       "pass"
+      ],
+      "60-120": [
+       0.9986623351805848,
+       5233,
+       "pass"
+      ],
+      "120-165": [
+       0.9967845659163987,
+       1555,
+       "pass"
+      ]
+     },
+     "features": 223986
+    },
+    "track-confirmed, zone 6 px, NaN refused": {
+     "cells": 15421,
+     "right": 0.9974709811296284,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9974709811296284,
+       15421,
+       "pass"
+      ],
+      "15-60": [
+       0.9975393700787402,
+       6096,
+       "pass"
+      ],
+      "60-120": [
+       0.9984236170822586,
+       6978,
+       "pass"
+      ],
+      "120-165": [
+       0.994458653026428,
+       2346,
+       "fail"
+      ]
+     },
+     "features": 293448
+    },
+    "track-confirmed, zone 6 px": {
+     "cells": 15454,
+     "right": 0.9974763815193477,
+     "gate": "fail",
+     "sectors": {
+      "overall": [
+       0.9974763815193477,
+       15454,
+       "pass"
+      ],
+      "15-60": [
+       0.9975405804230202,
+       6099,
+       "pass"
+      ],
+      "60-120": [
+       0.9984283469067009,
+       6999,
+       "pass"
+      ],
+      "120-165": [
+       0.99447983014862,
+       2355,
+       "fail"
+      ]
+     },
+     "features": 295926
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "pixels (straight): the look's NaN pixels are its non-finite true-range pixels, every reference",
+   "ok": true,
+   "value": {
+    "nan_pixels": 73443,
+    "nonfinite_range_pixels": 73443,
+    "references": 12
+   },
+   "control": "the NaN mask shifted by one column must not equal it",
+   "control_fails": true
+  },
+  {
+   "check": "join (straight)",
+   "ok": true,
+   "control": "shifted by one",
+   "control_fails": true
+  },
+  {
+   "check": "repro (straight, T1): zone 6 px + S equals own_support_r3.json",
+   "ok": true,
+   "control": "the zone 6 px row must not equal it",
+   "control_fails": true
+  },
+  {
+   "check": "repro (straight, track-confirmed): zone 6 px + S equals own_support_r3.json",
+   "ok": true,
+   "control": "the zone 6 px row must not equal it",
+   "control_fails": true
+  },
+  {
+   "check": "pixels (turn): the look's NaN pixels are its non-finite true-range pixels, every reference",
+   "ok": true,
+   "value": {
+    "nan_pixels": 65483,
+    "nonfinite_range_pixels": 65483,
+    "references": 12
+   },
+   "control": "the NaN mask shifted by one column must not equal it",
+   "control_fails": true
+  },
+  {
+   "check": "join (turn)",
+   "ok": true,
+   "control": "shifted by one",
+   "control_fails": true
+  },
+  {
+   "check": "repro (turn, T1): zone 6 px + S equals own_support_r3.json",
+   "ok": true,
+   "control": "the zone 6 px row must not equal it",
+   "control_fails": true
+  },
+  {
+   "check": "repro (turn, track-confirmed): zone 6 px + S equals own_support_r3.json",
+   "ok": true,
+   "control": "the zone 6 px row must not equal it",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "c08e5aed909ab36381f39c481d65c360b4fba42d"
+  }
+ },
+ "machine": "as run",
+ "seconds": 158.7
+}
