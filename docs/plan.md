@@ -483,6 +483,40 @@ Later decisions, numbered P-D1, P-D2, …:
   - **Precedent:** occupancy grids (Elfes), space carving (Kutulakos and Seitz), volumetric depth fusion with
     visibility constraints (Curless and Levoy; Merrell et al.), and depth filters with an inlier/outlier model
     (Vogiatzis and Hernández).
+  - **The outcome** (Code, `e43a6dc`, `voxel_memory_r3.txt`; R3, development): **tested; free space does not help.**
+    - VM1, VM2 and both joins pass with their controls, so the run is valid.
+    - V removes 0–160 of S2's 4,351–50,896 cells per set and turns no failing gate into a pass.
+    - It beats every random draw only with no zone's T1, by 0.02–0.06 points.
+    - At the sharp edge it removes few cells, and 71–84 % of those are right.
+    - 98.4–99.98 % of S2's cells get no free vote at all. Letting every tracked ray vote lifts straight, no zone, T1
+      only from 92.88 to 93.52 %.
+  - **Why** (Chat's and Code's reading, not measured):
+    - **The margin.** The wrong points lie about 6 % of range off the true surface, and a voting ray stops about 8 %
+      short of its end.
+    - **The rays that could carve them share the error.** A fattened point lies within a few cm of the object's edge,
+      so any ray through it is within a pixel or two of the edge in its own image, and fattened the same way.
+    - VM2's phantom (0.6 m above the floor) was the wrong regime.
+  - **Not tested:** the idea's agreement statistics and occlusion over time.
+- **P-D24** (Luiz, 2026-12-05, in Chat: "Yes, accepted. That's the direction!"; #43). **P-D23's free space is closed as
+  tested, and MF3b's next candidate is an edge-aware window, designed in the sandbox first.**
+  - **What `edge_classes.py` established** (Code, `feeebe1`, `edge_classes_r3.txt`; R3, development):
+    - **T1's misses are at the sharp depth edges** (an adjacent-pixel range jump > 1.10). At 0–1 px, 48–49 % are
+      within 10 %, read +5.9 to +6.6 % too near; the damage falls off over about 4 px, and from 5 px on 94–97 % are.
+    - **MF3a's target stands.** Its coarse "≤ 2 px" class is 86–91 % sharp edge.
+    - **Grazing surfaces hold few of the misses:** 0.2–3.1 %.
+    - **The flow's jumps sit at real edges on R3** much more than in the step-edge room: 56 % (straight) and 39 %
+      (turn) of the features within 2 px of a jump are within 2 px of a sharp edge, against 1.3–2.3 % there.
+      `edge_sandbox.txt`'s reading (jumps mark MF1's local outliers, not edges) does not hold on R3.
+    - **Away from edges**, the misses are of another kind ("neither"): 45.5 % (straight) and 65.6 % (turn) of those in
+      MF1b's kept set.
+  - **Decided:**
+    - **No retuning of V's margin.** It would move a threshold after the data, and even every ray voting gains little.
+    - **The remedy goes into the window**, where the error is made: the 5×5 window and the 1.5 px blur straddle the
+      edge, and the nearer surface's motion spreads onto the background beside it.
+    - **The sandbox must reproduce R3's edge errors first.** The step-edge room did not: textured noise everywhere put
+      few features at edges (350 of 122,343), and those were mostly right. On R3, 191,847 of 762,893 tracked features
+      (straight) lie within 1 px of a sharp edge.
+    - **The off-edge misses are their own item,** after MF3b.
 
 ## The plan
 
