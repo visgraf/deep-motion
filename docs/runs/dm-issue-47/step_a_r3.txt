@@ -1,0 +1,40 @@
+== straight: 889,174 features recomputed (41 s)
+   PASS join (straight): 889,174 features; control (shifted by one): disagrees, as it must
+   PASS model (straight): 45,347 cells, 0.928794; control (unconfirmed, 468,732 cells): differs, as it must
+   straight: the bar is N's coverage map (P-D8, stage13a.json): 26.5 % coverage at 97.91 % right
+      bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 167; 58; 94.83 %; 0.0 % | control not evaluated
+        0.75 %: 1,642; 549; 89.44 %; 0.1 % | control not evaluated
+           1 %: 7,419; 2,783; 92.24 %; 0.8 % | 85.37 %; 2.0 % (below, as it must)
+         1.5 %: 57,848; 21,103; 94.17 %; 4.8 % | 84.69 %; 9.8 % (below, as it must)
+           2 %: 150,847; 59,377; 94.35 %; 10.1 % | 83.90 %; 16.6 % (below, as it must)
+           3 %: 356,408; 170,127; 92.98 %; 19.7 % | 82.64 %; 24.0 % (below, as it must)
+           5 %: 598,046; 332,465; 89.31 %; 28.0 % | control not evaluated
+          10 %: 733,518; 440,331; 83.79 %; 30.7 % | control not evaluated
+          none: 763,781; 468,732; 81.20 %; 31.1 %
+      tracked features, and those with sigma^/rho^ <= 2 %, by MF1b's zone: outside MF1b's 12 px zone: 139,789, 39,346; inside it: 623,992, 111,501
+      control moved 20 % (2 %): 94,573 cells, 5.19 % right: below the bar, as it must
+      control moved 20 % (none): 576,446 cells, 15.18 % right: below the bar, as it must
+   straight: does not pass the bar; best coverage at >= 97.91 % right: none
+   PASS the random control was evaluated at 4 bound(s) (straight); elsewhere not evaluated (fewer than 1,000 cells, or more than half the tracked features kept)
+== turn: 944,436 features recomputed (41 s)
+   PASS join (turn): 944,436 features; control (shifted by one): disagrees, as it must
+   PASS model (turn): 50,896 cells, 0.971845; control (unconfirmed, 504,192 cells): differs, as it must
+   turn: the bar is N (stage14.json; the coverage map was not run on the turn): 26.6 % coverage at 98.24 % right
+      bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 55; 27; 96.30 %; 0.0 % | control not evaluated
+        0.75 %: 679; 371; 91.64 %; 0.1 % | control not evaluated
+           1 %: 6,011; 2,854; 94.78 %; 1.0 % | 89.36 %; 1.8 % (below, as it must)
+         1.5 %: 54,579; 22,798; 95.97 %; 5.6 % | 89.16 %; 12.0 % (below, as it must)
+           2 %: 150,716; 67,551; 96.24 %; 13.3 % | 88.24 %; 22.3 % (below, as it must)
+           3 %: 375,270; 188,744; 95.68 %; 27.3 % | 87.02 %; 33.0 % (below, as it must)
+           5 %: 633,063; 358,177; 92.73 %; 37.6 % | control not evaluated
+          10 %: 781,960; 475,511; 87.88 %; 41.2 % | control not evaluated
+          none: 813,281; 504,192; 85.35 %; 41.6 %
+      tracked features, and those with sigma^/rho^ <= 2 %, by MF1b's zone: outside MF1b's 12 px zone: 165,342, 40,079; inside it: 647,939, 110,637
+      control moved 20 % (2 %): 105,289 cells, 3.36 % right: below the bar, as it must
+      control moved 20 % (none): 629,177 cells, 12.62 % right: below the bar, as it must
+   turn: does not pass the bar; best coverage at >= 98.24 % right: none
+   PASS the random control was evaluated at 4 bound(s) (turn); elsewhere not evaluated (fewer than 1,000 cells, or more than half the tracked features kept)
+   S1 record: profile ablation; check_record: ["control 'mirrored poses' missing"]
+== 150.6 s; deep-motion 458ec06 (deep/, motion/ clean: True)

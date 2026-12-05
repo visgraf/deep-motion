@@ -1,0 +1,473 @@
+{
+ "script": "docs/runs/dm-issue-47/step_a.py",
+ "mode": "r3",
+ "bounds": [
+  0.005,
+  0.0075,
+  0.01,
+  0.015,
+  0.02,
+  0.03,
+  0.05,
+  0.1,
+  null
+ ],
+ "bars": {
+  "straight": {
+   "source": "N's coverage map (P-D8, stage13a.json)",
+   "coverage": 0.265,
+   "right": 0.9791
+  },
+  "turn": {
+   "source": "N (stage14.json; the coverage map was not run on the turn)",
+   "coverage": 0.2661,
+   "right": 0.9824
+  },
+  "dry": {
+   "source": "none (the dry room)",
+   "coverage": 1.0,
+   "right": 1.0
+  }
+ },
+ "paths": {
+  "straight": {
+   "bar": {
+    "source": "N's coverage map (P-D8, stage13a.json)",
+    "coverage": 0.265,
+    "right": 0.9791
+   },
+   "curve": [
+    {
+     "cells": 58,
+     "right": 0.9482758620689655,
+     "coverage": 0.00015225988810850275,
+     "bound": 0.005,
+     "features": 167,
+     "passes_bar": false
+    },
+    {
+     "cells": 549,
+     "right": 0.8943533697632058,
+     "coverage": 0.0013898594914519738,
+     "bound": 0.0075,
+     "features": 1642,
+     "passes_bar": false
+    },
+    {
+     "cells": 2783,
+     "right": 0.9223859144807761,
+     "coverage": 0.007722309196887652,
+     "bound": 0.01,
+     "features": 7419,
+     "random": {
+      "cells": 7322,
+      "right": 0.8537284894837476,
+      "coverage": 0.020426249604709904
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 21103,
+     "right": 0.9416670615552292,
+     "coverage": 0.04758316708375465,
+     "bound": 0.015,
+     "features": 57848,
+     "random": {
+      "cells": 53036,
+      "right": 0.8469341579304623,
+      "coverage": 0.09764153337419625
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 59377,
+     "right": 0.9434966401131751,
+     "coverage": 0.10148316747416462,
+     "bound": 0.02,
+     "features": 150847,
+     "random": {
+      "cells": 125954,
+      "right": 0.8389729583816314,
+      "coverage": 0.1655260188724179
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 170127,
+     "right": 0.9297818688391614,
+     "coverage": 0.19710628130599944,
+     "bound": 0.03,
+     "features": 356408,
+     "random": {
+      "cells": 259148,
+      "right": 0.8263772053035331,
+      "coverage": 0.24028952803338785
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 332465,
+     "right": 0.8931436391800641,
+     "coverage": 0.2799707973342807,
+     "bound": 0.05,
+     "features": 598046,
+     "passes_bar": false
+    },
+    {
+     "cells": 440331,
+     "right": 0.8379400950648489,
+     "coverage": 0.30667483924869504,
+     "bound": 0.1,
+     "features": 733518,
+     "passes_bar": false
+    },
+    {
+     "cells": 468732,
+     "right": 0.8120439824889276,
+     "coverage": 0.31058284304347994,
+     "bound": null,
+     "features": 763781,
+     "passes_bar": false
+    }
+   ],
+   "zone": {
+    "outside MF1b's 12 px zone": {
+     "tracked": 139789,
+     "kept_at_2pc": 39346
+    },
+    "inside it": {
+     "tracked": 623992,
+     "kept_at_2pc": 111501
+    }
+   },
+   "moved": [
+    {
+     "bound": 0.02,
+     "cells": 94573,
+     "right": 0.051875270954712234,
+     "coverage": 0.00210040563595832,
+     "control_fails": true
+    },
+    {
+     "bound": null,
+     "cells": 576446,
+     "right": 0.15184249695548238,
+     "coverage": 0.030885332687855517,
+     "control_fails": true
+    }
+   ],
+   "passes_bar": false,
+   "best_coverage_at_bar_right": null
+  },
+  "turn": {
+   "bar": {
+    "source": "N (stage14.json; the coverage map was not run on the turn)",
+    "coverage": 0.2661,
+    "right": 0.9824
+   },
+   "curve": [
+    {
+     "cells": 27,
+     "right": 0.9629629629629629,
+     "coverage": 2.6215984759774192e-05,
+     "bound": 0.005,
+     "features": 55,
+     "passes_bar": false
+    },
+    {
+     "cells": 371,
+     "right": 0.9164420485175202,
+     "coverage": 0.0012277819529160914,
+     "bound": 0.0075,
+     "features": 679,
+     "passes_bar": false
+    },
+    {
+     "cells": 2854,
+     "right": 0.9477925718290119,
+     "coverage": 0.00981351696174214,
+     "bound": 0.01,
+     "features": 6011,
+     "random": {
+      "cells": 5979,
+      "right": 0.8936276969392875,
+      "coverage": 0.018311865354702275
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 22798,
+     "right": 0.9597333099394684,
+     "coverage": 0.05633378191796144,
+     "bound": 0.015,
+     "features": 54579,
+     "random": {
+      "cells": 51365,
+      "right": 0.8916382750900419,
+      "coverage": 0.12006921019976581
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 67551,
+     "right": 0.9624431910704505,
+     "coverage": 0.133089815963787,
+     "bound": 0.02,
+     "features": 150716,
+     "random": {
+      "cells": 130335,
+      "right": 0.8823723481796908,
+      "coverage": 0.223491270077075
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 188744,
+     "right": 0.9567880303479845,
+     "coverage": 0.2726724574864114,
+     "bound": 0.03,
+     "features": 375270,
+     "random": {
+      "cells": 280757,
+      "right": 0.8701688648902788,
+      "coverage": 0.3298451509166856
+     },
+     "control_fails": true,
+     "passes_bar": false
+    },
+    {
+     "cells": 358177,
+     "right": 0.9272817629272678,
+     "coverage": 0.37643532516559763,
+     "bound": 0.05,
+     "features": 633063,
+     "passes_bar": false
+    },
+    {
+     "cells": 475511,
+     "right": 0.8787767265110586,
+     "coverage": 0.4120541097925442,
+     "bound": 0.1,
+     "features": 781960,
+     "passes_bar": false
+    },
+    {
+     "cells": 504192,
+     "right": 0.8534784367859863,
+     "coverage": 0.41595592219095723,
+     "bound": null,
+     "features": 813281,
+     "passes_bar": false
+    }
+   ],
+   "zone": {
+    "outside MF1b's 12 px zone": {
+     "tracked": 165342,
+     "kept_at_2pc": 40079
+    },
+    "inside it": {
+     "tracked": 647939,
+     "kept_at_2pc": 110637
+    }
+   },
+   "moved": [
+    {
+     "bound": 0.02,
+     "cells": 105289,
+     "right": 0.03356475985145647,
+     "coverage": 0.0020273694880892043,
+     "control_fails": true
+    },
+    {
+     "bound": null,
+     "cells": 629177,
+     "right": 0.12617911970717302,
+     "coverage": 0.030401803659751474,
+     "control_fails": true
+    }
+   ],
+   "passes_bar": false,
+   "best_coverage_at_bar_right": null
+  }
+ },
+ "checks": [
+  {
+   "check": "join (straight)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "model (straight): no bound, confirmed at 0.5 m, reproduces docs/runs/dm-issue-43/mf3c_r3.json's no-zone T1",
+   "ok": true,
+   "value": [
+    45347,
+    0.9287935254812887
+   ],
+   "control": "without the confirmation it must differ",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (straight, bound 0.02)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (straight, bound None)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.01)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.015)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.02)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.03)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control evaluated at one bound at least (straight)",
+   "ok": true,
+   "value": [
+    0.01,
+    0.015,
+    0.02,
+    0.03
+   ]
+  },
+  {
+   "check": "join (turn)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "model (turn): no bound, confirmed at 0.5 m, reproduces docs/runs/dm-issue-43/mf3c_r3.json's no-zone T1",
+   "ok": true,
+   "value": [
+    50896,
+    0.9718445457403332
+   ],
+   "control": "without the confirmation it must differ",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (turn, bound 0.02)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (turn, bound None)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.01)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.015)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.02)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.03)",
+   "ok": true,
+   "control": "as many features at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control evaluated at one bound at least (turn)",
+   "ok": true,
+   "value": [
+    0.01,
+    0.015,
+    0.02,
+    0.03
+   ]
+  }
+ ],
+ "standard": {
+  "standard": "S2",
+  "profile": "ablation",
+  "values": {
+   "scene": "classroom",
+   "spp": 1024,
+   "noise_measured": true,
+   "look_spacing_m": 0.01,
+   "sensor": "panorama",
+   "width": 720,
+   "psi_deg": [
+    15.0,
+    165.0
+   ],
+   "lat_max_deg": 70.0,
+   "frames": "the reference, MF1's four looks, and up to five rungs <= 64 cm ahead (MF3a's T1)",
+   "frame_spacing_m": 0.1,
+   "cell_m": 0.02,
+   "metric": "stage 9",
+   "confirm_span_m": "not applied",
+   "confirm_rule": "none: every fused cell kept",
+   "gate_right": "not applied: the curve is read against N's point",
+   "gate_min_cells": 1000
+  },
+  "departures": {
+   "frames": "MF2 tracks each seed through rungs 4-64 cm ahead, the spacing doubling (#41)",
+   "psi_deg": "P-D13: MF1b's ray set",
+   "confirm_rule": "the change under study (P-D33): each track kept by its own sigma^",
+   "confirm_span_m": "no confirmation (P-D33)",
+   "gate_right": "step A is read against N's coverage map, not gated (P-D33)"
+  },
+  "standard_controls": [
+   "moved 20 %",
+   "random selection, as many (seed 47)"
+  ],
+  "check_record": [
+   "control 'mirrored poses' missing"
+  ]
+ },
+ "computed_by": {
+  "deep-motion": {
+   "commit": "458ec066d912e91e2de995685583ed3ac0a817b5",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 150.6
+}
