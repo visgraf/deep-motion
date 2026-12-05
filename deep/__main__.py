@@ -719,6 +719,74 @@ def stage14(a) -> int:
     return 1 if bad or std["check_record"] else 0
 
 
+def mf4(a) -> int:
+    """#46 (P-D32): MF4, Moebius Flow (MF1c + MF2) end to end on the L-tour beside the perfect matcher; RGB and PLY."""
+    _torch_threads()
+    import numpy as np
+    from . import demo as dm, demo2 as d2, mdemo as md, standard as sd
+    git = {"deep-motion": _git(REPO)}
+    s_track = md.tracker_settings(REPO)
+    if a.dry:
+        T, looks128, looks1024, truth, vis, fan, refs, rgb_of = md.dry_tour(a.cache_room)
+        v2 = (d2.check_continuity_r0(T), d2.check_continuity_r0(T, shift=np.array([0.01, 0.0, 0.0])))
+        rec_d2 = None
+        name, src = "dry_tour", {"dry": "deep/mdemo.py TourRoom: M4's fixture planes ray-cast along an L (1 m, then a "
+                                        "quarter arc of 1 m), Chat sandbox, not gated"}
+    else:
+        T, looks128, truth, vis, fan, refs = d2.render_tour(a.straight, a.turn)
+        T2, looks1024, _, _, _, _ = d2.render_tour(a.straight1024, a.turn1024)
+        dpos = max(float(np.linalg.norm(np.asarray(x[1]) - np.asarray(y[1]))) for x, y in zip(T, T2))
+        if len(T2) != len(T) or dpos > 1e-9:
+            raise SystemExit(f"{PREFIX} refused: the 1024-spp tour is not the 128-spp tour's ({len(T2)} looks, {dpos} m)")
+        rgb_of = d2.render_rgb(T2)
+        step = float(np.median(np.diff([t[3] for t in T])))
+        v2 = (dm.check_continuity(T, step, [a.straight], [a.turn]),
+              dm.check_continuity(T, step, [a.straight], [a.turn], shift=np.array([0.01, 0.0, 0.0])))
+        rec_d2 = json.loads((REPO / "docs/runs/dm-issue-23/demo2.json").read_text())
+        name, src = "classroom_tour", {"straight": a.straight, "turn": a.turn, "straight1024": a.straight1024,
+                                       "turn1024": a.turn1024}
+    if a.refs_every > 1:
+        refs = refs[::a.refs_every]
+        rec_d2 = None                                           # V0 needs every reference
+        truth = {j: truth[j] for j in refs}
+    rec = md.run(T, looks128, looks1024, truth, vis, fan, refs, rgb_of, a.out, a.ply_dir, v2, s_track, cache=a.cache,
+                 rec_d2=rec_d2, limit=a.limit, best=a.best, videos=not a.no_video, workers=a.workers,
+                 log=lambda m: print(f"{PREFIX} {m}", flush=True), name=name)
+    if a.dry:
+        std = sd.stamp("dry", {"scene": "TourRoom (deep/mdemo.py), ray-cast", "gated": False},
+                       controls=["mirrored poses"])
+    else:
+        values = dict(sd.PROFILES["build"]["values"], path="the L-tour",
+                      frames="the reference, MF1's four looks, and up to five rungs <= 64 cm ahead",
+                      frame_spacing_m="1-2 cm (MF1), 4-64 cm doubling (MF2's rungs)",
+                      psi_deg=list(md.mf.SETTINGS_C["psi_deg"]))
+        std = sd.stamp("build", values, departures={
+            "path": "demo D2's L-tour: the straight path's first 2 m, then the turn (#35)",
+            "frames": "MF1 reads the looks at +/-1 and +/-2 cm; MF2 tracks each seed through rungs 4-64 cm ahead (#41)",
+            "frame_spacing_m": "as MF1's and MF2's (#38, #41)",
+            "psi_deg": "P-D13: MF1b's ray set, kept by MF1c",
+            "gate_right": "a demo on development data (R3): S2's gate (99.5 %) is reported on the end model, not judged "
+                          "(#46)"}, controls=["mirrored poses"])
+    rec.update(std)
+    rec.update({"sources": src, "computed_by": git, "refs_every": a.refs_every,
+                "machine": "Chat sandbox" if a.chat else "as run"})
+    print(f"{PREFIX} {std['standard']} record: {std['profile']}, problems: {std['check_record'] or 'none'}")
+    for c in rec["checks"]:
+        ok, cf_ = c.get("ok"), c.get("control_fails")
+        head = "control only" if ok is None else ("PASS" if ok else "FAIL")
+        print(f"{PREFIX} {head} {c['name']}; control {c.get('control')}: "
+              f"{'not evaluated' if cf_ is None else ('fails' if cf_ else 'DOES NOT FAIL')}")
+    for k, e in rec["end"].items():
+        print(f"{PREFIX} end {k}: " + json.dumps({kk: vv for kk, vv in e.items() if kk != "gate"}, default=float)
+              + (f"; gate {e['gate']['result']}" if isinstance(e, dict) and e.get("gate") else ""))
+    for w, f in rec["files"].items():
+        print(f"{PREFIX} {w}: {f}")
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    (Path(a.out) / ("mf4_dry.json" if a.dry else "mf4.json")).write_text(json.dumps(rec, indent=1, default=float))
+    bad = [c for c in rec["checks"] if c.get("ok") is False or c.get("control_fails") is False]
+    return 1 if bad or std["check_record"] else 0
+
+
 def demo5(a) -> int:
     """#35 (P-D9): demo D2 redone on the L-tour, the perfect matcher beside N's coverage map (P-D8); RGB and PLY."""
     _torch_threads()
@@ -1368,6 +1436,23 @@ def main(argv=None) -> int:
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--best", action="store_true")
     p.add_argument("--no-video", action="store_true")
+    p = sub.add_parser("mf4", help="#46: MF4, Moebius Flow (MF1c + MF2) end to end on the L-tour beside the perfect "
+                                   "matcher; RGB video and PLY")
+    p.add_argument("--straight", default=None, help="R3's straight path (128 spp): the truth, the judge, MF1's noise")
+    p.add_argument("--turn", default=None, help="R3's turn (128 spp)")
+    p.add_argument("--straight1024", default=None, help="the straight path at 1024 spp: MF1c's and MF2's images")
+    p.add_argument("--turn1024", default=None, help="the turn at 1024 spp")
+    p.add_argument("--dry", action="store_true", help="the dry run: deep/mdemo.py's TourRoom (Chat sandbox, not gated)")
+    p.add_argument("--cache-room", default="runs/stage15-dry/room", help="the dry run's rendered looks")
+    p.add_argument("--refs-every", type=int, default=1, help="every n-th reference only (a dry run; V0 needs all)")
+    p.add_argument("--cache", default=None, help="MF's per-reference points (under runs/)")
+    p.add_argument("--workers", type=int, default=1, help="references tracked in this many forked processes")
+    p.add_argument("--ply-dir", required=True, help="the PLY files and the videos (under runs/, not committed)")
+    p.add_argument("--out", required=True, help="the record's folder")
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--best", action="store_true")
+    p.add_argument("--no-video", action="store_true")
+    p.add_argument("--chat", action="store_true")
     p = sub.add_parser("note-figs", help="the Moebius Traces note's schematic figures (formulas only)")
     p.add_argument("--out", required=True)
     p = sub.add_parser("moebius", help="#11: the primitives on the Riemann sphere, checks M1-M4 with controls")
@@ -1441,7 +1526,7 @@ def main(argv=None) -> int:
     p.add_argument("--chat", action="store_true")
     p.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    return {"stage16": stage16, "mtrack-selftest": mtrack_selftest, "stage16-precheck": stage16_precheck, "mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
+    return {"mf4": mf4, "stage16": stage16, "mtrack-selftest": mtrack_selftest, "stage16-precheck": stage16_precheck, "mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
             "stage5a": stage5a}[a.cmd](a)
 
 
