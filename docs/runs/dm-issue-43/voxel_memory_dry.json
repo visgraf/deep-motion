@@ -1,0 +1,1304 @@
+{
+ "script": "docs/runs/dm-issue-43/voxel_memory.py",
+ "mode": "dry",
+ "constants": {
+  "step": 0.01,
+  "r_start": 0.3,
+  "margin_sig": 3.0,
+  "margin_min": 0.04,
+  "span": 0.5,
+  "cell": 0.02
+ },
+ "paths": {
+  "dry": {
+   "sets": {
+    "zone 12 px, T1": {
+     "features": 1862,
+     "rules": {
+      "S2": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 1,
+      "right": 0.0,
+      "gate": "not evaluated",
+      "gate_parts": {
+       "overall": {
+        "cells": 1,
+        "right": 0.0,
+        "result": "not evaluated"
+       },
+       "15-60": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 1,
+        "right": 0.0,
+        "result": "not evaluated"
+       },
+       "120-165": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       }
+      },
+      "fails": null
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "3-4 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "5-12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "> 12 px": {
+       "S2 cells": 2,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 2,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 0.2
+    },
+    "zone 12 px, track-confirmed": {
+     "features": 200,
+     "rules": {
+      "S2": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V, footprint": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V, every ray votes": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free = 0": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 2": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 3": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 4": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "fails": null
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "3-4 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "5-12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "> 12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 0.0
+    },
+    "zone 6 px, T1": {
+     "features": 2108,
+     "rules": {
+      "S2": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 1,
+      "right": 0.0,
+      "gate": "not evaluated",
+      "gate_parts": {
+       "overall": {
+        "cells": 1,
+        "right": 0.0,
+        "result": "not evaluated"
+       },
+       "15-60": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 1,
+        "right": 0.0,
+        "result": "not evaluated"
+       },
+       "120-165": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       }
+      },
+      "fails": null
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "3-4 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "5-12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "> 12 px": {
+       "S2 cells": 3,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 0.2
+    },
+    "zone 6 px, track-confirmed": {
+     "features": 228,
+     "rules": {
+      "S2": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V, footprint": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V, every ray votes": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free = 0": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 2": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 3": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 4": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "fails": null
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "3-4 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "5-12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "> 12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 0.0
+    },
+    "no zone, T1": {
+     "features": 2312,
+     "rules": {
+      "S2": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 1,
+      "right": 0.0,
+      "gate": "not evaluated",
+      "gate_parts": {
+       "overall": {
+        "cells": 1,
+        "right": 0.0,
+        "result": "not evaluated"
+       },
+       "15-60": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 1,
+        "right": 0.0,
+        "result": "not evaluated"
+       },
+       "120-165": {
+        "cells": 0,
+        "right": null,
+        "result": "not evaluated"
+       }
+      },
+      "fails": null
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "3-4 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "5-12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "> 12 px": {
+       "S2 cells": 5,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 5,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 0.2
+    },
+    "no zone, track-confirmed": {
+     "features": 263,
+     "rules": {
+      "S2": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V, footprint": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "V, every ray votes": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free = 0": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 2": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 3": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      },
+      "free < 4": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated"
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 0,
+      "right": null,
+      "gate": "not evaluated",
+      "fails": null
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "3-4 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "5-12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      },
+      "> 12 px": {
+       "S2 cells": 0,
+       "S2 right": null,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": null
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 0.0
+    }
+   },
+   "join": {
+    "check": "MF3a's arrays and the recomputed rays agree (dry: reference and true inverse range, feature by feature)",
+    "ok": true,
+    "features": 3000,
+    "control": "the arrays shifted by one feature must not agree",
+    "control_fails": true
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "VM1: free_refs 2 at the fake point and 0 at the surface; V keeps the surface and drops the fake",
+   "ok": true,
+   "value": {
+    "free_fake": 2,
+    "free_surface": 0,
+    "V_keeps_surface": true,
+    "V_keeps_fake": false
+   },
+   "control": "the fake moved off those rays: the claim must fail there (it gets 0 and V keeps it)",
+   "control_fails": true,
+   "control_value": {
+    "free_moved": 0,
+    "V_keeps_moved": true
+   }
+  },
+  {
+   "check": "VM2: on a grazing floor (2 % range noise), V removes <= 1 % of the true confirmed cells and >= 90 % of a floating phantom's",
+   "ok": true,
+   "value": {
+    "floor removed": 0.000953494094488189,
+    "phantom removed": 0.993103448275862
+   },
+   "control": "S2 alone (no free space) removes the phantom",
+   "control_fails": true,
+   "control_value": {
+    "phantom removed by S2": 0.0,
+    "confirmed phantom cells": 145
+   },
+   "by_noise": {
+    "0.01": {
+     "confirmed floor cells": 46684,
+     "confirmed phantom cells": 145,
+     "cell": {
+      "floor removed": 0.004005655042412818,
+      "phantom removed": 1.0,
+      "floor removed by range": {
+       "0-2 m": 0.0019651191353475803,
+       "2-3 m": 0.00389224623578818,
+       "3-4.5 m": 0.004488680718188915,
+       "4.5-7 m": 0.004119464469618949
+      }
+     },
+     "footprint": {
+      "floor removed": 0.0004926741496015766,
+      "phantom removed": 0.9103448275862069,
+      "floor removed by range": {
+       "0-2 m": 0.00024563989191844754,
+       "2-3 m": 0.0005121376626037079,
+       "3-4.5 m": 0.0005204267499349467,
+       "4.5-7 m": 0.0005149330587023687
+      }
+     }
+    },
+    "0.02": {
+     "confirmed floor cells": 32512,
+     "confirmed phantom cells": 145,
+     "cell": {
+      "floor removed": 0.000953494094488189,
+      "phantom removed": 0.993103448275862,
+      "floor removed by range": {
+       "0-2 m": 0.0,
+       "2-3 m": 0.0007400828892835998,
+       "3-4.5 m": 0.0016556291390728477,
+       "4.5-7 m": 0.0006597938144329897
+      }
+     },
+     "footprint": {
+      "floor removed": 0.00015378937007874016,
+      "phantom removed": 0.7379310344827587,
+      "floor removed by range": {
+       "0-2 m": 0.0,
+       "2-3 m": 0.00014801657785671994,
+       "3-4.5 m": 0.0001839587932303164,
+       "4.5-7 m": 0.00016494845360824742
+      }
+     }
+    },
+    "0.04": {
+     "confirmed floor cells": 19435,
+     "confirmed phantom cells": 145,
+     "cell": {
+      "floor removed": 0.00010290712631849755,
+      "phantom removed": 0.9655172413793104,
+      "floor removed by range": {
+       "0-2 m": 0.0006273525721455458,
+       "2-3 m": 0.0,
+       "3-4.5 m": 0.0,
+       "4.5-7 m": 0.00014037057832678272
+      }
+     },
+     "footprint": {
+      "floor removed": 0.0,
+      "phantom removed": 0.5379310344827586,
+      "floor removed by range": {
+       "0-2 m": 0.0,
+       "2-3 m": 0.0,
+       "3-4.5 m": 0.0,
+       "4.5-7 m": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "check": "MF3a's arrays and the recomputed rays agree (dry: reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 3000,
+   "control": "the arrays shifted by one feature must not agree",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "3d96a4a1aae41e5d5d3708877413d0437a3d1da0",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 68.1
+}

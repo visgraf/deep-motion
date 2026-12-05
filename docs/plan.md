@@ -469,9 +469,17 @@ Later decisions, numbered P-D1, P-D2, …:
   - **Why now:** Chat's sandbox (`edge_sandbox.txt`) found the flow's jumps to be MF1's local outliers rather than
     depth edges. With no zone, MF3a's track-confirmed model holds about 2.4 times 6 px's cells, but only 97.1–98.9 % of
     them right.
-  - **The test** (declared on #43 before its data): MF3a's no-zone T1 tracks on R3, in a voxel memory with each cell's
-    hits and free-space passes, under a rule declared beforehand. It is judged with S2's metric against the 12 px and
-    6 px models, beside a control (as many cells removed at random).
+  - **The test** (declared on #43 before its data; `docs/runs/dm-issue-43/voxel_memory.py`): MF3a's tracks on R3
+    (zone 12 px, 6 px and off; T1 and track-confirmed), in a voxel memory with each cell's hits and free-space passes.
+    - **The rule, V:** keep an S2-confirmed cell if fewer references' trusted rays cross it than hit it. A trusted ray
+      ends in a confirmed cell, and votes on the cells it crosses from 0.30 m to max(3σ_r, 4 cm) short of its end.
+    - **By cell, not by footprint** (Chat sandbox, VM2: a grazing floor and a floating phantom). Voting on every cell
+      a ray crosses removes 0.01–0.40 % of the true floor and 97–100 % of the phantom, at 4–1 % range noise. Voting
+      only where the ray passes within 1 cm of the cell's point removes less floor but only 54–91 % of the phantom.
+      Removing a true cell costs coverage, not correctness.
+    - **Judged** with S2's metric and gate in MF1b's sectors, and by the distance to the sharp true edge.
+    - **Controls:** as many cells removed at random, 50 draws, every one below V's share right; points moved 20 %, the
+      gate must not pass.
   - **Precedent:** occupancy grids (Elfes), space carving (Kutulakos and Seitz), volumetric depth fusion with
     visibility constraints (Curless and Levoy; Merrell et al.), and depth filters with an inlier/outlier model
     (Vogiatzis and Hernández).
