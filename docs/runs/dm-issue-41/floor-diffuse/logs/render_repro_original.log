@@ -1,0 +1,28 @@
+2026-12-01T19:17:04-03:00 $ .venv/bin/python -m deep stage5b2-render --path turn90 --start 0.897,0.459,90 --height 1.6 --step 0.01 --width 720 --device OPTIX --drop-exr --blend scenes/classroom/classroom_eye.blend --spp 128 --run runs/r3-turn-repro --seed-base 25000 --first 50 --last 52 (at 82ef388; tree 0 changed files)
+[deep] stage 4 look 0 s = 0.500 m: 1.48 s
+[deep] stage 4 look 1 s = 0.510 m: 0.97 s
+[deep] stage 4 look 2 s = 0.520 m: 0.91 s
+	Command being timed: ".venv/bin/python -m deep stage5b2-render --path turn90 --start 0.897,0.459,90 --height 1.6 --step 0.01 --width 720 --device OPTIX --drop-exr --blend scenes/classroom/classroom_eye.blend --spp 128 --run runs/r3-turn-repro --seed-base 25000 --first 50 --last 52"
+	User time (seconds): 7.56
+	System time (seconds): 1.00
+	Percent of CPU this job got: 207%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1252848
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 340837
+	Voluntary context switches: 17791
+	Involuntary context switches: 3297
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 106472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-01T19:17:08-03:00 exit 0

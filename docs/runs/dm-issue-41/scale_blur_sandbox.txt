@@ -1,0 +1,69 @@
+== room f_hi 3 /m, ss 4, straight, reference 50: 4000 seeds (of 109241); seeds' median error 0.0148
+  blur as declared, T0 clean: tracked 3948, reach [0.987, 0.948, 0.817, 0.615, 0.423], median error 0.0044 (95th 0.0192), over the noise part 1.67; calibrated 0.005: 0.887/0.626, 0.01: 0.983/0.816, 0.015: 0.996/0.925, 0.02: 0.998/0.963 (halved after the slash); 1.6 s
+      |ln scale| 0-0.02: 951, median error 0.0040, over the noise part 0.83, calibrated at 1 % 0.988
+      |ln scale| 0.02-0.05: 1303, median error 0.0047, over the noise part 1.30, calibrated at 1 % 0.977
+      |ln scale| 0.05-0.1: 903, median error 0.0046, over the noise part 2.71, calibrated at 1 % 0.983
+      |ln scale| 0.1-0.2: 698, median error 0.0040, over the noise part 3.97, calibrated at 1 % 0.990
+      |ln scale| 0.2-0.4: 93, median error 0.0057, over the noise part 6.86, calibrated at 1 % 0.946
+  blur as declared, T0: tracked 3871, reach [0.968, 0.912, 0.782, 0.593, 0.404], median error 0.0050 (95th 0.0236), over the noise part 1.84; calibrated 0.005: 0.873/0.596, 0.01: 0.971/0.790, 0.015: 0.989/0.897, 0.02: 0.995/0.944 (halved after the slash); 1.7 s
+      |ln scale| 0-0.02: 1034, median error 0.0058, over the noise part 1.06, calibrated at 1 % 0.957
+      |ln scale| 0.02-0.05: 1193, median error 0.0056, over the noise part 1.62, calibrated at 1 % 0.963
+      |ln scale| 0.05-0.1: 874, median error 0.0045, over the noise part 2.70, calibrated at 1 % 0.981
+      |ln scale| 0.1-0.2: 683, median error 0.0040, over the noise part 4.17, calibrated at 1 % 0.994
+      |ln scale| 0.2-0.4: 87, median error 0.0051, over the noise part 7.17, calibrated at 1 % 0.954
+  blur as declared, T1: tracked 3761, reach [0.94, 0.883, 0.76, 0.578, 0.394], median error 0.0050 (95th 0.0233), over the noise part 1.87; calibrated 0.005: 0.871/0.595, 0.01: 0.970/0.789, 0.015: 0.988/0.896, 0.02: 0.994/0.943 (halved after the slash); 7.5 s
+      |ln scale| 0-0.02: 1010, median error 0.0059, over the noise part 1.08, calibrated at 1 % 0.952
+      |ln scale| 0.02-0.05: 1153, median error 0.0055, over the noise part 1.65, calibrated at 1 % 0.964
+      |ln scale| 0.05-0.1: 845, median error 0.0045, over the noise part 2.71, calibrated at 1 % 0.981
+      |ln scale| 0.1-0.2: 666, median error 0.0040, over the noise part 4.22, calibrated at 1 % 0.994
+      |ln scale| 0.2-0.4: 87, median error 0.0051, over the noise part 7.17, calibrated at 1 % 0.954
+  blur as declared, the noise part alone (T0 noisy - T0 clean, same rungs): n 3123, rms z 1.050 (without the top 1 %: 1.003)
+  scale-matched blur, T0 clean: tracked 3952, reach [0.988, 0.978, 0.947, 0.838, 0.668], median error 0.0018 (95th 0.0090), over the noise part 1.12; calibrated 0.005: 0.982/0.870, 0.01: 0.997/0.971, 0.015: 1.000/0.993, 0.02: 1.000/0.996 (halved after the slash); 4.6 s
+      |ln scale| 0-0.02: 503, median error 0.0021, over the noise part 0.77, calibrated at 1 % 0.992
+      |ln scale| 0.02-0.05: 806, median error 0.0018, over the noise part 0.93, calibrated at 1 % 0.993
+      |ln scale| 0.05-0.1: 1050, median error 0.0021, over the noise part 1.35, calibrated at 1 % 1.000
+      |ln scale| 0.1-0.2: 1397, median error 0.0016, over the noise part 1.23, calibrated at 1 % 1.000
+      |ln scale| 0.2-0.4: 196, median error 0.0011, over the noise part 1.05, calibrated at 1 % 1.000
+  scale-matched blur, T0: tracked 3906, reach [0.977, 0.955, 0.907, 0.801, 0.632], median error 0.0023 (95th 0.0127), over the noise part 1.38; calibrated 0.005: 0.973/0.817, 0.01: 0.995/0.941, 0.015: 0.999/0.976, 0.02: 1.000/0.988 (halved after the slash); 4.1 s
+      |ln scale| 0-0.02: 609, median error 0.0034, over the noise part 1.08, calibrated at 1 % 0.984
+      |ln scale| 0.02-0.05: 807, median error 0.0028, over the noise part 1.27, calibrated at 1 % 0.990
+      |ln scale| 0.05-0.1: 970, median error 0.0023, over the noise part 1.60, calibrated at 1 % 1.000
+      |ln scale| 0.1-0.2: 1336, median error 0.0019, over the noise part 1.45, calibrated at 1 % 1.000
+      |ln scale| 0.2-0.4: 184, median error 0.0015, over the noise part 1.31, calibrated at 1 % 1.000
+  scale-matched blur, T1: tracked 3783, reach [0.946, 0.921, 0.875, 0.771, 0.609], median error 0.0023 (95th 0.0133), over the noise part 1.40; calibrated 0.005: 0.970/0.815, 0.01: 0.994/0.935, 0.015: 0.997/0.974, 0.02: 0.998/0.986 (halved after the slash); 14.7 s
+      |ln scale| 0-0.02: 604, median error 0.0036, over the noise part 1.10, calibrated at 1 % 0.974
+      |ln scale| 0.02-0.05: 794, median error 0.0028, over the noise part 1.28, calibrated at 1 % 0.992
+      |ln scale| 0.05-0.1: 935, median error 0.0023, over the noise part 1.62, calibrated at 1 % 1.000
+      |ln scale| 0.1-0.2: 1272, median error 0.0019, over the noise part 1.47, calibrated at 1 % 1.000
+      |ln scale| 0.2-0.4: 178, median error 0.0015, over the noise part 1.30, calibrated at 1 % 1.000
+  scale-matched blur, the noise part alone (T0 noisy - T0 clean, same rungs): n 3325, rms z 1.058 (without the top 1 %: 1.011)
+== room f_hi 30 /m, ss 4, straight, reference 50: 4000 seeds (of 97975); seeds' median error 0.0105
+  blur as declared, T0 clean: tracked 3691, reach [0.923, 0.619, 0.282, 0.117, 0.044], median error 0.0045 (95th 0.0190), over the noise part 0.88; calibrated 0.005: 0.937/0.720, 0.01: 0.986/0.856, 0.015: 0.997/0.929, 0.02: 0.999/0.967 (halved after the slash); 1.0 s
+      |ln scale| 0-0.02: 2918, median error 0.0044, over the noise part 0.79, calibrated at 1 % 0.990
+      |ln scale| 0.02-0.05: 734, median error 0.0047, over the noise part 1.30, calibrated at 1 % 0.970
+      |ln scale| 0.05-0.1: 36, median error 0.0052, over the noise part 2.75, calibrated at 1 % 1.000
+  blur as declared, T0: tracked 3369, reach [0.842, 0.554, 0.261, 0.102, 0.037], median error 0.0053 (95th 0.0229), over the noise part 1.06; calibrated 0.005: 0.902/0.657, 0.01: 0.972/0.799, 0.015: 0.993/0.889, 0.02: 0.999/0.942 (halved after the slash); 0.9 s
+      |ln scale| 0-0.02: 2646, median error 0.0054, over the noise part 0.97, calibrated at 1 % 0.975
+      |ln scale| 0.02-0.05: 690, median error 0.0047, over the noise part 1.44, calibrated at 1 % 0.957
+      |ln scale| 0.05-0.1: 31, median error 0.0059, over the noise part 2.28, calibrated at 1 % 1.000
+  blur as declared, T1: tracked 3328, reach [0.832, 0.545, 0.258, 0.101, 0.037], median error 0.0052 (95th 0.0229), over the noise part 1.06; calibrated 0.005: 0.902/0.657, 0.01: 0.972/0.800, 0.015: 0.992/0.889, 0.02: 0.998/0.941 (halved after the slash); 5.0 s
+      |ln scale| 0-0.02: 2620, median error 0.0054, over the noise part 0.97, calibrated at 1 % 0.975
+      |ln scale| 0.02-0.05: 675, median error 0.0046, over the noise part 1.46, calibrated at 1 % 0.959
+      |ln scale| 0.05-0.1: 31, median error 0.0059, over the noise part 2.28, calibrated at 1 % 1.000
+  blur as declared, the noise part alone (T0 noisy - T0 clean, same rungs): n 2564, rms z 0.933 (without the top 1 %: 0.887)
+  scale-matched blur, T0 clean: tracked 3843, reach [0.961, 0.816, 0.564, 0.295, 0.116], median error 0.0027 (95th 0.0132), over the noise part 0.90; calibrated 0.005: 0.967/0.807, 0.01: 0.997/0.922, 0.015: 0.999/0.972, 0.02: 1.000/0.992 (halved after the slash); 3.7 s
+      |ln scale| 0-0.02: 1818, median error 0.0036, over the noise part 0.82, calibrated at 1 % 0.993
+      |ln scale| 0.02-0.05: 1370, median error 0.0022, over the noise part 0.88, calibrated at 1 % 1.000
+      |ln scale| 0.05-0.1: 498, median error 0.0021, over the noise part 1.14, calibrated at 1 % 0.998
+      |ln scale| 0.1-0.2: 144, median error 0.0017, over the noise part 1.28, calibrated at 1 % 1.000
+  scale-matched blur, T0: tracked 3645, reach [0.911, 0.746, 0.504, 0.259, 0.1], median error 0.0033 (95th 0.0160), over the noise part 1.09; calibrated 0.005: 0.946/0.740, 0.01: 0.989/0.889, 0.015: 0.997/0.953, 0.02: 0.999/0.979 (halved after the slash); 3.4 s
+      |ln scale| 0-0.02: 1862, median error 0.0047, over the noise part 1.00, calibrated at 1 % 0.981
+      |ln scale| 0.02-0.05: 1191, median error 0.0026, over the noise part 1.12, calibrated at 1 % 0.997
+      |ln scale| 0.05-0.1: 458, median error 0.0023, over the noise part 1.31, calibrated at 1 % 0.998
+      |ln scale| 0.1-0.2: 122, median error 0.0018, over the noise part 1.56, calibrated at 1 % 1.000
+  scale-matched blur, T1: tracked 3596, reach [0.899, 0.734, 0.494, 0.254, 0.099], median error 0.0033 (95th 0.0162), over the noise part 1.10; calibrated 0.005: 0.945/0.739, 0.01: 0.988/0.888, 0.015: 0.996/0.952, 0.02: 0.999/0.978 (halved after the slash); 11.2 s
+      |ln scale| 0-0.02: 1851, median error 0.0047, over the noise part 1.00, calibrated at 1 % 0.979
+      |ln scale| 0.02-0.05: 1172, median error 0.0026, over the noise part 1.13, calibrated at 1 % 0.997
+      |ln scale| 0.05-0.1: 442, median error 0.0023, over the noise part 1.31, calibrated at 1 % 0.998
+      |ln scale| 0.1-0.2: 119, median error 0.0018, over the noise part 1.57, calibrated at 1 % 1.000
+  scale-matched blur, the noise part alone (T0 noisy - T0 clean, same rungs): n 2631, rms z 0.950 (without the top 1 %: 0.900)

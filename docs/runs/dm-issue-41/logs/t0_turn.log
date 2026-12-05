@@ -1,0 +1,137 @@
+2026-12-01T18:47:10-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/t0_turn.py --materials docs/runs/dm-issue-41/logs/t0_materials.log --out docs/runs/dm-issue-41/t0_turn.txt (at 75a65ed; tree 6 changed files: docs/runs/dm-issue-41/logs/stage16_T0.log docs/runs/dm-issue-41/stage16_T0.json docs/runs/dm-issue-41/t0_cause.json docs/runs/dm-issue-41/t0_cause.txt docs/runs/dm-issue-41/t0_cause_more.json docs/runs/dm-issue-41/t0_cause_more.txt )
+== 1. straight: the depth-only scale's error |ln(s_true / s_used)| at the last rung: median 0.0476, 90th 0.1114; the true map's anisotropy ln(sv1 / sv2): median 0.1755, 90th 0.5594
+  scale error 0-0.02: 37,539; calibrated at 2 % 0.967; median |e| 0.0109; median |z_noise| 0.77; 5.5% of the misses
+  scale error 0.02-0.05: 42,118; calibrated at 2 % 0.960; median |e| 0.0097; median |z_noise| 0.94; 7.5% of the misses
+  scale error 0.05-0.1: 43,708; calibrated at 2 % 0.966; median |e| 0.0084; median |z_noise| 1.04; 6.5% of the misses
+  scale error 0.1-0.2: 19,828; calibrated at 2 % 0.948; median |e| 0.0086; median |z_noise| 1.30; 4.6% of the misses
+  scale error 0.2-9: 6,409; calibrated at 2 % 0.793; median |e| 0.0167; median |z_noise| 2.43; 5.9% of the misses
+  anisotropy 0-0.05: 23,402; calibrated at 2 % 0.971; median |e| 0.0097; median |z_noise| 0.79; 3.0% of the misses
+  anisotropy 0.05-0.1: 22,582; calibrated at 2 % 0.966; median |e| 0.0107; median |z_noise| 0.84; 3.4% of the misses
+  anisotropy 0.1-0.2: 35,944; calibrated at 2 % 0.963; median |e| 0.0111; median |z_noise| 0.92; 5.9% of the misses
+  anisotropy 0.2-0.4: 39,444; calibrated at 2 % 0.956; median |e| 0.0092; median |z_noise| 1.08; 7.7% of the misses
+  anisotropy 0.4-9: 28,227; calibrated at 2 % 0.921; median |e| 0.0073; median |z_noise| 1.36; 10.0% of the misses
+  scale error < 0.02 and anisotropy < 0.05: 16,267; calibrated at 2 % 0.969; median |e| 0.0102; median |z_noise| 0.75; 2.3% of the misses
+== 1. turn: the depth-only scale's error |ln(s_true / s_used)| at the last rung: median 0.0393, 90th 0.0955; the true map's anisotropy ln(sv1 / sv2): median 0.2146, 90th 0.5980
+  scale error 0-0.02: 55,345; calibrated at 2 % 0.902; median |e| 0.0176; median |z_noise| 1.17; 24.1% of the misses
+  scale error 0.02-0.05: 54,484; calibrated at 2 % 0.905; median |e| 0.0138; median |z_noise| 1.27; 23.0% of the misses
+  scale error 0.05-0.1: 53,229; calibrated at 2 % 0.935; median |e| 0.0101; median |z_noise| 1.21; 15.4% of the misses
+  scale error 0.1-0.2: 12,872; calibrated at 2 % 0.916; median |e| 0.0126; median |z_noise| 1.33; 4.8% of the misses
+  scale error 0.2-9: 2,599; calibrated at 2 % 0.776; median |e| 0.0185; median |z_noise| 3.23; 2.6% of the misses
+  anisotropy 0-0.05: 19,037; calibrated at 2 % 0.903; median |e| 0.0195; median |z_noise| 1.00; 8.2% of the misses
+  anisotropy 0.05-0.1: 22,954; calibrated at 2 % 0.935; median |e| 0.0125; median |z_noise| 0.95; 6.7% of the misses
+  anisotropy 0.1-0.2: 42,797; calibrated at 2 % 0.930; median |e| 0.0136; median |z_noise| 1.09; 13.3% of the misses
+  anisotropy 0.2-0.4: 51,213; calibrated at 2 % 0.912; median |e| 0.0124; median |z_noise| 1.20; 20.1% of the misses
+  anisotropy 0.4-9: 42,527; calibrated at 2 % 0.885; median |e| 0.0131; median |z_noise| 2.04; 21.7% of the misses
+  scale error < 0.02 and anisotropy < 0.05: 14,926; calibrated at 2 % 0.901; median |e| 0.0218; median |z_noise| 0.97; 6.6% of the misses
+== 2. straight (tracks to 64 cm, |e| < 20 %): an offset in the 64 cm look of +0.026 px in rows, -0.013 px in columns; variance explained 0.0035
+  reference 50: -0.016 rows, -0.031 columns; explained 0.002
+  reference 60: +0.051 rows, -0.043 columns; explained 0.021
+  reference 70: +0.033 rows, -0.004 columns; explained 0.006
+  reference 80: +0.039 rows, -0.041 columns; explained 0.010
+  reference 90: +0.021 rows, -0.017 columns; explained 0.005
+  reference 100: +0.018 rows, +0.006 columns; explained 0.001
+  reference 110: +0.025 rows, -0.032 columns; explained 0.005
+  reference 120: +0.030 rows, -0.026 columns; explained 0.004
+  reference 130: -0.017 rows, +0.031 columns; explained 0.003
+  reference 140: +0.076 rows, -0.001 columns; explained 0.022
+  reference 150: +0.015 rows, +0.023 columns; explained 0.002
+== 2. turn (tracks to 64 cm, |e| < 20 %): an offset in the 64 cm look of +0.013 px in rows, +0.009 px in columns; variance explained -0.0001
+  reference 50: +0.018 rows, -0.000 columns; explained 0.001
+  reference 60: -0.003 rows, -0.003 columns; explained 0.000
+  reference 70: -0.042 rows, -0.011 columns; explained 0.017
+  reference 80: -0.021 rows, -0.009 columns; explained 0.004
+  reference 90: -0.017 rows, +0.012 columns; explained 0.001
+  reference 100: +0.006 rows, +0.003 columns; explained 0.000
+  reference 110: +0.029 rows, +0.015 columns; explained -0.000
+  reference 120: +0.023 rows, -0.048 columns; explained 0.012
+  reference 130: +0.200 rows, +0.229 columns; explained 0.050
+  reference 140: +0.178 rows, +0.116 columns; explained 0.040
+  reference 150: +0.218 rows, +0.067 columns; explained 0.032
+== 3. straight: by the last accepted rung (stops: q / latitude / end of path / not finite)
+  4 cm (stops 2,661 / 2,220 / 0 / 49): 4,930; calibrated at 2 % 0.864; median |e| 0.0339; median |z_noise| 0.75; 3.0% of the misses
+  8 cm (stops 3,586 / 3,925 / 0 / 146): 7,657; calibrated at 2 % 0.924; median |e| 0.0189; median |z_noise| 0.73; 2.6% of the misses
+  16 cm (stops 8,739 / 5,407 / 0 / 82): 14,228; calibrated at 2 % 0.934; median |e| 0.0126; median |z_noise| 0.84; 4.2% of the misses
+  32 cm (stops 14,707 / 4,592 / 12,541 / 256): 32,096; calibrated at 2 % 0.944; median |e| 0.0103; median |z_noise| 0.97; 8.0% of the misses
+  64 cm (stops 0 / 0 / 0 / 0): 90,691; calibrated at 2 % 0.970; median |e| 0.0081; median |z_noise| 1.06; 12.3% of the misses
+== 3. turn: by the last accepted rung (stops: q / latitude / end of path / not finite)
+  4 cm (stops 3,874 / 1,276 / 0 / 170): 5,320; calibrated at 2 % 0.852; median |e| 0.0426; median |z_noise| 0.96; 3.5% of the misses
+  8 cm (stops 8,405 / 2,314 / 0 / 93): 10,812; calibrated at 2 % 0.850; median |e| 0.0292; median |z_noise| 1.05; 7.2% of the misses
+  16 cm (stops 18,435 / 3,490 / 0 / 185): 22,110; calibrated at 2 % 0.859; median |e| 0.0206; median |z_noise| 1.24; 13.8% of the misses
+  32 cm (stops 26,482 / 2,325 / 8,907 / 324): 38,038; calibrated at 2 % 0.868; median |e| 0.0163; median |z_noise| 1.51; 22.4% of the misses
+  64 cm (stops 0 / 0 / 0 / 0): 102,249; calibrated at 2 % 0.949; median |e| 0.0104; median |z_noise| 1.19; 23.1% of the misses
+== 4. the surfaces, per path (all tracked; full tracks)
+  sol, straight: 66,158; calibrated at 2 % 0.964; median |e| 0.0094; median |z_noise| 0.93; 10.5% of the misses
+  sol, straight, full tracks: 33,211; calibrated at 2 % 0.979; median |e| 0.0071; median |z_noise| 1.09; 3.1% of the misses
+  sol, turn: 88,051; calibrated at 2 % 0.895; median |e| 0.0151; median |z_noise| 1.43; 41.2% of the misses
+  sol, turn, full tracks: 42,424; calibrated at 2 % 0.932; median |e| 0.0103; median |z_noise| 1.60; 12.8% of the misses
+  beams, straight: 44,509; calibrated at 2 % 0.943; median |e| 0.0100; median |z_noise| 1.11; 11.2% of the misses
+  beams, straight, full tracks: 32,096; calibrated at 2 % 0.956; median |e| 0.0093; median |z_noise| 1.14; 6.3% of the misses
+  beams, turn: 30,954; calibrated at 2 % 0.922; median |e| 0.0138; median |z_noise| 1.04; 10.8% of the misses
+  beams, turn, full tracks: 22,365; calibrated at 2 % 0.950; median |e| 0.0125; median |z_noise| 0.97; 5.0% of the misses
+  wall.008, straight: 1,223; calibrated at 2 % 0.964; median |e| 0.0082; median |z_noise| 0.79; 0.2% of the misses
+  wall.008, straight, full tracks: 1,104; calibrated at 2 % 0.988; median |e| 0.0074; median |z_noise| 0.74; 0.1% of the misses
+  wall.008, turn: 8,977; calibrated at 2 % 0.955; median |e| 0.0094; median |z_noise| 1.07; 1.8% of the misses
+  wall.008, turn, full tracks: 6,225; calibrated at 2 % 0.969; median |e| 0.0082; median |z_noise| 1.02; 0.9% of the misses
+  ceilingAirVent.003, straight: 5,624; calibrated at 2 % 0.977; median |e| 0.0086; median |z_noise| 0.94; 0.6% of the misses
+  ceilingAirVent.003, straight, full tracks: 539; calibrated at 2 % 0.993; median |e| 0.0059; median |z_noise| 1.77; 0.0% of the misses
+  ceilingAirVent.003, turn: 5,208; calibrated at 2 % 0.968; median |e| 0.0105; median |z_noise| 1.80; 0.7% of the misses
+  ceilingAirVent.003, turn, full tracks: 2,519; calibrated at 2 % 0.969; median |e| 0.0104; median |z_noise| 2.61; 0.3% of the misses
+  woodBase, straight: 1,317; calibrated at 2 % 0.989; median |e| 0.0096; median |z_noise| 0.72; 0.1% of the misses
+  woodBase, straight, full tracks: 1,052; calibrated at 2 % 0.993; median |e| 0.0087; median |z_noise| 0.74; 0.0% of the misses
+  woodBase, turn: 6,686; calibrated at 2 % 0.930; median |e| 0.0095; median |z_noise| 0.91; 2.1% of the misses
+  woodBase, turn, full tracks: 5,125; calibrated at 2 % 0.969; median |e| 0.0079; median |z_noise| 0.84; 0.7% of the misses
+  blackBoard, turn: 3,606; calibrated at 2 % 0.808; median |e| 0.0270; median |z_noise| 1.60; 3.1% of the misses
+  blackBoard, turn, full tracks: 922; calibrated at 2 % 0.843; median |e| 0.0153; median |z_noise| 2.39; 0.6% of the misses
+== 4. straight: the floor and the rest, per reference
+  reference 50: floor 0.976 (5,228; median |z_noise| 0.83); the rest 0.945 (5,592)
+  reference 60: floor 0.988 (4,960; median |z_noise| 0.82); the rest 0.945 (6,083)
+  reference 70: floor 0.982 (4,860; median |z_noise| 0.88); the rest 0.934 (5,902)
+  reference 80: floor 0.979 (2,991; median |z_noise| 1.01); the rest 0.926 (6,101)
+  reference 90: floor 0.979 (4,113; median |z_noise| 0.98); the rest 0.935 (7,167)
+  reference 100: floor 0.969 (4,341; median |z_noise| 0.98); the rest 0.946 (7,607)
+  reference 110: floor 0.985 (4,626; median |z_noise| 0.93); the rest 0.951 (8,477)
+  reference 120: floor 0.958 (6,110; median |z_noise| 0.95); the rest 0.952 (8,113)
+  reference 130: floor 0.948 (7,061; median |z_noise| 1.08); the rest 0.958 (7,432)
+  reference 140: floor 0.971 (6,168; median |z_noise| 0.95); the rest 0.949 (6,606)
+  reference 150: floor 0.924 (7,496; median |z_noise| 1.00); the rest 0.968 (6,725)
+  reference 160: floor 0.956 (8,204; median |z_noise| 0.87); the rest 0.950 (7,639)
+== 4. turn: the floor and the rest, per reference
+  reference 50: floor 0.944 (6,026; median |z_noise| 1.15); the rest 0.908 (7,089)
+  reference 60: floor 0.927 (5,465; median |z_noise| 1.33); the rest 0.934 (7,608)
+  reference 70: floor 0.941 (9,704; median |z_noise| 1.10); the rest 0.960 (11,920)
+  reference 80: floor 0.940 (7,574; median |z_noise| 1.13); the rest 0.940 (8,732)
+  reference 90: floor 0.922 (8,030; median |z_noise| 1.47); the rest 0.900 (9,351)
+  reference 100: floor 0.887 (9,133; median |z_noise| 1.57); the rest 0.931 (6,787)
+  reference 110: floor 0.901 (9,002; median |z_noise| 1.48); the rest 0.927 (7,412)
+  reference 120: floor 0.860 (6,952; median |z_noise| 1.70); the rest 0.922 (6,707)
+  reference 130: floor 0.847 (6,358; median |z_noise| 1.87); the rest 0.910 (5,659)
+  reference 140: floor 0.815 (6,137; median |z_noise| 1.78); the rest 0.914 (7,471)
+  reference 150: floor 0.854 (7,176; median |z_noise| 1.66); the rest 0.930 (6,207)
+  reference 160: floor 0.871 (6,494; median |z_noise| 1.35); the rest 0.952 (5,535)
+== 5. straight: the floor by the ray's world azimuth (0 = +X, the window wall; 90 = +Y)
+  -180..-135: 430; calibrated at 2 % 0.944; median |e| 0.0058; median |z_noise| 1.27; 0.1% of the misses
+  -135..-90: 15,239; calibrated at 2 % 0.986; median |e| 0.0070; median |z_noise| 0.93; 1.0% of the misses
+  -90..-45: 14,636; calibrated at 2 % 0.981; median |e| 0.0078; median |z_noise| 0.94; 1.3% of the misses
+  0..45: 709; calibrated at 2 % 0.745; median |e| 0.0245; median |z_noise| 2.32; 0.8% of the misses
+  45..90: 19,749; calibrated at 2 % 0.952; median |e| 0.0117; median |z_noise| 1.02; 4.2% of the misses
+  90..135: 13,746; calibrated at 2 % 0.966; median |e| 0.0117; median |z_noise| 0.76; 2.1% of the misses
+  135..180: 1,517; calibrated at 2 % 0.856; median |e| 0.0129; median |z_noise| 1.57; 1.0% of the misses
+== 5. turn: the floor by the ray's world azimuth (0 = +X, the window wall; 90 = +Y)
+  -180..-135: 5,292; calibrated at 2 % 0.954; median |e| 0.0121; median |z_noise| 1.35; 1.1% of the misses
+  -135..-90: 5,957; calibrated at 2 % 0.966; median |e| 0.0083; median |z_noise| 0.96; 0.9% of the misses
+  -90..-45: 18,049; calibrated at 2 % 0.922; median |e| 0.0092; median |z_noise| 1.04; 6.3% of the misses
+  -45..0: 13,237; calibrated at 2 % 0.861; median |e| 0.0143; median |z_noise| 1.63; 8.2% of the misses
+  0..45: 6,744; calibrated at 2 % 0.851; median |e| 0.0180; median |z_noise| 2.19; 4.5% of the misses
+  45..90: 16,745; calibrated at 2 % 0.861; median |e| 0.0193; median |z_noise| 2.13; 10.3% of the misses
+  90..135: 10,897; calibrated at 2 % 0.873; median |e| 0.0205; median |z_noise| 1.37; 6.1% of the misses
+  135..180: 11,130; calibrated at 2 % 0.923; median |e| 0.0229; median |z_noise| 1.30; 3.8% of the misses
+== the materials (t0_materials.py, from the scene)
+  {'object': 'sol', 'material': 'woodFloor', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}, {'type': 'BSDF_GLOSSY', 'roughness': 0.562}], 'mix_fac': 0.02, 'bump': 0.15, 'textures': ['base_woodFloor.jpg'], 'mix_shaders': [['BSDF_DIFFUSE'], ['BSDF_GLOSSY']]}
+  {'object': 'beams', 'material': 'paintedCeiling', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}], 'mix_fac': None, 'bump': 0.2, 'textures': ['base_wallPaint.jpg', 'base_paintedPlasterWall.jpg', 'ceiling_AO.png']}
+  {'object': 'wall.008', 'material': 'beigeWall', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}], 'mix_fac': None, 'bump': 0.1, 'textures': ['base_paintedPlasterWall.jpg', 'base_wallPaint.jpg']}
+  {'object': 'ceilingAirVent.003', 'material': 'ceilingAirVent', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}, {'type': 'BSDF_GLOSSY', 'roughness': 0.562}], 'mix_fac': 0.1, 'bump': 0.1, 'textures': ['ceilingAirVent_AO.png'], 'mix_shaders': [['BSDF_DIFFUSE'], ['BSDF_GLOSSY']]}
+  {'object': 'woodBase', 'material': 'woodPlanks', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}, {'type': 'BSDF_GLOSSY', 'roughness': 0.622}], 'mix_fac': 0.15, 'bump': None, 'textures': ['woodPlanks.jpg'], 'mix_shaders': [['BSDF_DIFFUSE'], []]}
+  {'object': 'blackBoard', 'material': 'blackBoard', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}, {'type': 'BSDF_GLOSSY', 'roughness': 0.612}], 'mix_fac': 0.06, 'bump': 0.06, 'textures': ['blackBoard.png'], 'mix_shaders': [['BSDF_DIFFUSE'], ['BSDF_GLOSSY']]}
+  {'object': 'pipe', 'material': 'beige_paintedPipe', 'bsdfs': [{'type': 'BSDF_DIFFUSE', 'roughness': 0.0}, {'type': 'BSDF_GLOSSY', 'roughness': 0.562}], 'mix_fac': 0.07, 'bump': 0.1, 'textures': ['base_paintedPlasterWall.jpg'], 'mix_shaders': [['BSDF_DIFFUSE'], ['BSDF_GLOSSY']]}
+  {'object': 'wall.005', 'found': True, 'material': None, 'type': 'MESH'}
+2026-12-01T18:47:15-03:00 exit 0

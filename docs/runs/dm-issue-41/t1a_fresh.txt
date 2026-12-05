@@ -1,0 +1,67 @@
+== the fresh path: 284,649 seeds at 12 references; T1 and T0 28 s
+== T0 reproduces docs/runs/dm-issue-41/stage16_all.json (fresh, overall and by sector): True {'overall': [272814, 0.9495920297345444], '15-60': [43791, 0.9148911876869676], '60-120': [145025, 0.9505464575073264], '120-165': [83998, 0.9660349055929903]}
+== T1 reproduces docs/runs/dm-issue-41/stage16_all.json (fresh, overall and by sector): True {'overall': [259486, 0.9423090263058508], '15-60': [40499, 0.8985407047087582], '60-120': [139448, 0.9445384659514657], '120-165': [79539, 0.9606859528030275]}
+
+-- 1. T0's misses by sector (tracked, miss rate); the bar is a 10 % miss rate
+                                     15-60          60-120         120-165
+                       all   43,791   8.5%  145,025   4.9%   83,998   3.4%
+               range < 1 m      757   7.8%   53,349   4.6%   43,780   2.7%
+               range 1-2 m   13,700   5.3%   81,896   4.5%   32,226   2.3%
+               range 2-3 m   17,860  10.5%    6,362   6.4%    5,705   4.6%
+              range >= 3 m   11,474   9.3%    3,418  18.4%    2,287  28.2%
+   true depth edge <= 2 px    3,549  25.0%    3,269  30.3%    2,547  28.2%
+ window not always visible    7,190  15.9%   29,044  14.1%    9,271  18.3%
+                   neither   35,930   6.9%  115,165   2.5%   73,997   1.4%
+         T0 last rung 4 cm      975   6.5%   13,758   6.5%    1,997   2.1%
+         T0 last rung 8 cm    1,789  11.9%   20,914   8.6%    3,433   3.0%
+        T0 last rung 16 cm    3,839  13.2%   24,181   7.3%    4,955  10.5%
+        T0 last rung 32 cm   10,447  13.1%   22,328   5.6%   15,662   4.6%
+        T0 last rung 64 cm   26,741   5.9%   63,844   2.3%   57,951   2.5%
+      instance 178 (floor)   17,948  12.0%   27,393   3.8%    3,532   6.1%
+              instance 110   14,777   3.3%   28,376   8.3%    6,390   7.7%
+              instance 210    2,035  12.0%      634  10.1%        0      -
+              instance 111    1,094  17.0%        0      -        0      -
+              instance 224      659  22.8%    8,444   3.0%    9,459   2.8%
+              instance 123      671  16.7%    6,703   1.0%    3,564   0.3%
+              reference 50    2,988   4.6%   13,851   4.0%    6,177   2.9%
+              reference 60    3,658   4.5%   12,249   3.0%    5,932   2.7%
+              reference 70    2,977   6.2%   14,337   4.1%    4,014   3.9%
+              reference 80    3,992   6.8%   16,420   4.8%    5,032   6.5%
+              reference 90    4,029   6.8%   15,795   4.8%    7,195   6.5%
+             reference 100    3,965   6.5%   14,837   3.4%    7,438   5.8%
+             reference 110    4,489   8.8%   10,828   4.7%    7,606   3.8%
+             reference 120    4,983   6.4%   11,661   5.2%    7,888   4.0%
+             reference 130    4,614  13.9%    8,168   7.4%    8,568   2.3%
+             reference 140    3,616  14.1%    9,385   6.2%    9,050   1.4%
+             reference 150    2,291  16.0%    8,876   7.1%    7,314   1.5%
+             reference 160    2,189   9.4%    8,618   8.0%    7,784   1.1%
+   signed error of T0's tracked features, median (and of its misses), by sector: 15-60 +0.0002 (-0.0577); 60-120 +0.0002 (+0.0411); 120-165 -0.0001 (+0.0453)
+   median sigma^/rho and median |e|/rho of T0, by sector: 15-60 0.0292 / 0.0140; 60-120 0.0187 / 0.0079; 120-165 0.0227 / 0.0087
+
+-- 2. T1 against T0 on the same seeds (features with a true point), by sector
+   15-60: tracked by T0 43791; tracked by T1 40499; by both 40473; T0 only 3318; T1 only 26; both calibrated 36186; both miss 3227; T1 misses, T0 not 876;   of which T1 departs > 3 sigma_T0 159;   of which T1 stops earlier (not departing) 7;   of which neither 710; T0 misses, T1 not 184; T1 misses among T1 only 6; T0 misses among T0 only 316; T1 calibrated 0.8985; T0 calibrated 0.9149; T1 calibrated on both 0.8986; T0 calibrated on both 0.9157; T1 stops (T1 misses, T0 not) {'ran out of path': 32, "minimum at the interval's end": 166, 'consistency q': 146, 'latitude': 22, 'every rung accepted': 510}
+   60-120: tracked by T0 145025; tracked by T1 139448; by both 139339; T0 only 5686; T1 only 109; both calibrated 131042; both miss 6290; T1 misses, T0 not 1402;   of which T1 departs > 3 sigma_T0 164;   of which T1 stops earlier (not departing) 31;   of which neither 1207; T0 misses, T1 not 605; T1 misses among T1 only 42; T0 misses among T0 only 277; T1 calibrated 0.9445; T0 calibrated 0.9505; T1 calibrated on both 0.9448; T0 calibrated on both 0.9505; T1 stops (T1 misses, T0 not) {'ran out of path': 35, "minimum at the interval's end": 176, 'consistency q': 322, 'latitude': 54, 'every rung accepted': 815}
+   120-165: tracked by T0 83998; tracked by T1 79539; by both 79521; T0 only 4477; T1 only 18; both calibrated 76098; both miss 2373; T1 misses, T0 not 748;   of which T1 departs > 3 sigma_T0 160;   of which T1 stops earlier (not departing) 33;   of which neither 555; T0 misses, T1 not 302; T1 misses among T1 only 6; T0 misses among T0 only 178; T1 calibrated 0.9607; T0 calibrated 0.9660; T1 calibrated on both 0.9608; T0 calibrated on both 0.9664; T1 stops (T1 misses, T0 not) {'ran out of path': 32, "minimum at the interval's end": 140, 'consistency q': 57, 'every rung accepted': 519}
+
+-- T1's and T0's calibration in sector 15-60 by reference (tracked, calibrated)
+   reference 50: T1 2,827 0.943; T0 2,988 0.954
+   reference 60: T1 3,433 0.945; T0 3,658 0.955
+   reference 70: T1 2,757 0.922; T0 2,977 0.938
+   reference 80: T1 3,668 0.927; T0 3,992 0.932
+   reference 90: T1 3,727 0.926; T0 4,029 0.932
+   reference 100: T1 3,508 0.918; T0 3,965 0.935
+   reference 110: T1 4,110 0.892; T0 4,489 0.912
+   reference 120: T1 4,660 0.924; T0 4,983 0.936
+   reference 130: T1 4,318 0.829; T0 4,614 0.861
+   reference 140: T1 3,357 0.845; T0 3,616 0.859
+   reference 150: T1 2,127 0.800; T0 2,291 0.840
+   reference 160: T1 2,007 0.881; T0 2,189 0.906
+
+-- 3. the floor (instance 178) and the rest, by sector: T0 and T1 tracked, calibrated (explanatory only)
+   15-60: floor T0 17,948 0.880, T1 16,475 0.850 (T0 misses' median signed error -0.0759); off the floor T0 25,843 0.939, T1 24,024 0.932 (T0 misses' median signed error +0.0654)
+   60-120: floor T0 27,393 0.962, T1 25,891 0.949 (T0 misses' median signed error -0.0655); off the floor T0 117,632 0.948, T1 113,557 0.944 (T0 misses' median signed error +0.0430)
+   120-165: floor T0 3,532 0.939, T1 3,350 0.930 (T0 misses' median signed error +0.1114); off the floor T0 80,466 0.967, T1 76,189 0.962 (T0 misses' median signed error +0.0438)
+   sector 15-60 on the floor, T0's miss rate by range and by reference (tracked, miss rate):
+      < 1 m 0      -; 1-2 m 2,501  21.0%; 2-3 m 11,882  13.1%; >= 3 m 3,565   1.9%
+      50: 475   3.2%; 60: 1,508   2.8%; 70: 1,038   2.3%; 80: 1,522  10.2%; 90: 1,317   8.6%; 100: 2,039   7.3%; 110: 1,873   9.9%; 120: 2,182  11.1%; 130: 1,997  24.9%; 140: 2,245  15.9%; 150: 1,005  23.0%; 160: 747  18.2%
+== 27.9 s; deep-motion 69658b0 (deep/, motion/ clean: True)

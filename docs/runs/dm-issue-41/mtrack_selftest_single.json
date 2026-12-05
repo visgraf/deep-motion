@@ -1,0 +1,71 @@
+{
+ "command": "mtrack-selftest",
+ "window": "single",
+ "settings": {
+  "rungs_cm": [
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "search_k": 2.5,
+  "grid_px": 0.25,
+  "grid_n": 41,
+  "gn_steps": 2,
+  "q_max": 1.5,
+  "win_half": 2,
+  "blur_px": 1.5,
+  "model_rel": 0.015,
+  "lat_max_deg": 70.0,
+  "track_confirm_m": 0.32,
+  "chunk": 2000,
+  "plane": false,
+  "plane_prior_rel": 0.03
+ },
+ "checks": [
+  {
+   "name": "V1: the GLS's sigma^ with the template's noise shared, against Monte Carlo (rms of z within 1 +/- 10 %)",
+   "ok": true,
+   "value": {
+    "rms_z": 0.909,
+    "features": 71,
+    "draws": 30
+   },
+   "control": "the covariance without the sharing",
+   "control_fails": true,
+   "control_value": 1.535
+  },
+  {
+   "name": "V2: the oracle without noise: >= 95% of tracked features within 1.96 x 1.5%",
+   "ok": true,
+   "value": {
+    "tracked": 392,
+    "within": 1.0,
+    "median": 0.005867057762494687,
+    "p68": 0.009119346496856404,
+    "p95": 0.017608725319325728,
+    "reach": [
+     0.98,
+     0.8675,
+     0.61,
+     0.275,
+     0.0725
+    ]
+   },
+   "control": "the mirrored poses",
+   "control_fails": true,
+   "control_value": {
+    "tracked": 218,
+    "within": 0.0
+   }
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "4aa89b2e844c1d440900f998dced90295bda6334",
+   "clean": true
+  }
+ },
+ "machine": "Chat sandbox"
+}

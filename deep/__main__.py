@@ -979,6 +979,182 @@ def stage15(a) -> int:
     return 0 if ok else 1
 
 
+def stage16_precheck(a) -> int:
+    """#41 (P-D15): the cells MF1b's seeds confirm at S2's spans on each path, which decides T1b's gated model."""
+    _torch_threads()
+    import time as _t
+    from . import assess as asx, e2e, mflow as mf, mtrack as mk, oracle as orc, standard as sd
+    git = {"deep-motion": _git(REPO)}
+    t0 = _t.perf_counter()
+    log = lambda m: print(f"{PREFIX} {m}", flush=True)
+    paths = {}
+    if a.dry_run:
+        cache = Path(a.cache or "runs/stage15-dry")
+        for name, kind in (("straight", "line"), ("turn", "arc")):
+            hi = mf.RoomLooks(kind, cache=cache / "room", level="1024")
+            lo = mf.RoomLooks(kind, cache=cache / "room", level="128", shared=hi)
+            refs = asx.references(len(hi))
+            from . import sensor as sn
+            paths[name] = (hi, lo, {j: hi.truth(j) for j in refs}, refs, sn.SlitFan(width=hi.W))
+        src = {"dry_run": "#26's synthetic rooms (deep/mflow.py RoomLooks), Chat sandbox, not gated"}
+    else:
+        for name, r128, r1024 in (("straight", a.r128, a.r1024), ("turn", a.turn128, a.turn1024),
+                                  ("fresh", a.fresh128, a.fresh1024)):
+            _, L = orc.load(r128)
+            refs = asx.references(len(L))
+            l128, truth, fan, _ = e2e.render_path(r128, refs=refs)
+            l1024, _, _, _ = e2e.render_path(r1024, refs=refs)
+            paths[name] = (l1024, l128, truth, refs, fan)
+        src = {"r128": a.r128, "r1024": a.r1024, "turn128": a.turn128, "turn1024": a.turn1024,
+               "fresh128": a.fresh128, "fresh1024": a.fresh1024}
+    out = mk.size_check(paths, log=log)
+    out.update({"command": "stage16-precheck", "settings": mf.SETTINGS_B, "sources": src, "computed_by": git,
+                "seconds_total": round(_t.perf_counter() - t0, 1), "machine": "Chat sandbox" if a.chat else "as run"})
+    for name, v in out["paths"].items():
+        for label, r in v["rows"].items():
+            log(f"{name}, {label}: {r['points']} points, {r['cells']} cells; at 0.5 m {r['spans']['0.5']['cells']} "
+                f"cells, right {r['spans']['0.5']['right']}")
+    log(f"decision (P-D15's rule): {out['decision']}")
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        f = Path(a.out) / ("stage16_precheck_dry.json" if a.dry_run else "stage16_precheck.json")
+        f.write_text(json.dumps(out, indent=1, default=float))
+        log(f"wrote {f}")
+    return 0
+
+
+def mtrack_selftest(a) -> int:
+    """#41: MF2's unit tests V1 and V2 (Chat sandbox), with the window given."""
+    from . import mtrack as mk
+    s = dict(mk.TRACK, plane=(a.window == "plane"))
+    res = mk.selftest_mf2(cache=a.cache, s=s, log=lambda m: print(f"{PREFIX} {m}", flush=True))
+    rec = [{"name": n, "ok": bool(ok), "value": v, "control": cn, "control_fails": bool(cf_), "control_value": cv}
+           for n, ok, v, cn, cf_, cv in res]
+    for r in rec:
+        print(f"{PREFIX} {'PASS' if r['ok'] else 'FAIL'} {r['name']}: {r['value']}")
+        print(f"{PREFIX}   control {r['control']}: {'fails' if r['control_fails'] else 'DOES NOT FAIL'} ({r['control_value']})")
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        f = Path(a.out) / f"mtrack_selftest_{a.window}.json"
+        f.write_text(json.dumps({"command": "mtrack-selftest", "window": a.window, "settings": s, "checks": rec,
+                                 "computed_by": {"deep-motion": _git(REPO)}, "machine": "Chat sandbox" if a.chat else "as run"},
+                                indent=1, default=float))
+    return 0 if all(r["ok"] and r["control_fails"] for r in rec) else 1
+
+
+def stage16(a) -> int:
+    """#41: MF2, the tracker: T0 (the oracle) and T1 (the tracker), T0a, T1a and T1b, and what is reported beside them."""
+    _torch_threads()
+    import time as _t
+    from . import assess as asx, e2e, mflow as mf, mtrack as mk, oracle as orc, sensor as sn, standard as sd
+    git = {"deep-motion": _git(REPO)}
+    t0 = _t.perf_counter()
+    log = lambda m: print(f"{PREFIX} {m}", flush=True)
+    s = dict(mk.TRACK, plane=(a.window == "plane"))
+    term_src = "TRACK's default (MF1's 1.5 %): the T0 run on R3 does not use it to judge anything"
+    if a.model_from:
+        rec = json.loads(Path(a.model_from).read_text())
+        sel = rec.get("model_term", {}).get("selected")
+        if sel is None:
+            log(f"{a.model_from} selected no model term: nothing to run (P-D16; for Luiz)")
+            return 1
+        s["model_rel"] = float(sel)
+        term_src = f"{a.model_from} (T0 on {rec['model_term']['paths']}, at {rec['computed_by']['deep-motion']})"
+    elif a.model_rel is not None:
+        s["model_rel"] = float(a.model_rel)
+        term_src = "--model-rel"
+    elif a.sigma_from:                                      # P-D19 (proposed): sigma^'s model by shape, from its record
+        rec = json.loads(Path(a.sigma_from).read_text())
+        cand = a.sigma_candidate or (rec.get("selected") or {}).get("candidate")
+        if not cand or cand not in rec.get("fitted", {}):
+            log(f"{a.sigma_from}: no candidate given or selected (P-D19; for Luiz)")
+            return 1
+        s["sigma_model"] = (cand, rec["fitted"][cand])
+        term_src = (f"P-D19: sigma^'s model {cand} {rec['fitted'][cand]} from {a.sigma_from} (fitted on "
+                    f"{rec.get('mode')}, at {rec['computed_by']['deep-motion']['commit'][:7]})")
+    elif a.tiers == "all" and not a.dry_run:
+        log("P-D16: T1 needs the model term T0's run on R3 set (--model-from its record), or P-D19's model (--sigma-from)")
+        return 2
+    paths = {}
+    if a.dry_run:
+        cache = Path(a.cache or "runs/stage15-dry")
+        kw = dict(f_hi=3.0, ss=4) if a.room == "band-limited" else {}
+        for name, kind in (("straight", "line"), ("turn", "arc")):
+            hi = mf.RoomLooks(kind, K=a.K, cache=cache / "room", level="1024", **kw)
+            lo = mf.RoomLooks(kind, K=a.K, cache=cache / "room", level="128", shared=hi, **kw)
+            refs = asx.references(len(hi))[: a.n_refs] if a.n_refs else asx.references(len(hi))
+            paths[name] = (hi, lo, {j: hi.truth(j) for j in refs}, refs, sn.SlitFan(width=hi.W), None)
+        std = sd.stamp("dry", {"scene": f"synthetic room ({a.room}), ray-cast", "gated": False},
+                       controls=["mirrored poses", "sigma halved", "no derotation (turn)", "moved 20 %"])
+        src = {"dry_run": f"deep/mflow.py RoomLooks ({a.room} textures), K {a.K}, Chat sandbox, not gated"}
+    else:
+        for name, r128, r1024, ncache in (("straight", a.r128, a.r1024, a.n_cache),
+                                          ("turn", a.turn128, a.turn1024, a.turn_n_cache),
+                                          ("fresh", a.fresh128, a.fresh1024, None)):
+            if not (r128 and r1024) or (a.tiers == "T0" and name == "fresh"):
+                continue                                    # P-D16: T0 on the fresh path waits for the frozen term
+            _, L = orc.load(r128)
+            refs = asx.references(len(L))
+            l128, truth, fan, _ = e2e.render_path(r128, refs=refs)
+            l1024, _, _, _ = e2e.render_path(r1024, refs=refs)
+            paths[name] = (l1024, l128, truth, refs, fan, _n_rows(ncache, refs))
+        vals = dict(sd.PROFILES["ablation"]["values"])
+        vals.update({"frames": "the reference, MF1's four looks, and up to five rungs <= 64 cm ahead",
+                     "psi_deg": mf.SETTINGS_B["psi_deg"]})
+        dep = {"frames": "MF2 tracks each seed through rungs 4-64 cm ahead, the spacing doubling (#41)",
+               "psi_deg": "P-D13: MF1b's ray set"}
+        std = sd.stamp("ablation", vals, dep, controls=["mirrored poses", "sigma halved", "no derotation (turn)",
+                                                        "moved 20 %"])
+        src = {k: getattr(a, k) for k in ("r128", "r1024", "turn128", "turn1024", "fresh128", "fresh1024",
+                                          "n_cache", "turn_n_cache")}
+    roles = {n: ("dry run (synthetic room, not gated)" if a.dry_run else
+                 "validation: declared on #41 before MF2 has data on it" if n == "fresh" else
+                 ("development: sigma^'s model was fitted on it (P-D19); reported, not judged" if a.sigma_from else
+                  "development: the model term came from T0 on it (P-D16); reported, not judged")) for n in paths}
+    judged = {n: a.dry_run or n == "fresh" for n in paths}
+    out = {"command": "stage16", "tiers": a.tiers, "window": a.window, "settings": s, "model_term_source": term_src,
+           "detector": mf.SETTINGS_B, "standard": std, "sources": src, "roles": roles, "paths": {}, "checks": []}
+    for name, (hi, lo, truth, refs, fan, n_rows) in paths.items():
+        res = mk.evaluate_path(name, hi, lo, truth, refs, fan, s=s, turn=(name in ("turn", "fresh")), n_rows=n_rows,
+                               max_seeds=a.max_seeds, workers=a.workers, tiers=a.tiers, log=log)
+        res["role"] = roles[name]
+        out["paths"][name] = res
+        out["checks"] += [dict(c, role=roles[name], judged=judged[name]) for c in res["checks"]]
+        log(f"{name}: done ({_t.perf_counter() - t0:.0f} s)")
+    out.update({"seconds_total": round(_t.perf_counter() - t0, 1), "computed_by": git,
+                "machine": "Chat sandbox" if a.chat else "as run"})
+    if a.tiers == "T0":
+        out["model_term"] = mk.select_model_term(out["paths"], list(out["paths"]))
+        mt_ = out["model_term"]
+        log(f"model term (P-D16): {mt_['calibrated_by_term']} over {mt_['tracked']} tracked features; selected "
+            f"{mt_['selected']}")
+    for c in out["checks"]:
+        print(f"{PREFIX} {'PASS' if c['ok'] else 'FAIL'} {c['check']} [{c['role']}]: {c['value']}")
+        for k, v in c["controls_fail"].items():
+            print(f"{PREFIX}   control {k} ({c['controls'][k]}): {'fails' if v else 'DOES NOT FAIL'} "
+                  f"({c['controls_value'].get(k)})")
+    for name, r in out["paths"].items():
+        for tier in [t for t in ("T0", "T1") if t in r["report"]]:
+            rp, cl = r["report"][tier], r["calibration"][tier]
+            log(f"{name} {tier}: tracked {rp['tracked']} of {rp['features']}; reach {rp['reach']}; median rel err seed "
+                f"{rp['median_rel_err_seed']} -> {rp['median_rel_err_final']}; calibrated {cl['calibrated']} "
+                f"(halved {cl['sigma_halved']}); by model term {cl['by_model_term']}; stops {rp['stops']}")
+        for label, m in r.get("models", {}).items():
+            log(f"{name} model {label}: at 0.5 m {m['spans']['0.5']['model']['cells']} cells, right "
+                f"{m['spans']['0.5']['model']['right']}, gate {m['spans']['0.5']['gate']}; all {m['all']['cells']} "
+                f"cells, right {m['all']['right']}")
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        tag = f"stage16_{a.tiers}" + ("" if a.window == "plane" else f"_{a.window}") + (f"_dry_{a.room}" if a.dry_run else "")
+        f = Path(a.out) / f"{tag}.json"
+        f.write_text(json.dumps(out, indent=1, default=float))
+        log(f"wrote {f}")
+    if a.tiers == "T0":
+        return 0 if out["model_term"]["selected"] is not None else 1
+    ok = all(c["ok"] and all(c["controls_fail"].values()) for c in out["checks"] if c["judged"])
+    return 0 if ok else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m deep")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1212,8 +1388,41 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true", help="the synthetic room (Chat sandbox, not gated)")
     p.add_argument("--chat", action="store_true", help="say Chat sandbox in the record")
     p.add_argument("--out", default=None)
+    p = sub.add_parser("mtrack-selftest", help="#41: MF2's unit tests V1 and V2 (Chat sandbox)")
+    p.add_argument("--window", default="plane", choices=["single", "plane"])
+    p.add_argument("--cache", default="runs/stage15-dry/room")
+    p.add_argument("--chat", action="store_true")
+    p.add_argument("--out", default=None)
+    p = sub.add_parser("stage16", help="#41: MF2, the tracker (T0, T1; T0a, T1a, T1b)")
+    for k in ("r128", "r1024", "turn128", "turn1024", "fresh128", "fresh1024", "n_cache", "turn_n_cache"):
+        p.add_argument("--" + k.replace("_", "-"), dest=k, default=None)
+    p.add_argument("--window", default="plane", choices=["single", "plane"],
+                   help="plane: rho linear across the window (P-D16); single: one depth (#41 as first declared)")
+    p.add_argument("--tiers", default="all", choices=["T0", "all"],
+                   help="T0: the oracle on R3 alone, which sets the model term (P-D16); all: T0 and T1 and the checks")
+    p.add_argument("--model-from", default=None, help="the T0 run's record whose selected model term T1 uses (P-D16)")
+    p.add_argument("--model-rel", type=float, default=None, help="the model term, by hand (dry runs, tests)")
+    p.add_argument("--sigma-from", default=None, help="P-D19: sigma_model.py's record whose fitted sigma^ model the "
+                                                      "tracker uses inside (deep/msigma.py), in place of a model term")
+    p.add_argument("--sigma-candidate", default=None, help="P-D19: which candidate of that record (default: its selected)")
+    p.add_argument("--max-seeds", type=int, default=None, help="at most this many seeds per reference (a random subset)")
+    p.add_argument("--workers", type=int, default=1, help="references processed in this many forked processes")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--room", default="fixture", choices=["fixture", "band-limited"], help="dry run: the room's textures")
+    p.add_argument("--K", type=int, default=160, help="dry run: looks per path")
+    p.add_argument("--n-refs", type=int, default=None, help="dry run: the first n references only")
+    p.add_argument("--cache", default=None)
+    p.add_argument("--chat", action="store_true")
+    p.add_argument("--out", default=None)
+    p = sub.add_parser("stage16-precheck", help="#41 (P-D15): the cells MF1b's seeds confirm, deciding T1b's model")
+    for k in ("r128", "r1024", "turn128", "turn1024", "fresh128", "fresh1024"):
+        p.add_argument(f"--{k}", default=None)
+    p.add_argument("--cache", default=None)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--chat", action="store_true")
+    p.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    return {"mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
+    return {"stage16": stage16, "mtrack-selftest": mtrack_selftest, "stage16-precheck": stage16_precheck, "mflow-selftest": mflow_selftest, "stage15": stage15, "stage11": stage11, "stage11b": stage11b, "stage11c": stage11c, "stage12": stage12, "stage12b": stage12b, "demo3": demo3, "stage13a": stage13a, "stage14-fixtures": stage14_fixtures, "stage14": stage14, "demo5": demo5, "standard-selftest": standard_selftest, "stage11-selftest": stage11_selftest, "stage11-fixtures": stage11_fixtures, "demo2-ply": demo2_ply, "demo2": demo2, "assess": assess, "stage8": stage8, "stage7a": stage7a, "note-figs": note_figs, "moebius": moebius, "compare": compare, "demo": demo, "stage5b2-render": stage5b2_render, "stage5b2": stage5b2, "stage5a-table": stage5a_table, "selftest": selftest, "figures": figures, "stage4-render": stage4_render, "stage5a-render": stage5a_render,
             "stage5a": stage5a}[a.cmd](a)
 
 

@@ -1,0 +1,229 @@
+{
+ "paths": {
+  "straight": {
+   "references": [
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160
+   ],
+   "rows": {
+    "seeds at their depth": {
+     "points": 155173,
+     "cells": 125411,
+     "right": 0.7052252194783551,
+     "spans": {
+      "0": {
+       "cells": 10790,
+       "right": 0.9375347544022243
+      },
+      "0.2": {
+       "cells": 8087,
+       "right": 0.9387906516631631
+      },
+      "0.5": {
+       "cells": 3047,
+       "right": 0.9386281588447654
+      }
+     }
+    },
+    "seeds at the true depth": {
+     "points": 154929,
+     "cells": 51999,
+     "right": 1.0,
+     "spans": {
+      "0": {
+       "cells": 23151,
+       "right": 1.0
+      },
+      "0.2": {
+       "cells": 20225,
+       "right": 1.0
+      },
+      "0.5": {
+       "cells": 12383,
+       "right": 1.0
+      }
+     }
+    }
+   },
+   "ceiling_cells_0.5": 12383,
+   "meets_size_min": true,
+   "seconds": 93.8
+  },
+  "turn": {
+   "references": [
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160
+   ],
+   "rows": {
+    "seeds at their depth": {
+     "points": 184008,
+     "cells": 154741,
+     "right": 0.6947156862111529,
+     "spans": {
+      "0": {
+       "cells": 11182,
+       "right": 0.9278304417814345
+      },
+      "0.2": {
+       "cells": 8754,
+       "right": 0.933173406442769
+      },
+      "0.5": {
+       "cells": 3427,
+       "right": 0.9492267289174204
+      }
+     }
+    },
+    "seeds at the true depth": {
+     "points": 183960,
+     "cells": 67680,
+     "right": 1.0,
+     "spans": {
+      "0": {
+       "cells": 30269,
+       "right": 1.0
+      },
+      "0.2": {
+       "cells": 26479,
+       "right": 1.0
+      },
+      "0.5": {
+       "cells": 14693,
+       "right": 1.0
+      }
+     }
+    }
+   },
+   "ceiling_cells_0.5": 14693,
+   "meets_size_min": true,
+   "seconds": 93.9
+  },
+  "fresh": {
+   "references": [
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160
+   ],
+   "rows": {
+    "seeds at their depth": {
+     "points": 284649,
+     "cells": 142632,
+     "right": 0.7174056312748892,
+     "spans": {
+      "0": {
+       "cells": 21065,
+       "right": 0.9508663660099691
+      },
+      "0.2": {
+       "cells": 16663,
+       "right": 0.9567304807057553
+      },
+      "0.5": {
+       "cells": 6814,
+       "right": 0.9631640739653654
+      }
+     }
+    },
+    "seeds at the true depth": {
+     "points": 284640,
+     "cells": 58753,
+     "right": 1.0,
+     "spans": {
+      "0": {
+       "cells": 25991,
+       "right": 1.0
+      },
+      "0.2": {
+       "cells": 22114,
+       "right": 1.0
+      },
+      "0.5": {
+       "cells": 12436,
+       "right": 1.0
+      }
+     }
+    }
+   },
+   "ceiling_cells_0.5": 12436,
+   "meets_size_min": true,
+   "seconds": 93.4
+  }
+ },
+ "size_min": 2000,
+ "decision": "confirmed model (S2)",
+ "command": "stage16-precheck",
+ "settings": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   15.0,
+   165.0
+  ],
+  "lat_max_deg": 70.0,
+  "edge_zone": true,
+  "edge_jump_half": 4,
+  "edge_ratio": 1.1,
+  "edge_bound_z": 2.0,
+  "edge_zone_px": 12
+ },
+ "sources": {
+  "r128": "runs/r3-straight",
+  "r1024": "runs/r3-straight-1024",
+  "turn128": "runs/r3-turn",
+  "turn1024": "runs/r3-turn-1024",
+  "fresh128": "runs/r4-fresh",
+  "fresh1024": "runs/r4-fresh-1024"
+ },
+ "computed_by": {
+  "deep-motion": {
+   "commit": "561fb631dca3691766fb5a05fe45e042e938933c",
+   "clean": true
+  }
+ },
+ "seconds_total": 358.3,
+ "machine": "as run"
+}

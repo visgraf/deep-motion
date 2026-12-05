@@ -1,0 +1,16 @@
+2026-12-01T19:31:34-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/render_test_check.py --out docs/runs/dm-issue-41/render_test_check.txt (at 82ef388)
+== 1. 128 spp: 218 looks; the same poses and geometry as runs/r3-turn: True []
+== 1. 1024 spp: 218 looks; the same poses and geometry as runs/r3-turn-1024: True []
+== 2. look 50: the original scene rendered again: rms difference 2.75e-06 against the noise 2.44e-02 (1.1e-04; bitwise False); within 1% of the noise: True
+== 2. look 51: the original scene rendered again: rms difference 1.27e-06 against the noise 2.42e-02 (5.3e-05; bitwise False); within 1% of the noise: True
+== 2. look 52: the original scene rendered again: rms difference 1.37e-07 against the noise 2.42e-02 (5.6e-06; bitwise False); within 1% of the noise: True
+== 3. 128 spp, 218 looks: the floor's rms change over the noise min / median / max 0.612 / 0.795 / 1.020; the rest's 0.062 / 0.074 / 0.093; the floor's mean luminance change -27.22% / -22.29% / -16.86%
+  control: the floor changed beyond 10 x check 2's largest ratio (1.1e-04) at every look: True
+  look 50: floor 81,764 px, rms over noise 0.768, mean -20.05%; the rest 0.067
+  look 80: floor 82,390 px, rms over noise 0.791, mean -21.40%; the rest 0.069
+  look 110: floor 82,661 px, rms over noise 0.794, mean -22.34%; the rest 0.074
+  look 140: floor 82,580 px, rms over noise 0.846, mean -23.56%; the rest 0.078
+  look 170: floor 82,000 px, rms over noise 0.911, mean -24.76%; the rest 0.084
+  look 200: floor 81,020 px, rms over noise 0.990, mean -26.39%; the rest 0.091
+== all: True
+2026-12-01T19:32:53-03:00 exit 0

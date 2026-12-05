@@ -1,0 +1,27 @@
+2026-12-01T18:47:04-03:00 $ blender -b scenes/classroom/classroom_eye.blend --python-exit-code 1 -P docs/runs/dm-issue-41/t0_materials.py (at 75a65ed; blender Blender 5.2.1 LTS)
+00:00.207  blend            | Read blend: "/home/lvelho/rd/deep-motion/scenes/classroom/classroom_eye.blend"
+00:00.223  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/lamps/lamps.blend', '//assets/lamps/lamps.blend', parent '<direct>'
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
+00:00.225  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/chairs/chairs.blend', '//assets/chairs/chairs.blend', parent '<direct>'
+00:00.227  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/coatStand/coatStand.blend', '//assets/coatStand/coatStand.blend', parent '<direct>'
+00:00.228  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/desks/desks.blend', '//assets/desks/desks.blend', parent '<direct>'
+00:00.231  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/dustBin/dustBin.blend', '//assets/dustBin/dustBin.blend', parent '<direct>'
+00:00.232  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/radiator/radiator.blend', '//assets/radiator/radiator.blend', parent '<direct>'
+00:00.234  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/suitcase/suitcase.blend', '//assets/suitcase/suitcase.blend', parent '<direct>'
+00:00.236  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wallClock/wallClock.blend', '//assets/wallClock/wallClock.blend', parent '<direct>'
+00:00.238  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/wastes/wastes.blend', '//assets/wastes/wastes.blend', parent '<direct>'
+00:00.240  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/books/books.blend', '//assets/books/books.blend', parent '<direct>'
+00:00.242  reports          | Read library: '/home/lvelho/rd/deep-motion/scenes/classroom/assets/officeSupplies/officeSupplies.blend', '//assets/officeSupplies/officeSupplies.blend', parent '<direct>'
+/home/lvelho/rd/deep-motion/docs/runs/dm-issue-41/t0_materials.py:22: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if mat is not None and mat.use_nodes:
+MAT {"object": "sol", "material": "woodFloor", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}, {"type": "BSDF_GLOSSY", "roughness": 0.562}], "mix_fac": 0.02, "bump": 0.15, "textures": ["base_woodFloor.jpg"], "mix_shaders": [["BSDF_DIFFUSE"], ["BSDF_GLOSSY"]]}
+MAT {"object": "beams", "material": "paintedCeiling", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}], "mix_fac": null, "bump": 0.2, "textures": ["base_wallPaint.jpg", "base_paintedPlasterWall.jpg", "ceiling_AO.png"]}
+MAT {"object": "wall.008", "material": "beigeWall", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}], "mix_fac": null, "bump": 0.1, "textures": ["base_paintedPlasterWall.jpg", "base_wallPaint.jpg"]}
+MAT {"object": "ceilingAirVent.003", "material": "ceilingAirVent", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}, {"type": "BSDF_GLOSSY", "roughness": 0.562}], "mix_fac": 0.1, "bump": 0.1, "textures": ["ceilingAirVent_AO.png"], "mix_shaders": [["BSDF_DIFFUSE"], ["BSDF_GLOSSY"]]}
+MAT {"object": "woodBase", "material": "woodPlanks", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}, {"type": "BSDF_GLOSSY", "roughness": 0.622}], "mix_fac": 0.15, "bump": null, "textures": ["woodPlanks.jpg"], "mix_shaders": [["BSDF_DIFFUSE"], []]}
+MAT {"object": "blackBoard", "material": "blackBoard", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}, {"type": "BSDF_GLOSSY", "roughness": 0.612}], "mix_fac": 0.06, "bump": 0.06, "textures": ["blackBoard.png"], "mix_shaders": [["BSDF_DIFFUSE"], ["BSDF_GLOSSY"]]}
+MAT {"object": "pipe", "material": "beige_paintedPipe", "bsdfs": [{"type": "BSDF_DIFFUSE", "roughness": 0.0}, {"type": "BSDF_GLOSSY", "roughness": 0.562}], "mix_fac": 0.07, "bump": 0.1, "textures": ["base_paintedPlasterWall.jpg"], "mix_shaders": [["BSDF_DIFFUSE"], ["BSDF_GLOSSY"]]}
+MAT {"object": "wall.005", "found": true, "material": null, "type": "MESH"}
+
+Blender quit
+2026-12-01T18:47:05-03:00 exit 0

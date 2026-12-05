@@ -1,0 +1,52 @@
+2026-12-01T19:39:36-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-41/t0_tail.py --arrays runs/s16-logs/t0_cause_arrays_floordiffuse.npz --turn1024 runs/r3-turn-floordiffuse-1024 --out docs/runs/dm-issue-41/floor-diffuse/t0_tail.txt (at 82ef388; arrays from t0_cause.py at 82ef388)
+== 343,910 tracked features, 14,814 misses at 2 % (4.3%); q_max finite for 1.0000, |grad| finite for 1.0000
+  q_max: median 0.804, 90th 1.287; |grad|: median 0.0083, 90th 0.0241 (per px, relative to rho)
+== 1. calibration at 2 % by q_max (the largest q over the accepted rungs): features (share), calibrated, share of the misses; straight | turn
+  0-0.6: 90,722 (26.4%); 0.982; 10.7%; 0.982 | 0.983
+  0.6-0.7: 40,560 (11.8%); 0.968; 8.7%; 0.964 | 0.971
+  0.7-0.8: 39,123 (11.4%); 0.963; 9.8%; 0.958 | 0.967
+  0.8-0.9: 36,073 (10.5%); 0.954; 11.2%; 0.950 | 0.957
+  0.9-1: 32,230 (9.4%); 0.948; 11.4%; 0.943 | 0.951
+  1-1.1: 28,263 (8.2%); 0.943; 10.9%; 0.940 | 0.945
+  1.1-1.2: 24,426 (7.1%); 0.935; 10.7%; 0.933 | 0.936
+  1.2-1.3: 20,545 (6.0%); 0.928; 9.9%; 0.921 | 0.934
+  1.3-1.5001: 31,968 (9.3%); 0.922; 16.7%; 0.918 | 0.926
+== 1. calibration at 2 % by |grad| (the window's final gradient, per px, relative to rho): features (share), calibrated, share of the misses; straight | turn
+  0-0.002: 18,134 (5.3%); 0.991; 1.1%; 0.992 | 0.990
+  0.002-0.005: 71,964 (20.9%); 0.991; 4.5%; 0.990 | 0.991
+  0.005-0.01: 113,096 (32.9%); 0.984; 12.5%; 0.980 | 0.986
+  0.01-0.02: 91,214 (26.5%); 0.956; 27.2%; 0.956 | 0.956
+  0.02-0.03: 28,039 (8.2%); 0.898; 19.2%; 0.907 | 0.890
+  0.03-0.05: 16,365 (4.8%); 0.800; 22.1%; 0.805 | 0.796
+  0.05-0.1: 4,901 (1.4%); 0.622; 12.5%; 0.596 | 0.642
+  0.1-inf: 197 (0.1%); 0.360; 0.9%; 0.254 | -
+== 2. thresholds: the features removed, the misses removed (their ratio), the calibration of the rest (all: 0.957, sigma halved 0.835, 95 % at 0.0177, where sigma halved gives 0.813)
+  q_max > 1.4: removes 4.2% of the features and 7.9% of the misses (x1.88); the rest 0.959 calibrated, sigma halved 0.838, 95 % at 0.0171, where sigma halved gives 0.810
+  q_max > 1.3: removes 9.3% of the features and 16.7% of the misses (x1.80); the rest 0.960 calibrated, sigma halved 0.842, 95 % at 0.0165, where sigma halved gives 0.807
+  q_max > 1.2: removes 15.3% of the features and 26.7% of the misses (x1.75); the rest 0.963 calibrated, sigma halved 0.846, 95 % at 0.0158, where sigma halved gives 0.803
+  q_max > 1.1: removes 22.4% of the features and 37.3% of the misses (x1.67); the rest 0.965 calibrated, sigma halved 0.851, 95 % at 0.0149, where sigma halved gives 0.799
+  q_max > 1: removes 30.6% of the features and 48.3% of the misses (x1.58); the rest 0.968 calibrated, sigma halved 0.856, 95 % at 0.0139, where sigma halved gives 0.794
+  q_max > 0.9: removes 40.0% of the features and 59.7% of the misses (x1.49); the rest 0.971 calibrated, sigma halved 0.863, 95 % at 0.0129, where sigma halved gives 0.789
+  q_max > 0.8: removes 50.5% of the features and 70.8% of the misses (x1.40); the rest 0.975 calibrated, sigma halved 0.873, 95 % at 0.0116, where sigma halved gives 0.782
+  |grad| > 0.05: removes 1.5% of the features and 13.4% of the misses (x9.02); the rest 0.962 calibrated, sigma halved 0.843, 95 % at 0.0162, where sigma halved gives 0.804
+  |grad| > 0.03: removes 6.2% of the features and 35.4% of the misses (x5.68); the rest 0.970 calibrated, sigma halved 0.859, 95 % at 0.0140, where sigma halved gives 0.791
+  |grad| > 0.02: removes 14.4% of the features and 54.7% of the misses (x3.80); the rest 0.977 calibrated, sigma halved 0.878, 95 % at 0.0123, where sigma halved gives 0.781
+  |grad| > 0.01: removes 40.9% of the features and 81.8% of the misses (x2.00); the rest 0.987 calibrated, sigma halved 0.909, 95 % at 0.0100, where sigma halved gives 0.767
+  |grad| > 0.005: removes 73.8% of the features and 94.4% of the misses (x1.28); the rest 0.991 calibrated, sigma halved 0.924, 95 % at 0.0092, where sigma halved gives 0.753
+  q_max > 1.2 or |grad| > 0.03: removes 19.7% of the features and 50.9% of the misses (x2.59); the rest 0.974 calibrated, sigma halved 0.865, 95 % at 0.0129, where sigma halved gives 0.783
+  q_max > 1.1 or |grad| > 0.02: removes 31.8% of the features and 69.6% of the misses (x2.19); the rest 0.981 calibrated, sigma halved 0.885, 95 % at 0.0111, where sigma halved gives 0.772
+  q_max > 1 or |grad| > 0.02: removes 38.4% of the features and 74.3% of the misses (x1.93); the rest 0.982 calibrated, sigma halved 0.889, 95 % at 0.0106, where sigma halved gives 0.770
+  random, 2% (the reference): removes 2.0% of the features and 2.0% of the misses (x1.02); the rest 0.957 calibrated, sigma halved 0.835, 95 % at 0.0177, where sigma halved gives 0.813
+  random, 5% (the reference): removes 5.0% of the features and 5.0% of the misses (x0.99); the rest 0.957 calibrated, sigma halved 0.835, 95 % at 0.0177, where sigma halved gives 0.813
+  random, 10% (the reference): removes 10.1% of the features and 10.2% of the misses (x1.01); the rest 0.957 calibrated, sigma halved 0.835, 95 % at 0.0176, where sigma halved gives 0.813
+  random, 20% (the reference): removes 20.0% of the features and 20.3% of the misses (x1.01); the rest 0.957 calibrated, sigma halved 0.836, 95 % at 0.0176, where sigma halved gives 0.813
+== 3. the misses' classes: features, misses (share of all), median q_max and |grad| of its misses (of its calibrated features); the share of its misses removed by each threshold
+  true depth edge within 2 px: 15,558, 5,094 misses (34.4%); q_max 0.958 (0.916); |grad| 0.0263 (0.0183)
+    removed, misses / calibrated: q_max > 1.4 7% / 6%; q_max > 1.3 15% / 13%; q_max > 1.2 24% / 21%; q_max > 1.1 35% / 31%; q_max > 1 45% / 41%; q_max > 0.9 57% / 52%; q_max > 0.8 69% / 63%; |grad| > 0.05 18% / 5%; |grad| > 0.03 44% / 21%; |grad| > 0.02 62% / 44%; |grad| > 0.01 86% / 79%; |grad| > 0.005 96% / 94%
+  window not fully visible at some accepted rung: 38,466, 6,574 misses (44.4%); q_max 0.978 (0.933); |grad| 0.0241 (0.0110)
+    removed, misses / calibrated: q_max > 1.4 8% / 7%; q_max > 1.3 16% / 14%; q_max > 1.2 26% / 23%; q_max > 1.1 37% / 33%; q_max > 1 47% / 43%; q_max > 0.9 59% / 53%; q_max > 0.8 71% / 64%; |grad| > 0.05 16% / 2%; |grad| > 0.03 40% / 10%; |grad| > 0.02 58% / 23%; |grad| > 0.01 83% / 54%; |grad| > 0.005 95% / 81%
+  the turn's floor: 102,641, 1,310 misses (8.8%); q_max 0.984 (0.786); |grad| 0.0171 (0.0072)
+    removed, misses / calibrated: q_max > 1.4 10% / 4%; q_max > 1.3 19% / 9%; q_max > 1.2 28% / 14%; q_max > 1.1 39% / 21%; q_max > 1 48% / 29%; q_max > 0.9 58% / 38%; q_max > 0.8 68% / 49%; |grad| > 0.05 9% / 0%; |grad| > 0.03 25% / 2%; |grad| > 0.02 40% / 6%; |grad| > 0.01 75% / 30%; |grad| > 0.005 90% / 72%
+  none of these: 201,718, 6,601 misses (44.6%); q_max 1.000 (0.779); |grad| 0.0211 (0.0082)
+    removed, misses / calibrated: q_max > 1.4 8% / 4%; q_max > 1.3 17% / 8%; q_max > 1.2 27% / 14%; q_max > 1.1 38% / 20%; q_max > 1 50% / 28%; q_max > 0.9 61% / 37%; q_max > 0.8 72% / 48%; |grad| > 0.05 10% / 1%; |grad| > 0.03 31% / 5%; |grad| > 0.02 53% / 14%; |grad| > 0.01 81% / 41%; |grad| > 0.005 95% / 72%
+2026-12-01T19:39:50-03:00 exit 0

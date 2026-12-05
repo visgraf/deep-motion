@@ -281,6 +281,148 @@ Later decisions, numbered P-D1, P-D2, …:
     - the oracle first, then the real images on S2's footing (R3 for development, the fresh path for validation).
   - **Amended on 2026-12-01:** the second rendered scene (other ranges, materials and clutter) waits until the method is
     tuned and its performance clearly assessed. Until then, generality beyond the Classroom is not claimed.
+- **P-D15** (Luiz, 2026-12-01, in Chat; #41). **MF2's declaration is accepted:**
+  - **Causal rungs**, 4–64 cm ahead.
+  - **T0 (the oracle) first**, as its own run.
+  - **The gated model, balanced:**
+    - T1b gates S2's confirmed model: cells confirmed by references 0.5 m apart, comparable with N, its two witnesses
+      independent.
+    - The track-confirmed model (each feature confirmed by its own track over ≥ 32 cm) is reported in full.
+  - **Before any MF2 data, a size check decides** whether the confirmed model can be large enough
+    (`stage16-precheck`):
+    - It counts the cells MF1b's seeds confirm at 0.5 m on R3 and the fresh path, at the seeds' own depth (a floor)
+      and at the true depth (the sampling's ceiling).
+    - If the ceiling reaches 2,000 cells on each path (twice S2's minimum), T1b gates the confirmed model.
+    - Otherwise T1b gates the track-confirmed model, as a declared departure from S2.
+  - **The size check's outcome** (Code, 2026-12-01, `5e1c2aa`): the ceiling reaches 12,383–14,693 cells at 0.5 m,
+    so T1b gates the confirmed model.
+- **P-D16** (Luiz, 2026-12-01, in Chat; #41). **MF2's amendments before any Classroom data**, from Chat's dry runs:
+  - **A planar window:**
+    - The window's inverse depth is linear across it: ρ + g_u·Δcol + g_v·Δrow.
+    - The two gradients are estimated with ρ by the same Gauss–Newton steps, with a prior of 0 ± 3 % of ρ per pixel.
+    - They carry over from rung to rung.
+    - Why: one depth per window ended most tracks by 16 cm on q.
+  - **The model term measured, then frozen:**
+    - T0 on R3 sets it: the smallest of 0.5, 0.75, …, 2.0 % at which T0's tracked features on R3 (both paths pooled)
+      reach 95 % calibration.
+    - It is frozen for T1 and for T0 on the fresh path. T0a and T1a are judged on the fresh path and reported on R3.
+    - Why: with MF1's 1.5 %, σ̂ was about twice the tracker's error, and the σ̂-halved control could not fail.
+  - **T1b's model holds the tracked features** (at least one rung accepted). Seeds the tracker never matched are
+    reported as MF1b's own model.
+  - **Cost:** the Classroom run is a 20–30 min batch on the workstation (estimated), accepted.
+  - **What happened:** run 1 (Code, `cf553e3`) found no model term. At 2 %, 90.4 % of T0's tracked features on R3
+    were calibrated, and the error grew with the change of scale between the reference and the rung.
+- **P-D17** (Luiz, 2026-12-01, on #41: option (c)). **MF2's measurement model fixed before T0 runs again** (code at
+  `f8b3475`; evidence from Chat's sandbox in `docs/runs/dm-issue-41/scale_blur_sandbox.*`):
+  - **The rung's blur is matched to the window's scale:**
+    - Each rung samples a blur stack of its look (0.75–3 px, six levels per octave, interpolated in σ²) at 1.5 px × s.
+    - s is the window's scale there: √|det| of the affine fit of its projected samples, from the centre's depth alone.
+    - The rung's noise is scaled to match, by (1.5/B)², in q, the plane's prior and the GLS.
+    - Why: with 1.5 px in each look's own pixels, the template and the rung carried different blurs, and the match
+      shifted by a fraction of a pixel that grew with the change of scale.
+  - **The seed enters the GLS with MF1b's whole σ̂** (noise and model term, as D1b validated), not its noise part
+    alone, which overstated the seed's precision.
+  - **A new unit test, V3:** σ̂ against Monte Carlo with the matched blur, on windows whose scale departs by more than
+    20 %. Control: the rung's noise taken as the template's.
+  - **The flow is unchanged:**
+    - Run 1 (T0 on R3) reruns under P-D16's rule: grid 0.5–2 %, target 95 %.
+    - If a term is selected, run 2 follows.
+    - If not, Code stops for Luiz and reruns its two diagnostics on the new T0.
+  - **What happened:** run 1 again found no term (Code, `52186a3`): 93.1 % at 2 %; the scale trend was gone. Code's
+    render test (`39b4c5a`) showed the turn's extra error came from the floor's gloss. With the floor diffuse, the
+    turn's floor went from 89.5 % to 98.7 % calibrated, and pooled T0 reached 95.7 % at 2 %. The σ̂-halved control
+    stays at 78–84 % wherever calibration reaches 95 %.
+- **P-D18** (Luiz, 2026-12-01, in Chat; #41). **A brightness model, and the noise part measured on the Classroom:**
+  1. **The brightness model:** a gain and an offset per window and rung, fitted with ρ. A unit test, V4: a
+     view-dependent sheen; control: no brightness model.
+     - **Status:** on hold (Chat, 2026-12-01).
+     - It passes V4, but with it on, V1 and V3 fail in Chat's sandbox: gain and offset 1.117 / 1.219, offset alone
+       1.102 / 1.114.
+     - The causes found so far:
+       - the gain's column is the noisy template;
+       - the offset keeps low-information windows whose σ̂ is too small;
+       - on smooth texture, the offset doubles σ's noise part.
+     - It stays off, outside TRACK, until those are resolved and V1–V4 pass.
+  2. **The noise part on the Classroom:** R3's straight path rendered again at 1024 spp with other seeds, and T0 on
+     both renders. The model errors are the same in both, so their difference isolates the noise part.
+  3. **No term is set, and the σ̂-halved control is not touched.** The σ̂ model comes back to Luiz with item 2's
+     evidence.
+- **P-D19** (Luiz, 2026-12-04, in Chat; #41). **σ̂'s model term by its shape, and R3's tail first.**
+  - **The diagnostic** (`deep/msigma.py`, `docs/runs/dm-issue-41/sigma_model.py`; Chat sandbox at `c5c204e`, Code on
+    R3 at `1d0eaf4`): σ̂'s model term refitted by maximum likelihood on T0's errors, with four shapes, each with and
+    without each rung's noise scaled by max(1, q²) (+Q):
+    - M0: t·ρ, TRACK's shape;
+    - M1: a pixel error per rung in the GLS, plus a·ρ;
+    - M2: c·σ_gls·ρ plus (a·ρ)².
+  - **What it found:** only M2's shape is calibrated flat across precision, in both sandbox rooms and on R3.
+    - On R3 pooled, M2+Q has the best likelihood (c 0.0598, a 0) and is 95.5 % calibrated.
+    - But its σ̂-halved control is 81.5 %. R3's errors are heavy-tailed under every candidate: the core is about 0.6 σ̂
+      wide, and 1.7 % of the features lie beyond 3 σ̂, against a Gaussian's 0.27 %.
+    - Chat's declared rule (≥ 93 % calibrated and halved < 80 %) was met on one condition only, so the choice went to
+      Luiz.
+  - **Not taken:**
+    - M2+Q as fitted: it fails a declared control on development data, and on the fresh path (`turn90_right`) the
+      control would pass or fail on the path's share of turning.
+    - M1+Q: the wrong shape across precision.
+    - σ̂ rescaled to the two bars: that fits σ̂ to its own control.
+  - **Decided: R3's tail first,** before anything is frozen and before the fresh path is used
+    (`docs/runs/dm-issue-41/sigma_tail.py`, declared before its data). It finds which features carry |z| > 3, and
+    whether a flag the tracker can compute removes them.
+    - **The flags:** the window's gradient, q_max, the track's length, and the depth jump among the tracked neighbours.
+    - **A flag works** if it removes at most 20 % of the tracked features and M2+Q, refitted on what it keeps, meets:
+      - pooled: ≥ 93 % calibrated and halved ≤ 77 %;
+      - on each path, with the pooled fit frozen: ≥ 93 % and halved < 80 %.
+    - **Its control:** the same share removed at random must not work.
+    - **If one works:** P-D19 is M2+Q plus the selected flag (the eligible one that removes the fewest features),
+      frozen. Run 2 follows with T0a's and T1a's bars unchanged.
+    - **If none works:** the tail is intrinsic to the measurement, and the halved bar comes back to Luiz with a
+      replacement declared before the fresh path's data.
+  - **Why a flag:** errors first, coverage second (P-D4), and T1b's 99.5 % gate needs the tail handled anyway.
+  - **What the tail diagnostic found** (Code, `f34159f`, `sigma_tail_r3.txt`): no flag works.
+    - **The tail regenerates after every refit:** 1.1–1.8 % of the kept features land beyond 3 σ̂ each time, against a
+      Gaussian's 0.27 %. So the errors are heavy-tailed at every scale.
+    - **Even the truth's removals fall short:** removing every known cause (true depth edges, partly hidden windows,
+      the turn's glossy floor) meets the bars only after removing 48 % of the features.
+    - **The two paths sit on either side of one pooled fit:** the straight path is over-covered (97.2 % calibrated,
+      86.6 % halved) and the turn under-covered (94.1 / 77.3 %). The straight path's halved stays at 80–87 % under
+      every flag.
+  - **Decided (Luiz, 2026-12-04, in Chat: "Yes, I trust you"), declared before the fresh path's data:**
+    - **σ̂'s model:** M2+Q as fitted on R3 (c 0.0598, a 0, `sigma_model_r3.json`), frozen, with no flag. It runs inside
+      the tracker (`stage16 --sigma-from … --sigma-candidate M2+Q`) in place of P-D16's model term.
+    - **The σ̂-halved control of T0a and T1a:** halving σ̂ must make the check fail, that is, bring it below T0a's own
+      90 % bar. This replaces D1's 80 % (`deep/mtrack.py`, `T_CONTROL_HALVED`). MF1's D1 keeps its own 80 %.
+      - **Why:** the 80 % bar assumes near-Gaussian errors. On R3 an honest σ̂ (rms z 1.01) leaves about 81 % within
+        0.98 σ̂, for reasons measured twice.
+      - **What it still catches:** a σ̂ that is too large. Estimated from R3's measured distribution, the control fails
+        for any σ̂ up to about 1.5 times too large (pooled; 1.2 times on the straight path, 1.7 times on the turn).
+        MF1's 1.5 % term made σ̂ about twice the error.
+      - **What it costs:** under Gaussian errors it is less sensitive than 80 % (1.7 times against 1.3 times), and it was
+        chosen after R3's data. So it is judged on the fresh path only.
+    - **Unchanged:** T0a's and T1a's 90 % bars (overall and per sector), every other control, and T1b's gate.
+    - **Errors first:** σ̂ cannot cut the tail, so T1b (S2's confirmed model, 99.5 % of cells right) is where errors are
+      kept out.
+    - **Still open, reported per path:** the straight path's over-coverage against the turn's.
+  - **Cost:** the tail diagnostic may run up to 30 min on the workstation (Luiz, 2026-12-04, in Chat).
+  - **The chained flow is closed as a finding** (Luiz, 2026-12-04, in Chat; Chat sandbox, `29a74e3`,
+    `docs/runs/dm-issue-41/chained-flow/`). MF1 was run at 30 positions along the path, each converted to the
+    reference's ρ and fused.
+    - **The noise averages down:** as 1/√N with disjoint looks.
+    - **MF1's systematic part does not:** it is flat in N (0.45–0.64 % median), and the far-surface bias stays too.
+    - **So the chain ends at MF1's floor,** 1.5–2.7 times T0's error on the same features, the sheen room included.
+    - It is not pursued as an estimator, nor as a second measurement beside the tracker. No Classroom run.
+- **P-D20** (Luiz, 2026-12-04, in Chat: "option 1 only"; #41). **MF2's verdict is recorded as judged, with the floor's
+  gloss stated as its limitation.**
+  - **Run 2 on the fresh path** (Code, `0895f02`):
+    - T0a and T1b pass.
+    - T1a fails in one sector, ψ 15–60°, at 89.85 % against the 90 % bar. Overall it is 94.2 %.
+  - **The cause, attributed after the verdict** (Code's `t1a_fresh.py`, which reads the truth): in that sector the floor
+    holds 41 % of the features, seen ahead at 1–3 m along the arc.
+    - On the floor, T0 is at 88.0 % and T1 at 85.0 %, and the misses read too far (median −7.6 %).
+    - Off the floor, the sector is at 93.9 % (T0) and 93.2 % (T1).
+    - This fits the gloss that P-D18 item 1 left as a known limitation.
+  - **Not confirmed by a direct test:** the diffuse-floor render was offered and not taken. The verdict stands, and
+    nothing is changed to make T1a pass. The fresh path cannot be judged again.
+  - Results: Stage 16 (MF2), below.
 
 ## The plan
 
@@ -1367,4 +1509,44 @@ Every control fails as it must.
 - **The price is coverage.** The zone keeps 13,000–24,000 seeds per reference: ample for a sparse reconstruction, but it
   throws away three good seeds in four, and nearly every edge. Winning them back is MF3's.
 - **The seeds are starting points, not estimates.** Precision is the tracker's (MF2).
+
+### Stage 16 (MF2): the causal tracker, validated on a fresh path (#41)
+
+**The rules** (P-D15–P-D17 and P-D19, declared on #41 before the fresh path had MF2's data):
+- **The tracker:** TRACK at `b13389e`.
+- **σ̂'s model:** M2+Q as fitted on R3 (c 0.0598, a 0), inside the tracker.
+- **The checks:**
+  - T0a (oracle) and T1a (real): ≥ 90 % calibrated at 1.96 σ̂, overall and in each sector of ψ. Their σ̂-halved
+    control must fall below that 90 % bar (P-D19).
+  - T1b: S2's error gate on the confirmed model, references 0.5 m apart, ≥ 99.5 % of cells right.
+- **The paths:** the fresh path (`turn90_right`) was judged; R3 was development.
+
+**The Classroom** (measured, Code, workstation, at `69658b0`; record
+[`stage16_all.json`](runs/dm-issue-41/stage16_all.json) at `0895f02`; 13 min 23 s wall):
+
+| | **fresh (validation)** | R3 straight (development) | R3 turn (development) |
+|---|---|---|---|
+| T0a: calibrated; 15–60 / 60–120 / 120–165° | **95.0 %**; 91.5 / 95.1 / 96.6 % | 97.2 %; 97.1 / 97.2 / 97.2 % | 94.1 %; 95.2 / 93.1 / 95.2 % |
+| T1a: calibrated; 15–60 / 60–120 / 120–165° | **94.2 %; 89.85 (FAIL)** / 94.5 / 96.1 % | 96.5 %; 96.8 / 96.1 / 96.8 % | 92.5 %; 93.8 / 91.3 / 94.1 % |
+| σ̂ halved, T0 / T1 (control, < 90 %) | 81.7 / 80.0 % | 86.6 / 85.3 % | 77.3 / 75.0 % |
+| T1b: cells at 0.5 m, right | **7,723, 99.88 %** | 6,328, 99.86 % | 5,963, 99.80 % |
+| T1: tracked; median error seed → final | 259,486; 3.45 → 0.92 % | 139,636; 5.25 → 1.00 % | 165,315; 5.53 → 1.43 % |
+| T1: reach 4 / 8 / 16 / 32 / 64 cm | 0.91 / 0.86 / 0.77 / 0.66 / 0.51 | 0.90 / 0.87 / 0.83 / 0.74 / 0.55 | 0.90 / 0.87 / 0.82 / 0.71 / 0.52 |
+
+Every control fails as it must.
+
+**Reported, not gated:**
+- **At 0.5 m:**
+  - the seeds' model is 93.9–96.3 % right;
+  - the track-confirmed one is 99.89–99.98 %;
+  - N has about 3.4 times T1's cells on R3, but fails the gate (99.19 % and 99.68 %).
+- **T1 against T0:** T1 trails T0's reach by 5–7 points at 4 cm and 2–4 at 64 cm. It is the only tier that stops at
+  the search interval's end.
+
+**Reading (P-D20):**
+- **MF2's main question is answered.** On a path its rules never saw, the real tracker builds a model that is 99.88 %
+  right at 0.5 m, from MF1b's seeds at 3.45 % median error.
+- **The limitation, stated:** σ̂'s calibration misses its bar in one sector, where the floor's gloss is seen ahead
+  along the arc. This is attributed after the verdict and not confirmed by a direct test.
+- **R3's paths sit on either side of one fitted σ̂:** the straight path is over-covered and the turn under-covered.
 
