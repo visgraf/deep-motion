@@ -21,6 +21,11 @@ The sandbox reproduces R3's edge errors if, at 0-1 px, T1 is within 10 % for at 
 too near by a median of at least +2 %, with at least 200 such features per reference (declared before the run).
 
     .venv/bin/python docs/runs/dm-issue-43/flat_sandbox.py --out docs/runs/dm-issue-43/flat_sandbox.txt
+    .venv/bin/python docs/runs/dm-issue-43/flat_sandbox.py --room walls --out docs/runs/dm-issue-43/flat_walls_sandbox.txt
+
+Run 1 (FlatPanelRoom, 38d6656): edge damage at 0-2 px but the opposite sign to R3 (the flat panels' edge pixels read
+the textured walls' depth, -48 to -51 %): not reproduced. Run 2 is the inverse room, FlatWallRoom (deep/medges.py),
+under the same declared test.
 """
 import argparse
 import json
@@ -135,6 +140,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refs", nargs="*", type=int, default=[50, 100])
     ap.add_argument("--amp", type=float, default=0.1)
+    ap.add_argument("--room", choices=("panels", "walls"), default="panels",
+                    help="panels: FlatPanelRoom (flat panels, textured walls); walls: FlatWallRoom (the inverse)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     t0 = time.perf_counter()
@@ -142,9 +149,10 @@ def main():
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "deep", "motion"], capture_output=True, text=True,
                                 cwd=ROOT).stdout.strip())
     s = tracker_settings()
-    room = me.FlatPanelRoom("line", cache="runs/stage15-dry/room", noise=False, amp=a.amp)
-    rec = {"script": "docs/runs/dm-issue-43/flat_sandbox.py", "machine": "Chat sandbox", "amp": a.amp,
-           "albedo": me.FLAT_ALBEDO, "settings": s, "detector": mf.SETTINGS_B, "classes": CLASSES, "repro": REPRO,
+    cls = me.FlatWallRoom if a.room == "walls" else me.FlatPanelRoom
+    room = cls("line", cache="runs/stage15-dry/room", noise=False, amp=a.amp)
+    rec = {"script": "docs/runs/dm-issue-43/flat_sandbox.py", "machine": "Chat sandbox", "room": a.room, "amp": a.amp,
+           "albedo": me.FLAT_WALLS if a.room == "walls" else me.FLAT_ALBEDO, "settings": s, "detector": mf.SETTINGS_B, "classes": CLASSES, "repro": REPRO,
            "references": {}}
     for j in a.refs:
         r = run_reference(room, j, s)

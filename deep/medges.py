@@ -69,6 +69,27 @@ class FlatPanelRoom(mf.RoomLooks):
         self.cache = Path(cache) / f"flat{amp:g}_fhi{f_hi:g}_ss{ss}" if cache else None
 
 
+FLAT_WALLS = {"floor": 0.35, "ceiling": 0.70, "left": 0.60, "right": 0.40, "front": 0.55, "back": 0.45}
+
+
+class FlatWallRoom(mf.RoomLooks):
+    """P-D24's second sandbox (#43): EdgeRoom's textured panels (and the board) in front of near-flat walls (FLAT_WALLS'
+    albedo plus the walls' texture deviation x amp), the inverse of FlatPanelRoom. FlatPanelRoom put the texture behind
+    the outlines, and the panels' edge pixels read the walls' depth (too far: flat_sandbox.txt); R3 reads its edges too
+    near. Here the texture is in front, as in the Classroom (furniture before plain walls). Cache key flatwalls{amp}_*."""
+
+    def __init__(self, kind="line", K=170, cache=None, level="1024", f_hi=30.0, ss=4, amp=0.1, shared=None, **kw):
+        super().__init__(kind=kind, K=K, cache=None, level=level, shared=shared, f_hi=f_hi, ss=ss, **kw)
+        if shared is None:
+            def flat(a0, tex):
+                return lambda s, t: a0 + amp * (tex(s, t) - 0.5)
+            walls = [dict(p, tex=flat(FLAT_WALLS[p["label"]], p["tex"])) if p["label"] in FLAT_WALLS else p
+                     for p in self.planes]
+            self.planes = walls + panels(f_hi, self.seed)
+        self.amp = amp
+        self.cache = Path(cache) / f"flatwalls{amp:g}_fhi{f_hi:g}_ss{ss}" if cache else None
+
+
 NB8 = ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1))
 
 
