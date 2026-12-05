@@ -423,6 +423,21 @@ Later decisions, numbered P-D1, P-D2, …:
   - **Not confirmed by a direct test:** the diffuse-floor render was offered and not taken. The verdict stands, and
     nothing is changed to make T1a pass. The fresh path cannot be judged again.
   - Results: Stage 16 (MF2), below.
+- **P-D21** (Luiz, 2026-12-04, in Chat: "Yes, I accept!"; #43). **MF3 wins back the edges.** MF2 is merged (#42,
+  `d340872`), and #41 is closed.
+  - **Why:** MF1b's edge zone removes 75–83 % of what MF1 detects on the Classroom, and 75–84 % of the removed seeds
+    are calibrated (`stage15b.json`).
+  - **The goal:**
+    - seeds and tracks on both sides of a depth edge, each ranged from its own side;
+    - depth edges as an output, with their two ranges;
+    - occlusion predicted.
+
+    T1b's gate (S2, 99.5 % of cells right at 0.5 m) still judges the model (P-D4).
+  - **The steps:**
+    - **MF3a,** what the zone costs now with MF2's tracker and the confirmation. It comes first, on R3 (development).
+    - **Then** MF3b (one-sided windows), MF3c (occlusion predicted) and MF3d (depth edges as an output).
+  - **Validation:** a new fresh path, chosen by Code before any of its data. R3 stays development.
+  - **Branch:** `experiment/p18-edges`.
 
 ## The plan
 
