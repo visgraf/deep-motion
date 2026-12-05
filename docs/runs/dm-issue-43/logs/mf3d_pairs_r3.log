@@ -1,0 +1,46 @@
+2026-12-05T14:21:52-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-43/mf3d_pairs.py --r3 --workers 12 --out docs/runs/dm-issue-43/mf3d_pairs_r3.txt (at 43acb4a; tree 0 changed files)
+== straight (42 s): PASS join; control (shifted by one): disagrees, as it must
+   PASS pair (straight); control (swapped): fails, as it must
+   straight: 363,459 detected pixels (T1's jumps, 9 x 9), 157,509 distinct pairs; separation median 7.0 px, p90 8.0
+      set: n; true pair; near right; far right; both right; both right and a true pair | control (far member's truth 16 columns away): true pair; both right
+                                  pixels: 363,459; 40.3; 38.8; 54.9; 18.8; 18.7 % | 36.5; 13.1 %
+                          distinct pairs: 157,509; 47.3; 42.8; 59.0; 23.6; 23.4 % | 40.8; 15.6 %
+       pixels within 4 px of a true edge: 289,152; 46.1; 41.2; 53.7; 21.3; 21.2 % | 40.9; 15.2 %
+          pixels more than 4 px from one: 74,307; 17.6; 29.5; 59.7; 9.4; 9.0 % | 19.4; 4.9 %
+      false edges (no true pair) by sector: 15-60 61.0 % of 81,697; 60-120 64.7 % of 169,601; 120-165 51.3 % of 112,161
+      false edges by elevation: below -20 deg 58.9 % of 223,483; -20 to 20 deg 66.5 % of 101,761; above 20 deg 46.6 % of 38,215
+== turn (41 s): PASS join; control (shifted by one): disagrees, as it must
+   PASS pair (turn); control (swapped): fails, as it must
+   turn: 281,996 detected pixels (T1's jumps, 9 x 9), 116,321 distinct pairs; separation median 6.0 px, p90 8.0
+      set: n; true pair; near right; far right; both right; both right and a true pair | control (far member's truth 16 columns away): true pair; both right
+                                  pixels: 281,996; 38.8; 38.5; 55.5; 17.4; 16.9 % | 35.7; 10.4 %
+                          distinct pairs: 116,321; 46.6; 40.9; 61.7; 21.3; 20.8 % | 40.7; 12.0 %
+       pixels within 4 px of a true edge: 182,835; 52.9; 41.7; 60.0; 24.4; 24.2 % | 45.1; 14.2 %
+          pixels more than 4 px from one: 99,161; 12.9; 32.7; 47.2; 4.5; 3.5 % | 18.2; 3.4 %
+      false edges (no true pair) by sector: 15-60 65.7 % of 64,191; 60-120 61.2 % of 116,719; 120-165 58.3 % of 101,086
+      false edges by elevation: below -20 deg 61.5 % of 135,961; -20 to 20 deg 62.6 % of 106,675; above 20 deg 56.3 % of 39,360
+== 134.9 s; deep-motion 43acb4a (deep/, motion/ clean: True)
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-43/mf3d_pairs.py --r3 --workers 12 --out docs/runs/dm-issue-43/mf3d_pairs_r3.txt"
+	User time (seconds): 2499.60
+	System time (seconds): 29.25
+	Percent of CPU this job got: 1863%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:15.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2237296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19251624
+	Voluntary context switches: 1088
+	Involuntary context switches: 179577
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T14:24:08-03:00 exit 0

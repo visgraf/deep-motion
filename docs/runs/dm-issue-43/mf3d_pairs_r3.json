@@ -1,0 +1,206 @@
+{
+ "script": "docs/runs/dm-issue-43/mf3d_pairs.py",
+ "mode": "r3",
+ "constants": {
+  "h_win": 4,
+  "shift": 16
+ },
+ "paths": {
+  "straight": {
+   "pixels": {
+    "n": 363459,
+    "true_pair": 0.40277720458153465,
+    "near_right": 0.3883023944929139,
+    "far_right": 0.5490495489174845,
+    "both_right": 0.1883568710638614,
+    "both_right_true_pair": 0.1869014111632949,
+    "control_true_pair": 0.36515535452416914,
+    "control_both_right": 0.13064472196313753
+   },
+   "distinct pairs": {
+    "n": 157509,
+    "true_pair": 0.47304598467389164,
+    "near_right": 0.42795649772393957,
+    "far_right": 0.5899027992051248,
+    "both_right": 0.2355167006329797,
+    "both_right_true_pair": 0.23411360620662947,
+    "control_true_pair": 0.40787510554952416,
+    "control_both_right": 0.1555784113923649
+   },
+   "pixels within 4 px of a true edge": {
+    "n": 289152,
+    "true_pair": 0.46112079459938027,
+    "near_right": 0.4122537627268703,
+    "far_right": 0.536600127268703,
+    "both_right": 0.21262173528109782,
+    "both_right_true_pair": 0.2118366810535635,
+    "control_true_pair": 0.40904783643204956,
+    "control_both_right": 0.15163305112881806
+   },
+   "pixels more than 4 px from one": {
+    "n": 74307,
+    "true_pair": 0.17574387339012476,
+    "near_right": 0.29510005786803395,
+    "far_right": 0.5974941795523975,
+    "both_right": 0.0939346225792994,
+    "both_right_true_pair": 0.08987040251927814,
+    "control_true_pair": 0.19435584803585126,
+    "control_both_right": 0.04897250595502443
+   },
+   "false edges by sector": {
+    "15-60": {
+     "pixels": 81697,
+     "false_share": 0.6098755156248088
+    },
+    "60-120": {
+     "pixels": 169601,
+     "false_share": 0.6468358087511277
+    },
+    "120-165": {
+     "pixels": 112161,
+     "false_share": 0.512985797202236
+    }
+   },
+   "false edges by elevation": {
+    "below -20 deg": {
+     "pixels": 223483,
+     "false_share": 0.588868057078167
+    },
+    "-20 to 20 deg": {
+     "pixels": 101761,
+     "false_share": 0.6648716109314964
+    },
+    "above 20 deg": {
+     "pixels": 38215,
+     "false_share": 0.4659426926599503
+    }
+   },
+   "separation_px": {
+    "median": 7.0,
+    "p90": 8.0
+   },
+   "control_fails": true
+  },
+  "turn": {
+   "pixels": {
+    "n": 281996,
+    "true_pair": 0.3880728804663896,
+    "near_right": 0.3853352529823118,
+    "far_right": 0.5551851799316302,
+    "both_right": 0.17386416828607498,
+    "both_right_true_pair": 0.169495311990241,
+    "control_true_pair": 0.35665044894253817,
+    "control_both_right": 0.10411849813472532
+   },
+   "distinct pairs": {
+    "n": 116321,
+    "true_pair": 0.4663732258147712,
+    "near_right": 0.40867943019747077,
+    "far_right": 0.6169479285769551,
+    "both_right": 0.21269590185779008,
+    "both_right_true_pair": 0.20846622707851548,
+    "control_true_pair": 0.40737270140387377,
+    "control_both_right": 0.12003851411181128
+   },
+   "pixels within 4 px of a true edge": {
+    "n": 182835,
+    "true_pair": 0.5285585363852654,
+    "near_right": 0.4169606475784177,
+    "far_right": 0.6003937976864386,
+    "both_right": 0.2436732573085022,
+    "both_right_true_pair": 0.24245904777531654,
+    "control_true_pair": 0.45119369923701697,
+    "control_both_right": 0.1422320671643832
+   },
+   "pixels more than 4 px from one": {
+    "n": 99161,
+    "true_pair": 0.12904266798438901,
+    "near_right": 0.32702372908704025,
+    "far_right": 0.47182864230897226,
+    "both_right": 0.04514879841873317,
+    "both_right_true_pair": 0.03496334244309759,
+    "control_true_pair": 0.18232974657375378,
+    "control_both_right": 0.03384395074676536
+   },
+   "false edges by sector": {
+    "15-60": {
+     "pixels": 64191,
+     "false_share": 0.6573974544718106
+    },
+    "60-120": {
+     "pixels": 116719,
+     "false_share": 0.611854111155853
+    },
+    "120-165": {
+     "pixels": 101086,
+     "false_share": 0.583137130759947
+    }
+   },
+   "false edges by elevation": {
+    "below -20 deg": {
+     "pixels": 135961,
+     "false_share": 0.614933694221137
+    },
+    "-20 to 20 deg": {
+     "pixels": 106675,
+     "false_share": 0.6262479493789548
+    },
+    "above 20 deg": {
+     "pixels": 39360,
+     "false_share": 0.5627286585365854
+    }
+   },
+   "separation_px": {
+    "median": 6.0,
+    "p90": 8.0
+   },
+   "control_fails": true
+  }
+ },
+ "checks": [
+  {
+   "check": "join (straight)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "pair (straight): at every detected pixel, n holds the window's largest rho^ - 2 sigma^ and f its smallest rho^ + 2 sigma^",
+   "ok": true,
+   "control": "n and f swapped must fail",
+   "control_fails": true
+  },
+  {
+   "check": "far member's control (straight)",
+   "ok": true,
+   "control": "with the far member's truth 16 columns away, the shares of true pairs and of both right fall",
+   "control_fails": true
+  },
+  {
+   "check": "join (turn)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "pair (turn): at every detected pixel, n holds the window's largest rho^ - 2 sigma^ and f its smallest rho^ + 2 sigma^",
+   "ok": true,
+   "control": "n and f swapped must fail",
+   "control_fails": true
+  },
+  {
+   "check": "far member's control (turn)",
+   "ok": true,
+   "control": "with the far member's truth 16 columns away, the shares of true pairs and of both right fall",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "43acb4a5947e1d0226b425e1d7ea0485b56d4e32",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 134.9
+}
