@@ -438,6 +438,24 @@ Later decisions, numbered P-D1, P-D2, …:
     - **Then** MF3b (one-sided windows), MF3c (occlusion predicted) and MF3d (depth edges as an output).
   - **Validation:** a new fresh path, chosen by Code before any of its data. R3 stays development.
   - **Branch:** `experiment/p18-edges`.
+- **P-D22** (Luiz, 2026-12-05, in Chat: "Good! Go on.."; #43). **MF3a is accepted: the zone stays at 12 px, and MF3b is
+  designed in the sandbox first.**
+  - **MF3a** (Code, `0e3d2dc`, `edge_zone_cost_r3.txt`; R3, development):
+    - The 12 px variant reproduces run 2's T1 exactly on both paths.
+    - At 6 px, the track-confirmed model holds 2.5–3.6 times the cells at 0.5 m. Its added cells are 99.4–99.7 % right,
+      and it passes S2's gate on the straight path, but fails the turn's 120–165° sector by 2 cells.
+    - With no zone, every gate fails.
+    - The errors sit within about 2 px of a true depth edge, and T1 reads them too near, as foreground fattening does.
+      The flow's jumps locate those edges only coarsely.
+  - **Chat's reading:** the band's width is MF1's and the tracker's own 5×5 window (half 2 px) on images pre-blurred at
+    1.5 px. T1's share within 10 %, by the distance to the true edge:
+    - ≤ 2 px: 51–54 %;
+    - 3–4 px: 80–86 %;
+    - 5–12 px: about 95 %.
+
+    One-sided windows should lift the first band toward the second. What the blur mixes needs more.
+  - **Next (Chat sandbox):** a step-edge room, the profile reproduced there, and shifted windows tested (post hoc
+    first). Then MF3b's rule comes to Luiz.
 
 ## The plan
 
