@@ -754,7 +754,8 @@ def mf4(a) -> int:
                  log=lambda m: print(f"{PREFIX} {m}", flush=True), name=name)
     if a.dry:
         std = sd.stamp("dry", {"scene": "TourRoom (deep/mdemo.py), ray-cast", "gated": False},
-                       controls=["mirrored poses"])
+                       departures={"scene": "an L through the same fixture planes (deep/mdemo.py TourRoom): MF1's and "
+                                            "MF2's dry room, walked as a tour"}, controls=["mirrored poses"])
     else:
         values = dict(sd.PROFILES["build"]["values"], path="the L-tour",
                       frames="the reference, MF1's four looks, and up to five rungs <= 64 cm ahead",

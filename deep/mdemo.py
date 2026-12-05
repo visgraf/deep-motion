@@ -8,9 +8,10 @@ metric. It grows as the tour goes:
     a reference's points enter at look min(j + 64, K - 1), when its last rung (64 cm ahead, 1 cm per look) has been
     seen; a cell is shown once it is confirmed among the references entered so far.
 Beside it, D2's perfect matcher, released as in D2 (look m + 50). The frames, the videos (the scene's RGB; the error)
-and the PLY files are D5's. A layer on the current look, labelled as located to about 4 px and not judged: T1's depth
-edges (MF1b's jump test on the tracked estimates over 9 x 9, #43's mf3d_r3.py), each drawn at its window's most
-confidently near estimate.
+and the PLY files are D5's. A layer on the current look, not judged: MF1's flow jumps (MF1b's
+jump map, which its zone grows from), each pixel drawn at its 9 x 9 window's largest seed rho^. On R3, 76.4 / 56.5 % of
+those pixels lie within 4 px of a true depth edge (straight / turn; #43's mf3d_r3.txt). T1's own jumps place them
+slightly better (79.6 / 64.8 %), but would need every detected feature tracked, about twice the tracking.
 
 This is a demo on development data (R3), not a validation: MF1c and MF2 were validated on turn90_right (P-D27, P-D20).
 
@@ -70,6 +71,8 @@ W, H, FPS = dm.W, dm.H, dm.FPS
 SPAN = 0.5                                     # S2's confirmation: >= 2 references >= 0.5 m apart
 EDGE_MAX = 4000                                # display only: at most this many edge pixels drawn per reference
 EDGE_COLOUR = (214, 39, 140)
+EDGE_KEY = ("magenta: MF1's flow jumps, the depth edges it finds (on R3, 56-76 % of them within 4 px of a true edge; "
+            "not judged)")
 SIGMA_REC = "docs/runs/dm-issue-41/sigma-model/sigma_model_r3.json"
 
 
@@ -154,14 +157,17 @@ def frame(sc, looks, m, shown, cols, edges, hist, total_s, seg_s, fan, titles, k
     if len(edges):
         X = np.concatenate([X, edges])
         c = np.concatenate([c, np.tile(np.array(EDGE_COLOUR, np.uint8), (len(edges), 1))])
-    im.paste(d2.pano(looks, m, X, c, fan, title="The current look (360° × 180°), with the model's cells; magenta: "
-                                                "depth edges (located to about 4 px, not judged)"), d2.PANO_BOX[:2])
+    im.paste(d2.pano(looks, m, X, c, fan, title="The current look (360° × 180°), with the model's cells"),
+             d2.PANO_BOX[:2])
     im.paste(d2.prog(hist, total_s, seg_s=seg_s), d2.PROG_BOX[:2])
     for side, box in (("perfect", d2.LEFT_BOX), ("real", d2.RIGHT_BOX)):
         Xs, cs = shown[side]["Xf"], cols[side]
         k = d2.subset(len(Xs))
         im.paste(d2.cloud(sc, Xs[k], cs[k], -115.0, box[2:], titles[side], m=m), box[:2])
     d = ImageDraw.Draw(im)
+    if len(edges):
+        d.rectangle([(8, 446), (952, 474)], fill=dm.PAPER)
+        dm._text(d, (16, 452), EDGE_KEY, 14, EDGE_COLOUR)
     d.line([(0, 480), (W, 480)], fill=dm.RULE, width=1)
     d.line([(960, 0), (960, H)], fill=dm.RULE, width=1)
     t = sc.T[m]
@@ -327,10 +333,11 @@ def run(T, looks128, looks1024, truth, vis_fn, fan, refs, rgb_of, out, ply_dir, 
                            "perfect side: m + 50 <= t)", "ok": bool(ok4 and ok4p), "violations": [n4, n4p],
                    "control": "a schedule releasing the model's references at m", "control_fails": not ok4c,
                    "control_value": n4c})
-    e10, e05 = rmod["err"] <= 0.10, rmod["err"] <= 0.05
+    e10, e01 = rmod["err"] <= 0.10, rmod["err"] <= 0.01
     checks.append({"name": "C: the error video's colours (<= 10 %) equal stage 9's cells right on the model",
-                   "ok": bool(np.array_equal(e10, rmod["right"])), "control": "5 % in place of 10 %",
-                   "control_fails": not np.array_equal(e05, rmod["right"])})
+                   "ok": bool(np.array_equal(e10, rmod["right"])), "control": "1 % in place of 10 % (D5's 5 % cannot "
+                   "fail where every cell is within 5 %, as in the dry room)",
+                   "control_fails": not np.array_equal(e01, rmod["right"])})
     from . import ply
     Path(ply_dir).mkdir(parents=True, exist_ok=True)
     files = {}
