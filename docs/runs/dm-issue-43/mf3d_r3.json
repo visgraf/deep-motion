@@ -1,0 +1,1866 @@
+{
+ "script": "docs/runs/dm-issue-43/mf3d_r3.py",
+ "mode": "r3",
+ "constants": {
+  "ds": [
+   2,
+   4,
+   6
+  ],
+  "shift": 16
+ },
+ "paths": {
+  "straight": {
+   "ways": {
+    "MF1's jumps": {
+     "detected": 317173,
+     "band": 2.6585723625756486,
+     "precision": {
+      "2": 0.5975792390903387,
+      "4": 0.763892260690538,
+      "6": 0.8479189590538917
+     },
+     "recall": {
+      "2": 0.6256642805652881,
+      "4": 0.7839684162880757,
+      "6": 0.8680072421250272
+     },
+     "shifted_precision_4": 0.659520198755884,
+     "support_near": 0.3578355376407317,
+     "support_far_5_12": 0.9984282949673363,
+     "support_both": 0.3574506302857937,
+     "control_fails": true
+    },
+    "T1's jumps 9x9": {
+     "detected": 363459,
+     "band": 3.046545741060502,
+     "precision": {
+      "2": 0.6201524793718136,
+      "4": 0.7955560324548299,
+      "6": 0.8822783312560701
+     },
+     "recall": {
+      "2": 0.694137566847161,
+      "4": 0.8422574642503897,
+      "6": 0.908769341670718
+     },
+     "shifted_precision_4": 0.6816944964906633,
+     "support_near": 0.38768746952220773,
+     "support_far_5_12": 0.9988853835972255,
+     "support_both": 0.3873590557606759,
+     "control_fails": true
+    },
+    "T1's jumps 5x5": {
+     "detected": 80107,
+     "band": 0.6714640156912709,
+     "precision": {
+      "2": 0.5971887600334552,
+      "4": 0.8309511028998714,
+      "6": 0.9107069294818181
+     },
+     "recall": {
+      "2": 0.27297949740993444,
+      "4": 0.5190608707314212,
+      "6": 0.6844562538767163
+     },
+     "shifted_precision_4": 0.6782678167950367,
+     "support_near": 0.3913605167541381,
+     "support_far_5_12": 0.9992733144933387,
+     "support_both": 0.39111828825191763,
+     "control_fails": true
+    }
+   },
+   "references": [
+    {
+     "j": 50,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 11011,
+     "true_edge": 23410,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 28298,
+       "precision": {
+        "2": 17607,
+        "4": 22321,
+        "6": 24742
+       },
+       "recall": {
+        "2": 7024,
+        "4": 8742,
+        "6": 9580
+       },
+       "shifted_precision_4": 19367,
+       "shifted_detected": 28298,
+       "recalled_4": 8742,
+       "support_near": 3293,
+       "support_far_5_12": 8734,
+       "support_both": 3293
+      },
+      "T1's jumps 9x9": {
+       "detected": 34305,
+       "precision": {
+        "2": 22592,
+        "4": 28719,
+        "6": 31468
+       },
+       "recall": {
+        "2": 7988,
+        "4": 9435,
+        "6": 10084
+       },
+       "shifted_precision_4": 24975,
+       "shifted_detected": 34305,
+       "recalled_4": 9435,
+       "support_near": 3783,
+       "support_far_5_12": 9429,
+       "support_both": 3783
+      },
+      "T1's jumps 5x5": {
+       "detected": 7959,
+       "precision": {
+        "2": 5208,
+        "4": 7025,
+        "6": 7493
+       },
+       "recall": {
+        "2": 3423,
+        "4": 6170,
+        "6": 7968
+       },
+       "shifted_precision_4": 5865,
+       "shifted_detected": 7959,
+       "recalled_4": 6170,
+       "support_near": 2529,
+       "support_far_5_12": 6164,
+       "support_both": 2529
+      }
+     }
+    },
+    {
+     "j": 60,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 10631,
+     "true_edge": 22652,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 29676,
+       "precision": {
+        "2": 18556,
+        "4": 23498,
+        "6": 25858
+       },
+       "recall": {
+        "2": 7075,
+        "4": 8785,
+        "6": 9572
+       },
+       "shifted_precision_4": 20009,
+       "shifted_detected": 29676,
+       "recalled_4": 8785,
+       "support_near": 3253,
+       "support_far_5_12": 8785,
+       "support_both": 3253
+      },
+      "T1's jumps 9x9": {
+       "detected": 34961,
+       "precision": {
+        "2": 22491,
+        "4": 28770,
+        "6": 31636
+       },
+       "recall": {
+        "2": 7882,
+        "4": 9295,
+        "6": 9944
+       },
+       "shifted_precision_4": 24797,
+       "shifted_detected": 34961,
+       "recalled_4": 9295,
+       "support_near": 3649,
+       "support_far_5_12": 9266,
+       "support_both": 3640
+      },
+      "T1's jumps 5x5": {
+       "detected": 8020,
+       "precision": {
+        "2": 5064,
+        "4": 6899,
+        "6": 7485
+       },
+       "recall": {
+        "2": 3288,
+        "4": 6041,
+        "6": 7704
+       },
+       "shifted_precision_4": 5575,
+       "shifted_detected": 8020,
+       "recalled_4": 6041,
+       "support_near": 2504,
+       "support_far_5_12": 6032,
+       "support_both": 2498
+      }
+     }
+    },
+    {
+     "j": 70,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 10661,
+     "true_edge": 22496,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 28462,
+       "precision": {
+        "2": 18215,
+        "4": 22874,
+        "6": 25204
+       },
+       "recall": {
+        "2": 7065,
+        "4": 8603,
+        "6": 9403
+       },
+       "shifted_precision_4": 19421,
+       "shifted_detected": 28462,
+       "recalled_4": 8603,
+       "support_near": 3069,
+       "support_far_5_12": 8603,
+       "support_both": 3069
+      },
+      "T1's jumps 9x9": {
+       "detected": 33024,
+       "precision": {
+        "2": 21578,
+        "4": 27405,
+        "6": 30238
+       },
+       "recall": {
+        "2": 7744,
+        "4": 9352,
+        "6": 10060
+       },
+       "shifted_precision_4": 22899,
+       "shifted_detected": 33024,
+       "recalled_4": 9352,
+       "support_near": 3662,
+       "support_far_5_12": 9352,
+       "support_both": 3662
+      },
+      "T1's jumps 5x5": {
+       "detected": 7513,
+       "precision": {
+        "2": 4756,
+        "4": 6527,
+        "6": 7076
+       },
+       "recall": {
+        "2": 3295,
+        "4": 5983,
+        "6": 7831
+       },
+       "shifted_precision_4": 4976,
+       "shifted_detected": 7513,
+       "recalled_4": 5983,
+       "support_near": 2342,
+       "support_far_5_12": 5983,
+       "support_both": 2342
+      }
+     }
+    },
+    {
+     "j": 80,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 10465,
+     "true_edge": 22155,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 28535,
+       "precision": {
+        "2": 17967,
+        "4": 22657,
+        "6": 24758
+       },
+       "recall": {
+        "2": 6800,
+        "4": 8322,
+        "6": 9101
+       },
+       "shifted_precision_4": 19122,
+       "shifted_detected": 28535,
+       "recalled_4": 8322,
+       "support_near": 3125,
+       "support_far_5_12": 8313,
+       "support_both": 3125
+      },
+      "T1's jumps 9x9": {
+       "detected": 32692,
+       "precision": {
+        "2": 21473,
+        "4": 27442,
+        "6": 30014
+       },
+       "recall": {
+        "2": 7747,
+        "4": 9234,
+        "6": 9818
+       },
+       "shifted_precision_4": 22435,
+       "shifted_detected": 32692,
+       "recalled_4": 9234,
+       "support_near": 3860,
+       "support_far_5_12": 9234,
+       "support_both": 3860
+      },
+      "T1's jumps 5x5": {
+       "detected": 7184,
+       "precision": {
+        "2": 4539,
+        "4": 6347,
+        "6": 6832
+       },
+       "recall": {
+        "2": 3153,
+        "4": 5957,
+        "6": 7737
+       },
+       "shifted_precision_4": 4777,
+       "shifted_detected": 7184,
+       "recalled_4": 5957,
+       "support_near": 2415,
+       "support_far_5_12": 5957,
+       "support_both": 2415
+      }
+     }
+    },
+    {
+     "j": 90,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 10330,
+     "true_edge": 21855,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 25959,
+       "precision": {
+        "2": 15802,
+        "4": 20333,
+        "6": 22591
+       },
+       "recall": {
+        "2": 6413,
+        "4": 8072,
+        "6": 8923
+       },
+       "shifted_precision_4": 17287,
+       "shifted_detected": 25959,
+       "recalled_4": 8072,
+       "support_near": 2968,
+       "support_far_5_12": 8057,
+       "support_both": 2961
+      },
+      "T1's jumps 9x9": {
+       "detected": 31389,
+       "precision": {
+        "2": 19297,
+        "4": 24960,
+        "6": 27685
+       },
+       "recall": {
+        "2": 7347,
+        "4": 8949,
+        "6": 9616
+       },
+       "shifted_precision_4": 20697,
+       "shifted_detected": 31389,
+       "recalled_4": 8949,
+       "support_near": 3604,
+       "support_far_5_12": 8934,
+       "support_both": 3597
+      },
+      "T1's jumps 5x5": {
+       "detected": 6960,
+       "precision": {
+        "2": 3778,
+        "4": 5554,
+        "6": 6198
+       },
+       "recall": {
+        "2": 2715,
+        "4": 5346,
+        "6": 7067
+       },
+       "shifted_precision_4": 4320,
+       "shifted_detected": 6960,
+       "recalled_4": 5346,
+       "support_near": 2139,
+       "support_far_5_12": 5334,
+       "support_both": 2135
+      }
+     }
+    },
+    {
+     "j": 100,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 10112,
+     "true_edge": 21432,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 26636,
+       "precision": {
+        "2": 16342,
+        "4": 20910,
+        "6": 23120
+       },
+       "recall": {
+        "2": 6411,
+        "4": 7960,
+        "6": 8839
+       },
+       "shifted_precision_4": 17881,
+       "shifted_detected": 26636,
+       "recalled_4": 7960,
+       "support_near": 2840,
+       "support_far_5_12": 7953,
+       "support_both": 2836
+      },
+      "T1's jumps 9x9": {
+       "detected": 29967,
+       "precision": {
+        "2": 18790,
+        "4": 24343,
+        "6": 26970
+       },
+       "recall": {
+        "2": 6897,
+        "4": 8532,
+        "6": 9117
+       },
+       "shifted_precision_4": 20752,
+       "shifted_detected": 29967,
+       "recalled_4": 8532,
+       "support_near": 3315,
+       "support_far_5_12": 8531,
+       "support_both": 3315
+      },
+      "T1's jumps 5x5": {
+       "detected": 6592,
+       "precision": {
+        "2": 3799,
+        "4": 5503,
+        "6": 6123
+       },
+       "recall": {
+        "2": 2577,
+        "4": 5094,
+        "6": 6870
+       },
+       "shifted_precision_4": 4719,
+       "shifted_detected": 6592,
+       "recalled_4": 5094,
+       "support_near": 1979,
+       "support_far_5_12": 5094,
+       "support_both": 1979
+      }
+     }
+    },
+    {
+     "j": 110,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 9961,
+     "true_edge": 20979,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 26610,
+       "precision": {
+        "2": 15683,
+        "4": 20154,
+        "6": 22412
+       },
+       "recall": {
+        "2": 6109,
+        "4": 7819,
+        "6": 8711
+       },
+       "shifted_precision_4": 17687,
+       "shifted_detected": 26610,
+       "recalled_4": 7819,
+       "support_near": 2679,
+       "support_far_5_12": 7787,
+       "support_both": 2672
+      },
+      "T1's jumps 9x9": {
+       "detected": 30599,
+       "precision": {
+        "2": 18322,
+        "4": 23521,
+        "6": 26140
+       },
+       "recall": {
+        "2": 6714,
+        "4": 8322,
+        "6": 9082
+       },
+       "shifted_precision_4": 20495,
+       "shifted_detected": 30599,
+       "recalled_4": 8322,
+       "support_near": 3219,
+       "support_far_5_12": 8320,
+       "support_both": 3219
+      },
+      "T1's jumps 5x5": {
+       "detected": 6675,
+       "precision": {
+        "2": 3789,
+        "4": 5383,
+        "6": 5944
+       },
+       "recall": {
+        "2": 2550,
+        "4": 4942,
+        "6": 6626
+       },
+       "shifted_precision_4": 4610,
+       "shifted_detected": 6675,
+       "recalled_4": 4942,
+       "support_near": 1908,
+       "support_far_5_12": 4942,
+       "support_both": 1908
+      }
+     }
+    },
+    {
+     "j": 120,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 9862,
+     "true_edge": 20765,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 24325,
+       "precision": {
+        "2": 14267,
+        "4": 18345,
+        "6": 20588
+       },
+       "recall": {
+        "2": 5805,
+        "4": 7504,
+        "6": 8436
+       },
+       "shifted_precision_4": 16442,
+       "shifted_detected": 24325,
+       "recalled_4": 7504,
+       "support_near": 2666,
+       "support_far_5_12": 7488,
+       "support_both": 2659
+      },
+      "T1's jumps 9x9": {
+       "detected": 29340,
+       "precision": {
+        "2": 18003,
+        "4": 23080,
+        "6": 25675
+       },
+       "recall": {
+        "2": 6726,
+        "4": 8166,
+        "6": 8827
+       },
+       "shifted_precision_4": 20107,
+       "shifted_detected": 29340,
+       "recalled_4": 8166,
+       "support_near": 3159,
+       "support_far_5_12": 8158,
+       "support_both": 3153
+      },
+      "T1's jumps 5x5": {
+       "detected": 6442,
+       "precision": {
+        "2": 3896,
+        "4": 5369,
+        "6": 5842
+       },
+       "recall": {
+        "2": 2636,
+        "4": 5019,
+        "6": 6469
+       },
+       "shifted_precision_4": 4387,
+       "shifted_detected": 6442,
+       "recalled_4": 5019,
+       "support_near": 2081,
+       "support_far_5_12": 5019,
+       "support_both": 2081
+      }
+     }
+    },
+    {
+     "j": 130,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 9489,
+     "true_edge": 19938,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 25003,
+       "precision": {
+        "2": 14637,
+        "4": 18825,
+        "6": 20895
+       },
+       "recall": {
+        "2": 5835,
+        "4": 7408,
+        "6": 8295
+       },
+       "shifted_precision_4": 15912,
+       "shifted_detected": 25003,
+       "recalled_4": 7408,
+       "support_near": 2571,
+       "support_far_5_12": 7402,
+       "support_both": 2565
+      },
+      "T1's jumps 9x9": {
+       "detected": 28969,
+       "precision": {
+        "2": 17263,
+        "4": 22175,
+        "6": 24893
+       },
+       "recall": {
+        "2": 6468,
+        "4": 7872,
+        "6": 8569
+       },
+       "shifted_precision_4": 19342,
+       "shifted_detected": 28969,
+       "recalled_4": 7872,
+       "support_near": 2907,
+       "support_far_5_12": 7868,
+       "support_both": 2903
+      },
+      "T1's jumps 5x5": {
+       "detected": 6354,
+       "precision": {
+        "2": 3699,
+        "4": 5084,
+        "6": 5652
+       },
+       "recall": {
+        "2": 2526,
+        "4": 4776,
+        "6": 6308
+       },
+       "shifted_precision_4": 4233,
+       "shifted_detected": 6354,
+       "recalled_4": 4776,
+       "support_near": 1801,
+       "support_far_5_12": 4776,
+       "support_both": 1801
+      }
+     }
+    },
+    {
+     "j": 140,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 9226,
+     "true_edge": 19390,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 26057,
+       "precision": {
+        "2": 14320,
+        "4": 18481,
+        "6": 20666
+       },
+       "recall": {
+        "2": 5494,
+        "4": 6988,
+        "6": 7831
+       },
+       "shifted_precision_4": 15984,
+       "shifted_detected": 26057,
+       "recalled_4": 6988,
+       "support_near": 2568,
+       "support_far_5_12": 6956,
+       "support_both": 2565
+      },
+      "T1's jumps 9x9": {
+       "detected": 28013,
+       "precision": {
+        "2": 16239,
+        "4": 20929,
+        "6": 23570
+       },
+       "recall": {
+        "2": 6080,
+        "4": 7384,
+        "6": 8064
+       },
+       "shifted_precision_4": 18100,
+       "shifted_detected": 28013,
+       "recalled_4": 7384,
+       "support_near": 2935,
+       "support_far_5_12": 7365,
+       "support_both": 2932
+      },
+      "T1's jumps 5x5": {
+       "detected": 5852,
+       "precision": {
+        "2": 3358,
+        "4": 4543,
+        "6": 5066
+       },
+       "recall": {
+        "2": 2295,
+        "4": 4470,
+        "6": 6051
+       },
+       "shifted_precision_4": 3728,
+       "shifted_detected": 5852,
+       "recalled_4": 4470,
+       "support_near": 1767,
+       "support_far_5_12": 4469,
+       "support_both": 1766
+      }
+     }
+    },
+    {
+     "j": 150,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 8914,
+     "true_edge": 18701,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 24610,
+       "precision": {
+        "2": 13268,
+        "4": 17258,
+        "6": 19378
+       },
+       "recall": {
+        "2": 5259,
+        "4": 6672,
+        "6": 7504
+       },
+       "shifted_precision_4": 15329,
+       "shifted_detected": 24610,
+       "recalled_4": 6672,
+       "support_near": 2230,
+       "support_far_5_12": 6665,
+       "support_both": 2230
+      },
+      "T1's jumps 9x9": {
+       "detected": 27142,
+       "precision": {
+        "2": 15774,
+        "4": 20217,
+        "6": 22626
+       },
+       "recall": {
+        "2": 5899,
+        "4": 7244,
+        "6": 7840
+       },
+       "shifted_precision_4": 17731,
+       "shifted_detected": 27142,
+       "recalled_4": 7244,
+       "support_near": 2529,
+       "support_far_5_12": 7229,
+       "support_both": 2525
+      },
+      "T1's jumps 5x5": {
+       "detected": 5922,
+       "precision": {
+        "2": 3407,
+        "4": 4657,
+        "6": 5100
+       },
+       "recall": {
+        "2": 2277,
+        "4": 4352,
+        "6": 5816
+       },
+       "shifted_precision_4": 3852,
+       "shifted_detected": 5922,
+       "recalled_4": 4352,
+       "support_near": 1533,
+       "support_far_5_12": 4338,
+       "support_both": 1529
+      }
+     }
+    },
+    {
+     "j": 160,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 8640,
+     "true_edge": 18148,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 23002,
+       "precision": {
+        "2": 12872,
+        "4": 16630,
+        "6": 18725
+       },
+       "recall": {
+        "2": 5353,
+        "4": 6654,
+        "6": 7360
+       },
+       "shifted_precision_4": 14741,
+       "shifted_detected": 23002,
+       "recalled_4": 6654,
+       "support_near": 2206,
+       "support_far_5_12": 6639,
+       "support_both": 2204
+      },
+      "T1's jumps 9x9": {
+       "detected": 23058,
+       "precision": {
+        "2": 13578,
+        "4": 17591,
+        "6": 19757
+       },
+       "recall": {
+        "2": 5320,
+        "4": 6698,
+        "6": 7397
+       },
+       "shifted_precision_4": 15438,
+       "shifted_detected": 23058,
+       "recalled_4": 6698,
+       "support_near": 2334,
+       "support_far_5_12": 6685,
+       "support_both": 2334
+      },
+      "T1's jumps 5x5": {
+       "detected": 4634,
+       "precision": {
+        "2": 2546,
+        "4": 3674,
+        "6": 4143
+       },
+       "recall": {
+        "2": 1832,
+        "4": 3775,
+        "6": 5210
+       },
+       "shifted_precision_4": 3292,
+       "shifted_detected": 4634,
+       "recalled_4": 3775,
+       "support_near": 1237,
+       "support_far_5_12": 3772,
+       "support_both": 1237
+      }
+     }
+    }
+   ]
+  },
+  "turn": {
+   "ways": {
+    "MF1's jumps": {
+     "detected": 247055,
+     "band": 3.723399445382204,
+     "precision": {
+      "2": 0.4283540102406347,
+      "4": 0.5651535083281051,
+      "6": 0.6526603387909575
+     },
+     "recall": {
+      "2": 0.6249547865927176,
+      "4": 0.7753195080781288,
+      "6": 0.8537496985772848
+     },
+     "shifted_precision_4": 0.46528910566473053,
+     "support_near": 0.3574955291190421,
+     "support_far_5_12": 0.9990086307441101,
+     "support_both": 0.35706787963610914,
+     "control_fails": true
+    },
+    "T1's jumps 9x9": {
+     "detected": 281996,
+     "band": 4.25,
+     "precision": {
+      "2": 0.5038759415027163,
+      "4": 0.6483602604292259,
+      "6": 0.7284323181889105
+     },
+     "recall": {
+      "2": 0.7429768507354714,
+      "4": 0.8624156016397396,
+      "6": 0.9103418133590547
+     },
+     "shifted_precision_4": 0.5092838196286472,
+     "support_near": 0.3738881219090226,
+     "support_far_5_12": 0.9997902941125072,
+     "support_both": 0.3737657934746518,
+     "control_fails": true
+    },
+    "T1's jumps 5x5": {
+     "detected": 62259,
+     "band": 0.9383138413310828,
+     "precision": {
+      "2": 0.5378499494049053,
+      "4": 0.719028574182046,
+      "6": 0.7917891389196743
+     },
+     "recall": {
+      "2": 0.334850494333253,
+      "4": 0.5835393055220641,
+      "6": 0.7353207137689897
+     },
+     "shifted_precision_4": 0.5562087409049294,
+     "support_near": 0.37723081691159377,
+     "support_far_5_12": 0.9996900746403574,
+     "support_both": 0.37705002711846897,
+     "control_fails": true
+    }
+   },
+   "references": [
+    {
+     "j": 50,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 6520,
+     "true_edge": 13584,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 23175,
+       "precision": {
+        "2": 11582,
+        "4": 14836,
+        "6": 16593
+       },
+       "recall": {
+        "2": 4338,
+        "4": 5259,
+        "6": 5672
+       },
+       "shifted_precision_4": 12795,
+       "shifted_detected": 23175,
+       "recalled_4": 5259,
+       "support_near": 1943,
+       "support_far_5_12": 5233,
+       "support_both": 1933
+      },
+      "T1's jumps 9x9": {
+       "detected": 23736,
+       "precision": {
+        "2": 14016,
+        "4": 17681,
+        "6": 19649
+       },
+       "recall": {
+        "2": 4860,
+        "4": 5639,
+        "6": 5884
+       },
+       "shifted_precision_4": 14503,
+       "shifted_detected": 23736,
+       "recalled_4": 5639,
+       "support_near": 2091,
+       "support_far_5_12": 5627,
+       "support_both": 2084
+      },
+      "T1's jumps 5x5": {
+       "detected": 5659,
+       "precision": {
+        "2": 3496,
+        "4": 4621,
+        "6": 5060
+       },
+       "recall": {
+        "2": 2256,
+        "4": 3853,
+        "6": 4815
+       },
+       "shifted_precision_4": 3683,
+       "shifted_detected": 5659,
+       "recalled_4": 3853,
+       "support_near": 1386,
+       "support_far_5_12": 3841,
+       "support_both": 1379
+      }
+     }
+    },
+    {
+     "j": 60,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 6254,
+     "true_edge": 13080,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 21211,
+       "precision": {
+        "2": 9887,
+        "4": 12874,
+        "6": 14645
+       },
+       "recall": {
+        "2": 3788,
+        "4": 4753,
+        "6": 5255
+       },
+       "shifted_precision_4": 10539,
+       "shifted_detected": 21211,
+       "recalled_4": 4753,
+       "support_near": 1688,
+       "support_far_5_12": 4740,
+       "support_both": 1676
+      },
+      "T1's jumps 9x9": {
+       "detected": 22737,
+       "precision": {
+        "2": 12605,
+        "4": 16018,
+        "6": 17902
+       },
+       "recall": {
+        "2": 4291,
+        "4": 4987,
+        "6": 5405
+       },
+       "shifted_precision_4": 13344,
+       "shifted_detected": 22737,
+       "recalled_4": 4987,
+       "support_near": 1740,
+       "support_far_5_12": 4987,
+       "support_both": 1740
+      },
+      "T1's jumps 5x5": {
+       "detected": 5111,
+       "precision": {
+        "2": 2958,
+        "4": 3922,
+        "6": 4285
+       },
+       "recall": {
+        "2": 1887,
+        "4": 3368,
+        "6": 4292
+       },
+       "shifted_precision_4": 3184,
+       "shifted_detected": 5111,
+       "recalled_4": 3368,
+       "support_near": 1186,
+       "support_far_5_12": 3368,
+       "support_both": 1186
+      }
+     }
+    },
+    {
+     "j": 70,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5936,
+     "true_edge": 12256,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 17956,
+       "precision": {
+        "2": 8723,
+        "4": 11260,
+        "6": 12842
+       },
+       "recall": {
+        "2": 3651,
+        "4": 4525,
+        "6": 5050
+       },
+       "shifted_precision_4": 9219,
+       "shifted_detected": 17956,
+       "recalled_4": 4525,
+       "support_near": 1599,
+       "support_far_5_12": 4525,
+       "support_both": 1599
+      },
+      "T1's jumps 9x9": {
+       "detected": 21371,
+       "precision": {
+        "2": 11851,
+        "4": 15115,
+        "6": 16687
+       },
+       "recall": {
+        "2": 4196,
+        "4": 5004,
+        "6": 5348
+       },
+       "shifted_precision_4": 11722,
+       "shifted_detected": 21371,
+       "recalled_4": 5004,
+       "support_near": 1774,
+       "support_far_5_12": 5004,
+       "support_both": 1774
+      },
+      "T1's jumps 5x5": {
+       "detected": 4681,
+       "precision": {
+        "2": 2805,
+        "4": 3619,
+        "6": 3968
+       },
+       "recall": {
+        "2": 1923,
+        "4": 3277,
+        "6": 4174
+       },
+       "shifted_precision_4": 2940,
+       "shifted_detected": 4681,
+       "recalled_4": 3277,
+       "support_near": 1204,
+       "support_far_5_12": 3277,
+       "support_both": 1204
+      }
+     }
+    },
+    {
+     "j": 80,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5654,
+     "true_edge": 11753,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 19645,
+       "precision": {
+        "2": 8789,
+        "4": 11527,
+        "6": 13237
+       },
+       "recall": {
+        "2": 3527,
+        "4": 4399,
+        "6": 4801
+       },
+       "shifted_precision_4": 9897,
+       "shifted_detected": 19645,
+       "recalled_4": 4399,
+       "support_near": 1516,
+       "support_far_5_12": 4398,
+       "support_both": 1516
+      },
+      "T1's jumps 9x9": {
+       "detected": 22591,
+       "precision": {
+        "2": 11698,
+        "4": 14983,
+        "6": 16691
+       },
+       "recall": {
+        "2": 4089,
+        "4": 4702,
+        "6": 5014
+       },
+       "shifted_precision_4": 11556,
+       "shifted_detected": 22591,
+       "recalled_4": 4702,
+       "support_near": 1665,
+       "support_far_5_12": 4702,
+       "support_both": 1665
+      },
+      "T1's jumps 5x5": {
+       "detected": 5016,
+       "precision": {
+        "2": 2825,
+        "4": 3624,
+        "6": 3923
+       },
+       "recall": {
+        "2": 1913,
+        "4": 3372,
+        "6": 4177
+       },
+       "shifted_precision_4": 2800,
+       "shifted_detected": 5016,
+       "recalled_4": 3372,
+       "support_near": 1213,
+       "support_far_5_12": 3372,
+       "support_both": 1213
+      }
+     }
+    },
+    {
+     "j": 90,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5524,
+     "true_edge": 11424,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 19575,
+       "precision": {
+        "2": 8190,
+        "4": 10866,
+        "6": 12730
+       },
+       "recall": {
+        "2": 3420,
+        "4": 4239,
+        "6": 4673
+       },
+       "shifted_precision_4": 9377,
+       "shifted_detected": 19575,
+       "recalled_4": 4239,
+       "support_near": 1502,
+       "support_far_5_12": 4238,
+       "support_both": 1502
+      },
+      "T1's jumps 9x9": {
+       "detected": 22585,
+       "precision": {
+        "2": 11779,
+        "4": 15145,
+        "6": 16973
+       },
+       "recall": {
+        "2": 4127,
+        "4": 4742,
+        "6": 5021
+       },
+       "shifted_precision_4": 12102,
+       "shifted_detected": 22585,
+       "recalled_4": 4742,
+       "support_near": 1774,
+       "support_far_5_12": 4742,
+       "support_both": 1774
+      },
+      "T1's jumps 5x5": {
+       "detected": 5219,
+       "precision": {
+        "2": 2997,
+        "4": 3883,
+        "6": 4296
+       },
+       "recall": {
+        "2": 1960,
+        "4": 3350,
+        "6": 4117
+       },
+       "shifted_precision_4": 3188,
+       "shifted_detected": 5219,
+       "recalled_4": 3350,
+       "support_near": 1307,
+       "support_far_5_12": 3350,
+       "support_both": 1307
+      }
+     }
+    },
+    {
+     "j": 100,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5317,
+     "true_edge": 11113,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 19807,
+       "precision": {
+        "2": 8174,
+        "4": 10748,
+        "6": 12565
+       },
+       "recall": {
+        "2": 3217,
+        "4": 4023,
+        "6": 4500
+       },
+       "shifted_precision_4": 8994,
+       "shifted_detected": 19807,
+       "recalled_4": 4023,
+       "support_near": 1423,
+       "support_far_5_12": 4023,
+       "support_both": 1423
+      },
+      "T1's jumps 9x9": {
+       "detected": 23199,
+       "precision": {
+        "2": 11660,
+        "4": 15079,
+        "6": 16963
+       },
+       "recall": {
+        "2": 4123,
+        "4": 4730,
+        "6": 4941
+       },
+       "shifted_precision_4": 11511,
+       "shifted_detected": 23199,
+       "recalled_4": 4730,
+       "support_near": 1750,
+       "support_far_5_12": 4730,
+       "support_both": 1750
+      },
+      "T1's jumps 5x5": {
+       "detected": 5239,
+       "precision": {
+        "2": 2731,
+        "4": 3665,
+        "6": 4085
+       },
+       "recall": {
+        "2": 1917,
+        "4": 3374,
+        "6": 4183
+       },
+       "shifted_precision_4": 2776,
+       "shifted_detected": 5239,
+       "recalled_4": 3374,
+       "support_near": 1215,
+       "support_far_5_12": 3374,
+       "support_both": 1215
+      }
+     }
+    },
+    {
+     "j": 110,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5239,
+     "true_edge": 10922,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 21372,
+       "precision": {
+        "2": 9052,
+        "4": 11900,
+        "6": 13844
+       },
+       "recall": {
+        "2": 3525,
+        "4": 4212,
+        "6": 4555
+       },
+       "shifted_precision_4": 9809,
+       "shifted_detected": 21372,
+       "recalled_4": 4212,
+       "support_near": 1483,
+       "support_far_5_12": 4212,
+       "support_both": 1483
+      },
+      "T1's jumps 9x9": {
+       "detected": 24151,
+       "precision": {
+        "2": 11446,
+        "4": 14884,
+        "6": 16844
+       },
+       "recall": {
+        "2": 4037,
+        "4": 4669,
+        "6": 4889
+       },
+       "shifted_precision_4": 11754,
+       "shifted_detected": 24151,
+       "recalled_4": 4669,
+       "support_near": 1789,
+       "support_far_5_12": 4669,
+       "support_both": 1789
+      },
+      "T1's jumps 5x5": {
+       "detected": 5296,
+       "precision": {
+        "2": 2687,
+        "4": 3647,
+        "6": 4100
+       },
+       "recall": {
+        "2": 1751,
+        "4": 3142,
+        "6": 3974
+       },
+       "shifted_precision_4": 2923,
+       "shifted_detected": 5296,
+       "recalled_4": 3142,
+       "support_near": 1224,
+       "support_far_5_12": 3142,
+       "support_both": 1224
+      }
+     }
+    },
+    {
+     "j": 120,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5161,
+     "true_edge": 10781,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 20550,
+       "precision": {
+        "2": 9145,
+        "4": 12140,
+        "6": 14149
+       },
+       "recall": {
+        "2": 3470,
+        "4": 4143,
+        "6": 4515
+       },
+       "shifted_precision_4": 9198,
+       "shifted_detected": 20550,
+       "recalled_4": 4143,
+       "support_near": 1436,
+       "support_far_5_12": 4143,
+       "support_both": 1436
+      },
+      "T1's jumps 9x9": {
+       "detected": 23384,
+       "precision": {
+        "2": 11776,
+        "4": 15194,
+        "6": 17152
+       },
+       "recall": {
+        "2": 4031,
+        "4": 4577,
+        "6": 4822
+       },
+       "shifted_precision_4": 11788,
+       "shifted_detected": 23384,
+       "recalled_4": 4577,
+       "support_near": 1691,
+       "support_far_5_12": 4577,
+       "support_both": 1691
+      },
+      "T1's jumps 5x5": {
+       "detected": 5246,
+       "precision": {
+        "2": 2872,
+        "4": 3899,
+        "6": 4350
+       },
+       "recall": {
+        "2": 1855,
+        "4": 3174,
+        "6": 3881
+       },
+       "shifted_precision_4": 2874,
+       "shifted_detected": 5246,
+       "recalled_4": 3174,
+       "support_near": 1140,
+       "support_far_5_12": 3174,
+       "support_both": 1140
+      }
+     }
+    },
+    {
+     "j": 130,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5181,
+     "true_edge": 10702,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 22534,
+       "precision": {
+        "2": 8451,
+        "4": 11561,
+        "6": 13664
+       },
+       "recall": {
+        "2": 3233,
+        "4": 4091,
+        "6": 4560
+       },
+       "shifted_precision_4": 9818,
+       "shifted_detected": 22534,
+       "recalled_4": 4091,
+       "support_near": 1484,
+       "support_far_5_12": 4091,
+       "support_both": 1484
+      },
+      "T1's jumps 9x9": {
+       "detected": 25630,
+       "precision": {
+        "2": 11930,
+        "4": 15486,
+        "6": 17482
+       },
+       "recall": {
+        "2": 4079,
+        "4": 4636,
+        "6": 4851
+       },
+       "shifted_precision_4": 12522,
+       "shifted_detected": 25630,
+       "recalled_4": 4636,
+       "support_near": 1789,
+       "support_far_5_12": 4636,
+       "support_both": 1789
+      },
+      "T1's jumps 5x5": {
+       "detected": 5714,
+       "precision": {
+        "2": 2859,
+        "4": 3858,
+        "6": 4267
+       },
+       "recall": {
+        "2": 1856,
+        "4": 3108,
+        "6": 3930
+       },
+       "shifted_precision_4": 3044,
+       "shifted_detected": 5714,
+       "recalled_4": 3108,
+       "support_near": 1175,
+       "support_far_5_12": 3108,
+       "support_both": 1175
+      }
+     }
+    },
+    {
+     "j": 140,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5149,
+     "true_edge": 10758,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 19906,
+       "precision": {
+        "2": 8012,
+        "4": 10598,
+        "6": 12276
+       },
+       "recall": {
+        "2": 3151,
+        "4": 3951,
+        "6": 4366
+       },
+       "shifted_precision_4": 8315,
+       "shifted_detected": 19906,
+       "recalled_4": 3951,
+       "support_near": 1443,
+       "support_far_5_12": 3951,
+       "support_both": 1443
+      },
+      "T1's jumps 9x9": {
+       "detected": 24582,
+       "precision": {
+        "2": 11744,
+        "4": 15148,
+        "6": 17077
+       },
+       "recall": {
+        "2": 3941,
+        "4": 4534,
+        "6": 4788
+       },
+       "shifted_precision_4": 11709,
+       "shifted_detected": 24582,
+       "recalled_4": 4534,
+       "support_near": 1796,
+       "support_far_5_12": 4534,
+       "support_both": 1796
+      },
+      "T1's jumps 5x5": {
+       "detected": 5287,
+       "precision": {
+        "2": 2643,
+        "4": 3659,
+        "6": 3983
+       },
+       "recall": {
+        "2": 1785,
+        "4": 3119,
+        "6": 3984
+       },
+       "shifted_precision_4": 2696,
+       "shifted_detected": 5287,
+       "recalled_4": 3119,
+       "support_near": 1243,
+       "support_far_5_12": 3119,
+       "support_both": 1243
+      }
+     }
+    },
+    {
+     "j": 150,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5227,
+     "true_edge": 10774,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 20401,
+       "precision": {
+        "2": 7848,
+        "4": 10536,
+        "6": 12215
+       },
+       "recall": {
+        "2": 3068,
+        "4": 3970,
+        "6": 4431
+       },
+       "shifted_precision_4": 8468,
+       "shifted_detected": 20401,
+       "recalled_4": 3970,
+       "support_near": 1384,
+       "support_far_5_12": 3963,
+       "support_both": 1384
+      },
+      "T1's jumps 9x9": {
+       "detected": 24875,
+       "precision": {
+        "2": 11230,
+        "4": 14606,
+        "6": 16626
+       },
+       "recall": {
+        "2": 3861,
+        "4": 4566,
+        "6": 4756
+       },
+       "shifted_precision_4": 11208,
+       "shifted_detected": 24875,
+       "recalled_4": 4566,
+       "support_near": 1733,
+       "support_far_5_12": 4566,
+       "support_both": 1733
+      },
+      "T1's jumps 5x5": {
+       "detected": 5218,
+       "precision": {
+        "2": 2477,
+        "4": 3427,
+        "6": 3798
+       },
+       "recall": {
+        "2": 1673,
+        "4": 2970,
+        "6": 3889
+       },
+       "shifted_precision_4": 2541,
+       "shifted_detected": 5218,
+       "recalled_4": 2970,
+       "support_near": 1133,
+       "support_far_5_12": 2970,
+       "support_both": 1133
+      }
+     }
+    },
+    {
+     "j": 160,
+     "join": true,
+     "join_shifted_agrees": false,
+     "jump_test_same": true,
+     "jump_test_5x5_same": false,
+     "contour": 5190,
+     "true_edge": 10832,
+     "ways": {
+      "MF1's jumps": {
+       "detected": 20923,
+       "precision": {
+        "2": 7974,
+        "4": 10778,
+        "6": 12483
+       },
+       "recall": {
+        "2": 3079,
+        "4": 3879,
+        "6": 4270
+       },
+       "shifted_precision_4": 8523,
+       "shifted_detected": 20923,
+       "recalled_4": 3879,
+       "support_near": 1490,
+       "support_far_5_12": 3876,
+       "support_both": 1490
+      },
+      "T1's jumps 9x9": {
+       "detected": 23155,
+       "precision": {
+        "2": 10356,
+        "4": 13496,
+        "6": 15369
+       },
+       "recall": {
+        "2": 3663,
+        "4": 4437,
+        "6": 4684
+       },
+       "shifted_precision_4": 9897,
+       "shifted_detected": 23155,
+       "recalled_4": 4437,
+       "support_near": 1803,
+       "support_far_5_12": 4437,
+       "support_both": 1803
+      },
+      "T1's jumps 5x5": {
+       "detected": 4573,
+       "precision": {
+        "2": 2136,
+        "4": 2942,
+        "6": 3181
+       },
+       "recall": {
+        "2": 1442,
+        "4": 2612,
+        "6": 3374
+       },
+       "shifted_precision_4": 1980,
+       "shifted_detected": 4573,
+       "recalled_4": 2612,
+       "support_near": 1180,
+       "support_far_5_12": 2612,
+       "support_both": 1180
+      }
+     }
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "join (straight): MF3a's arrays and the recomputed features agree, reference by reference (true inverse range, feature by feature)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "jump test (straight): t1_jumps on MF1's own estimates gives MF1b's jump map",
+   "ok": true,
+   "control": "on a 5 x 5 window it must differ",
+   "control_fails": true
+  },
+  {
+   "check": "location control (straight, MF1's jumps): shifted 16 columns, the detected map's precision at 4 px falls",
+   "ok": true,
+   "control": "the shifted map's precision at 4 px stays below the map's own",
+   "control_fails": true,
+   "value": {
+    "precision_4": 0.763892260690538,
+    "shifted": 0.659520198755884
+   }
+  },
+  {
+   "check": "location control (straight, T1's jumps 9x9): shifted 16 columns, the detected map's precision at 4 px falls",
+   "ok": true,
+   "control": "the shifted map's precision at 4 px stays below the map's own",
+   "control_fails": true,
+   "value": {
+    "precision_4": 0.7955560324548299,
+    "shifted": 0.6816944964906633
+   }
+  },
+  {
+   "check": "location control (straight, T1's jumps 5x5): shifted 16 columns, the detected map's precision at 4 px falls",
+   "ok": true,
+   "control": "the shifted map's precision at 4 px stays below the map's own",
+   "control_fails": true,
+   "value": {
+    "precision_4": 0.8309511028998714,
+    "shifted": 0.6782678167950367
+   }
+  },
+  {
+   "check": "join (turn): MF3a's arrays and the recomputed features agree, reference by reference (true inverse range, feature by feature)",
+   "ok": true,
+   "control": "shifted by one, they must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "jump test (turn): t1_jumps on MF1's own estimates gives MF1b's jump map",
+   "ok": true,
+   "control": "on a 5 x 5 window it must differ",
+   "control_fails": true
+  },
+  {
+   "check": "location control (turn, MF1's jumps): shifted 16 columns, the detected map's precision at 4 px falls",
+   "ok": true,
+   "control": "the shifted map's precision at 4 px stays below the map's own",
+   "control_fails": true,
+   "value": {
+    "precision_4": 0.5651535083281051,
+    "shifted": 0.46528910566473053
+   }
+  },
+  {
+   "check": "location control (turn, T1's jumps 9x9): shifted 16 columns, the detected map's precision at 4 px falls",
+   "ok": true,
+   "control": "the shifted map's precision at 4 px stays below the map's own",
+   "control_fails": true,
+   "value": {
+    "precision_4": 0.6483602604292259,
+    "shifted": 0.5092838196286472
+   }
+  },
+  {
+   "check": "location control (turn, T1's jumps 5x5): shifted 16 columns, the detected map's precision at 4 px falls",
+   "ok": true,
+   "control": "the shifted map's precision at 4 px stays below the map's own",
+   "control_fails": true,
+   "value": {
+    "precision_4": 0.719028574182046,
+    "shifted": 0.5562087409049294
+   }
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "8c5b2182921506df26c8bb14b07ba1ef48883ee8",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 137.3
+}
