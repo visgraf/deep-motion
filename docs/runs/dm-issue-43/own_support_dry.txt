@@ -1,0 +1,31 @@
+   PASS OS1: 1 px into a flat half beside a textured one, support < 0.04; 1 px into the textured half, >= 0.04: {'flat side': 0.03577191010117531, 'textured side': 0.15886010229587555}; control (both halves textured: the first pixel's support is >= the threshold (the claim fails there)): fails, as it must {'flat side, now textured': 0.08901912719011307}
+== dry: 3,000 features recomputed (17 s)
+   PASS join: MF3a's arrays and the recomputed features agree (dry: reference and true inverse range, feature by feature): 3,000 features; control (shifted by one): disagrees, as it must
+   PASS fuse: the vectorised fusion equals e2e.fuse (dry, no zone, T1): {'cells': 2281, 'points': 2312, 'e2e_fuse_s': 0.0}; control (one point moved by a cell must change the result): fails, as it must
+   T1 by the sharp edge and side: tracked; within 10 %; S keeps; within 10 % among kept / refused; median support
+        5-12 px, near side: 20; 1.00; 0.85; - / -; 0.097
+        > 12 px, near side: 1,817; 1.00; 0.92; 1.00 / 1.00; 0.102
+         > 12 px, far side: 467; 1.00; 0.92; 1.00 / 1.00; 0.099
+   models: cells / share right / gate (sectors 15-60, 60-120, 120-165: right, cells)
+                              T1, zone 12 px (MF1b) (1,862 features): 2 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 1; 120-165: -, 0)
+                                      T1, zone 6 px (2,108 features): 3 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 2; 120-165: -, 0)
+                                        T1, no zone (2,312 features): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                   T1, S (no zone, support >= 0.04) (2,135 features): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+         control, random (177 removed, 20 draws): mean 1.0000, max 1.0000: REACHES THE TEST
+         control, moved 20 %: 1 / 0.0000 / not evaluated: not evaluated
+                                  T1, zone 6 px + S (1,946 features): 3 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 2; 120-165: -, 0)
+         control, random (162 removed, 20 draws): mean 1.0000, max 1.0000: REACHES THE TEST
+                                T1, support >= 0.02 (2,293 features): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                                T1, support >= 0.06 (1,866 features): 3 / 1.0000 / not evaluated (15-60: 1.0000, 1; 60-120: 1.0000, 2; 120-165: -, 0)
+                                T1, support >= 0.08 (1,484 features): 2 / 1.0000 / not evaluated (15-60: -, 0; 60-120: 1.0000, 2; 120-165: -, 0)
+                                  T1, oracle > 4 px (2,307 features): 5 / 1.0000 / not evaluated (15-60: 1.0000, 2; 60-120: 1.0000, 3; 120-165: -, 0)
+                 track-confirmed, zone 12 px (MF1b) (200 features): 0 / - / not evaluated
+                         track-confirmed, zone 6 px (228 features): 0 / - / not evaluated
+                           track-confirmed, no zone (263 features): 0 / - / not evaluated
+      track-confirmed, S (no zone, support >= 0.04) (243 features): 0 / - / not evaluated
+                     track-confirmed, zone 6 px + S (208 features): 0 / - / not evaluated
+                   track-confirmed, support >= 0.02 (259 features): 0 / - / not evaluated
+                   track-confirmed, support >= 0.06 (217 features): 0 / - / not evaluated
+                   track-confirmed, support >= 0.08 (171 features): 0 / - / not evaluated
+                     track-confirmed, oracle > 4 px (262 features): 0 / - / not evaluated
+== 24.7 s; deep-motion 110d788 (deep/, motion/ clean: True)

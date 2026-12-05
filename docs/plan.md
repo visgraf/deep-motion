@@ -517,6 +517,27 @@ Later decisions, numbered P-D1, P-D2, …:
       few features at edges (350 of 122,343), and those were mostly right. On R3, 191,847 of 762,893 tracked features
       (straight) lie within 1 px of a sharp edge.
     - **The off-edge misses are their own item,** after MF3b.
+- **P-D25** (Luiz, 2026-12-05, in Chat: "Yes, definitely!"; #43). **MF3b's candidate becomes a per-feature test, own
+  support, checked on R3 before anything is built.**
+  - **What the sandbox found** (Chat sandbox, post hoc on MF1, not gated; `flat_sandbox.txt`,
+    `flat_walls_sandbox.txt`, `window_screen_walls.txt`):
+    - **R3's mechanism is reproduced** in `FlatWallRoom` (textured panels in front of near-flat walls). Wall pixels
+      within 1 px of a panel read about the panel's depth, and the panel's own edge pixels are right.
+      - **The declared test passes on reference 100** (T1 at 0–1 px: 60 % within 10 %, +2.6 %).
+      - **It misses on reference 50 by its median** (+1.8 % against +2 %).
+    - **The window follows the side with more texture.** In `FlatPanelRoom` (flat panels in front of textured walls),
+      the sign reverses.
+    - **Changing the window barely helps:** bilateral weights, a split test, the centroid. Every edge error is on the
+      far side, where the blur has already mixed the pixel.
+    - **A per-feature test helps most.** Own support is the share of the gradient energy in a feature's 9×9 (at 0.7 px)
+      that lies in its own 3×3. At ≥ 0.04, the far side within 4 px goes from 56–59 % right (S2's metric) to 78–79 %,
+      keeping 56–60 % of it, 93–95 % of the near side and 89–90 % beyond 4 px.
+  - **The test** (`docs/runs/dm-issue-43/own_support.py`, declared on #43 before its data): MF3a's tracks on R3, S2's
+    model with the 12 px zone against the zone replaced by own support ≥ 0.04 (and 6 px + it).
+    - **Judged** with S2's metric and gate in MF1b's sectors, and per feature by the sharp edge and side.
+    - **Controls:** as many features removed at random (20 draws); the points moved 20 %.
+    - **Candidate for MF3b if,** on both paths, it passes S2's gate where no zone and 6 px fail, with more cells than
+      12 px, and beats every random draw.
 
 ## The plan
 
