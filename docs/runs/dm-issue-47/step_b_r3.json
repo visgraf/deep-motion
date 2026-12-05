@@ -1,0 +1,1354 @@
+{
+ "script": "docs/runs/dm-issue-47/step_b.py",
+ "mode": "r3",
+ "z_b": 1.0,
+ "capture": "dropped",
+ "tracker": {
+  "sigma_model": [
+   "M2+Q",
+   {
+    "c": 0.059765624999999996,
+    "a": 0.0
+   }
+  ]
+ },
+ "bounds": [
+  0.005,
+  0.0075,
+  0.01,
+  0.015,
+  0.02,
+  0.025,
+  0.03,
+  0.04,
+  0.05,
+  0.07,
+  0.1,
+  null
+ ],
+ "bars": {
+  "straight": {
+   "source": "N's coverage map (P-D8, stage13a.json)",
+   "coverage": 0.265,
+   "right": 0.9791
+  },
+  "turn": {
+   "source": "N (stage14.json; the coverage map was not run on the turn)",
+   "coverage": 0.2661,
+   "right": 0.9824
+  },
+  "dry": {
+   "source": "none (the dry room)",
+   "coverage": 1.0,
+   "right": 1.0
+  }
+ },
+ "paths": {
+  "straight": {
+   "bar": {
+    "source": "N's coverage map (P-D8, stage13a.json)",
+    "coverage": 0.265,
+    "right": 0.9791
+   },
+   "seeds": {
+    "MF1c's seeds": {
+     "seeds": 240412,
+     "tracked": 216759,
+     "kept_at_3pc": 133173
+    },
+    "z >= 3, q > 1.5": {
+     "seeds": 11535,
+     "tracked": 7469,
+     "kept_at_3pc": 4364
+    },
+    "2 <= z < 3": {
+     "seeds": 17874,
+     "tracked": 16053,
+     "kept_at_3pc": 708
+    },
+    "1 <= z < 2": {
+     "seeds": 12401,
+     "tracked": 10921,
+     "kept_at_3pc": 119
+    },
+    "failing MF1's capture test (any z)": {
+     "seeds": 358783,
+     "tracked": 302477,
+     "kept_at_3pc": 69004
+    }
+   },
+   "curves": {
+    "step B, capture dropped": [
+     {
+      "cells": 22,
+      "right": 1.0,
+      "coverage": 0.00010931479146251479,
+      "bound": 0.005,
+      "features": 46,
+      "passes_bar": false
+     },
+     {
+      "cells": 346,
+      "right": 0.8583815028901735,
+      "coverage": 0.0009682167243822738,
+      "bound": 0.0075,
+      "features": 652,
+      "passes_bar": false
+     },
+     {
+      "cells": 1689,
+      "right": 0.8969804618117229,
+      "coverage": 0.004770809827399753,
+      "bound": 0.01,
+      "features": 3593,
+      "random": {
+       "cells": 3567,
+       "right": 0.8250630782169891,
+       "coverage": 0.010693329064851
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 12851,
+      "right": 0.9480196093689207,
+      "coverage": 0.03230642497686821,
+      "bound": 0.015,
+      "features": 32598,
+      "random": {
+       "cells": 30529,
+       "right": 0.8120803170755675,
+       "coverage": 0.06302778547752995
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 34774,
+      "right": 0.9498188301604648,
+      "coverage": 0.07039482160216444,
+      "bound": 0.02,
+      "features": 88011,
+      "random": {
+       "cells": 76144,
+       "right": 0.8007459550325698,
+       "coverage": 0.11421053248015742
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 64033,
+      "right": 0.9455905548701451,
+      "coverage": 0.1073939744125306,
+      "bound": 0.025,
+      "features": 150397,
+      "random": {
+       "cells": 121747,
+       "right": 0.7899907184571283,
+       "coverage": 0.14965975771157292
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 95318,
+      "right": 0.9382593004469251,
+      "coverage": 0.13822855380434995,
+      "bound": 0.03,
+      "features": 207368,
+      "random": {
+       "cells": 160427,
+       "right": 0.7844627151289995,
+       "coverage": 0.17546976079581167
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 153149,
+      "right": 0.9251382640435132,
+      "coverage": 0.18468343607622364,
+      "bound": 0.04,
+      "features": 297492,
+      "passes_bar": false
+     },
+     {
+      "cells": 201014,
+      "right": 0.9135731839573363,
+      "coverage": 0.21455370284335581,
+      "bound": 0.05,
+      "features": 363770,
+      "passes_bar": false
+     },
+     {
+      "cells": 257066,
+      "right": 0.8887873153198012,
+      "coverage": 0.23980151557150164,
+      "bound": 0.07,
+      "features": 437403,
+      "passes_bar": false
+     },
+     {
+      "cells": 292131,
+      "right": 0.8561364593281781,
+      "coverage": 0.24894882115709707,
+      "bound": 0.1,
+      "features": 482176,
+      "passes_bar": false
+     },
+     {
+      "cells": 353727,
+      "right": 0.753595286760694,
+      "coverage": 0.25461366981467237,
+      "bound": null,
+      "features": 553679,
+      "passes_bar": false
+     }
+    ],
+    "step B, capture kept": [
+     {
+      "cells": 22,
+      "right": 1.0,
+      "coverage": 0.00010931479146251479,
+      "bound": 0.005,
+      "features": 46,
+      "passes_bar": false
+     },
+     {
+      "cells": 265,
+      "right": 0.939622641509434,
+      "coverage": 0.000858901932919759,
+      "bound": 0.0075,
+      "features": 542,
+      "passes_bar": false
+     },
+     {
+      "cells": 1380,
+      "right": 0.9543478260869566,
+      "coverage": 0.004388208057280951,
+      "bound": 0.01,
+      "features": 3102,
+      "passes_bar": false
+     },
+     {
+      "cells": 10642,
+      "right": 0.9819582785190754,
+      "coverage": 0.02857020156866726,
+      "bound": 0.015,
+      "features": 26749,
+      "passes_bar": false
+     },
+     {
+      "cells": 26590,
+      "right": 0.986987589319293,
+      "coverage": 0.059404780960486604,
+      "bound": 0.02,
+      "features": 66387,
+      "passes_bar": false
+     },
+     {
+      "cells": 46264,
+      "right": 0.9878523257824658,
+      "coverage": 0.08800621532671458,
+      "bound": 0.025,
+      "features": 105512,
+      "passes_bar": false
+     },
+     {
+      "cells": 65814,
+      "right": 0.9860971829701887,
+      "coverage": 0.10992383101494879,
+      "bound": 0.03,
+      "features": 138364,
+      "passes_bar": false
+     },
+     {
+      "cells": 96969,
+      "right": 0.9832111293299921,
+      "coverage": 0.13781471923667044,
+      "bound": 0.04,
+      "features": 183593,
+      "passes_bar": false
+     },
+     {
+      "cells": 118383,
+      "right": 0.9802927785239435,
+      "coverage": 0.15295481785422874,
+      "bound": 0.05,
+      "features": 211193,
+      "passes_bar": false
+     },
+     {
+      "cells": 137218,
+      "right": 0.9740267311868706,
+      "coverage": 0.1630039704693899,
+      "bound": 0.07,
+      "features": 234368,
+      "passes_bar": false
+     },
+     {
+      "cells": 145672,
+      "right": 0.9662117634136965,
+      "coverage": 0.16562362136479516,
+      "bound": 0.1,
+      "features": 244210,
+      "passes_bar": false
+     },
+     {
+      "cells": 152307,
+      "right": 0.9448022743537723,
+      "coverage": 0.1667987553730172,
+      "bound": null,
+      "features": 251202,
+      "passes_bar": false
+     }
+    ],
+    "baseline": [
+     {
+      "cells": 13,
+      "right": 1.0,
+      "coverage": 6.246559512143703e-05,
+      "bound": 0.005,
+      "features": 30,
+      "passes_bar": false
+     },
+     {
+      "cells": 184,
+      "right": 0.9402173913043478,
+      "coverage": 0.0006871215463358073,
+      "bound": 0.0075,
+      "features": 367,
+      "passes_bar": false
+     },
+     {
+      "cells": 1217,
+      "right": 0.9556285949055053,
+      "coverage": 0.00399779808777197,
+      "bound": 0.01,
+      "features": 2602,
+      "passes_bar": false
+     },
+     {
+      "cells": 10165,
+      "right": 0.9844564682734874,
+      "coverage": 0.027683970937881868,
+      "bound": 0.015,
+      "features": 25347,
+      "passes_bar": false
+     },
+     {
+      "cells": 25608,
+      "right": 0.9887535145267105,
+      "coverage": 0.05785485338153595,
+      "bound": 0.02,
+      "features": 63820,
+      "passes_bar": false
+     },
+     {
+      "cells": 44656,
+      "right": 0.989206377642422,
+      "coverage": 0.08596437118618261,
+      "bound": 0.025,
+      "features": 101786,
+      "passes_bar": false
+     },
+     {
+      "cells": 63238,
+      "right": 0.987444258199184,
+      "coverage": 0.10724952272381227,
+      "bound": 0.03,
+      "features": 133173,
+      "passes_bar": false
+     },
+     {
+      "cells": 89920,
+      "right": 0.9846641459074733,
+      "coverage": 0.1316189130205629,
+      "bound": 0.04,
+      "features": 172894,
+      "passes_bar": false
+     },
+     {
+      "cells": 104818,
+      "right": 0.9819305844416035,
+      "coverage": 0.14198039361133125,
+      "bound": 0.05,
+      "features": 193129,
+      "passes_bar": false
+     },
+     {
+      "cells": 115660,
+      "right": 0.9764136261455991,
+      "coverage": 0.14754763977652932,
+      "bound": 0.07,
+      "features": 207573,
+      "passes_bar": false
+     },
+     {
+      "cells": 120015,
+      "right": 0.9707286589176353,
+      "coverage": 0.14875791068200717,
+      "bound": 0.1,
+      "features": 213102,
+      "passes_bar": false
+     },
+     {
+      "cells": 123369,
+      "right": 0.9586687093191969,
+      "coverage": 0.14953092242163496,
+      "bound": null,
+      "features": 216759,
+      "passes_bar": false
+     }
+    ]
+   },
+   "seeds_all": {
+    "by z (>= 3, 2-3, 1-2)": [
+     251947,
+     17874,
+     12401
+    ],
+    "removed by the capture test, by z": [
+     150713,
+     91562,
+     116508
+    ]
+   },
+   "moved": [
+    {
+     "bound": 0.02,
+     "cells": 50913,
+     "right": 0.03533478679315696,
+     "coverage": 0.0013742430926716146,
+     "control_fails": true
+    },
+    {
+     "bound": null,
+     "cells": 412631,
+     "right": 0.10178585709750358,
+     "coverage": 0.02518534713302439,
+     "control_fails": true
+    }
+   ],
+   "mirrored": [
+    {
+     "cells": 5,
+     "right": 0.0,
+     "coverage": 0.0,
+     "bound": 0.005,
+     "features": 5,
+     "passes_bar": false
+    },
+    {
+     "cells": 16,
+     "right": 0.0,
+     "coverage": 0.0,
+     "bound": 0.0075,
+     "features": 20,
+     "passes_bar": false
+    },
+    {
+     "cells": 75,
+     "right": 0.04,
+     "coverage": 1.5616398780359257e-05,
+     "bound": 0.01,
+     "features": 85,
+     "passes_bar": false
+    },
+    {
+     "cells": 308,
+     "right": 0.048701298701298704,
+     "coverage": 1.5616398780359257e-05,
+     "bound": 0.015,
+     "features": 369,
+     "passes_bar": false
+    },
+    {
+     "cells": 663,
+     "right": 0.04072398190045249,
+     "coverage": 3.123279756071851e-05,
+     "bound": 0.02,
+     "features": 811,
+     "passes_bar": false
+    },
+    {
+     "cells": 1169,
+     "right": 0.05132591958939264,
+     "coverage": 8.979429298706572e-05,
+     "bound": 0.025,
+     "features": 1428,
+     "passes_bar": false
+    },
+    {
+     "cells": 1719,
+     "right": 0.06399069226294357,
+     "coverage": 0.00010541069176742497,
+     "bound": 0.03,
+     "features": 2090,
+     "passes_bar": false
+    },
+    {
+     "cells": 3085,
+     "right": 0.07520259319286872,
+     "coverage": 0.00023815008140047863,
+     "bound": 0.04,
+     "features": 3722,
+     "passes_bar": false
+    },
+    {
+     "cells": 4950,
+     "right": 0.09474747474747475,
+     "coverage": 0.0006324641506045499,
+     "bound": 0.05,
+     "features": 5940,
+     "passes_bar": false
+    },
+    {
+     "cells": 9073,
+     "right": 0.11198060178551747,
+     "coverage": 0.0014913660835243088,
+     "bound": 0.07,
+     "features": 11057,
+     "passes_bar": false
+    },
+    {
+     "cells": 15527,
+     "right": 0.12127262188445932,
+     "coverage": 0.0023229393185784392,
+     "bound": 0.1,
+     "features": 19090,
+     "passes_bar": false
+    },
+    {
+     "cells": 64790,
+     "right": 0.12338323815403612,
+     "coverage": 0.007862856785910885,
+     "bound": null,
+     "features": 72670,
+     "passes_bar": false
+    }
+   ],
+   "by_band_at_3pc": {
+    "MF1c's seeds": {
+     "cells": 63238,
+     "right": 0.987444258199184,
+     "coverage": 0.10724952272381227
+    },
+    "z >= 3, q > 1.5": {
+     "cells": 3558,
+     "right": 0.9629005059021922,
+     "coverage": 0.011419491608137705
+    },
+    "2 <= z < 3": {
+     "cells": 681,
+     "right": 0.9750367107195301,
+     "coverage": 0.0017217079655346078
+    },
+    "1 <= z < 2": {
+     "cells": 116,
+     "right": 0.9655172413793104,
+     "coverage": 0.0003318484740826342
+    },
+    "failing MF1's capture test (any z)": {
+     "cells": 33015,
+     "right": 0.8486445555050735,
+     "coverage": 0.04276160396031873
+    }
+   },
+   "passes_bar": false,
+   "best_coverage_at_bar_right": 0.15295481785422874,
+   "seconds": 534.3
+  },
+  "turn": {
+   "bar": {
+    "source": "N (stage14.json; the coverage map was not run on the turn)",
+    "coverage": 0.2661,
+    "right": 0.9824
+   },
+   "seeds": {
+    "MF1c's seeds": {
+     "seeds": 310144,
+     "tracked": 277900,
+     "kept_at_3pc": 156924
+    },
+    "z >= 3, q > 1.5": {
+     "seeds": 18879,
+     "tracked": 11913,
+     "kept_at_3pc": 6608
+    },
+    "2 <= z < 3": {
+     "seeds": 19599,
+     "tracked": 17505,
+     "kept_at_3pc": 1867
+    },
+    "1 <= z < 2": {
+     "seeds": 12908,
+     "tracked": 11199,
+     "kept_at_3pc": 539
+    },
+    "failing MF1's capture test (any z)": {
+     "seeds": 508771,
+     "tracked": 445122,
+     "kept_at_3pc": 116548
+    }
+   },
+   "curves": {
+    "step B, capture dropped": [
+     {
+      "cells": 8,
+      "right": 0.75,
+      "coverage": 1.7477323173182797e-05,
+      "bound": 0.005,
+      "features": 10,
+      "passes_bar": false
+     },
+     {
+      "cells": 213,
+      "right": 0.9061032863849765,
+      "coverage": 0.000913190135798801,
+      "bound": 0.0075,
+      "features": 320,
+      "passes_bar": false
+     },
+     {
+      "cells": 2013,
+      "right": 0.9607550919026329,
+      "coverage": 0.0076900221962004295,
+      "bound": 0.01,
+      "features": 4052,
+      "random": {
+       "cells": 4028,
+       "right": 0.8614697120158887,
+       "coverage": 0.01203750633552965
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 15887,
+      "right": 0.9738150689242777,
+      "coverage": 0.04330006816156037,
+      "bound": 0.015,
+      "features": 34594,
+      "random": {
+       "cells": 33096,
+       "right": 0.8580190959632584,
+       "coverage": 0.07899313141199293
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 47717,
+      "right": 0.9678521281723494,
+      "coverage": 0.10038100564517538,
+      "bound": 0.02,
+      "features": 101144,
+      "random": {
+       "cells": 90373,
+       "right": 0.8519469310524161,
+       "coverage": 0.16371882482478983
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 93369,
+      "right": 0.9599974295537063,
+      "coverage": 0.16493349878532604,
+      "bound": 0.025,
+      "features": 191672,
+      "random": {
+       "cells": 158626,
+       "right": 0.8407133761174083,
+       "coverage": 0.2299840956359124
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 142283,
+      "right": 0.9527350421343379,
+      "coverage": 0.22042836919097472,
+      "bound": 0.03,
+      "features": 282486,
+      "random": {
+       "cells": 219219,
+       "right": 0.8325190790944216,
+       "coverage": 0.2734720450215845
+      },
+      "control_fails": true,
+      "passes_bar": false
+     },
+     {
+      "cells": 230717,
+      "right": 0.9418378359635398,
+      "coverage": 0.29506090847125854,
+      "bound": 0.04,
+      "features": 433772,
+      "passes_bar": false
+     },
+     {
+      "cells": 293571,
+      "right": 0.9315940607212565,
+      "coverage": 0.33265463061677475,
+      "bound": 0.05,
+      "features": 532879,
+      "passes_bar": false
+     },
+     {
+      "cells": 363898,
+      "right": 0.9100050014014917,
+      "coverage": 0.3630870195920793,
+      "bound": 0.07,
+      "features": 632752,
+      "passes_bar": false
+     },
+     {
+      "cells": 408216,
+      "right": 0.8816337429204146,
+      "coverage": 0.37430746106926266,
+      "bound": 0.1,
+      "features": 691105,
+      "passes_bar": false
+     },
+     {
+      "cells": 470168,
+      "right": 0.8012476391417536,
+      "coverage": 0.37990457381547443,
+      "bound": null,
+      "features": 763639,
+      "passes_bar": false
+     }
+    ],
+    "step B, capture kept": [
+     {
+      "cells": 6,
+      "right": 1.0,
+      "coverage": 1.7477323173182797e-05,
+      "bound": 0.005,
+      "features": 8,
+      "passes_bar": false
+     },
+     {
+      "cells": 186,
+      "right": 0.9838709677419355,
+      "coverage": 0.0008694968278658441,
+      "bound": 0.0075,
+      "features": 291,
+      "passes_bar": false
+     },
+     {
+      "cells": 1808,
+      "right": 0.9878318584070797,
+      "coverage": 0.007314259747977,
+      "bound": 0.01,
+      "features": 3671,
+      "passes_bar": false
+     },
+     {
+      "cells": 13550,
+      "right": 0.989520295202952,
+      "coverage": 0.03930649981648811,
+      "bound": 0.015,
+      "features": 30017,
+      "passes_bar": false
+     },
+     {
+      "cells": 35557,
+      "right": 0.9866130438450937,
+      "coverage": 0.08495726794484157,
+      "bound": 0.02,
+      "features": 73642,
+      "passes_bar": false
+     },
+     {
+      "cells": 63459,
+      "right": 0.9840999700594084,
+      "coverage": 0.13334760648059144,
+      "bound": 0.025,
+      "features": 122637,
+      "passes_bar": false
+     },
+     {
+      "cells": 90327,
+      "right": 0.9824637151682222,
+      "coverage": 0.17123844312005174,
+      "bound": 0.03,
+      "features": 165938,
+      "passes_bar": false
+     },
+     {
+      "cells": 132297,
+      "right": 0.9790622614269409,
+      "coverage": 0.21500602967649474,
+      "bound": 0.04,
+      "features": 228076,
+      "passes_bar": false
+     },
+     {
+      "cells": 157848,
+      "right": 0.9756157822715524,
+      "coverage": 0.23385532271877238,
+      "bound": 0.05,
+      "features": 262320,
+      "passes_bar": false
+     },
+     {
+      "cells": 183411,
+      "right": 0.9667031966457846,
+      "coverage": 0.24763182271003373,
+      "bound": 0.07,
+      "features": 293666,
+      "passes_bar": false
+     },
+     {
+      "cells": 197028,
+      "right": 0.9554124286903384,
+      "coverage": 0.2523113759896534,
+      "bound": 0.1,
+      "features": 309198,
+      "passes_bar": false
+     },
+     {
+      "cells": 205768,
+      "right": 0.9355536332179931,
+      "coverage": 0.25399356834507225,
+      "bound": null,
+      "features": 318517,
+      "passes_bar": false
+     }
+    ],
+    "baseline": [
+     {
+      "cells": 0,
+      "right": null,
+      "coverage": 0.0,
+      "bound": 0.005,
+      "features": 0,
+      "passes_bar": false
+     },
+     {
+      "cells": 144,
+      "right": 0.9861111111111112,
+      "coverage": 0.0006728769421675377,
+      "bound": 0.0075,
+      "features": 220,
+      "passes_bar": false
+     },
+     {
+      "cells": 1656,
+      "right": 0.9897342995169082,
+      "coverage": 0.00665449079818935,
+      "bound": 0.01,
+      "features": 3224,
+      "passes_bar": false
+     },
+     {
+      "cells": 12801,
+      "right": 0.9903913756737754,
+      "coverage": 0.03765052344582904,
+      "bound": 0.015,
+      "features": 28110,
+      "passes_bar": false
+     },
+     {
+      "cells": 33915,
+      "right": 0.9874686716791979,
+      "coverage": 0.08231382281489767,
+      "bound": 0.02,
+      "features": 69793,
+      "passes_bar": false
+     },
+     {
+      "cells": 60451,
+      "right": 0.9847810623480174,
+      "coverage": 0.1291093556110946,
+      "bound": 0.025,
+      "features": 116348,
+      "passes_bar": false
+     },
+     {
+      "cells": 85569,
+      "right": 0.9831013567997756,
+      "coverage": 0.16529615324116959,
+      "bound": 0.03,
+      "features": 156924,
+      "passes_bar": false
+     },
+     {
+      "cells": 122438,
+      "right": 0.9796468416668028,
+      "coverage": 0.20407396403166891,
+      "bound": 0.04,
+      "features": 212288,
+      "passes_bar": false
+     },
+     {
+      "cells": 142851,
+      "right": 0.9762339780610566,
+      "coverage": 0.219502071062796,
+      "bound": 0.05,
+      "features": 240437,
+      "passes_bar": false
+     },
+     {
+      "cells": 160160,
+      "right": 0.9683441558441559,
+      "coverage": 0.22899225754583427,
+      "bound": 0.07,
+      "features": 262635,
+      "passes_bar": false
+     },
+     {
+      "cells": 168321,
+      "right": 0.9590960129752081,
+      "coverage": 0.23223867032525297,
+      "bound": 0.1,
+      "features": 272435,
+      "passes_bar": false
+     },
+     {
+      "cells": 173306,
+      "right": 0.9460838055231786,
+      "coverage": 0.23339654298547635,
+      "bound": null,
+      "features": 277900,
+      "passes_bar": false
+     }
+    ]
+   },
+   "seeds_all": {
+    "by z (>= 3, 2-3, 1-2)": [
+     329023,
+     19599,
+     12908
+    ],
+    "removed by the capture test, by z": [
+     230777,
+     132496,
+     145498
+    ]
+   },
+   "moved": [
+    {
+     "bound": 0.02,
+     "cells": 69680,
+     "right": 0.023694029850746267,
+     "coverage": 0.0014812031389272418,
+     "control_fails": true
+    },
+    {
+     "bound": null,
+     "cells": 568162,
+     "right": 0.08130075577036128,
+     "coverage": 0.0277321425450478,
+     "control_fails": true
+    }
+   ],
+   "mirrored": [
+    {
+     "cells": 0,
+     "right": null,
+     "coverage": 0.0,
+     "bound": 0.005,
+     "features": 0,
+     "passes_bar": false
+    },
+    {
+     "cells": 17,
+     "right": 0.058823529411764705,
+     "coverage": 0.0,
+     "bound": 0.0075,
+     "features": 21,
+     "passes_bar": false
+    },
+    {
+     "cells": 63,
+     "right": 0.015873015873015872,
+     "coverage": 0.0,
+     "bound": 0.01,
+     "features": 88,
+     "passes_bar": false
+    },
+    {
+     "cells": 144,
+     "right": 0.006944444444444444,
+     "coverage": 0.0,
+     "bound": 0.015,
+     "features": 196,
+     "passes_bar": false
+    },
+    {
+     "cells": 284,
+     "right": 0.01056338028169014,
+     "coverage": 0.0,
+     "bound": 0.02,
+     "features": 392,
+     "passes_bar": false
+    },
+    {
+     "cells": 421,
+     "right": 0.0166270783847981,
+     "coverage": 0.0,
+     "bound": 0.025,
+     "features": 581,
+     "passes_bar": false
+    },
+    {
+     "cells": 614,
+     "right": 0.019543973941368076,
+     "coverage": 0.0,
+     "bound": 0.03,
+     "features": 826,
+     "passes_bar": false
+    },
+    {
+     "cells": 1227,
+     "right": 0.05378973105134474,
+     "coverage": 0.00010923326983239248,
+     "bound": 0.04,
+     "features": 1552,
+     "passes_bar": false
+    },
+    {
+     "cells": 2081,
+     "right": 0.08889956751561749,
+     "coverage": 0.00019225055490501076,
+     "bound": 0.05,
+     "features": 2579,
+     "passes_bar": false
+    },
+    {
+     "cells": 4349,
+     "right": 0.09105541503793976,
+     "coverage": 0.0004107170945697957,
+     "bound": 0.07,
+     "features": 5228,
+     "passes_bar": false
+    },
+    {
+     "cells": 8814,
+     "right": 0.1044928522804629,
+     "coverage": 0.001101071359910516,
+     "bound": 0.1,
+     "features": 10544,
+     "passes_bar": false
+    },
+    {
+     "cells": 56911,
+     "right": 0.12679446855616663,
+     "coverage": 0.007681283534613838,
+     "bound": null,
+     "features": 62004,
+     "passes_bar": false
+    }
+   ],
+   "by_band_at_3pc": {
+    "MF1c's seeds": {
+     "cells": 85569,
+     "right": 0.9831013567997756,
+     "coverage": 0.16529615324116959
+    },
+    "z >= 3, q > 1.5": {
+     "cells": 5652,
+     "right": 0.9876150035385705,
+     "coverage": 0.019862977786322247
+    },
+    "2 <= z < 3": {
+     "cells": 1818,
+     "right": 0.9702970297029703,
+     "coverage": 0.005592743415418495
+    },
+    "1 <= z < 2": {
+     "cells": 531,
+     "right": 0.96045197740113,
+     "coverage": 0.001743362986524984
+    },
+    "failing MF1's capture test (any z)": {
+     "cells": 61681,
+     "right": 0.9148197986413968,
+     "coverage": 0.082392470769177
+    }
+   },
+   "passes_bar": false,
+   "best_coverage_at_bar_right": 0.17123844312005174,
+   "seconds": 705.7
+  }
+ },
+ "checks": [
+  {
+   "check": "nested (straight): MF1c's seeds are all among step B's",
+   "ok": true,
+   "value": [
+    0,
+    41810,
+    [
+     251947,
+     17874,
+     12401
+    ],
+    [
+     150713,
+     91562,
+     116508
+    ]
+   ],
+   "control": "the reverse must not hold (step B adds seeds)",
+   "control_fails": true
+  },
+  {
+   "check": "baseline (straight): MF1c's seeds reproduce docs/runs/dm-issue-43/stage16_all_C.json's T1 and track-confirmed rows",
+   "ok": true,
+   "value": {
+    "T1": {
+     "value": [
+      123369,
+      0.9586687093191969,
+      0.14953092242163496
+     ],
+     "stage16": [
+      123369,
+      0.9586687093191969,
+      0.14953092242163496
+     ],
+     "same": true
+    },
+    "track-confirmed": {
+     "value": [
+      104383,
+      0.9798338809959476,
+      0.1385486899793473
+     ],
+     "stage16": [
+      104383,
+      0.9798338809959476,
+      0.1385486899793473
+     ],
+     "same": true
+    }
+   },
+   "control": "step B's whole set differs",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.01)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.015)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.02)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.025)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (straight, bound 0.03)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control evaluated at one bound at least (straight)",
+   "ok": true,
+   "value": [
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03
+   ]
+  },
+  {
+   "check": "moved 20 % (straight, bound 0.02)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (straight, bound None)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "mirrored poses (straight)",
+   "ok": true,
+   "control": "the mirrored tracks' curve passes the bar at no bound",
+   "control_fails": true
+  },
+  {
+   "check": "nested (turn): MF1c's seeds are all among step B's",
+   "ok": true,
+   "value": [
+    0,
+    51386,
+    [
+     329023,
+     19599,
+     12908
+    ],
+    [
+     230777,
+     132496,
+     145498
+    ]
+   ],
+   "control": "the reverse must not hold (step B adds seeds)",
+   "control_fails": true
+  },
+  {
+   "check": "baseline (turn): MF1c's seeds reproduce docs/runs/dm-issue-43/stage16_all_C.json's T1 and track-confirmed rows",
+   "ok": true,
+   "value": {
+    "T1": {
+     "value": [
+      173306,
+      0.9460838055231786,
+      0.23339654298547635
+     ],
+     "stage16": [
+      173306,
+      0.9460838055231786,
+      0.23339654298547635
+     ],
+     "same": true
+    },
+    "track-confirmed": {
+     "value": [
+      139190,
+      0.9701559020044543,
+      0.21346365590646135
+     ],
+     "stage16": [
+      139190,
+      0.9701559020044543,
+      0.21346365590646135
+     ],
+     "same": true
+    }
+   },
+   "control": "step B's whole set differs",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.01)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.015)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.02)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.025)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control (turn, bound 0.03)",
+   "ok": true,
+   "control": "as many tracks at random: share right below the sigma^ selection's",
+   "control_fails": true
+  },
+  {
+   "check": "random control evaluated at one bound at least (turn)",
+   "ok": true,
+   "value": [
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03
+   ]
+  },
+  {
+   "check": "moved 20 % (turn, bound 0.02)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "moved 20 % (turn, bound None)",
+   "ok": true,
+   "control": "points 20 % farther: share right below the bar's",
+   "control_fails": true
+  },
+  {
+   "check": "mirrored poses (turn)",
+   "ok": true,
+   "control": "the mirrored tracks' curve passes the bar at no bound",
+   "control_fails": true
+  }
+ ],
+ "standard": {
+  "standard": "S2",
+  "profile": "ablation",
+  "values": {
+   "scene": "classroom",
+   "spp": 1024,
+   "noise_measured": true,
+   "look_spacing_m": 0.01,
+   "sensor": "panorama",
+   "width": 720,
+   "psi_deg": [
+    15.0,
+    165.0
+   ],
+   "lat_max_deg": 70.0,
+   "frames": "the reference, MF1's four looks, and up to five rungs <= 64 cm ahead (MF3a's T1)",
+   "frame_spacing_m": 0.1,
+   "cell_m": 0.02,
+   "metric": "stage 9",
+   "confirm_span_m": "not applied",
+   "confirm_rule": "none: every fused cell kept",
+   "gate_right": "not applied: the curve is read against N's point",
+   "gate_min_cells": 1000
+  },
+  "departures": {
+   "frames": "MF2 tracks each seed through rungs 4-64 cm ahead, the spacing doubling (#41)",
+   "psi_deg": "P-D13: MF1b's ray set",
+   "confirm_rule": "the change under study (P-D33): each track kept by its own sigma^",
+   "confirm_span_m": "no confirmation (P-D33)",
+   "gate_right": "step A is read against N's coverage map, not gated (P-D33)"
+  },
+  "standard_controls": [
+   "mirrored poses",
+   "moved 20 %",
+   "random selection, as many (seed 47)"
+  ],
+  "check_record": []
+ },
+ "computed_by": {
+  "deep-motion": {
+   "commit": "80b782dca6f4b2b1b774c72e5eed1abec59e35ed",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 1292.5
+}

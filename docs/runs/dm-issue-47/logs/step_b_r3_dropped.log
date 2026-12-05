@@ -1,0 +1,223 @@
+2026-12-05T19:36:07-03:00 $ .venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b.py --r3 --workers 12 --capture dropped --out docs/runs/dm-issue-47/step_b_r3.txt (at 80b782d; tree 0 changed files)
+== straight: 12 references
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+   reference 50: 51,351 seeds (MF1c's 16,790), T1 tracked 44,327, mirrored 10,010 (474 s)
+   reference 60: 49,075 seeds (MF1c's 16,465), T1 tracked 42,493, mirrored 9,744 (482 s)
+   reference 70: 49,239 seeds (MF1c's 17,861), T1 tracked 42,641, mirrored 9,709 (513 s)
+   reference 80: 48,520 seeds (MF1c's 16,511), T1 tracked 41,697, mirrored 9,278 (478 s)
+   reference 90: 50,922 seeds (MF1c's 18,772), T1 tracked 44,162, mirrored 9,972 (480 s)
+   reference 100: 51,883 seeds (MF1c's 19,072), T1 tracked 44,878, mirrored 9,478 (493 s)
+   reference 110: 54,591 seeds (MF1c's 20,988), T1 tracked 47,332, mirrored 9,682 (483 s)
+   reference 120: 56,899 seeds (MF1c's 22,123), T1 tracked 49,658, mirrored 9,648 (501 s)
+   reference 130: 56,778 seeds (MF1c's 22,521), T1 tracked 49,418, mirrored 9,918 (510 s)
+   reference 140: 54,944 seeds (MF1c's 21,811), T1 tracked 47,804, mirrored 9,431 (486 s)
+   reference 150: 55,918 seeds (MF1c's 23,009), T1 tracked 49,539, mirrored 9,004 (499 s)
+   reference 160: 60,885 seeds (MF1c's 24,489), T1 tracked 53,608, mirrored 9,810 (485 s)
+   641,005 seeds tracked (514 s)
+   PASS nested (straight): MF1c's seeds outside step B's: 0; control: step B's outside MF1c's: 41,810 (step B adds seeds, as it must)
+   straight: step B's seeds before any subsampling, by z (>= 3; 2-3; 1-2): 251,947; 17,874; 12,401; removed by MF1's capture test, by z: 150,713; 91,562; 116,508
+   straight: seeds; tracked; kept at 3 %, by band: MF1c's seeds: 240,412, 216,759, 133,173; z >= 3, q > 1.5: 11,535, 7,469, 4,364; 2 <= z < 3: 17,874, 16,053, 708; 1 <= z < 2: 12,401, 10,921, 119; failing MF1's capture test (any z): 358,783, 302,477, 69,004
+   PASS baseline (straight): T1 123,369 cells, 95.8669 %, 14.95 % (stage 16: 123,369, 95.8669 %, 14.95 %); track-confirmed 104,383 cells, 97.9834 %, 13.85 % (stage 16: 104,383, 97.9834 %, 13.85 %); control (step B's whole set, 353,727 cells): differs, as it must
+   straight: the bar is N's coverage map (P-D8, stage13a.json): 26.5 % coverage at 97.91 % right
+   step B, MF1's gate off (z >= 1, no q test, no capture test; MF1c's rule): bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 46; 22; 100.00 %; 0.0 % | control not evaluated
+        0.75 %: 652; 346; 85.84 %; 0.1 % | control not evaluated
+           1 %: 3,593; 1,689; 89.70 %; 0.5 % | 82.51 %; 1.1 % (below, as it must)
+         1.5 %: 32,598; 12,851; 94.80 %; 3.2 % | 81.21 %; 6.3 % (below, as it must)
+           2 %: 88,011; 34,774; 94.98 %; 7.0 % | 80.07 %; 11.4 % (below, as it must)
+         2.5 %: 150,397; 64,033; 94.56 %; 10.7 % | 79.00 %; 15.0 % (below, as it must)
+           3 %: 207,368; 95,318; 93.83 %; 13.8 % | 78.45 %; 17.5 % (below, as it must)
+           4 %: 297,492; 153,149; 92.51 %; 18.5 % | control not evaluated
+           5 %: 363,770; 201,014; 91.36 %; 21.5 % | control not evaluated
+           7 %: 437,403; 257,066; 88.88 %; 24.0 % | control not evaluated
+          10 %: 482,176; 292,131; 85.61 %; 24.9 % | control not evaluated
+          none: 553,679; 353,727; 75.36 %; 25.5 %
+   step B, capture kept (P-D34 as first declared): bound on sigma^/rho^: features kept; cells; right; coverage
+         0.5 %: 46; 22; 100.00 %; 0.0 %
+        0.75 %: 542; 265; 93.96 %; 0.1 %
+           1 %: 3,102; 1,380; 95.43 %; 0.4 %
+         1.5 %: 26,749; 10,642; 98.20 %; 2.9 %
+           2 %: 66,387; 26,590; 98.70 %; 5.9 %
+         2.5 %: 105,512; 46,264; 98.79 %; 8.8 %
+           3 %: 138,364; 65,814; 98.61 %; 11.0 %
+           4 %: 183,593; 96,969; 98.32 %; 13.8 %
+           5 %: 211,193; 118,383; 98.03 %; 15.3 %
+           7 %: 234,368; 137,218; 97.40 %; 16.3 %
+          10 %: 244,210; 145,672; 96.62 %; 16.6 %
+          none: 251,202; 152,307; 94.48 %; 16.7 %
+   baseline (MF1c's seeds, z >= 3), reported: bound on sigma^/rho^: features kept; cells; right; coverage
+         0.5 %: 30; 13; 100.00 %; 0.0 %
+        0.75 %: 367; 184; 94.02 %; 0.1 %
+           1 %: 2,602; 1,217; 95.56 %; 0.4 %
+         1.5 %: 25,347; 10,165; 98.45 %; 2.8 %
+           2 %: 63,820; 25,608; 98.88 %; 5.8 %
+         2.5 %: 101,786; 44,656; 98.92 %; 8.6 %
+           3 %: 133,173; 63,238; 98.74 %; 10.7 %
+           4 %: 172,894; 89,920; 98.47 %; 13.2 %
+           5 %: 193,129; 104,818; 98.19 %; 14.2 %
+           7 %: 207,573; 115,660; 97.64 %; 14.8 %
+          10 %: 213,102; 120,015; 97.07 %; 14.9 %
+          none: 216,759; 123,369; 95.87 %; 15.0 %
+   PASS the random control was evaluated at 5 bound(s) (straight)
+      control moved 20 % (2 %): 50,913 cells, 3.53 % right: below the bar, as it must
+      control moved 20 % (none): 412,631 cells, 10.18 % right: below the bar, as it must
+      control mirrored poses: tracked 72,670; with no bound 64,790 cells, 12.34 % right, 0.8 % coverage: its curve passes the bar at no bound, as it must
+      by band, at the 3 % bound (each fused alone; reported): MF1c's seeds: 63,238 cells, 98.74 %, 10.7 %; z >= 3, q > 1.5: 3,558 cells, 96.29 %, 1.1 %; 2 <= z < 3: 681 cells, 97.50 %, 0.2 %; 1 <= z < 2: 116 cells, 96.55 %, 0.0 %; failing MF1's capture test (any z): 33,015 cells, 84.86 %, 4.3 %
+   straight: step B does not pass the bar; best coverage at >= 97.91 % right (>= 1,000 cells): 15.3 %
+== turn: 12 references
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:340: RuntimeWarning: invalid value encountered in cast
+  r0 = np.floor(row).astype(np.int64)
+/home/lvelho/rd/deep-motion/deep/mflow.py:341: RuntimeWarning: invalid value encountered in cast
+  c0 = np.floor(col).astype(np.int64)
+   reference 50: 65,035 seeds (MF1c's 21,861), T1 tracked 57,036, mirrored 8,870 (638 s)
+   reference 60: 67,611 seeds (MF1c's 23,457), T1 tracked 59,840, mirrored 8,922 (658 s)
+   reference 70: 75,293 seeds (MF1c's 29,511), T1 tracked 65,942, mirrored 9,197 (665 s)
+   reference 80: 74,017 seeds (MF1c's 27,493), T1 tracked 64,851, mirrored 9,884 (685 s)
+   reference 90: 75,058 seeds (MF1c's 28,286), T1 tracked 66,407, mirrored 9,550 (665 s)
+   reference 100: 74,419 seeds (MF1c's 25,963), T1 tracked 65,379, mirrored 8,764 (660 s)
+   reference 110: 72,721 seeds (MF1c's 26,784), T1 tracked 63,996, mirrored 9,366 (662 s)
+   reference 120: 74,010 seeds (MF1c's 26,195), T1 tracked 65,019, mirrored 9,555 (652 s)
+   reference 130: 71,706 seeds (MF1c's 25,208), T1 tracked 63,500, mirrored 9,476 (680 s)
+   reference 140: 75,631 seeds (MF1c's 25,511), T1 tracked 66,626, mirrored 10,345 (682 s)
+   reference 150: 72,715 seeds (MF1c's 25,198), T1 tracked 64,343, mirrored 9,789 (681 s)
+   reference 160: 72,085 seeds (MF1c's 24,677), T1 tracked 63,325, mirrored 9,299 (630 s)
+   870,301 seeds tracked (685 s)
+   PASS nested (turn): MF1c's seeds outside step B's: 0; control: step B's outside MF1c's: 51,386 (step B adds seeds, as it must)
+   turn: step B's seeds before any subsampling, by z (>= 3; 2-3; 1-2): 329,023; 19,599; 12,908; removed by MF1's capture test, by z: 230,777; 132,496; 145,498
+   turn: seeds; tracked; kept at 3 %, by band: MF1c's seeds: 310,144, 277,900, 156,924; z >= 3, q > 1.5: 18,879, 11,913, 6,608; 2 <= z < 3: 19,599, 17,505, 1,867; 1 <= z < 2: 12,908, 11,199, 539; failing MF1's capture test (any z): 508,771, 445,122, 116,548
+   PASS baseline (turn): T1 173,306 cells, 94.6084 %, 23.34 % (stage 16: 173,306, 94.6084 %, 23.34 %); track-confirmed 139,190 cells, 97.0156 %, 21.35 % (stage 16: 139,190, 97.0156 %, 21.35 %); control (step B's whole set, 470,168 cells): differs, as it must
+   turn: the bar is N (stage14.json; the coverage map was not run on the turn): 26.6 % coverage at 98.24 % right
+   step B, MF1's gate off (z >= 1, no q test, no capture test; MF1c's rule): bound on sigma^/rho^: features kept; cells; right; coverage | random, as many: right; coverage
+         0.5 %: 10; 8; 75.00 %; 0.0 % | control not evaluated
+        0.75 %: 320; 213; 90.61 %; 0.1 % | control not evaluated
+           1 %: 4,052; 2,013; 96.08 %; 0.8 % | 86.15 %; 1.2 % (below, as it must)
+         1.5 %: 34,594; 15,887; 97.38 %; 4.3 % | 85.80 %; 7.9 % (below, as it must)
+           2 %: 101,144; 47,717; 96.79 %; 10.0 % | 85.19 %; 16.4 % (below, as it must)
+         2.5 %: 191,672; 93,369; 96.00 %; 16.5 % | 84.07 %; 23.0 % (below, as it must)
+           3 %: 282,486; 142,283; 95.27 %; 22.0 % | 83.25 %; 27.3 % (below, as it must)
+           4 %: 433,772; 230,717; 94.18 %; 29.5 % | control not evaluated
+           5 %: 532,879; 293,571; 93.16 %; 33.3 % | control not evaluated
+           7 %: 632,752; 363,898; 91.00 %; 36.3 % | control not evaluated
+          10 %: 691,105; 408,216; 88.16 %; 37.4 % | control not evaluated
+          none: 763,639; 470,168; 80.12 %; 38.0 %
+   step B, capture kept (P-D34 as first declared): bound on sigma^/rho^: features kept; cells; right; coverage
+         0.5 %: 8; 6; 100.00 %; 0.0 %
+        0.75 %: 291; 186; 98.39 %; 0.1 %
+           1 %: 3,671; 1,808; 98.78 %; 0.7 %
+         1.5 %: 30,017; 13,550; 98.95 %; 3.9 %
+           2 %: 73,642; 35,557; 98.66 %; 8.5 %
+         2.5 %: 122,637; 63,459; 98.41 %; 13.3 %
+           3 %: 165,938; 90,327; 98.25 %; 17.1 %
+           4 %: 228,076; 132,297; 97.91 %; 21.5 %
+           5 %: 262,320; 157,848; 97.56 %; 23.4 %
+           7 %: 293,666; 183,411; 96.67 %; 24.8 %
+          10 %: 309,198; 197,028; 95.54 %; 25.2 %
+          none: 318,517; 205,768; 93.56 %; 25.4 %
+   baseline (MF1c's seeds, z >= 3), reported: bound on sigma^/rho^: features kept; cells; right; coverage
+         0.5 %: 0; 0; - %; 0.0 %
+        0.75 %: 220; 144; 98.61 %; 0.1 %
+           1 %: 3,224; 1,656; 98.97 %; 0.7 %
+         1.5 %: 28,110; 12,801; 99.04 %; 3.8 %
+           2 %: 69,793; 33,915; 98.75 %; 8.2 %
+         2.5 %: 116,348; 60,451; 98.48 %; 12.9 %
+           3 %: 156,924; 85,569; 98.31 %; 16.5 %
+           4 %: 212,288; 122,438; 97.96 %; 20.4 %
+           5 %: 240,437; 142,851; 97.62 %; 22.0 %
+           7 %: 262,635; 160,160; 96.83 %; 22.9 %
+          10 %: 272,435; 168,321; 95.91 %; 23.2 %
+          none: 277,900; 173,306; 94.61 %; 23.3 %
+   PASS the random control was evaluated at 5 bound(s) (turn)
+      control moved 20 % (2 %): 69,680 cells, 2.37 % right: below the bar, as it must
+      control moved 20 % (none): 568,162 cells, 8.13 % right: below the bar, as it must
+      control mirrored poses: tracked 62,004; with no bound 56,911 cells, 12.68 % right, 0.8 % coverage: its curve passes the bar at no bound, as it must
+      by band, at the 3 % bound (each fused alone; reported): MF1c's seeds: 85,569 cells, 98.31 %, 16.5 %; z >= 3, q > 1.5: 5,652 cells, 98.76 %, 2.0 %; 2 <= z < 3: 1,818 cells, 97.03 %, 0.6 %; 1 <= z < 2: 531 cells, 96.05 %, 0.2 %; failing MF1's capture test (any z): 61,681 cells, 91.48 %, 8.2 %
+   turn: step B does not pass the bar; best coverage at >= 98.24 % right (>= 1,000 cells): 17.1 %
+   S1 record: profile ablation; check_record: conforms
+== 1292.5 s; deep-motion 80b782d (deep/, motion/ clean: True)
+	Command being timed: ".venv/bin/python -X faulthandler docs/runs/dm-issue-47/step_b.py --r3 --workers 12 --capture dropped --out docs/runs/dm-issue-47/step_b_r3.txt"
+	User time (seconds): 15163.93
+	System time (seconds): 351.70
+	Percent of CPU this job got: 1199%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:33.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2407868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 109436699
+	Voluntary context switches: 136283
+	Involuntary context switches: 404422
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-05T19:57:40-03:00 exit 0
