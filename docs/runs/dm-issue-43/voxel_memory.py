@@ -16,7 +16,8 @@ reported beside them: free_refs = 0; free_refs < k for k = 1-4; and V with every
 trusted ones). Judged as T1b: cells, the share right (e2e.cells_right) and S2's gate in MF1b's sectors.
 
 Controls (must fail):
-    random       as many confirmed cells removed at random as V removes: its share right must stay below V's
+    random       as many confirmed cells removed at random as V removes: its share right must stay below V's (not
+                 applicable where V removes none)
     moved 20 %   every point 20 % farther along its ray (T1b's control), under V: the gate must not pass
 
 Point sets (MF3a's): the zone at 12 px, 6 px and off, each as T1 (every tracked feature) and track-confirmed (tracks
@@ -24,7 +25,8 @@ of >= track_confirm_m). The rows' pixels come from MF1's detect, recomputed in M
 
 Unit check VM1 (synthetic, no images): four references on a line; a surface point hit from two of them; a fake point
 hit from two others and crossed by trusted rays from two more. VM1 passes if free_refs is 2 at the fake point and 0 at
-the surface, and V keeps the surface and drops the fake. Control: the fake moved off those rays must get 0 and stay.
+the surface, and V keeps the surface and drops the fake. Control: with the fake moved off those rays, the claim must
+fail (it gets 0 and V keeps it).
 
     .venv/bin/python docs/runs/dm-issue-43/voxel_memory.py --r3 --workers 12 --out docs/runs/dm-issue-43/voxel_memory_r3.txt
     .venv/bin/python docs/runs/dm-issue-43/voxel_memory.py --dry --chat --out docs/runs/dm-issue-43/voxel_memory_dry.txt
@@ -134,11 +136,12 @@ def vm1():
     ok = (m["free_refs"][cF] == 2) and (m["free_refs"][cS] == 0) and keepV[cS] and not keepV[cF]
     m2, cS2, cF2 = run(np.array([0.61, 1.01, 0.01]))
     keep2 = m2["confirmed"] & (m2["free_refs"] < m2["nref"])
-    ctl_fails = not ((m2["free_refs"][cF2] == 0) and keep2[cF2])
+    ctl_fails = (m2["free_refs"][cF2] == 0) and bool(keep2[cF2])     # the claim "the fake is dropped" fails there
     return {"check": "VM1: free_refs 2 at the fake point and 0 at the surface; V keeps the surface and drops the fake",
             "ok": bool(ok), "value": {"free_fake": int(m["free_refs"][cF]), "free_surface": int(m["free_refs"][cS]),
                                       "V_keeps_surface": bool(keepV[cS]), "V_keeps_fake": bool(keepV[cF])},
-            "control": "the fake moved off those rays gets 0 and stays", "control_fails": bool(ctl_fails),
+            "control": "the fake moved off those rays: the claim must fail there (it gets 0 and V keeps it)",
+            "control_fails": bool(ctl_fails),
             "control_value": {"free_moved": int(m2["free_refs"][cF2]), "V_keeps_moved": bool(keep2[cF2])}}
 
 
@@ -222,7 +225,8 @@ def evaluate(name, A, Rr, per_ref, truth, fan, looks, refs):
             res["control: moved 20 %, V"] = judge(mm, mm["confirmed"] & (mm["free_refs"] < mm["nref"]), per_ref, truth,
                                                   fan, looks)
             vr, rr_ = res["V"]["right"], res["control: random"]["right"]
-            res["controls_fail"] = {"random": (vr is not None and rr_ is not None and rr_ < vr),
+            res["controls_fail"] = {"random": (None if removed == 0 else
+                                               bool(vr is not None and rr_ is not None and rr_ < vr)),
                                     "moved 20 %": res["control: moved 20 %, V"]["gate"] != "pass"}
             res["features"] = int(f.sum())
             res["free_refs_hist_confirmed"] = {str(k): int(np.sum(fr[conf] == k)) for k in range(5)}
