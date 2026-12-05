@@ -1,0 +1,3686 @@
+{
+ "script": "docs/runs/dm-issue-43/voxel_memory.py",
+ "mode": "r3",
+ "constants": {
+  "step": 0.01,
+  "r_start": 0.3,
+  "margin_sig": 3.0,
+  "margin_min": 0.04,
+  "span": 0.5,
+  "cell": 0.02
+ },
+ "paths": {
+  "straight": {
+   "sets": {
+    "zone 12 px, T1": {
+     "features": 139789,
+     "rules": {
+      "S2": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "V": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 6323,
+       "right": 0.9985766250197691,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6323,
+         "right": 0.9985766250197691,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2363,
+         "right": 0.9966144731273805,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1127,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 6328,
+       "right": 0.9985777496839444,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 6328,
+         "right": 0.9985777496839444,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2833,
+         "right": 0.9996470172961525,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2367,
+         "right": 0.9966201943388255,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1128,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 3724,
+      "right": 0.003490870032223416,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 3724,
+        "right": 0.003490870032223416,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 1488,
+        "right": 0.0013440860215053765,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 1480,
+        "right": 0.002027027027027027,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 756,
+        "right": 0.010582010582010581,
+        "result": "not evaluated"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 216,
+       "S2 right": 0.9583333333333334,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9583333333333334
+      },
+      "3-4 px": {
+       "S2 cells": 141,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "5-12 px": {
+       "S2 cells": 1907,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 4064,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 6323,
+      "1": 5,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 4.8
+    },
+    "zone 12 px, track-confirmed": {
+     "features": 114511,
+     "rules": {
+      "S2": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "V": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 5416,
+       "right": 0.9998153618906942,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5416,
+         "right": 0.9998153618906942,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1080,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 5417,
+       "right": 0.9998153959756323,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5417,
+         "right": 0.9998153959756323,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 2430,
+         "right": 0.9995884773662551,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 1906,
+         "right": 1.0,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1081,
+         "right": 1.0,
+         "result": "pass"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 2822,
+      "right": 0.0038979447200566974,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 2822,
+        "right": 0.0038979447200566974,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 1036,
+        "right": 0.0019305019305019305,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 1071,
+        "right": 0.0009337068160597573,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 715,
+        "right": 0.011188811188811189,
+        "result": "not evaluated"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 170,
+       "S2 right": 0.9941176470588236,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9941176470588236
+      },
+      "3-4 px": {
+       "S2 cells": 136,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "5-12 px": {
+       "S2 cells": 1838,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 3273,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 5416,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 4.1
+    },
+    "zone 6 px, T1": {
+     "features": 294021,
+     "rules": {
+      "S2": {
+       "cells": 15587,
+       "right": 0.994482581638545,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15587,
+         "right": 0.994482581638545,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6890,
+         "right": 0.9959361393323658,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5164,
+         "right": 0.9918667699457785,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      },
+      "V": {
+       "cells": 15584,
+       "right": 0.9944815195071869,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15584,
+         "right": 0.9944815195071869,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6889,
+         "right": 0.9959355494266221,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5162,
+         "right": 0.9918636187524216,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 15585,
+       "right": 0.9944818735964068,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15585,
+         "right": 0.9944818735964068,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6890,
+         "right": 0.9959361393323658,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5162,
+         "right": 0.9918636187524216,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 15579,
+       "right": 0.9946081263238975,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15579,
+         "right": 0.9946081263238975,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6887,
+         "right": 0.9960795702047336,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5159,
+         "right": 0.992052723396007,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 15564,
+       "right": 0.9944744281675661,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15564,
+         "right": 0.9944744281675661,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6885,
+         "right": 0.9959331880900508,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5148,
+         "right": 0.9918414918414918,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3531,
+         "right": 0.9954687057490795,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 15580,
+       "right": 0.9944801026957638,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15580,
+         "right": 0.9944801026957638,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6889,
+         "right": 0.9959355494266221,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5158,
+         "right": 0.9918573090345095,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 15586,
+       "right": 0.9944822276401899,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15586,
+         "right": 0.9944822276401899,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6890,
+         "right": 0.9959361393323658,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5163,
+         "right": 0.9918651946542708,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 15587,
+       "right": 0.994482581638545,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15587,
+         "right": 0.994482581638545,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 6890,
+         "right": 0.9959361393323658,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 5164,
+         "right": 0.9918667699457785,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 3533,
+         "right": 0.9954712708746108,
+         "result": "pass"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 3,
+      "draws": 50,
+      "mean": 0.994481519507187,
+      "max": 0.9944815195071869,
+      "fails": false
+     },
+     "control: moved 20 %, V": {
+      "cells": 8589,
+      "right": 0.00954709512166725,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 8589,
+        "right": 0.00954709512166725,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 3259,
+        "right": 0.007057379564283523,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 3207,
+        "right": 0.0034299968818210166,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 2123,
+        "right": 0.022609514837494113,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 1131,
+       "S2 right": 0.9257294429708223,
+       "V removes": 1,
+       "right among removed": 1.0,
+       "V right": 0.9256637168141593
+      },
+      "3-4 px": {
+       "S2 cells": 793,
+       "S2 right": 0.9987389659520807,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9987389659520807
+      },
+      "5-12 px": {
+       "S2 cells": 5978,
+       "S2 right": 1.0,
+       "V removes": 1,
+       "right among removed": 1.0,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 7685,
+       "S2 right": 0.9998698763825634,
+       "V removes": 1,
+       "right among removed": 1.0,
+       "V right": 0.9998698594482041
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 15564,
+      "1": 16,
+      "2": 6,
+      "3": 1,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 10.8
+    },
+    "zone 6 px, track-confirmed": {
+     "features": 245353,
+     "rules": {
+      "S2": {
+       "cells": 13715,
+       "right": 0.9962814436748086,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13715,
+         "right": 0.9962814436748086,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4064,
+         "right": 0.9953248031496063,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      },
+      "V": {
+       "cells": 13715,
+       "right": 0.9962814436748086,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13715,
+         "right": 0.9962814436748086,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4064,
+         "right": 0.9953248031496063,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 13715,
+       "right": 0.9962814436748086,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13715,
+         "right": 0.9962814436748086,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4064,
+         "right": 0.9953248031496063,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 13714,
+       "right": 0.9962811725244276,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13714,
+         "right": 0.9962811725244276,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4063,
+         "right": 0.9953236524735417,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 13706,
+       "right": 0.9962790018969794,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13706,
+         "right": 0.9962790018969794,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6266,
+         "right": 0.9963293967443345,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4058,
+         "right": 0.9953178905864958,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3382,
+         "right": 0.9973388527498521,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 13713,
+       "right": 0.9962809013345001,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13713,
+         "right": 0.9962809013345001,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4062,
+         "right": 0.9953225012309207,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 13715,
+       "right": 0.9962814436748086,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13715,
+         "right": 0.9962814436748086,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4064,
+         "right": 0.9953248031496063,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 13715,
+       "right": 0.9962814436748086,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 13715,
+         "right": 0.9962814436748086,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6268,
+         "right": 0.9963305679642629,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 4064,
+         "right": 0.9953248031496063,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 3383,
+         "right": 0.9973396393733373,
+         "result": "pass"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 6768,
+      "right": 0.010638297872340425,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 6768,
+        "right": 0.010638297872340425,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 2431,
+        "right": 0.00904977375565611,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 2353,
+        "right": 0.0021249468763280916,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 1984,
+        "right": 0.022681451612903226,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 831,
+       "S2 right": 0.9398315282791817,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9398315282791817
+      },
+      "3-4 px": {
+       "S2 cells": 710,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "5-12 px": {
+       "S2 cells": 5654,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 6520,
+       "S2 right": 0.9998466257668711,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9998466257668711
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 13706,
+      "1": 7,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 9.3
+    },
+    "no zone, T1": {
+     "features": 763781,
+     "rules": {
+      "S2": {
+       "cells": 45347,
+       "right": 0.9287935254812887,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 45347,
+         "right": 0.9287935254812887,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 18053,
+         "right": 0.9650473605494931,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 17031,
+         "right": 0.8905525218718807,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10261,
+         "right": 0.9284670110125719,
+         "result": "fail"
+        }
+       }
+      },
+      "V": {
+       "cells": 45187,
+       "right": 0.9295372562905261,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 45187,
+         "right": 0.9295372562905261,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 18025,
+         "right": 0.9654923717059639,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16921,
+         "right": 0.8917321671296022,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10239,
+         "right": 0.9287039749975583,
+         "result": "fail"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 45275,
+       "right": 0.9291882937603534,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 45275,
+         "right": 0.9291882937603534,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 18048,
+         "right": 0.9651484929078015,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16977,
+         "right": 0.8913824586204866,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10248,
+         "right": 0.9284738485558157,
+         "result": "fail"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 44633,
+       "right": 0.9352497031344521,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 44633,
+         "right": 0.9352497031344521,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 17910,
+         "right": 0.9681742043551089,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16592,
+         "right": 0.9000723240115719,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10129,
+         "right": 0.9346431039589298,
+         "result": "fail"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 44603,
+       "right": 0.9318879895971123,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 44603,
+         "right": 0.9318879895971123,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 17911,
+         "right": 0.9670593490034057,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16535,
+         "right": 0.895131539159359,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10155,
+         "right": 0.9296898079763664,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 45039,
+       "right": 0.929860787317658,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 45039,
+         "right": 0.929860787317658,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 18005,
+         "right": 0.9657317411830048,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16813,
+         "right": 0.892047820139178,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10219,
+         "right": 0.9288580095899794,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 45220,
+       "right": 0.9291463954002653,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 45220,
+         "right": 0.9291463954002653,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 18035,
+         "right": 0.9651788189631273,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16938,
+         "right": 0.8910733262486716,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10245,
+         "right": 0.928648121034651,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 45287,
+       "right": 0.9290524874688101,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 45287,
+         "right": 0.9290524874688101,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 18046,
+         "right": 0.9650338025047102,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16986,
+         "right": 0.8910867773460497,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 10253,
+         "right": 0.928606261581976,
+         "result": "fail"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 160,
+      "draws": 50,
+      "mean": 0.9287799588377186,
+      "max": 0.9289397393055525,
+      "fails": true
+     },
+     "control: moved 20 %, V": {
+      "cells": 22502,
+      "right": 0.06870500399964448,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 22502,
+        "right": 0.06870500399964448,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 7135,
+        "right": 0.026629292221443588,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 9535,
+        "right": 0.08075511274252753,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 5832,
+        "right": 0.100480109739369,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 14868,
+       "S2 right": 0.7982243744955609,
+       "V removes": 140,
+       "right among removed": 0.7071428571428572,
+       "V right": 0.7990901683867463
+      },
+      "3-4 px": {
+       "S2 cells": 4880,
+       "S2 right": 0.955327868852459,
+       "V removes": 15,
+       "right among removed": 0.7333333333333333,
+       "V right": 0.9560123329907503
+      },
+      "5-12 px": {
+       "S2 cells": 13885,
+       "S2 right": 0.9993518185091825,
+       "V removes": 4,
+       "right among removed": 1.0,
+       "V right": 0.9993516317268208
+      },
+      "> 12 px": {
+       "S2 cells": 11714,
+       "S2 right": 0.9998292641283933,
+       "V removes": 1,
+       "right among removed": 1.0,
+       "V right": 0.9998292495517801
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 44603,
+      "1": 436,
+      "2": 181,
+      "3": 67,
+      "4": 20,
+      "5+": 40
+     },
+     "seconds": 29.2
+    },
+    "no zone, track-confirmed": {
+     "features": 530540,
+     "rules": {
+      "S2": {
+       "cells": 33537,
+       "right": 0.9713152637385574,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33537,
+         "right": 0.9713152637385574,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15118,
+         "right": 0.9857785421352031,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 10036,
+         "right": 0.9523714627341571,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8381,
+         "right": 0.9679035914568668,
+         "result": "fail"
+        }
+       }
+      },
+      "V": {
+       "cells": 33520,
+       "right": 0.9713007159904534,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33520,
+         "right": 0.9713007159904534,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15114,
+         "right": 0.9857747783511975,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 10026,
+         "right": 0.9523239577099541,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8378,
+         "right": 0.9678920983528289,
+         "result": "fail"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 33532,
+       "right": 0.9713109865203388,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33532,
+         "right": 0.9713109865203388,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15118,
+         "right": 0.9857785421352031,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 10031,
+         "right": 0.952347722061609,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8381,
+         "right": 0.9679035914568668,
+         "result": "fail"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 33457,
+       "right": 0.971993902621275,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33457,
+         "right": 0.971993902621275,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15097,
+         "right": 0.9859574749950322,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 9990,
+         "right": 0.9540540540540541,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8368,
+         "right": 0.9682122370936902,
+         "result": "fail"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 33420,
+       "right": 0.9714542190305206,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33420,
+         "right": 0.9714542190305206,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15100,
+         "right": 0.9857615894039735,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 9962,
+         "right": 0.9527203372816704,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8356,
+         "right": 0.9679272379128769,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 33481,
+       "right": 0.9713867566679609,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33481,
+         "right": 0.9713867566679609,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15109,
+         "right": 0.9857700708187174,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 10004,
+         "right": 0.9525189924030388,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8366,
+         "right": 0.9679655749462108,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 33515,
+       "right": 0.9713262718185887,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33515,
+         "right": 0.9713262718185887,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15112,
+         "right": 0.985772895712017,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 10025,
+         "right": 0.9524189526184539,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8376,
+         "right": 0.9678844317096467,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 33527,
+       "right": 0.9713067080263668,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 33527,
+         "right": 0.9713067080263668,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 15115,
+         "right": 0.9857757194839564,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 10031,
+         "right": 0.952347722061609,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 8379,
+         "right": 0.9678959303019453,
+         "result": "fail"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 17,
+      "draws": 50,
+      "mean": 0.9713096658711217,
+      "max": 0.9713603818615751,
+      "fails": false
+     },
+     "control: moved 20 %, V": {
+      "cells": 15080,
+      "right": 0.03740053050397878,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 15080,
+        "right": 0.03740053050397878,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 4993,
+        "right": 0.017424394151812538,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 5513,
+        "right": 0.029385089787774352,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 4574,
+        "right": 0.06886751202448622,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 6702,
+       "S2 right": 0.8676514473291554,
+       "V removes": 12,
+       "right among removed": 1.0,
+       "V right": 0.8674140508221225
+      },
+      "3-4 px": {
+       "S2 cells": 3893,
+       "S2 right": 0.9820190084767532,
+       "V removes": 5,
+       "right among removed": 1.0,
+       "V right": 0.9819958847736625
+      },
+      "5-12 px": {
+       "S2 cells": 12855,
+       "S2 right": 0.9997666277712952,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9997666277712952
+      },
+      "> 12 px": {
+       "S2 cells": 10087,
+       "S2 right": 0.9998017249925647,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9998017249925647
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 33420,
+      "1": 61,
+      "2": 34,
+      "3": 12,
+      "4": 5,
+      "5+": 5
+     },
+     "seconds": 21.0
+    }
+   },
+   "join": {
+    "check": "MF3a's arrays and the recomputed rays agree (straight: reference and true inverse range, feature by feature)",
+    "ok": true,
+    "features": 889174,
+    "control": "the arrays shifted by one feature must not agree",
+    "control_fails": true
+   }
+  },
+  "turn": {
+   "sets": {
+    "zone 12 px, T1": {
+     "features": 165342,
+     "rules": {
+      "S2": {
+       "cells": 5963,
+       "right": 0.9979875901391917,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5963,
+         "right": 0.9979875901391917,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1870,
+         "right": 0.9967914438502674,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3078,
+         "right": 0.9983755685510072,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "V": {
+       "cells": 5963,
+       "right": 0.9979875901391917,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5963,
+         "right": 0.9979875901391917,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1870,
+         "right": 0.9967914438502674,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3078,
+         "right": 0.9983755685510072,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 5963,
+       "right": 0.9979875901391917,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5963,
+         "right": 0.9979875901391917,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1870,
+         "right": 0.9967914438502674,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3078,
+         "right": 0.9983755685510072,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 5956,
+       "right": 0.998153122901276,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5956,
+         "right": 0.998153122901276,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1866,
+         "right": 0.9967845659163987,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3075,
+         "right": 0.9986991869918699,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 5959,
+       "right": 0.9979862393018963,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5959,
+         "right": 0.9979862393018963,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1868,
+         "right": 0.9967880085653105,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3076,
+         "right": 0.9983745123537061,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 5963,
+       "right": 0.9979875901391917,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5963,
+         "right": 0.9979875901391917,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1870,
+         "right": 0.9967914438502674,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3078,
+         "right": 0.9983755685510072,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 5963,
+       "right": 0.9979875901391917,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5963,
+         "right": 0.9979875901391917,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1870,
+         "right": 0.9967914438502674,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3078,
+         "right": 0.9983755685510072,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 5963,
+       "right": 0.9979875901391917,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 5963,
+         "right": 0.9979875901391917,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1870,
+         "right": 0.9967914438502674,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 3078,
+         "right": 0.9983755685510072,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 1015,
+         "right": 0.9990147783251232,
+         "result": "pass"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 3196,
+      "right": 0.0031289111389236545,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 3196,
+        "right": 0.0031289111389236545,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 863,
+        "right": 0.006952491309385863,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 1557,
+        "right": 0.002569043031470777,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 776,
+        "right": 0.0,
+        "result": "not evaluated"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 55,
+       "S2 right": 0.9636363636363636,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9636363636363636
+      },
+      "3-4 px": {
+       "S2 cells": 35,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "5-12 px": {
+       "S2 cells": 842,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 5031,
+       "S2 right": 0.9980123235937189,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9980123235937189
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 5959,
+      "1": 4,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 5.6
+    },
+    "zone 12 px, track-confirmed": {
+     "features": 130761,
+     "rules": {
+      "S2": {
+       "cells": 4351,
+       "right": 0.9988508388876121,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4351,
+         "right": 0.9988508388876121,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1230,
+         "right": 0.9975609756097561,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V": {
+       "cells": 4351,
+       "right": 0.9988508388876121,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4351,
+         "right": 0.9988508388876121,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1230,
+         "right": 0.9975609756097561,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 4351,
+       "right": 0.9988508388876121,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4351,
+         "right": 0.9988508388876121,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1230,
+         "right": 0.9975609756097561,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 4350,
+       "right": 0.9988505747126437,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4350,
+         "right": 0.9988505747126437,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1229,
+         "right": 0.9975589910496339,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 4350,
+       "right": 0.9988505747126437,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4350,
+         "right": 0.9988505747126437,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1229,
+         "right": 0.9975589910496339,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 4351,
+       "right": 0.9988508388876121,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4351,
+         "right": 0.9988508388876121,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1230,
+         "right": 0.9975609756097561,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 4351,
+       "right": 0.9988508388876121,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4351,
+         "right": 0.9988508388876121,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1230,
+         "right": 0.9975609756097561,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 4351,
+       "right": 0.9988508388876121,
+       "gate": "pass",
+       "gate_parts": {
+        "overall": {
+         "cells": 4351,
+         "right": 0.9988508388876121,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 1230,
+         "right": 0.9975609756097561,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 2197,
+         "right": 0.9995448338643604,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 924,
+         "right": 0.9989177489177489,
+         "result": "not evaluated"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 2180,
+      "right": 0.0009174311926605505,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 2180,
+        "right": 0.0009174311926605505,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 476,
+        "right": 0.0021008403361344537,
+        "result": "not evaluated"
+       },
+       "60-120": {
+        "cells": 1031,
+        "right": 0.0009699321047526673,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 673,
+        "right": 0.0,
+        "result": "not evaluated"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 38,
+       "S2 right": 0.9736842105263158,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9736842105263158
+      },
+      "3-4 px": {
+       "S2 cells": 30,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "5-12 px": {
+       "S2 cells": 748,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 3535,
+       "S2 right": 0.9988684582743989,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9988684582743989
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 4350,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 4.5
+    },
+    "zone 6 px, T1": {
+     "features": 367655,
+     "rules": {
+      "S2": {
+       "cells": 19373,
+       "right": 0.9961802508646054,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19373,
+         "right": 0.9961802508646054,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7753,
+         "right": 0.9962595124467948,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 9005,
+         "right": 0.9970016657412548,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2613,
+         "right": 0.9931113662456946,
+         "result": "fail"
+        }
+       }
+      },
+      "V": {
+       "cells": 19360,
+       "right": 0.9961776859504132,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19360,
+         "right": 0.9961776859504132,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7750,
+         "right": 0.9962580645161291,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 8996,
+         "right": 0.9969986660738106,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2612,
+         "right": 0.9931087289433385,
+         "result": "fail"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 19370,
+       "right": 0.9961796592669075,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19370,
+         "right": 0.9961796592669075,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7753,
+         "right": 0.9962595124467948,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 9002,
+         "right": 0.9970006665185515,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2613,
+         "right": 0.9931113662456946,
+         "result": "fail"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 19333,
+       "right": 0.9963275228883257,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19333,
+         "right": 0.9963275228883257,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7740,
+         "right": 0.9962532299741602,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 8980,
+         "right": 0.9973273942093541,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2611,
+         "right": 0.9931060896208349,
+         "result": "fail"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 19330,
+       "right": 0.9961717537506467,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19330,
+         "right": 0.9961717537506467,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7742,
+         "right": 0.9962541978816843,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 8975,
+         "right": 0.996991643454039,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2611,
+         "right": 0.9931060896208349,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 19355,
+       "right": 0.9961766985275122,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19355,
+         "right": 0.9961766985275122,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7749,
+         "right": 0.9962575816234353,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 8992,
+         "right": 0.9969973309608541,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2612,
+         "right": 0.9931087289433385,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 19369,
+       "right": 0.9961794620269503,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19369,
+         "right": 0.9961794620269503,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7753,
+         "right": 0.9962595124467948,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 9002,
+         "right": 0.9970006665185515,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2612,
+         "right": 0.9931087289433385,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 19372,
+       "right": 0.996180053685732,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 19372,
+         "right": 0.996180053685732,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 7753,
+         "right": 0.9962595124467948,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 9004,
+         "right": 0.997001332741004,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2613,
+         "right": 0.9931113662456946,
+         "result": "fail"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 13,
+      "draws": 50,
+      "mean": 0.9961776859504132,
+      "max": 0.9961776859504132,
+      "fails": false
+     },
+     "control: moved 20 %, V": {
+      "cells": 9419,
+      "right": 0.009130480942775241,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 9419,
+        "right": 0.009130480942775241,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 2947,
+        "right": 0.0169664065151001,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 4419,
+        "right": 0.006788866259334691,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 2053,
+        "right": 0.0029225523623964927,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 575,
+       "S2 right": 0.9304347826086956,
+       "V removes": 7,
+       "right among removed": 1.0,
+       "V right": 0.9295774647887324
+      },
+      "3-4 px": {
+       "S2 cells": 561,
+       "S2 right": 0.9964349376114082,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9964349376114082
+      },
+      "5-12 px": {
+       "S2 cells": 4192,
+       "S2 right": 1.0,
+       "V removes": 1,
+       "right among removed": 1.0,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 14045,
+       "S2 right": 0.9977216091135636,
+       "V removes": 5,
+       "right among removed": 1.0,
+       "V right": 0.9977207977207977
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 19330,
+      "1": 25,
+      "2": 14,
+      "3": 3,
+      "4": 1,
+      "5+": 0
+     },
+     "seconds": 13.5
+    },
+    "zone 6 px, track-confirmed": {
+     "features": 295926,
+     "rules": {
+      "S2": {
+       "cells": 15454,
+       "right": 0.9974763815193477,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15454,
+         "right": 0.9974763815193477,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6099,
+         "right": 0.9975405804230202,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6999,
+         "right": 0.9984283469067009,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      },
+      "V": {
+       "cells": 15454,
+       "right": 0.9974763815193477,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15454,
+         "right": 0.9974763815193477,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6099,
+         "right": 0.9975405804230202,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6999,
+         "right": 0.9984283469067009,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 15454,
+       "right": 0.9974763815193477,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15454,
+         "right": 0.9974763815193477,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6099,
+         "right": 0.9975405804230202,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6999,
+         "right": 0.9984283469067009,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 15448,
+       "right": 0.9976048679440704,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15448,
+         "right": 0.9976048679440704,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6098,
+         "right": 0.9975401771072483,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6995,
+         "right": 0.9987133666904932,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2354,
+         "right": 0.9944774851316908,
+         "result": "fail"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 15449,
+       "right": 0.9974755647614733,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15449,
+         "right": 0.9974755647614733,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6097,
+         "right": 0.9975397736591767,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6996,
+         "right": 0.9984276729559748,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 15453,
+       "right": 0.9974762182100563,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15453,
+         "right": 0.9974762182100563,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6099,
+         "right": 0.9975405804230202,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6998,
+         "right": 0.998428122320663,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 15454,
+       "right": 0.9974763815193477,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15454,
+         "right": 0.9974763815193477,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6099,
+         "right": 0.9975405804230202,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6999,
+         "right": 0.9984283469067009,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 15454,
+       "right": 0.9974763815193477,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 15454,
+         "right": 0.9974763815193477,
+         "result": "pass"
+        },
+        "15-60": {
+         "cells": 6099,
+         "right": 0.9975405804230202,
+         "result": "pass"
+        },
+        "60-120": {
+         "cells": 6999,
+         "right": 0.9984283469067009,
+         "result": "pass"
+        },
+        "120-165": {
+         "cells": 2355,
+         "right": 0.99447983014862,
+         "result": "fail"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 0,
+      "fails": null
+     },
+     "control: moved 20 %, V": {
+      "cells": 6904,
+      "right": 0.0034762456546929316,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 6904,
+        "right": 0.0034762456546929316,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 1989,
+        "right": 0.005027652086475616,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 3103,
+        "right": 0.003544956493715759,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 1812,
+        "right": 0.0016556291390728477,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 376,
+       "S2 right": 0.949468085106383,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.949468085106383
+      },
+      "3-4 px": {
+       "S2 cells": 479,
+       "S2 right": 0.9979123173277662,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9979123173277662
+      },
+      "5-12 px": {
+       "S2 cells": 3771,
+       "S2 right": 1.0,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 1.0
+      },
+      "> 12 px": {
+       "S2 cells": 10828,
+       "S2 right": 0.9982452899889176,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9982452899889176
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 15449,
+      "1": 4,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5+": 0
+     },
+     "seconds": 10.9
+    },
+    "no zone, T1": {
+     "features": 813281,
+     "rules": {
+      "S2": {
+       "cells": 50896,
+       "right": 0.9718445457403332,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50896,
+         "right": 0.9718445457403332,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21606,
+         "right": 0.9856521336665741,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 22173,
+         "right": 0.9736616605781807,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7103,
+         "right": 0.9242573560467409,
+         "result": "fail"
+        }
+       }
+      },
+      "V": {
+       "cells": 50790,
+       "right": 0.9721598739909431,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50790,
+         "right": 0.9721598739909431,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21595,
+         "right": 0.9858300532530678,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 22102,
+         "right": 0.974029499592797,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7079,
+         "right": 0.9247068795027547,
+         "result": "fail"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 50846,
+       "right": 0.9720725327459387,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50846,
+         "right": 0.9720725327459387,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21603,
+         "right": 0.985742720918391,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 22139,
+         "right": 0.9739825647048196,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7090,
+         "right": 0.9245416078984485,
+         "result": "fail"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 50430,
+       "right": 0.9740432282371604,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50430,
+         "right": 0.9740432282371604,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21509,
+         "right": 0.9866567483379051,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 21938,
+         "right": 0.9764335855593035,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 6970,
+         "right": 0.9276901004304161,
+         "result": "fail"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 50539,
+       "right": 0.9729713686459962,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50539,
+         "right": 0.9729713686459962,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21544,
+         "right": 0.9865391756405496,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 21967,
+         "right": 0.974825875176401,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7015,
+         "right": 0.9255880256593015,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 50746,
+       "right": 0.972155440822922,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50746,
+         "right": 0.972155440822922,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21590,
+         "right": 0.9858730893932376,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 22072,
+         "right": 0.9739942007973904,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7070,
+         "right": 0.9246110325318246,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 50811,
+       "right": 0.971994253212887,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50811,
+         "right": 0.971994253212887,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21599,
+         "right": 0.9857863789990278,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 22115,
+         "right": 0.9737734569296858,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7083,
+         "right": 0.9244670337427644,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 50854,
+       "right": 0.9719196130097928,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 50854,
+         "right": 0.9719196130097928,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 21605,
+         "right": 0.9856514695672298,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 22142,
+         "right": 0.9737602745912745,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 7093,
+         "right": 0.9244325391230791,
+         "result": "fail"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 106,
+      "draws": 50,
+      "mean": 0.9718480015751133,
+      "max": 0.9719432959243945,
+      "fails": true
+     },
+     "control: moved 20 %, V": {
+      "cells": 24101,
+      "right": 0.04406456163644662,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 24101,
+        "right": 0.04406456163644662,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 8250,
+        "right": 0.051393939393939395,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 10673,
+        "right": 0.03494799962522253,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 5175,
+        "right": 0.051014492753623186,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 7498,
+       "S2 right": 0.85142704721259,
+       "V removes": 77,
+       "right among removed": 0.8441558441558441,
+       "V right": 0.8515024929254817
+      },
+      "3-4 px": {
+       "S2 cells": 3652,
+       "S2 right": 0.9690580503833516,
+       "V removes": 2,
+       "right among removed": 1.0,
+       "V right": 0.969041095890411
+      },
+      "5-12 px": {
+       "S2 cells": 11923,
+       "S2 right": 0.9979032122787889,
+       "V removes": 6,
+       "right among removed": 0.8333333333333334,
+       "V right": 0.9979860703197113
+      },
+      "> 12 px": {
+       "S2 cells": 27823,
+       "S2 right": 0.9934945908061675,
+       "V removes": 21,
+       "right among removed": 0.7142857142857143,
+       "V right": 0.9937054888137544
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 50539,
+      "1": 207,
+      "2": 65,
+      "3": 43,
+      "4": 29,
+      "5+": 13
+     },
+     "seconds": 31.5
+    },
+    "no zone, track-confirmed": {
+     "features": 588291,
+     "rules": {
+      "S2": {
+       "cells": 37805,
+       "right": 0.9887845523078957,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37805,
+         "right": 0.9887845523078957,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16619,
+         "right": 0.9928395210301462,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16083,
+         "right": 0.9907355592862028,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5095,
+         "right": 0.9695780176643768,
+         "result": "fail"
+        }
+       }
+      },
+      "V": {
+       "cells": 37795,
+       "right": 0.988781584865723,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37795,
+         "right": 0.988781584865723,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16619,
+         "right": 0.9928395210301462,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16076,
+         "right": 0.9907315252550386,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5092,
+         "right": 0.9695600942655145,
+         "result": "fail"
+        }
+       }
+      },
+      "V, footprint": {
+       "cells": 37802,
+       "right": 0.9887836622400931,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37802,
+         "right": 0.9887836622400931,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16619,
+         "right": 0.9928395210301462,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16080,
+         "right": 0.9907338308457712,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5095,
+         "right": 0.9695780176643768,
+         "result": "fail"
+        }
+       }
+      },
+      "V, every ray votes": {
+       "cells": 37749,
+       "right": 0.9890063312935442,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37749,
+         "right": 0.9890063312935442,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16605,
+         "right": 0.9930141523637459,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16060,
+         "right": 0.990909090909091,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5076,
+         "right": 0.9700551615445232,
+         "result": "fail"
+        }
+       }
+      },
+      "free = 0": {
+       "cells": 37753,
+       "right": 0.9887955924032528,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37753,
+         "right": 0.9887955924032528,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16611,
+         "right": 0.9928360724820902,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16060,
+         "right": 0.9907222914072229,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5074,
+         "right": 0.9696491919590067,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 2": {
+       "cells": 37790,
+       "right": 0.9887801005557025,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37790,
+         "right": 0.9887801005557025,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16618,
+         "right": 0.9928390901432183,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16075,
+         "right": 0.9907309486780715,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5089,
+         "right": 0.969542149734722,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 3": {
+       "cells": 37801,
+       "right": 0.9887833655194307,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37801,
+         "right": 0.9887833655194307,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16619,
+         "right": 0.9928395210301462,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16080,
+         "right": 0.9907338308457712,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5094,
+         "right": 0.969572045543777,
+         "result": "fail"
+        }
+       }
+      },
+      "free < 4": {
+       "cells": 37801,
+       "right": 0.9887833655194307,
+       "gate": "fail",
+       "gate_parts": {
+        "overall": {
+         "cells": 37801,
+         "right": 0.9887833655194307,
+         "result": "fail"
+        },
+        "15-60": {
+         "cells": 16619,
+         "right": 0.9928395210301462,
+         "result": "fail"
+        },
+        "60-120": {
+         "cells": 16080,
+         "right": 0.9907338308457712,
+         "result": "fail"
+        },
+        "120-165": {
+         "cells": 5094,
+         "right": 0.969572045543777,
+         "result": "fail"
+        }
+       }
+      }
+     },
+     "control: random": {
+      "removed": 10,
+      "draws": 50,
+      "mean": 0.9887858182299246,
+      "max": 0.9888345019182432,
+      "fails": false
+     },
+     "control: moved 20 %, V": {
+      "cells": 16170,
+      "right": 0.01886209029066172,
+      "gate": "fail",
+      "gate_parts": {
+       "overall": {
+        "cells": 16170,
+        "right": 0.01886209029066172,
+        "result": "fail"
+       },
+       "15-60": {
+        "cells": 5560,
+        "right": 0.019244604316546763,
+        "result": "fail"
+       },
+       "60-120": {
+        "cells": 6847,
+        "right": 0.013144442821673727,
+        "result": "fail"
+       },
+       "120-165": {
+        "cells": 3762,
+        "right": 0.028708133971291867,
+        "result": "fail"
+       }
+      },
+      "fails": true
+     },
+     "by_edge": {
+      "<= 2 px": {
+       "S2 cells": 3159,
+       "S2 right": 0.9072491294713517,
+       "V removes": 6,
+       "right among removed": 1.0,
+       "V right": 0.9070726292419917
+      },
+      "3-4 px": {
+       "S2 cells": 2947,
+       "S2 right": 0.985408890397014,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.985408890397014
+      },
+      "5-12 px": {
+       "S2 cells": 10526,
+       "S2 right": 0.9989549686490595,
+       "V removes": 0,
+       "right among removed": null,
+       "V right": 0.9989549686490595
+      },
+      "> 12 px": {
+       "S2 cells": 21173,
+       "S2 right": 0.9963632928729986,
+       "V removes": 4,
+       "right among removed": 1.0,
+       "V right": 0.9963626056970097
+      }
+     },
+     "free_refs_hist_confirmed": {
+      "0": 37753,
+      "1": 37,
+      "2": 11,
+      "3": 0,
+      "4": 2,
+      "5+": 2
+     },
+     "seconds": 22.9
+    }
+   },
+   "join": {
+    "check": "MF3a's arrays and the recomputed rays agree (turn: reference and true inverse range, feature by feature)",
+    "ok": true,
+    "features": 944436,
+    "control": "the arrays shifted by one feature must not agree",
+    "control_fails": true
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "VM1: free_refs 2 at the fake point and 0 at the surface; V keeps the surface and drops the fake",
+   "ok": true,
+   "value": {
+    "free_fake": 2,
+    "free_surface": 0,
+    "V_keeps_surface": true,
+    "V_keeps_fake": false
+   },
+   "control": "the fake moved off those rays: the claim must fail there (it gets 0 and V keeps it)",
+   "control_fails": true,
+   "control_value": {
+    "free_moved": 0,
+    "V_keeps_moved": true
+   }
+  },
+  {
+   "check": "VM2: on a grazing floor (2 % range noise), V removes <= 1 % of the true confirmed cells and >= 90 % of a floating phantom's",
+   "ok": true,
+   "value": {
+    "floor removed": 0.000953494094488189,
+    "phantom removed": 0.993103448275862
+   },
+   "control": "S2 alone (no free space) removes the phantom",
+   "control_fails": true,
+   "control_value": {
+    "phantom removed by S2": 0.0,
+    "confirmed phantom cells": 145
+   },
+   "by_noise": {
+    "0.01": {
+     "confirmed floor cells": 46684,
+     "confirmed phantom cells": 145,
+     "cell": {
+      "floor removed": 0.004005655042412818,
+      "phantom removed": 1.0,
+      "floor removed by range": {
+       "0-2 m": 0.0019651191353475803,
+       "2-3 m": 0.00389224623578818,
+       "3-4.5 m": 0.004488680718188915,
+       "4.5-7 m": 0.004119464469618949
+      }
+     },
+     "footprint": {
+      "floor removed": 0.0004926741496015766,
+      "phantom removed": 0.9103448275862069,
+      "floor removed by range": {
+       "0-2 m": 0.00024563989191844754,
+       "2-3 m": 0.0005121376626037079,
+       "3-4.5 m": 0.0005204267499349467,
+       "4.5-7 m": 0.0005149330587023687
+      }
+     }
+    },
+    "0.02": {
+     "confirmed floor cells": 32512,
+     "confirmed phantom cells": 145,
+     "cell": {
+      "floor removed": 0.000953494094488189,
+      "phantom removed": 0.993103448275862,
+      "floor removed by range": {
+       "0-2 m": 0.0,
+       "2-3 m": 0.0007400828892835998,
+       "3-4.5 m": 0.0016556291390728477,
+       "4.5-7 m": 0.0006597938144329897
+      }
+     },
+     "footprint": {
+      "floor removed": 0.00015378937007874016,
+      "phantom removed": 0.7379310344827587,
+      "floor removed by range": {
+       "0-2 m": 0.0,
+       "2-3 m": 0.00014801657785671994,
+       "3-4.5 m": 0.0001839587932303164,
+       "4.5-7 m": 0.00016494845360824742
+      }
+     }
+    },
+    "0.04": {
+     "confirmed floor cells": 19435,
+     "confirmed phantom cells": 145,
+     "cell": {
+      "floor removed": 0.00010290712631849755,
+      "phantom removed": 0.9655172413793104,
+      "floor removed by range": {
+       "0-2 m": 0.0006273525721455458,
+       "2-3 m": 0.0,
+       "3-4.5 m": 0.0,
+       "4.5-7 m": 0.00014037057832678272
+      }
+     },
+     "footprint": {
+      "floor removed": 0.0,
+      "phantom removed": 0.5379310344827586,
+      "floor removed by range": {
+       "0-2 m": 0.0,
+       "2-3 m": 0.0,
+       "3-4.5 m": 0.0,
+       "4.5-7 m": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "check": "MF3a's arrays and the recomputed rays agree (straight: reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 889174,
+   "control": "the arrays shifted by one feature must not agree",
+   "control_fails": true
+  },
+  {
+   "check": "MF3a's arrays and the recomputed rays agree (turn: reference and true inverse range, feature by feature)",
+   "ok": true,
+   "features": 944436,
+   "control": "the arrays shifted by one feature must not agree",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "f6c0d408a7cbee1d05ba5ec06279919a4318d094",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "as run",
+ "seconds": 322.4
+}
