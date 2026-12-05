@@ -242,8 +242,8 @@ def main():
             rec["paths"][name] = out
             rec["checks"] += out["checks"]
             show(name, out)
-            Path("runs/s16-logs").mkdir(parents=True, exist_ok=True)
-            np.savez_compressed(f"runs/s16-logs/edge_zone_cost_{name}.npz", **A)
+            Path("runs/mf3a").mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(f"runs/mf3a/edge_zone_cost_{name}.npz", **A)
     else:
         from deep import sensor as sn
         hi = mf.RoomLooks("line", K=170, cache="runs/stage15-dry/room", level="1024")

@@ -1,0 +1,791 @@
+{
+ "script": "docs/runs/dm-issue-43/edge_zone_cost.py",
+ "mode": "dry",
+ "settings": {
+  "rungs_cm": [
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "search_k": 2.5,
+  "grid_px": 0.25,
+  "grid_n": 41,
+  "gn_steps": 2,
+  "q_max": 1.5,
+  "win_half": 2,
+  "blur_px": 1.5,
+  "model_rel": 0.015,
+  "lat_max_deg": 70.0,
+  "track_confirm_m": 0.32,
+  "chunk": 2000,
+  "plane": true,
+  "plane_prior_rel": 0.03,
+  "scale_blur": true,
+  "render_filter_px": 0.3,
+  "seed_var": "total",
+  "scale_from": "depth",
+  "sigma_model": [
+   "M2+Q",
+   {
+    "c": 0.059765624999999996,
+    "a": 0.0
+   }
+  ]
+ },
+ "detector": {
+  "blur_px": 1.5,
+  "win_half": 2,
+  "pairs_cm": [
+   1,
+   2
+  ],
+  "lin_px": 1.5,
+  "iters": 2,
+  "model_rel": 0.015,
+  "z_det": 3.0,
+  "q_max": 1.5,
+  "capture_m": 0.04,
+  "capture_px": 1.0,
+  "cov_z": 1.96,
+  "noise_box": 15,
+  "corr_half": 8,
+  "spp_ratio": 8.0,
+  "psi_deg": [
+   15.0,
+   165.0
+  ],
+  "lat_max_deg": 70.0,
+  "edge_zone": true,
+  "edge_jump_half": 4,
+  "edge_ratio": 1.1,
+  "edge_bound_z": 2.0,
+  "edge_zone_px": 12
+ },
+ "variants": {
+  "zone 12 px (MF1b)": 12,
+  "zone 6 px": 6,
+  "no zone": 0
+ },
+ "paths": {
+  "fixture line": {
+   "references": [
+    50,
+    100
+   ],
+   "cost": [
+    {
+     "j": 50,
+     "seeds": 1500,
+     "kept_12": 1196,
+     "same_as_mf1b": true,
+     "seconds": 26.1
+    },
+    {
+     "j": 100,
+     "seeds": 1500,
+     "kept_12": 1213,
+     "same_as_mf1b": true,
+     "seconds": 155.3
+    }
+   ],
+   "variants": {
+    "zone 12 px (MF1b)": {
+     "seeds": 2409,
+     "calibration": {
+      "tracked": 1862,
+      "calibrated": 0.9989258861439313,
+      "sigma_halved": 0.9597207303974221,
+      "sectors": {
+       "0-15": {
+        "tracked": 0,
+        "calibrated": null
+       },
+       "15-60": {
+        "tracked": 302,
+        "calibrated": 1.0
+       },
+       "60-120": {
+        "tracked": 1293,
+        "calibrated": 0.9984532095901005
+       },
+       "120-165": {
+        "tracked": 267,
+        "calibrated": 1.0
+       },
+       "165-180": {
+        "tracked": 0,
+        "calibrated": null
+       }
+      }
+     },
+     "report": {
+      "tracked": 1862,
+      "median_rel_err_seed": 0.012419076823756092,
+      "median_rel_err_final": 0.005404109749172437,
+      "by_rungs": {
+       "seed only (0 rungs)": {
+        "features": 547,
+        "median_rel_err": 0.016766189106709906,
+        "median_sigma_rel": 0.020406400524812428
+       },
+       "4 cm": {
+        "features": 568,
+        "median_rel_err": 0.008606614080494956,
+        "median_sigma_rel": 0.025073645578352628
+       },
+       "8 cm": {
+        "features": 680,
+        "median_rel_err": 0.005585579921140393,
+        "median_sigma_rel": 0.019882562180367592
+       },
+       "16 cm": {
+        "features": 414,
+        "median_rel_err": 0.004353786738343357,
+        "median_sigma_rel": 0.016219402344699412
+       },
+       "32 cm": {
+        "features": 159,
+        "median_rel_err": 0.002999605507107983,
+        "median_sigma_rel": 0.012371918249070777
+       },
+       "64 cm": {
+        "features": 41,
+        "median_rel_err": 0.003060177185338464,
+        "median_sigma_rel": 0.009626018039259037
+       }
+      },
+      "stops": {
+       "ran out of path": 0,
+       "minimum at the interval's end": 93,
+       "consistency q": 2245,
+       "latitude": 30,
+       "not finite": 0,
+       "every rung accepted": 41,
+       "mirror: no look behind": 0,
+       "brightness change": 0
+      }
+     },
+     "models": {
+      "T1": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 1834,
+       "all_right": 1.0,
+       "added_cells": 0,
+       "added_net_right": null
+      },
+      "track-confirmed": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 199,
+       "all_right": 1.0,
+       "added_cells": 0,
+       "added_net_right": null
+      },
+      "seeds": {
+       "cells": 2,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2379,
+       "all_right": 0.9949558638083228,
+       "added_cells": 0,
+       "added_net_right": null
+      },
+      "T1 moved 20 %": {
+       "cells": 1,
+       "right": 0.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 1,
+         "right": 0.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 0.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 1849,
+       "all_right": 0.0
+      }
+     }
+    },
+    "zone 6 px": {
+     "seeds": 2718,
+     "calibration": {
+      "tracked": 2108,
+      "calibrated": 0.9990512333965844,
+      "sigma_halved": 0.9554079696394687,
+      "sectors": {
+       "0-15": {
+        "tracked": 0,
+        "calibrated": null
+       },
+       "15-60": {
+        "tracked": 330,
+        "calibrated": 1.0
+       },
+       "60-120": {
+        "tracked": 1433,
+        "calibrated": 0.9986043265875785
+       },
+       "120-165": {
+        "tracked": 345,
+        "calibrated": 1.0
+       },
+       "165-180": {
+        "tracked": 0,
+        "calibrated": null
+       }
+      }
+     },
+     "report": {
+      "tracked": 2108,
+      "median_rel_err_seed": 0.012648506712478469,
+      "median_rel_err_final": 0.005602929578506999,
+      "by_rungs": {
+       "seed only (0 rungs)": {
+        "features": 610,
+        "median_rel_err": 0.017402876393103395,
+        "median_sigma_rel": 0.02055235846742972
+       },
+       "4 cm": {
+        "features": 625,
+        "median_rel_err": 0.008888048837402573,
+        "median_sigma_rel": 0.025535125249049384
+       },
+       "8 cm": {
+        "features": 770,
+        "median_rel_err": 0.005906636914743413,
+        "median_sigma_rel": 0.020008768041202163
+       },
+       "16 cm": {
+        "features": 485,
+        "median_rel_err": 0.004524336979035537,
+        "median_sigma_rel": 0.016486833722912354
+       },
+       "32 cm": {
+        "features": 182,
+        "median_rel_err": 0.0031063948281641607,
+        "median_sigma_rel": 0.012670614550758942
+       },
+       "64 cm": {
+        "features": 46,
+        "median_rel_err": 0.0030876231984667823,
+        "median_sigma_rel": 0.009626255180091928
+       }
+      },
+      "stops": {
+       "ran out of path": 0,
+       "minimum at the interval's end": 106,
+       "consistency q": 2536,
+       "latitude": 30,
+       "not finite": 0,
+       "every rung accepted": 46,
+       "mirror: no look behind": 0,
+       "brightness change": 0
+      }
+     },
+     "models": {
+      "T1": {
+       "cells": 3,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 1,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2079,
+       "all_right": 0.9995189995189995,
+       "added_cells": 1,
+       "added_net_right": 1.0
+      },
+      "track-confirmed": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 227,
+       "all_right": 1.0,
+       "added_cells": 0,
+       "added_net_right": null
+      },
+      "seeds": {
+       "cells": 4,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 4,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 4,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2685,
+       "all_right": 0.994413407821229,
+       "added_cells": 2,
+       "added_net_right": 1.0
+      },
+      "T1 moved 20 %": {
+       "cells": 1,
+       "right": 0.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 1,
+         "right": 0.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 0.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2095,
+       "all_right": 0.0009546539379474941
+      }
+     }
+    },
+    "no zone": {
+     "seeds": 3000,
+     "calibration": {
+      "tracked": 2312,
+      "calibrated": 0.9978373702422145,
+      "sigma_halved": 0.9476643598615917,
+      "sectors": {
+       "0-15": {
+        "tracked": 0,
+        "calibrated": null
+       },
+       "15-60": {
+        "tracked": 407,
+        "calibrated": 0.9926289926289926
+       },
+       "60-120": {
+        "tracked": 1502,
+        "calibrated": 0.9986684420772304
+       },
+       "120-165": {
+        "tracked": 403,
+        "calibrated": 1.0
+       },
+       "165-180": {
+        "tracked": 0,
+        "calibrated": null
+       }
+      }
+     },
+     "report": {
+      "tracked": 2312,
+      "median_rel_err_seed": 0.013274853660506625,
+      "median_rel_err_final": 0.005970468576397103,
+      "by_rungs": {
+       "seed only (0 rungs)": {
+        "features": 688,
+        "median_rel_err": 0.019075145579807995,
+        "median_sigma_rel": 0.020991097954489793
+       },
+       "4 cm": {
+        "features": 666,
+        "median_rel_err": 0.0093759563039994,
+        "median_sigma_rel": 0.025903625871923693
+       },
+       "8 cm": {
+        "features": 835,
+        "median_rel_err": 0.006198994929142776,
+        "median_sigma_rel": 0.020374458253668196
+       },
+       "16 cm": {
+        "features": 548,
+        "median_rel_err": 0.004724751542137473,
+        "median_sigma_rel": 0.016945584389727205
+       },
+       "32 cm": {
+        "features": 197,
+        "median_rel_err": 0.003254411487684017,
+        "median_sigma_rel": 0.013039839753333473
+       },
+       "64 cm": {
+        "features": 66,
+        "median_rel_err": 0.003901115438948055,
+        "median_sigma_rel": 0.01198309844072248
+       }
+      },
+      "stops": {
+       "ran out of path": 0,
+       "minimum at the interval's end": 147,
+       "consistency q": 2757,
+       "latitude": 30,
+       "not finite": 0,
+       "every rung accepted": 66,
+       "mirror: no look behind": 0,
+       "brightness change": 0
+      }
+     },
+     "models": {
+      "T1": {
+       "cells": 5,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 5,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 2,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 3,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2281,
+       "all_right": 0.9982463831652784,
+       "added_cells": 3,
+       "added_net_right": 1.0
+      },
+      "track-confirmed": {
+       "cells": 0,
+       "right": null,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 262,
+       "all_right": 1.0,
+       "added_cells": 0,
+       "added_net_right": null
+      },
+      "seeds": {
+       "cells": 4,
+       "right": 1.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 4,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 4,
+         "right": 1.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2964,
+       "all_right": 0.9817813765182186,
+       "added_cells": 2,
+       "added_net_right": 1.0
+      },
+      "T1 moved 20 %": {
+       "cells": 1,
+       "right": 0.0,
+       "gate": "not evaluated",
+       "gate_parts": {
+        "overall": {
+         "cells": 1,
+         "right": 0.0,
+         "result": "not evaluated"
+        },
+        "15-60": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        },
+        "60-120": {
+         "cells": 1,
+         "right": 0.0,
+         "result": "not evaluated"
+        },
+        "120-165": {
+         "cells": 0,
+         "right": null,
+         "result": "not evaluated"
+        }
+       },
+       "all_cells": 2299,
+       "all_right": 0.003044802087864289
+      }
+     }
+    }
+   },
+   "checks": [],
+   "by_jump_ring": {
+    "jump <= 2 px": {
+     "seeds": 111,
+     "tracked_share": 0.7297297297297297,
+     "seed_within_10pc": 0.7297297297297297,
+     "t1_median_abs": 0.011325097447328347,
+     "t1_within_10pc": 0.9629629629629629,
+     "t1_calibrated": 0.9629629629629629
+    },
+    "jump 3-6 px": {
+     "seeds": 171,
+     "tracked_share": 0.7192982456140351,
+     "seed_within_10pc": 0.9181286549707602,
+     "t1_median_abs": 0.008956927071525067,
+     "t1_within_10pc": 1.0,
+     "t1_calibrated": 1.0
+    },
+    "jump 7-12 px": {
+     "seeds": 309,
+     "tracked_share": 0.7961165048543689,
+     "seed_within_10pc": 0.9870550161812298,
+     "t1_median_abs": 0.007108403960679355,
+     "t1_within_10pc": 0.9959349593495935,
+     "t1_calibrated": 1.0
+    },
+    "jump > 12 px (MF1b keeps)": {
+     "seeds": 2409,
+     "tracked_share": 0.7729348277293483,
+     "seed_within_10pc": 0.9941884599418847,
+     "t1_median_abs": 0.005404109749172437,
+     "t1_within_10pc": 1.0,
+     "t1_calibrated": 0.9989258861439313
+    }
+   },
+   "by_true_edge": {
+    "true edge <= 2 px": {
+     "seeds": 0,
+     "tracked_share": 0.0,
+     "seed_within_10pc": null,
+     "t1_median_abs": null,
+     "t1_within_10pc": null,
+     "t1_calibrated": null
+    },
+    "true edge 3-4 px": {
+     "seeds": 131,
+     "tracked_share": 0.7099236641221374,
+     "seed_within_10pc": 0.9541984732824428,
+     "t1_median_abs": 0.009980497096824692,
+     "t1_within_10pc": 1.0,
+     "t1_calibrated": 1.0
+    },
+    "true edge 5-12 px": {
+     "seeds": 2403,
+     "tracked_share": 0.8039950062421972,
+     "seed_within_10pc": 0.9858510195588848,
+     "t1_median_abs": 0.0055800652900604986,
+     "t1_within_10pc": 0.9989648033126294,
+     "t1_calibrated": 0.9989648033126294
+    },
+    "true edge > 12 px": {
+     "seeds": 466,
+     "tracked_share": 0.6158798283261803,
+     "seed_within_10pc": 0.9527896995708155,
+     "t1_median_abs": 0.0074880473730152275,
+     "t1_within_10pc": 0.9930313588850174,
+     "t1_calibrated": 0.9895470383275261
+    }
+   },
+   "same_as_mf1b_everywhere": true,
+   "seconds": 160.6
+  }
+ },
+ "checks": [
+  {
+   "check": "X1: T1 on MF1b's seeds equals the same seeds' tracks from T1 on all seeds",
+   "ok": true,
+   "value": {
+    "seeds": 1500,
+    "kept": 1196
+   },
+   "control": "with TRACK's sigma^ (no P-D19 model) the tracks must differ",
+   "control_fails": true
+  }
+ ],
+ "computed_by": {
+  "deep-motion": {
+   "commit": "8b8cccdfe9ac47894e43e253d161e60fa3518d3a",
+   "deep_motion_clean": true
+  }
+ },
+ "machine": "Chat sandbox",
+ "seconds": 199.0
+}
