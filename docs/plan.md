@@ -736,6 +736,23 @@ Later decisions, numbered P-D1, P-D2, …:
   - **What step B leaves open, either way** (Chat, in Chat):
     - the edge band, which MF1c's rule cuts out;
     - low-texture surfaces, where no seed exists; the filter's light smoothing is not tested.
+  - **Step B's outcome: neither curve passes on either path, so this line stops (P-D35's rule).**
+    - **The run:** measured by Code on the workstation at `80b782d` (`step_b.py` as at `aeebb0a`); record
+      `step_b_r3.txt` at `1d1800f`; 21 min 33 s. All 22 checks pass and every control fails. The baseline reproduces
+      stage 16's MF1c rows exactly on both paths.
+    - **Straight path:** the capture-kept curve's best is 15.3 % coverage at 98.03 % right (5 % bound), against the
+      bar's 26.5 % at 97.91 %. The capture-dropped curve never exceeds 94.98 % right; with no bound it covers 25.5 %
+      at 75.36 %, still under the bar's coverage.
+    - **Turn:** the best at ≥ 98.24 % right is 17.1 % (capture kept, 3 %), against N1024's 26.6 %. With capture
+      dropped and no bound, 38.0 % at 80.12 %.
+    - **The weak seeds do not become precise:**
+      - Of the z < 3 seeds that pass capture, 827 of 26,974 tracked reach σ̂/ρ̂ ≤ 3 % (straight).
+      - The seeds that fail capture, fused alone at 3 %, are 84.86 % right on the straight path and 91.48 % on the turn.
+    - **For MF1c's own seeds, a σ̂ bound does about what track confirmation does:** 14.2 % at 98.19 % (straight, 5 %),
+      against 13.85 % at 97.98 %.
+    - **In short:** MF, with the edge rule it needs and every seed MF1 can make, covers 55–65 % of what N covers at
+      the same precision. Even unselected, its tracks cover less of the straight path than N's map does at 97.9 %
+      right.
 
 ## The plan
 
