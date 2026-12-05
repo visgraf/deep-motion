@@ -410,6 +410,19 @@ Later decisions, numbered P-D1, P-D2, …:
     - **MF1's systematic part does not:** it is flat in N (0.45–0.64 % median), and the far-surface bias stays too.
     - **So the chain ends at MF1's floor,** 1.5–2.7 times T0's error on the same features, the sheen room included.
     - It is not pursued as an estimator, nor as a second measurement beside the tracker. No Classroom run.
+- **P-D20** (Luiz, 2026-12-04, in Chat: "option 1 only"; #41). **MF2's verdict is recorded as judged, with the floor's
+  gloss stated as its limitation.**
+  - **Run 2 on the fresh path** (Code, `0895f02`):
+    - T0a and T1b pass.
+    - T1a fails in one sector, ψ 15–60°, at 89.85 % against the 90 % bar. Overall it is 94.2 %.
+  - **The cause, attributed after the verdict** (Code's `t1a_fresh.py`, which reads the truth): in that sector the floor
+    holds 41 % of the features, seen ahead at 1–3 m along the arc.
+    - On the floor, T0 is at 88.0 % and T1 at 85.0 %, and the misses read too far (median −7.6 %).
+    - Off the floor, the sector is at 93.9 % (T0) and 93.2 % (T1).
+    - This fits the gloss that P-D18 item 1 left as a known limitation.
+  - **Not confirmed by a direct test:** the diffuse-floor render was offered and not taken. The verdict stands, and
+    nothing is changed to make T1a pass. The fresh path cannot be judged again.
+  - Results: Stage 16 (MF2), below.
 
 ## The plan
 
@@ -1496,4 +1509,44 @@ Every control fails as it must.
 - **The price is coverage.** The zone keeps 13,000–24,000 seeds per reference: ample for a sparse reconstruction, but it
   throws away three good seeds in four, and nearly every edge. Winning them back is MF3's.
 - **The seeds are starting points, not estimates.** Precision is the tracker's (MF2).
+
+### Stage 16 (MF2): the causal tracker, validated on a fresh path (#41)
+
+**The rules** (P-D15–P-D17 and P-D19, declared on #41 before the fresh path had MF2's data):
+- **The tracker:** TRACK at `b13389e`.
+- **σ̂'s model:** M2+Q as fitted on R3 (c 0.0598, a 0), inside the tracker.
+- **The checks:**
+  - T0a (oracle) and T1a (real): ≥ 90 % calibrated at 1.96 σ̂, overall and in each sector of ψ. Their σ̂-halved
+    control must fall below that 90 % bar (P-D19).
+  - T1b: S2's error gate on the confirmed model, references 0.5 m apart, ≥ 99.5 % of cells right.
+- **The paths:** the fresh path (`turn90_right`) was judged; R3 was development.
+
+**The Classroom** (measured, Code, workstation, at `69658b0`; record
+[`stage16_all.json`](runs/dm-issue-41/stage16_all.json) at `0895f02`; 13 min 23 s wall):
+
+| | **fresh (validation)** | R3 straight (development) | R3 turn (development) |
+|---|---|---|---|
+| T0a: calibrated; 15–60 / 60–120 / 120–165° | **95.0 %**; 91.5 / 95.1 / 96.6 % | 97.2 %; 97.1 / 97.2 / 97.2 % | 94.1 %; 95.2 / 93.1 / 95.2 % |
+| T1a: calibrated; 15–60 / 60–120 / 120–165° | **94.2 %; 89.85 (FAIL)** / 94.5 / 96.1 % | 96.5 %; 96.8 / 96.1 / 96.8 % | 92.5 %; 93.8 / 91.3 / 94.1 % |
+| σ̂ halved, T0 / T1 (control, < 90 %) | 81.7 / 80.0 % | 86.6 / 85.3 % | 77.3 / 75.0 % |
+| T1b: cells at 0.5 m, right | **7,723, 99.88 %** | 6,328, 99.86 % | 5,963, 99.80 % |
+| T1: tracked; median error seed → final | 259,486; 3.45 → 0.92 % | 139,636; 5.25 → 1.00 % | 165,315; 5.53 → 1.43 % |
+| T1: reach 4 / 8 / 16 / 32 / 64 cm | 0.91 / 0.86 / 0.77 / 0.66 / 0.51 | 0.90 / 0.87 / 0.83 / 0.74 / 0.55 | 0.90 / 0.87 / 0.82 / 0.71 / 0.52 |
+
+Every control fails as it must.
+
+**Reported, not gated:**
+- **At 0.5 m:**
+  - the seeds' model is 93.9–96.3 % right;
+  - the track-confirmed one is 99.89–99.98 %;
+  - N has about 3.4 times T1's cells on R3, but fails the gate (99.19 % and 99.68 %).
+- **T1 against T0:** T1 trails T0's reach by 5–7 points at 4 cm and 2–4 at 64 cm. It is the only tier that stops at
+  the search interval's end.
+
+**Reading (P-D20):**
+- **MF2's main question is answered.** On a path its rules never saw, the real tracker builds a model that is 99.88 %
+  right at 0.5 m, from MF1b's seeds at 3.45 % median error.
+- **The limitation, stated:** σ̂'s calibration misses its bar in one sector, where the floor's gloss is seen ahead
+  along the arc. This is attributed after the verdict and not confirmed by a direct test.
+- **R3's paths sit on either side of one fitted σ̂:** the straight path is over-covered and the turn under-covered.
 

@@ -1109,7 +1109,8 @@ def stage16(a) -> int:
                                           "n_cache", "turn_n_cache")}
     roles = {n: ("dry run (synthetic room, not gated)" if a.dry_run else
                  "validation: declared on #41 before MF2 has data on it" if n == "fresh" else
-                 "development: the model term came from T0 on it (P-D16); reported, not judged") for n in paths}
+                 ("development: sigma^'s model was fitted on it (P-D19); reported, not judged" if a.sigma_from else
+                  "development: the model term came from T0 on it (P-D16); reported, not judged")) for n in paths}
     judged = {n: a.dry_run or n == "fresh" for n in paths}
     out = {"command": "stage16", "tiers": a.tiers, "window": a.window, "settings": s, "model_term_source": term_src,
            "detector": mf.SETTINGS_B, "standard": std, "sources": src, "roles": roles, "paths": {}, "checks": []}
